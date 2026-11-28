@@ -389,6 +389,8 @@
       "품바21": "2025-05-22 해체(2025 부산록페 출연 취소 기록, docs/outcome_freshness.md) — 더 이상 활동하지 않는 팀",
       "tortionals": "해외 팀(일본 가시와 펑크 밴드) — 2024-01 내한 투어 공연만 잡힘 (휴면 점검 2026-11-28, docs/dormant_check.md, 근거 https://www.koreatimes.co.kr/southkorea/globalcommunity/20240112/japanese-bands-flock-to-korea-this-month)",
       "upper": "해외 팀(일본 밴드) — TORTIONALS와 2024-01 내한 투어 이틀 공연만 잡힘 (휴면 점검 2026-11-28, docs/dormant_check.md, 근거 https://www.koreatimes.co.kr/southkorea/globalcommunity/20240112/japanese-bands-flock-to-korea-this-month)",
+      "haklo": "해외 팀(일본 그런지·얼터너티브 밴드 Haklo) — 인스타 소개 'Haklo from Japan !', 내한 공연만 잡힘 (상위 100 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/haklo_band/)",
+      "allica": "해외 팀(일본 밴드 ALLiCA) — 인스타 소개 '2022年9月4日 #ALLiCA 始動'(일본 활동 시작), 내한 공연만 잡힘 (상위 100 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/allica_official/)",
       "다이섹티스트": "기성 팀(2015년 이전 데뷔) — 2014 EP·2020 정규 1집, 첫 발매 기록이 없어 신인으로 잘못 잡힘 (휴면 점검 2026-11-28, 근거 https://namu.moe/w/Dissektist)",
       "코카뮤직": "한국콘텐츠진흥원(KOCCA) 음악 계정 — 팀이 아닌 기관",
       "14년만의": "힙합엘이 기사 제목이 잘려 팀 이름처럼 잡힌 문구 — 팀 아님 (팀 아닌 계정 점검 2026-11-27)",
@@ -491,7 +493,8 @@
       "전인권밴드": "기성 가수(들국화 전인권)의 밴드 표기 — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json, 2026-11-28)으로만 처음 팀 목록에 들어온 이름",
       "김나영": "기성 가수(2012년 데뷔 발라드 가수 김나영) — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json, 2026-11-28)으로만 처음 팀 목록에 들어온 이름",
       "슈퍼키드": "기성 팀(2003년 데뷔 밴드 슈퍼키드) — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json, 2026-11-28)으로만 처음 팀 목록에 들어온 이름",
-      "최희선밴드": "기성 연주자(위대한탄생 리더 최희선)의 밴드 표기 — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json 동두천 락 2022, 2026-11-28)으로만 처음 팀 목록에 들어온 이름"
+      "최희선밴드": "기성 연주자(위대한탄생 리더 최희선)의 밴드 표기 — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json 동두천 락 2022, 2026-11-28)으로만 처음 팀 목록에 들어온 이름",
+      "ft아일랜드": "기성·기획사 아이돌 밴드(2007년 데뷔 FT아일랜드) — 신인 아님 · 페스티벌 포스터 라인업(config/festival_lineups.json 카운트다운 판타지·피크·러브칩스, 2026-11-29)으로만 처음 팀 목록에 들어온 이름"
     },
     "name_patterns": {
       "_설명": "팀이 아닌 이름 모양 (2026-11-28). scripts/artist_xref.py 가 원본 이름에 이 규칙을 대 보고, 걸린 이름 키를 '팀 아님'(__non_artist__)으로 보내 core.v_signal 이 신호에서 뺀다 → 팀 표·후보·차트에 안 들어감. only_sources 가 있으면 그 이름이 그 출처에서만 나왔을 때만 적용(인디스트릿·멜론 등 다른 출처에도 같은 이름이 있으면 실제 팀 이름으로 보고 남김). 인스타 연결로 실제 팀에 묶인 계정명은 빼지 않는다. 숫자만인 이름(109·250 등)은 실제 팀이 많아 규칙에 넣지 않음. 점검: docs/ui_review_2026-11-28.md 2-2.",
