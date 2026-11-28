@@ -25,18 +25,23 @@ SHEETS = {
     "결정사항": ["주제", "결정", "이유"],
     "지침": ["분류", "지침 내용"],
     "직무참고": ["출처", "요구 역량·내용", "프로젝트 반영"],
+    "진행 과정": ["상황", "Claude 제안·질문", "사용자 답·피드백", "결과"],   # 면접·자소서용: 문제 → 제안 → 피드백 → 결과
 }
 COLUMN_WIDTH = {"날짜": 12, "한 일": 48, "찾은 빈틈·보완": 40, "지침 내용": 70, "요구 역량·내용": 50,
-                "프로젝트 반영": 50, "결정": 40, "이유": 40, "다음 할 일": 32}
+                "프로젝트 반영": 50, "결정": 40, "이유": 40, "다음 할 일": 32,
+                "상황": 40, "Claude 제안·질문": 45, "사용자 답·피드백": 40, "결과": 45}
 HEADER_FILL = PatternFill("solid", fgColor="EFEAFD")
 
 
 def _open(path):
     if path.exists():
-        return load_workbook(path)
-    wb = Workbook()
-    wb.remove(wb.active)
+        wb = load_workbook(path)
+    else:
+        wb = Workbook()
+        wb.remove(wb.active)
     for name, cols in SHEETS.items():
+        if name in wb.sheetnames:
+            continue
         ws = wb.create_sheet(name)
         header = ["날짜"] + cols
         ws.append(header)

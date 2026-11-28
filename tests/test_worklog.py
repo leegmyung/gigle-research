@@ -27,7 +27,7 @@ class WorklogTest(unittest.TestCase):
             added = worklog.append_entry(path, ENTRY)
             wb = load_workbook(path)
         self.assertEqual(wb.sheetnames, list(worklog.SHEETS))
-        self.assertEqual(added, {"작업기록": 1, "결정사항": 1, "지침": 1, "직무참고": 0})
+        self.assertEqual(added, {"작업기록": 1, "결정사항": 1, "지침": 1, "직무참고": 0, "진행 과정": 0})
         ws = wb["작업기록"]
         self.assertEqual([c.value for c in ws[1]], ["날짜"] + worklog.SHEETS["작업기록"])
         self.assertEqual(ws.cell(row=2, column=1).value, "2026-11-26")
@@ -41,6 +41,23 @@ class WorklogTest(unittest.TestCase):
             wb = load_workbook(path)
         self.assertEqual(sum(added.values()), 0)
         self.assertEqual(wb["결정사항"].max_row, 2)
+
+    def test_process_sheet_added_to_old_workbook(self):
+        """예전 엑셀(과정 시트 없음)에 '진행 과정' 기록을 붙이면 시트를 새로 만든다."""
+        from openpyxl import Workbook
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "old.xlsx"
+            wb = Workbook(); wb.remove(wb.active)
+            for name in ("작업기록", "결정사항", "지침", "직무참고"):
+                wb.create_sheet(name).append(["날짜"])
+            wb.save(path)
+            entry = {"date": "2026-11-28", "진행 과정": [{"상황": "성적이 부풀려짐", "Claude 제안·질문": "같은 기준 판을 나란히?",
+                                                        "사용자 답·피드백": "다 해", "결과": "0.788 표기"}]}
+            added = worklog.append_entry(path, entry)
+            self.assertEqual(added["진행 과정"], 1)
+            ws = load_workbook(path)["진행 과정"]
+            self.assertEqual(ws.cell(row=1, column=2).value, "상황")
+            self.assertEqual(ws.cell(row=2, column=5).value, "0.788 표기")
 
     def test_unknown_column_is_rejected(self):
         bad = {"date": "2026-11-26", "지침": [{"분류": "x", "없는칸": "y"}]}
