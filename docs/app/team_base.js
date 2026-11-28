@@ -60,3 +60,19 @@ export function localCityCounts(rows, teamCities, stageOf) {
   }
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
 }
+
+/**
+ * 비교 화면 활동 도시 칩 옆 짧은 설명 — '지방 기반 · 최근 2년 25회 중 36%' · '여러 도시 (4곳) · 최근 2년 8회' · '해외 팀'
+ * @param {{ home_city?: string, base?: string, nights_2y?: number, home_share_2y?: number|null, away_cities_2y?: number }|null} info
+ */
+export function cityChipNote(info) {
+  if (!info) return '';
+  const label = info.base === 'local' ? '지방 기반' : baseLabel(info);
+  if (info.base === 'foreign') return label;
+  if (info.base === '' || (!label && info.base !== undefined)) return '공연 기록 적음';
+  const n = Number(info.nights_2y) || 0;
+  if (!n) return label;
+  const share = info.home_share_2y === null || info.home_share_2y === undefined ? null : Number(info.home_share_2y);
+  if (info.base === 'mixed' || share === null) return `${label} · 최근 2년 ${n}회`;
+  return `${label} · 최근 2년 ${n}회 중 ${Math.round(share * 100)}%`;
+}

@@ -3,7 +3,8 @@
  * 팀 줄·팀 머리의 '검수 필요(이유)' 배지, #/review 이유별 목록, 맞음/틀림/모름+메모(브라우저 저장), 결과 CSV 를 만든다.
  * 순수 부분은 tests/js/review_brief.test.mjs.
  */
-import { escapeHtml } from './ui.js';
+import { escapeHtml, SOURCE_LABELS } from './ui.js';
+import { easyEventText } from './easy_terms.js';
 
 export const REVIEW_CSV = 'lab/data/review_queue.csv';
 export const TODAY_CSV = 'lab/data/review_today.csv';       // 오늘 먼저 볼 20개 (scripts/review_queue.py · review_assist.py)
@@ -91,7 +92,19 @@ export function isSampleRow(row) {
 
 /** 검수 화면에 보일 줄 = 검수 목록 + 표본 줄(뒤에). 표본은 '검수 필요' 배지를 만들지 않게 따로 둔다 */
 export function withSampleRows(queueRows, sampleRows) {
-  return [...(queueRows || []), ...(sampleRows || []).filter(isSampleRow)];
+  // 표본은 기계가 먼저 본 답 순서로: 불일치 → 판단 없음 → 일치 (같은 답끼리는 원래 순서) — 사람은 위에서부터 보면 된다
+  const order = { disagree: 0, '': 1, agree: 2 };
+  const sample = (sampleRows || []).filter(isSampleRow).map((r, i) => ({ r, i }))
+    .sort((a, b) => (order[a.r.machine || ''] ?? 1) - (order[b.r.machine || ''] ?? 1) || a.i - b.i).map(x => x.r);
+  return [...(queueRows || []), ...sample];
+}
+
+/** 표본 줄의 '기계가 먼저 본 답'(scripts/sample_precheck.py) — 다른 출처와 일치·불일치 꼬리표 + 한 줄 근거. 표본이 아니면 '' */
+export function machineBadgeHtml(row) {
+  const note = escapeHtml(row?.machine_note || '');
+  if (row?.machine === 'agree') return `<div class="small rv-machine-line"><span class="rv-machine is-agree">다른 출처와 일치</span>${note ? ` <span class="muted">${note}</span>` : ''}</div>`;
+  if (row?.machine === 'disagree') return `<div class="small rv-machine-line"><span class="rv-machine is-disagree">다른 출처와 불일치</span>${note ? ` <span class="muted">${note}</span>` : ''}</div>`;
+  return note ? `<div class="small muted rv-machine-line">기계 판단 없음 — ${note}</div>` : '';
 }
 
 /** 표본 검사 목록 한 번만 받기 — 파일이 없거나 실패하면 빈 목록 */
@@ -148,6 +161,7 @@ const VERDICT_HELP = Object.freeze({
   genre: '맞음 = 적힌 장르가 맞다 · 틀림 = 다르다(메모에 맞는 장르)',
   sample: '맞음 = 적힌 값이 실제와 같다 · 틀림 = 다르다(메모에 맞는 값)',
   venue: '맞음 = KOPIS 공연시설과 우리 공연장이 같은 공연장이다 · 틀림 = 같은 주소의 다른 공연장이다',
+  venue_type: '맞음 = 지금 적힌 종류·크기가 맞다 · 틀림 = 다르거나 비어 있다(메모에 종류 — 라이브클럽·카페·바·소극장·홀 — 와 수용 인원)',
 });
 
 /**
@@ -157,6 +171,7 @@ const VERDICT_HELP = Object.freeze({
  */
 export function subjectHref(r) {
   const key = String(r?.team_key || '');
+  if (key.startsWith('venue_type:')) return `#/venue/${encodeURIComponent(key.slice('venue_type:'.length))}`;   // 공연장 종류·크기 확인
   if (!key.startsWith('venue:')) return `#/team/${encodeURIComponent(key)}`;
   const ours = String(r?.display_name || '').split(' ↔ ')[1]?.trim();
   return ours ? `#/venue/${encodeURIComponent(ours)}` : '#/venues';
@@ -193,7 +208,7 @@ export function todayRowHtml(r, v) {
     <tr data-rv-row="${escapeHtml(verdictKey(r))}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="num col-fit" data-label="순서">${escapeHtml(r.today_order || '')}</td>
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a><div class="small muted">${escapeHtml(sub)}</div></td>
-      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(r.detail || '')}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(easyEventText(r.detail || '', SOURCE_LABELS))}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}${machineBadgeHtml(r)}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}

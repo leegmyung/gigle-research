@@ -126,3 +126,14 @@ class ApplyFilesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VenueTypeSuggestionTest(unittest.TestCase):
+    """공연장 종류·크기 확인(venue_type) — '틀림' + 메모(종류·수용 인원)는 venues_kr.json·venue_capacity.json 고치기 제안으로."""
+
+    def test_wrong_with_memo(self):
+        s = ar.suggestions([row("venue_type:네스트나다", "venue_type", "wrong", memo="라이브클럽, 스탠딩 150")])[0]
+        self.assertIn("venues_kr.json", s["target"])
+        self.assertEqual(s["draft"]["venue"], "네스트나다")
+        self.assertEqual(s["draft"]["memo"], "라이브클럽, 스탠딩 150")
+        self.assertEqual(ar.suggestions([row("venue_type:x", "venue_type", "right")]), [])   # 맞음 = 고칠 것 없음

@@ -1,7 +1,7 @@
 // 검수 화면 '오늘 먼저 볼 20개' — 근거 링크·한 줄 요약·판정 뜻·남은 시간 (docs/app/review_data.js) (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv } from '../../docs/app/review_data.js';
+import { rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv, machineBadgeHtml, withSampleRows } from '../../docs/app/review_data.js';
 
 const ROW = {
   priority: '1', reason: 'established', reason_label: '기성 의심', team_key: '아토', display_name: '아토', rank: '10', is_outcome: '0',
@@ -70,4 +70,27 @@ test('오늘 볼 줄: 글자는 그대로 태그가 되지 않는다', () => {
 test('오늘 볼 파일도 같은 CSV 읽기를 쓴다 (따옴표 안 JSON)', () => {
   const csv = 'reason,team_key,links,today_order\ngenre,a,"[[""멜론"", ""https://m.test/a""]]",1\n';
   assert.deepEqual(rowLinks(parseReviewCsv(csv)[0]), [{ label: '멜론', url: 'https://m.test/a' }]);
+});
+
+test('기계가 먼저 본 답: 일치·불일치 꼬리표와 근거, 판단이 없으면 옅은 한 줄', () => {
+  const agree = machineBadgeHtml({ machine: 'agree', machine_note: 'iTunes 2021 · 벅스 2021' });
+  assert.match(agree, /class="rv-machine is-agree"/);
+  assert.match(agree, /다른 출처와 일치/);
+  assert.match(agree, /iTunes 2021/);
+  const bad = machineBadgeHtml({ machine: 'disagree', machine_note: '포크라노스 <록>' });
+  assert.match(bad, /class="rv-machine is-disagree"/);
+  assert.match(bad, /다른 출처와 불일치/);
+  assert.ok(!bad.includes('<록>'));
+  assert.match(machineBadgeHtml({ machine: '', machine_note: '견줄 다른 출처 없음' }), /기계 판단 없음 — 견줄 다른 출처 없음/);
+  assert.equal(machineBadgeHtml({ reason: 'genre' }), '');                  // 표본 줄이 아니면 아무것도
+});
+
+test('오늘 볼 줄에도 기계의 답이 붙는다', () => {
+  assert.match(todayRowHtml({ ...ROW, reason: 'sample_debut@2026-11', machine: 'agree', machine_note: 'iTunes 2021' }, undefined), /다른 출처와 일치/);
+});
+
+test('표본 줄 순서: 불일치 → 판단 없음 → 일치 (사람은 위에서부터 보면 된다), 묶음 안 원래 순서는 유지', () => {
+  const s = (team, machine) => ({ reason: 'sample_debut@2026-11', reason_label: '표본 · 데뷔일', team_key: team, machine });
+  const rows = withSampleRows([{ reason: 'genre', team_key: 'q' }], [s('a', 'agree'), s('b', ''), s('c', 'disagree'), s('d', ''), s('e', 'agree')]);
+  assert.deepEqual(rows.map(r => r.team_key), ['q', 'c', 'b', 'd', 'a', 'e']);
 });

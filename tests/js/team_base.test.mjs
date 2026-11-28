@@ -66,3 +66,13 @@ test('발굴 결과 막대: 지방 씬일 때만 도시 칩(누르면 그 도시
   assert.match(html, /data-set-hcity="거제"[^>]*aria-pressed="false"/);
   assert.doesNotMatch(renderCandResultsBarHtml({ appState: { ...st, candRegion: '' }, regionCities: [['부산', 18]] }), /data-set-hcity/);
 });
+
+test('비교 화면 활동 도시 칩: 도시 + 기반 + 최근 2년 비율', async () => {
+  const { cityChipNote } = await import('../../docs/app/team_base.js');
+  assert.equal(cityChipNote({ home_city: '부산', base: 'local', nights_2y: 25, home_share_2y: 0.36 }), '지방 기반 · 최근 2년 25회 중 36%');
+  assert.equal(cityChipNote({ home_city: '서울', base: 'seoul', nights_2y: 12, home_share_2y: 0.92 }), '서울 기반 · 최근 2년 12회 중 92%');
+  assert.equal(cityChipNote({ home_city: '대구', base: 'mixed', away_cities_2y: 3, nights_2y: 8, home_share_2y: 0.25 }), '여러 도시 (4곳) · 최근 2년 8회');
+  assert.equal(cityChipNote({ home_city: '부산', base: 'foreign' }), '해외 팀');
+  assert.equal(cityChipNote({ home_city: '부산', base: '' }), '공연 기록 적음');
+  assert.equal(cityChipNote(null), '');
+});

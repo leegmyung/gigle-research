@@ -30,6 +30,7 @@ EXTRAS = ("team_cities.csv", "venue_tiers.csv", "venue_profiles.json", "city_pro
           "quality_sample.csv", "quality_tags.csv",   # 정확도 표본·값 꼬리표 (scripts/quality_sample.py·quality_tags.py)
           "review_queue.csv",   # 사람 검수 목록 (scripts/review_queue.py) — 앱 #/review·검수 배지
           "genre_seen.csv",   # 장르 처음 확인한 날 (scripts/genre_seen.py) — 앱 동료 비교 '그때 장르' 판
+          "first_paint.json",   # 홈·발굴 첫 화면 미리 그린 것 (scripts/first_paint.py) — 앱이 DB 엔진 전에 보여 줌
           "venue_index.json",   # 공연장 이름 → 도시·크기만 (scripts/venue_index.py) — 앱 팀 '공연' 탭 (프로필 600KB 대신)
           "signals.parquet")    # signals.csv 의 Parquet 판 (scripts/export_signals_parquet.py) — 앱이 행 수가 맞을 때만 읽음
 

@@ -35,9 +35,19 @@
 }
 
 .gig-where-map {
-  max-width: 460px;
+  max-width: 420px;   /* 높이는 비율로 따라옴 — svg 에 max-height 를 주면 숫자 라벨 자리가 어긋남(region_map) */
 }
 
-.gig-where-map .rm-svg {
-  max-height: 360px;
+/* 비교 화면 '활동 지역' 칩 (views/compare.js — team_base.cityChipNote) */
+.cmp-city-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  font-weight: 700;
+}
+
+.cmp-city-chip.is-local {
+  border-color: var(--accent);
+  color: var(--accent);
 }

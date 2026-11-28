@@ -10,6 +10,7 @@
  */
 import { briefHtml, briefItems, releaseWeekSql, weekReleases } from '../home_brief.js';
 import { homeLayoutHtml } from '../home_layout.js';
+import { SCORECARD_JSON, baselineLineHtml } from '../quality_scorecard.js';
 import { loadReviewQueue } from '../review_data.js';
 import {
   appState, getWatchlist, hasCustomWeights, setExportContext,
@@ -212,9 +213,10 @@ export async function renderTodayView(root) {
   const weekReleaseRows = releaseSql ? await runRawSql(releaseSql).then(res => res.rows).catch(() => []) : [];
   const releaseList = weekReleases(weekReleaseRows, candRankMap);
   // 곧 발표 달력 · 예측 명단 — 없으면 그 줄만 빠짐
-  const [outcomeCalendar, predictionIndex] = await Promise.all([
+  const [outcomeCalendar, predictionIndex, qualityCard] = await Promise.all([
     fetchJson('data/outcome_calendar.json', true).catch(() => null),
     fetchJson('predictions/index.json', true).catch(() => null),
+    fetchJson(SCORECARD_JSON, true).catch(() => null),   // 데이터 품질 '11-28 아침 대비' 한 줄 (이번 주 숫자 접힘 안)
   ]);
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
@@ -245,6 +247,7 @@ export async function renderTodayView(root) {
         </div>
         <p class="home-one-line">${weeklyOneLineHtml}</p>
         ${snapshotSublineHtml ? `<p class="home-sub-line small muted">${snapshotSublineHtml}</p>` : ''}
+        ${baselineLineHtml(qualityCard)}
       </section>
     `;
 

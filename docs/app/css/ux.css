@@ -354,6 +354,11 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .rv-link { display: inline-block; margin-right: var(--space-2); white-space: nowrap; }
 .rv-summary { margin-top: 2px; white-space: normal; }
 .rv-help { margin-top: 2px; white-space: normal; color: var(--ink-muted); }
+/* 표본 줄: 기계가 먼저 본 답 (다른 출처와 일치·불일치) */
+.rv-machine-line { margin-top: 2px; white-space: normal; }
+.rv-machine { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
+.rv-machine.is-agree { color: var(--up, #1f7a3a); }
+.rv-machine.is-disagree { color: var(--down, #b3261e); border-color: currentColor; font-weight: 600; }
 .rv-today { border-left: 3px solid var(--viz-focus, var(--accent)); }
 .rv-today td.rv-detail { min-width: 320px; }
 
@@ -485,3 +490,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 
 /* 공연장 머리 숫자 칸이 2칸이 됨(2026-11-29 같은 숫자 정돈, venue_overview.js) — 4칸 자리에 왼쪽 반만 차던 것을 너비 가득 */
 .venue-head .venue-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 시·도 표 머리: '최근 12개 / 월 공연 밤'처럼 낱말 중간에서 끊기던 것 → 띄어쓰기에서만 줄 바꿈 (2026-11-29) */
+.rm-table th { word-break: keep-all; }
+/* 화면 머리 안내 상자 글: '지났습니 / 다.'처럼 낱말 중간에서 끊기지 않게 (2026-11-29) */
+.action-banner-lead, .action-banner-todo { word-break: keep-all; overflow-wrap: anywhere; }

@@ -43,7 +43,9 @@ REASONS: Dict[str, Tuple[str, int]] = {   # 이유 코드 → (이름, 우선순
     "display_name": ("표시 이름 이상", 3),
     "genre": ("장르 추정·빈칸", 4),
     "venue": ("공연장 짝 확인", 2),   # KOPIS 공연시설이 우리 공연장과 주소만 같음 (scripts/kopis_venue_link.py)
+    "venue_type": ("공연장 종류·크기 확인", 3),   # 공연 밤 많은 인디 공연장 중 종류 미정·크기 모름·확신도 낮음 (2026-11-29)
 }
+VENUE_TYPE_TOP = 20      # #/review 에 올릴 공연장 수 (공연 밤 많은 순)
 COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url",
            "summary", "links"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
 TODAY_COLUMNS = COLUMNS + ["today_order", "today_group"]
@@ -131,6 +133,34 @@ def venue_rows(items: Iterable[Mapping]) -> List[dict]:
                                 f"같은 주소의 우리 공연장 {', '.join(cands)} — 같은 공연장이면 맞음, 다른 곳이면 틀림"),
                      "evidence_url": it.get("url", "")})
     return rows
+
+
+def venue_type_rows(profiles: Mapping[str, Mapping], limit: int = VENUE_TYPE_TOP) -> Tuple[List[dict], Dict[str, int]]:
+    """공연장 프로필(venue_profiles.json venues) → 종류·크기 '확인 필요' 검수 줄(공연 밤 많은 순 limit 곳)과 남은 수.
+    대상 = 인디 공연장(scene indie, 인스타 계정 표기 '@…' 뺌) 중 종류 미정 · 크기(체급) 모름 · 종류 확신도 낮음.
+    팀 칸 = 'venue_type:<공연장 이름>' (앱은 공연장 페이지로 연결), 근거 링크 = 공식 계정·누리집 첫 번째."""
+    label, pri = REASONS["venue_type"]
+    need = []
+    for v, p in profiles.items():
+        if p.get("scene") != "indie" or str(v).startswith("@"):
+            continue
+        miss_type, miss_size, low = not p.get("type"), not p.get("tier"), bool(p.get("type")) and p.get("type_confidence") == "low"
+        if miss_type or miss_size or low:
+            need.append((int(p.get("nights") or 0), v, miss_type, miss_size, low))
+    need.sort(key=lambda x: (-x[0], x[1]))
+    counts = {"need": len(need), "type_missing": sum(1 for x in need if x[2]), "size_missing": sum(1 for x in need if x[3]),
+              "low_confidence": sum(1 for x in need if x[4])}
+    rows = []
+    for nights, v, miss_type, miss_size, low in need[:limit]:
+        p = profiles[v]
+        what = [w for w, on in (("종류 미정", miss_type), ("크기 모름", miss_size), ("종류 확신도 낮음", low)) if on]
+        src = next((s.get("url") for s in p.get("sources") or [] if str(s.get("url") or "").startswith("http")), "")
+        rows.append({**{c: "" for c in COLUMNS}, "priority": str(pri), "reason": "venue_type", "reason_label": label,
+                     "team_key": f"venue_type:{v}", "display_name": v,
+                     "detail": f"{' · '.join(what)} — 공연 {nights}밤. 아는 공연장이면 메모에 종류(라이브클럽·카페·바·소극장·홀)와 수용 인원(스탠딩/좌석)",
+                     "evidence_url": src})
+    counts["shown"] = len(rows)
+    return rows, counts
 
 
 def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping], outcomes: Set[str],
@@ -293,6 +323,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     rows = build_queue(*args, ig_confirmed=ig_ok)
     after_links = len(rows)
     rows += venue_rows(_json(VENUE_REVIEW, []))   # 공연장 짝 확인 (팀이 아니라 공연장 — 앱은 공연장으로 연결)
+    vt_rows, vt_counts = venue_type_rows((_json(LAB / "venue_profiles.json", {}) or {}).get("venues", {}))
+    rows += vt_rows                                # 공연장 종류·크기 확인 (공연 밤 많은 인디 공연장 상위 20곳)
     found = len(rows)
     rows = drop_confirmed(rows, _json(CONFIRMED, {}).get("confirmed", {}))
     by_human = found - len(rows)
@@ -315,7 +347,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     AUTO_OUT.write_text(json.dumps({
         "as_of": as_of, "counts": {"before": before, "after": len(rows), "instagram_confirmed": before - after_links,
                                    "confirmed_by_human": by_human, "folded_profileless": folded, "newcomer_hints": hinted,
-                                   "established": len(notes), "established_sure": len(candidates), "today": len(today)},
+                                   "established": len(notes), "established_sure": len(candidates), "today": len(today),
+                                   "venue_type_need": vt_counts["need"], "venue_type_missing": vt_counts["type_missing"],
+                                   "venue_size_missing": vt_counts["size_missing"], "venue_type_low": vt_counts["low_confidence"]},
         "debut_candidates": candidates,
         # 첫 발매가 빈 팀 중 press 급 출처 2곳이 같은 해를 말하는 데뷔 힌트 (scripts/debut_hints.py) — 적용은 사람이
         "debut_hint_candidates": ra.debut_hint_candidates(_csv(LAB / "debut_hints.csv"), teams, ranks)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -182,3 +182,32 @@ class ManualCheck20261129Test(unittest.TestCase):
         self.assertEqual(e["status"], "closed")
         self.assertIn("운영 종료", e["status_note"])
         self.assertEqual(e["status_checked"], "2026-11-29")
+
+
+class ManualCheckOwnLinksTest(unittest.TestCase):
+    """검색이 막혀 못 찾은 곳 — 우리 원본의 링크(인디고 sameAs·인디스트릿 공연장 페이지·KOPIS 누리집)로 공식 계정을 찾아 확인(2026-11-29)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        root = Path(__file__).resolve().parent.parent
+        cls.master = {e["name"]: e for e in json.loads((root / "config" / "venues_kr.json").read_text(encoding="utf-8"))["venues"]}
+        cls.cap = json.loads((root / "config" / "venue_capacity.json").read_text(encoding="utf-8"))["venues"]
+
+    def test_types(self):
+        for name, kind in (("롤러코스터", "live_club"), ("스튜디오 엔텐바흐(Studio ENTENBACH)", "live_club"),
+                           ("후즈하우스", "live_club"), ("ASTRA Live", "live_club"), ("정동극장", "theater")):
+            with self.subTest(venue=name):
+                e = self.master[name]
+                self.assertEqual(e["type"], kind)
+                self.assertTrue(e["type_basis"].startswith(vt.MANUAL_PREFIX))
+                self.assertEqual(e["type_checked"], "2026-11-29")
+
+    def test_astra_capacity_from_official_site(self):
+        c = self.cap["ASTRA Live"]
+        self.assertEqual((c["capacity"], c["standing"], c["seats"], c["tier"]), (350, 350, 150, "M"))
+        self.assertIn("astralive.kr", c["source"])
+
+    def test_official_handles_recorded_even_without_type(self):
+        self.assertEqual(self.master["작은물"]["instagram"], "zak_eun_mul")
+        self.assertEqual(self.master["재미공작소"]["instagram"], "studio_zemi")

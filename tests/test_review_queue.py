@@ -130,3 +130,27 @@ class BuildQueueTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VenueTypeRowsTest(unittest.TestCase):
+    """공연장 종류·크기 '확인 필요' — 공연 밤 많은 인디 공연장 상위 20곳을 #/review 에 (사용자가 아는 곳이면 바로 고치게, 2026-11-29)."""
+
+    PROFILES = {
+        "클럽A": {"nights": 300, "scene": "indie", "type": None, "tier": None, "sources": [{"url": "https://www.instagram.com/a/"}]},
+        "클럽B": {"nights": 200, "scene": "indie", "type": "live_club", "tier": None, "type_confidence": "mid"},
+        "카페C": {"nights": 150, "scene": "indie", "type": "cafe", "tier": "S", "type_confidence": "low"},
+        "큰홀": {"nights": 500, "scene": "mainstream", "type": None, "tier": None},
+        "@account": {"nights": 400, "scene": "indie", "type": None, "tier": None},
+        "다됨": {"nights": 900, "scene": "indie", "type": "live_club", "tier": "S", "type_confidence": "high"},
+    }
+
+    def test_rows(self):
+        rows, counts = rq.venue_type_rows(self.PROFILES, limit=2)
+        self.assertEqual([r["team_key"] for r in rows], ["venue_type:클럽A", "venue_type:클럽B"])   # 공연 밤 많은 순, 대형·계정·확인 끝난 곳 뺌
+        self.assertEqual(rows[0]["reason"], "venue_type")
+        self.assertIn("종류 미정", rows[0]["detail"])
+        self.assertIn("크기 모름", rows[0]["detail"])
+        self.assertEqual(rows[0]["evidence_url"], "https://www.instagram.com/a/")
+        self.assertIn("크기 모름", rows[1]["detail"])
+        self.assertEqual(counts, {"need": 3, "type_missing": 1, "size_missing": 2, "low_confidence": 1, "shown": 2})
+        self.assertIn("venue_type", rq.REASONS)

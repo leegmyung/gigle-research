@@ -3,10 +3,10 @@
  * 이유별로 보여 주고, 줄마다 '맞음/틀림/모름 + 메모'를 브라우저에 저장, '검수 결과 내보내기'(CSV 내려받기·복사)로 넘긴다.
  */
 import { appState } from '../state.js';
-import { escapeHtml, fmtInt } from '../ui.js';
-import { easyText } from '../easy_terms.js';
+import { escapeHtml, fmtInt, SOURCE_LABELS } from '../ui.js';
+import { easyEventText, easyText } from '../easy_terms.js';
 import {
-  groupByReason, linksHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
+  groupByReason, linksHtml, machineBadgeHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
   subjectHref, verdictControlsHtml, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
@@ -23,7 +23,7 @@ function rowHtml(r, v) {
   return `
     <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
-      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyText(r.detail))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyEventText(r.detail, SOURCE_LABELS))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${machineBadgeHtml(r)}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}

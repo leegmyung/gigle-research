@@ -48,8 +48,10 @@ def parse_venue_page(html: str) -> Optional[dict]:
             if isinstance(d, dict) and d.get("@type") == "MusicVenue":
                 addr = d.get("address")
                 addr = addr.get("streetAddress", "") if isinstance(addr, dict) else str(addr or "")
+                same = d.get("sameAs") or []
                 return {"name": str(d.get("name") or ""), "description": str(d.get("description") or ""),
-                        "url": str(d.get("url") or ""), "address": addr}
+                        "url": str(d.get("url") or ""), "address": addr,
+                        "same_as": [str(x) for x in (same if isinstance(same, list) else [same]) if x]}   # 공식 계정·누리집
     return None
 
 

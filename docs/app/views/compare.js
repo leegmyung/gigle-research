@@ -17,6 +17,7 @@ import {
   avatarHtml, escapeHtml, fmtInt, genreConfidenceBadgeHtml, naCell, plainWhyLine, playButtonHtml,
   renderEmptyState, stageBadgeHtml, wireAvatarFallbacks,
 } from '../ui.js';
+import { cityChipNote, isLocalBase } from '../team_base.js';
 
 const TOP_EVENTS = 3;
 const SEARCH_LIMIT = 6;
@@ -40,6 +41,7 @@ async function loadTeam(key, ctx) {
     topEvents: events.filter(e => e.date <= ctx.asOf)
       .sort((a, b) => (b.stars - a.stars) || b.date.localeCompare(a.date)).slice(0, TOP_EVENTS),
     city: appState.teamCitiesByTeam.get(key)?.home_city || rc?.home_city || '',
+    cityInfo: appState.teamCitiesByTeam.get(key) || null,   // 활동 도시 칩 설명 (team_base.cityChipNote)
   };
 }
 
@@ -120,7 +122,9 @@ function tableHtml(teams) {
     const g = x.d.scored?.primary_genre || x.d.profile?.primary_genre || '';
     return g && g !== '미분류' ? `${escapeHtml(g)}${genreConfidenceBadgeHtml(x.key)}` : naCell('장르를 아직 모릅니다', { label: '—' });
   })));
-  rows.push(rowHtml('활동 지역', cells(x => (x.city ? escapeHtml(x.city) : naCell('공연 도시 기록이 없습니다', { label: '—' })))));
+  rows.push(rowHtml('활동 지역', cells(x => (x.city
+    ? `<span class="cmp-city-chip${isLocalBase(x.cityInfo) ? ' is-local' : ''}">${escapeHtml(x.city)}</span>${cityChipNote(x.cityInfo) ? ` <span class="small muted">${escapeHtml(cityChipNote(x.cityInfo))}</span>` : ''}`
+    : naCell('공연 도시 기록이 없습니다', { label: '—' })))));
   return `
     <div class="table-wrap cmp-wrap">
       <table class="data-table cmp-table" aria-label="팀 나란히 비교">

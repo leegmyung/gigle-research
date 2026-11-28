@@ -3,6 +3,7 @@
 //   node tests/e2e/load_timing.mjs --runs 3 --mbps 12 --out 결과.json --routes home,discover
 //   node tests/e2e/load_timing.mjs --base https://leegmyung.github.io/gigle-research/dashboard.html   # 배포본
 //   node tests/e2e/load_timing.mjs --no-slim     # 날씬한 파일(meta.app_slim)을 안 쓰는 예전 방식으로 (전후 비교, 파일은 안 건드림)
+//   node tests/e2e/load_timing.mjs --no-first-paint   # 미리 만든 첫 화면(meta.extras 의 first_paint)을 안 쓰는 예전 방식으로
 // --base 를 안 주면 docs/ 를 gzip 로컬 서버(STATIC_GZIP=1, GitHub Pages 처럼)로 띄운다. 받은 양 = 압축된 그대로 받은 바이트.
 // '그려짐' = cdp.mjs READY_EXPR(본문이 채워지고 바쁨 표시가 꺼짐). 그 뒤 3초 동안 뒤에서 받은 양도 따로 적는다.
 import { spawn } from 'node:child_process';
@@ -11,19 +12,24 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BOOT_LIMIT_MS, READY_EXPR, connectChrome, findChrome, removeProfile, sleep, waitUntil } from './cdp.mjs';
+import { BOOT_LIMIT_MS, MIN_TEXT, READY_EXPR, connectChrome, findChrome, removeProfile, sleep } from './cdp.mjs';
 import { median, networkProfile, summarizeTransfers } from './load_rules.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DEFAULT_ROUTES = ['home', 'discover', `team/${encodeURIComponent('포져군단')}`, 'venues', 'cities'];
 const AFTER_READY_MS = 3000;
+const POLL_MS = 50;
+// '첫 글자' = 본문에 글자가 채워짐(뼈대 아님) — 미리 만든 첫 화면(app/first_paint.js)이어도 셈. '다 그림' = READY_EXPR(엔진으로 그림)
+const FIRST_TEXT_EXPR = `(() => { const r = document.getElementById('viewRoot');
+  return Boolean(r && !r.querySelector('.skeleton-wrap, .skel, .skeleton, .view-skeleton') && r.innerText.trim().length > ${MIN_TEXT}); })()`;
 const KB = 1024;
 
 function parseArgs(argv) {
-  const o = { base: '', routes: DEFAULT_ROUTES, runs: 2, mbps: 12, latency: 40, out: '', chrome: '', noSlim: false };
+  const o = { base: '', routes: DEFAULT_ROUTES, runs: 2, mbps: 12, latency: 40, out: '', chrome: '', noSlim: false, noFirstPaint: false };
   for (let i = 0; i < argv.length; i += 2) {
     const [k, v] = [argv[i], argv[i + 1]];
     if (k === '--no-slim') { o.noSlim = true; i -= 1; continue; }
+    if (k === '--no-first-paint') { o.noFirstPaint = true; i -= 1; continue; }
     if (k === '--base') o.base = v;
     else if (k === '--routes') o.routes = v.split(',').map(s => s.trim()).filter(Boolean);
     else if (k === '--runs') o.runs = Math.max(1, Number(v) || 1);
@@ -65,11 +71,17 @@ async function measureOnce(cdp, base, route, transfers) {
   transfers.length = 0;
   const t0 = Date.now();
   await cdp.send('Page.navigate', { url: `${base}#/${route}` });
-  const ok = await waitUntil(cdp.ev, READY_EXPR, BOOT_LIMIT_MS);
+  let firstMs = null;
+  let ok = false;
+  while (Date.now() - t0 < BOOT_LIMIT_MS) {
+    await sleep(POLL_MS);
+    if (firstMs === null && await cdp.ev(FIRST_TEXT_EXPR)) firstMs = Date.now() - t0;
+    if (await cdp.ev(READY_EXPR)) { ok = true; break; }
+  }
   const ms = Date.now() - t0;
   const atReady = transfers.slice();
   await sleep(AFTER_READY_MS);
-  return { ok, ms, atReady, all: transfers.slice(), errors: cdp.takeErrors() };
+  return { ok, ms, firstMs: firstMs ?? ms, atReady, all: transfers.slice(), errors: cdp.takeErrors() };
 }
 
 async function main() {
@@ -95,10 +107,11 @@ async function main() {
     await cdp.send('Runtime.runIfWaitingForDebugger', {}, p.sessionId);
   });
   await throttle();
-  if (opts.noSlim) {                                        // meta.json 의 app_slim 을 지워 전체 파일을 받게
+  if (opts.noSlim || opts.noFirstPaint) {                   // meta.json 을 고쳐 보냄 (파일은 안 건드림)
     cdp.on('Fetch.requestPaused', async (p) => {
       const meta = await (await fetch(p.request.url)).json();
-      delete meta.app_slim;
+      if (opts.noSlim) delete meta.app_slim;                 // 날씬한 파일 대신 전체 파일
+      if (opts.noFirstPaint) meta.extras = (meta.extras || []).filter(x => x !== 'first_paint');   // 미리 만든 첫 화면 안 씀
       await cdp.send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200,
         body: Buffer.from(JSON.stringify(meta)).toString('base64'), responseHeaders: [{ name: 'Content-Type', value: 'application/json' }] });
     });
@@ -116,11 +129,12 @@ async function main() {
       const all = summarizeTransfers(runs.at(-1).all, { localHost, top: 6 });
       const row = {
         route: decodeURIComponent(route), ok: runs.every(r => r.ok), ms: median(runs.map(r => r.ms)), runsMs: runs.map(r => r.ms),
+        firstMs: median(runs.map(r => r.firstMs)), runsFirstMs: runs.map(r => r.firstMs),
         totalBytes: ready.totalBytes, localBytes: ready.localBytes, externalBytes: ready.externalBytes, requests: ready.requests,
         afterBytes: all.totalBytes - ready.totalBytes, top: ready.top, errors: runs.flatMap(r => r.errors).slice(0, 3),
       };
       results.push(row);
-      console.log(`${row.ok ? '✓' : '✗'} ${row.route.padEnd(14)} ${String(row.ms).padStart(6)}ms (${row.runsMs.join('·')})`
+      console.log(`${row.ok ? '✓' : '✗'} ${row.route.padEnd(14)} 첫 글자 ${String(row.firstMs).padStart(5)}ms (${row.runsFirstMs.join('·')}) · 다 그림 ${String(row.ms).padStart(6)}ms (${row.runsMs.join('·')})`
         + `  받은 양 ${Math.round(row.totalBytes / KB)}KB (앱 ${Math.round(row.localBytes / KB)} · CDN ${Math.round(row.externalBytes / KB)}) 요청 ${row.requests}`
         + `  뒤에서 +${Math.round(row.afterBytes / KB)}KB`);
       console.log(`    큰 파일: ${row.top.map(t => `${t.name} ${Math.round(t.bytes / KB)}KB`).join(' · ')}`);
@@ -131,7 +145,7 @@ async function main() {
     removeProfile(profileDir);
     server?.stop();
   }
-  const meta = { base: opts.base ? base : 'local(gzip)', slim: !opts.noSlim, mbps: opts.mbps, latency: opts.latency, runs: opts.runs, at: new Date().toISOString() };
+  const meta = { base: opts.base ? base : 'local(gzip)', slim: !opts.noSlim, firstPaint: !opts.noFirstPaint, mbps: opts.mbps, latency: opts.latency, runs: opts.runs, at: new Date().toISOString() };
   if (opts.out) writeFileSync(opts.out, JSON.stringify({ meta, results }, null, 2));
   process.exitCode = results.every(r => r.ok) ? 0 : 1;
 }

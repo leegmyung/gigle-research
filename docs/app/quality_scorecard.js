@@ -39,6 +39,17 @@ export function scorecardCellHtml(v, better) {
 }
 
 /**
+ * 홈 '이번 주 숫자' 접힘 안 한 줄 — 데이터 품질의 고정 시점(예: 11-28 아침) 대비 요약. 요약이 없으면 ''
+ * @param {object|null} card docs/data/quality_scorecard.json
+ * @returns {string}
+ */
+export function baselineLineHtml(card) {
+  const text = card?.baseline?.text;
+  if (!text) return '';
+  return `<p class="home-sub-line small muted" id="homeQualityLine">데이터 품질 — ${escapeHtml(text)} <a href="#/verify/quality">자세히</a></p>`;
+}
+
+/**
  * 점수판 블록(표 한 장) — 파일이 없거나 줄이 없으면 ''
  * @param {object|null} card docs/data/quality_scorecard.json
  * @returns {string}

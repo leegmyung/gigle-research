@@ -9,7 +9,8 @@ import venue_intros as vi  # noqa: E402
 PAGE = """<html><head><meta name="description" content="x"/></head><body>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicVenue","name":"AOR",
 "description":"AOR은 'All Of Rock'의 약자를 딴 마포구 서교동의 라이브 클럽이다.","url":"https://www.indiego.co.kr/venues/39-aor",
-"address":{"@type":"PostalAddress","streetAddress":"서울 마포구 와우산로 156"}}</script></body></html>"""
+"address":{"@type":"PostalAddress","streetAddress":"서울 마포구 와우산로 156"},
+"sameAs":["https://www.instagram.com/clubaor/","https://aor.kr/"]}</script></body></html>"""
 SITEMAP = "<urlset><url><loc>https://www.indiego.co.kr/venues/39-aor</loc></url><url><loc>https://www.indiego.co.kr/venues/70-x</loc></url></urlset>"
 
 
@@ -20,6 +21,7 @@ class ParseTest(unittest.TestCase):
         self.assertIn("라이브 클럽", got["description"])
         self.assertEqual(got["url"], "https://www.indiego.co.kr/venues/39-aor")
         self.assertEqual(got["address"], "서울 마포구 와우산로 156")
+        self.assertEqual(got["same_as"], ["https://www.instagram.com/clubaor/", "https://aor.kr/"])   # 공식 계정·누리집
         self.assertIsNone(vi.parse_venue_page("<html></html>"))
 
     def test_sitemap(self):

@@ -58,6 +58,8 @@ class Sources:
     image_state: Mapping[str, dict] = field(default_factory=dict)
     ig_confidence: Mapping[Tuple[str, str], str] = field(default_factory=dict)
     sns_ig: Mapping[Tuple[str, str], Tuple[str, str]] = field(default_factory=dict)   # (팀, 계정) → (목록 사이트, 확인 날짜)
+    id_confidence: Mapping[Tuple[str, str], str] = field(default_factory=dict)        # (플랫폼, 번호) → high·mid (id_confidence())
+    video_checked: Mapping[str, str] = field(default_factory=dict)                    # 영상 번호 → 그 영상을 받은 날
 
 
 def _tag(entity: str, key: str, fld: str, source: str = "", checked: str = "", confidence: str = "") -> dict:
@@ -113,14 +115,50 @@ def _genre_tag(key: str, team: Mapping, src: Sources) -> dict:
     return _tag("team", key, "genre", "+".join(s for s, _ in found), max((d for _, d in found), default=""), conf)
 
 
+def id_confidence(melon: Mapping[str, Optional[Mapping]], spotify: Mapping[str, Optional[Mapping]],
+                  pins: Iterable[Mapping]) -> Dict[Tuple[str, str], str]:
+    """플랫폼 연결 확신도 {(플랫폼, 번호): high·mid} — 수집 때 남긴 이름 찾기 기록을 되짚는다.
+    high = 같은 이름이 한 명뿐이거나, 수집기가 다른 근거로 확인했거나(confidence 칸), 사람이 번호를 고정함(artist_aliases platform_ids).
+    mid  = 같은 이름이 여럿인데 이름으로 고른 연결."""
+    out: Dict[Tuple[str, str], str] = {}
+    for platform, matches in (("melon", melon), ("spotify", spotify)):
+        for m in matches.values():
+            if not m or not m.get("id"):
+                continue
+            conf = str(m.get("confidence") or ("high" if int(m.get("namesakes") or 1) <= 1 else "mid"))
+            k = (platform, str(m["id"]))
+            out[k] = "high" if "high" in (conf, out.get(k)) else conf
+    for pin in pins:
+        if pin.get("platform") and pin.get("id"):
+            out[(str(pin["platform"]), str(pin["id"]))] = "high"
+    return out
+
+
+def video_checked(rows: Iterable[Mapping]) -> Dict[str, str]:
+    """영상 원본 줄 → {영상 번호: 가장 최근에 받은 날} (무대·검색 영상의 확인 날짜)."""
+    out: Dict[str, str] = {}
+    for r in rows:
+        vid, day = str(r.get("video_id") or ""), str(r.get("collected_at") or "")[:10]
+        if vid and day > out.get(vid, ""):
+            out[vid] = day
+    return out
+
+
+PLATFORM_ID = {"melon": re.compile(r"artistId=(\d+)"), "spotify": re.compile(r"open\.spotify\.com/artist/([A-Za-z0-9]+)")}
+YT_LISTED = {"links", "indistreet", "indiego", "musicbrainz", "instagram"}   # 팀 페이지·프로필에 적힌 채널 (yt_search = 이름 검색)
+
+
 def _link_tag(key: str, platform: str, url: str, src: Sources) -> dict:
     fld = f"link:{platform}"
     if platform in ("melon", "spotify"):
         p = src.profiles.get((key, platform))
-        return _tag("team", key, fld, f"{platform}_profile" if p else "", p["checked"] if p else "")
+        m = PLATFORM_ID[platform].search(url or "")
+        conf = src.id_confidence.get((platform, m.group(1)), "") if m else ""
+        return _tag("team", key, fld, f"{platform}_profile" if p else "", p["checked"] if p else "", conf)
     if platform == "youtube":
         y = src.yt_teams.get(key) or {}
-        return _tag("team", key, fld, str(y.get("source") or ""), str(y.get("checked") or ""))
+        source = str(y.get("source") or "")
+        return _tag("team", key, fld, source, str(y.get("checked") or ""), "high" if source in YT_LISTED else "mid" if source else "")
     if platform == "instagram":
         m = INSTA_HANDLE.search(url or "")
         handle = m.group(1).lower() if m else ""
@@ -148,7 +186,7 @@ def _player_tag(key: str, player: Mapping, src: Sources) -> dict:
     elif player.get("source") == "official":
         checked = str((src.yt_teams.get(key) or {}).get("checked") or "")
     else:
-        checked = ""                                       # 무대 영상·검색 영상은 영상별 확인 날짜를 아직 안 남김
+        checked = src.video_checked.get(str(player.get("id") or ""), "")   # 무대·검색 영상 = 그 영상을 받은 날 (원본에 없으면 빈칸)
     return _tag("team", key, "player", f"{kind}:{player.get('source') or ''}".rstrip(":"), checked)
 
 
@@ -334,8 +372,13 @@ def load_sources(as_of: str) -> Sources:
                 k = (team, str(e["instagram"]).lower())
                 if str(e.get("checked") or "") > sns.get(k, ("", ""))[1]:
                     sns[k] = (site, str(e.get("checked") or ""))
+    video_rows: List[dict] = []
+    for f in sorted(RAW.glob("raw_video_2*.csv")):
+        video_rows += read_csv(f)
     return Sources(
-        as_of=as_of, sns_ig=sns,
+        as_of=as_of, sns_ig=sns, video_checked=video_checked(video_rows),
+        id_confidence=id_confidence(read_json(STATE / "outcome_melon_match.json", {}), read_json(STATE / "spotify_match.json", {}),
+                                    read_json(CONFIG / "artist_aliases.json", {}).get("platform_ids", [])),
         debut_overrides=read_json(CONFIG / "debut_overrides.json", {}).get("teams", {}),
         genre_overrides=read_json(CONFIG / "genre_overrides.json", {}).get("teams", {}),
         profiles=latest_profiles(profile_rows),

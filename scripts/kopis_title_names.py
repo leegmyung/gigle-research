@@ -20,16 +20,22 @@ DATE_PAREN = re.compile(r"\s*\((?:\d{1,2}월|\d{1,2}\.\d{1,2})\)\s*")
 SEGMENT_SEP = re.compile(r"\s*[:,]\s*")
 PAIR_SEP = re.compile(r"\s+[xX×]\s+")
 AMP_SEP = re.compile(r"\s+&\s+")
+SEASON_PREFIX = re.compile(r"^(?:봄|여름|가을|겨울|연말|송년|신년|크리스마스)\s+(?=\S)")
+TIME_WORD = re.compile(r"^\d{1,2}시$")
+POSSESSIVE_SPLIT = re.compile(r"(?<=[가-힣])의\s+")
+REGION_WORDS = re.compile(r"\[([^\]]+)\]")
 SERIES_PREFIX = re.compile(r"^.*(?:\bvol\.?\s*\d+|#\s*\d+\.?|\bseries\.?\s*\d+\.?|\bweek\b|제?\s*\d+\s*(?:화|회|기|탄)(?!\w))"
                            r"\s*[.:]?\s*", re.I)
 POSSESSIVE = re.compile(r"['’]s$", re.I)
 WITH_PREFIX = re.compile(r"^with\s+", re.I)
 ORDINAL_PREFIX = re.compile(r"^\d+(?:st|nd|rd|th)\s+", re.I)
-ROLE_PREFIX = re.compile(r"^(?:밴드|싱어송라이터|피아니스트|기타리스트|재즈\s*보컬리스트|보컬리스트|가수|래퍼|DJ)\s+(?=\S)", re.I)
+ROLE_PREFIX = re.compile(r"^(?:밴드|싱어송라이터|피아니스트|기타리스트|재즈\s*보컬리스트|보컬리스트|가수|래퍼|DJ|전자음악가|음악가|"
+                         r"작곡가|프로듀서|드러머|베이시스트|첼리스트|바이올리니스트|색소포니스트)\s+(?=\S)", re.I)
 MOD = (r"(?:\d+(?:\+\d+)?(?:주년|st|nd|rd|th|번째|회)?|첫\s*번째|첫|두\s*번째|first|second|미니|mini|라이브|live|단독|"
        r"연말|송년|신년|크리스마스|와인|재즈|기념|스페셜|special|쇼케이스|showcase|합동|정기|여름|겨울|봄|가을|앵콜|데뷔|팬|"
-       r"new\s*album|album|앨범|ep|소극장|하계|동계|장기|콜라보레이션|collaboration)")
-KEYWORD = r"(?:내한\s*공연|콘서트|공연|쇼케이스|concert|showcase|release\s*(?:event|party|show|live))"
+       r"new\s*album|album|앨범|ep|소극장|하계|동계|장기|콜라보레이션|collaboration|전국\s*투어|월드\s*투어|투어|tour|"
+       r"수채화|힐링|감성|낭만|매달리스트|새해|(?:ep|정규|싱글)?\s*(?:앨범\s*)?발매\s*기념)")
+KEYWORD = r"(?:내한\s*공연|콘서트|공연|쇼케이스|concert|showcase|release\s*(?:event|party|show|live)|\d\s*man(?:\s*live)?)"
 CONCERT = re.compile(rf"^(?P<name>.+?)\s+(?:{MOD}\s*)*{KEYWORD}(?![\w가-힣])", re.I)
 TAIL = re.compile(rf"(?:^|\s+)(?:{MOD}\s*)*{KEYWORD}(?![\w가-힣]).*$", re.I)
 PAREN = re.compile(r"\s*\([^)]*\)")
@@ -42,13 +48,14 @@ vol fes fest festival presents present series exchange korea japan idol records 
 release event showcase concert christmas xmas tribute family bgm kpop
 페스티벌 페스타 축제 시리즈 재즈 크리스마스 연말 송년 신년 기획 정기 기념 레이블 레코드 스튜디오 아이돌 합동 특별 초청
 음악회 버스킹 잼 세션 오픈 무대 교류 마티네 브런치 와인 라이브 클럽 데이 공연 콘서트 쇼케이스 파티 나이트 발매 앨범
-프로젝트 위크 시즌 특집 캐주얼 그루브 로맨틱 팝스 트리뷰트 헌정 패밀리 금요일 월요일 화요일 수요일 목요일 토요일 일요일 기획공연 정기공연
+프로젝트 위크 시즌 특집 캐주얼 그루브 로맨틱 팝스 트리뷰트 헌정 패밀리 데뷔 맞춤형 찾아가는 금요일 월요일 화요일 수요일 목요일 토요일 일요일 기획공연 정기공연
 """.split())
 GENERIC_SOFT = frozenset("""
 live club night party stage studio special jazz jazzy session jam open seoul busan week day friday monday saturday
-sunday music play playlist culture smooth groove mini piano 피아노
+sunday music play playlist culture smooth groove mini piano 피아노 last first talent soop
 """.split())       # 'X 콘서트' 이름에만 적용 — 짝(A X B)에서는 The Mows·Dinosaur Running Club 같은 실제 팀 이름에 들어감
-GENERIC_PARTS = ("페스티벌", "시리즈", "기념", "발매", "학부", "학원", "아카데미", "캠퍼스", "앙상블", "합창", "아이돌", "크리스마스", "음악회",
+GENERIC_PARTS = ("페스티벌", "시리즈", "기념", "발매", "학부", "학원", "아카데미", "캠퍼스", "앙상블", "합창", "아이돌", "신협", "은행", "재단", "문화원", "구청", "시청", "군청",
+                 "프로젝트", "트롯", "트로트", "크리스마스", "음악회",
                  "정기공연", "기획공연")
 VERBISH = re.compile(r"(?:하게|하는|즐기는|있는|없는|적인|같은)$")
 MAX_WORDS_PAIR = 4
@@ -77,6 +84,8 @@ def name_like(name: str, pair: bool = False) -> bool:
     limit = MAX_WORDS_PAIR if pair else (MAX_WORDS_HANGUL if HANGUL.search(core) else MAX_WORDS_LATIN)
     if len(words) > limit or core.endswith("의"):
         return False
+    if TIME_WORD.match(words[0]) or (len(words) > 1 and len(set(words)) == 1):   # '19시 야민락'·'어슬렁 어슬렁' = 시리즈 이름
+        return False
     generic = GENERIC_STRONG if pair else GENERIC_STRONG | GENERIC_SOFT
     for w in words:
         lw = NOT_WORD.sub("", w.lower())
@@ -90,6 +99,7 @@ def name_like(name: str, pair: bool = False) -> bool:
 def _clean(part: str) -> str:
     part = SERIES_PREFIX.sub("", part.strip()).strip(" .:-")
     part = POSSESSIVE.sub("", WITH_PREFIX.sub("", ORDINAL_PREFIX.sub("", part)))
+    part = SEASON_PREFIX.sub("", part)
     return ROLE_PREFIX.sub("", part).strip()
 
 
@@ -110,6 +120,9 @@ def _concert_names(seg: str) -> List[str]:
     if not m:
         return []
     name = _clean(m.group("name"))
+    owner = POSSESSIVE_SPLIT.split(name, maxsplit=1)
+    if len(owner) == 2 and len(owner[0].strip()) >= 2:     # '윤희찬의 티키타카 콘서트' → 윤희찬
+        name = owner[0].strip()
     parts = AMP_SEP.split(name) if AMP_SEP.search(name) else [name]
     return parts if all(name_like(p) for p in parts) else []
 
@@ -129,12 +142,17 @@ def _list_names(title: str) -> List[str]:
 
 def title_team_names(title: str, venue: str = "", venue_keys: Iterable[str] = ()) -> List[Named]:
     """제목 → [(팀 이름, 근거)] (근거: title_pair · title_concert · title_list). 같은 이름은 한 번."""
+    tags = {w for tag in REGION_WORDS.findall(title or "") for w in tag.split()}
     t = DATE_PAREN.sub(" ", REGION_TAG.sub(" ", title or "")).strip()
     keys: Set[str] = set(venue_keys)
     out: List[Named] = []
     seen: Set[str] = set()
 
     def add(name: str, basis: str) -> None:
+        words = name.split()
+        while len(words) > 1 and words[-1] in tags:      # '부활 장성 콘서트 [장성]' → 부활
+            words.pop()
+        name = " ".join(words)
         k = _squash(name)
         if k and k not in seen and not is_venue_name(name, venue, keys):
             seen.add(k)

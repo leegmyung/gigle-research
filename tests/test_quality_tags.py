@@ -93,6 +93,48 @@ class TeamTagsTest(unittest.TestCase):
         self.assertEqual(find(tags, "가", "player")["checked_at"], "2026-11-25")
 
 
+class LinkConfidenceTest(unittest.TestCase):
+    def test_id_confidence_from_match_records_and_manual_pins(self):
+        melon = {"가": {"id": "1", "namesakes": 1}, "나": {"id": "2", "namesakes": 3}, "다": {"id": "3", "namesakes": 4, "confidence": "high"},
+                 "라": None}
+        spotify = {"가": {"id": "AAA", "namesakes": 2}}
+        pins = [{"team": "투지", "platform": "melon", "id": "2", "not": ["9"]}]
+        conf = qt.id_confidence(melon, spotify, pins)
+        self.assertEqual(conf[("melon", "1")], "high")            # 같은 이름이 한 명뿐
+        self.assertEqual(conf[("melon", "2")], "high")            # 동명이 셋이지만 사람이 번호를 고정함
+        self.assertEqual(conf[("melon", "3")], "high")            # 수집기가 다른 근거로 확인(confidence 칸)
+        self.assertEqual(conf[("spotify", "AAA")], "mid")         # 동명이 둘 — 이름만으로 고른 연결
+
+    def test_link_tags_carry_confidence(self):
+        src = qt.Sources(as_of="2026-11-29", id_confidence={("melon", "1"): "high", ("spotify", "AAA"): "mid"},
+                         yt_teams={"가": {"checked": "2026-11-28", "source": "yt_search"}, "나": {"checked": "2026-11-28", "source": "indistreet"}})
+        links = [{"team_key": "가", "platform": "melon", "url": "https://www.melon.com/artist/detail.htm?artistId=1"},
+                 {"team_key": "가", "platform": "spotify", "url": "https://open.spotify.com/artist/AAA"},
+                 {"team_key": "가", "platform": "youtube", "url": "https://www.youtube.com/channel/UC1"},
+                 {"team_key": "나", "platform": "youtube", "url": "https://www.youtube.com/channel/UC2"},
+                 {"team_key": "나", "platform": "melon", "url": "https://www.melon.com/artist/detail.htm?artistId=77"}]
+        teams = {"가": team("가"), "나": team("나")}
+        tags = qt.team_tags(["가", "나"], teams, links, [], [], src)
+        self.assertEqual(find(tags, "가", "link:melon")["confidence"], "high")
+        self.assertEqual(find(tags, "가", "link:spotify")["confidence"], "mid")
+        self.assertEqual(find(tags, "가", "link:youtube")["confidence"], "mid")     # 이름 검색으로 찾은 채널
+        self.assertEqual(find(tags, "나", "link:youtube")["confidence"], "high")    # 팀 페이지에 적힌 채널
+        self.assertEqual(find(tags, "나", "link:melon")["confidence"], "")          # 기록이 없으면 빈칸
+
+    def test_stage_and_search_videos_use_the_day_the_video_was_collected(self):
+        src = qt.Sources(as_of="2026-11-29", video_checked={"vid1": "2026-11-28"})
+        players = [{"team_key": "가", "kind": "youtube", "id": "vid1", "source": "stage"},
+                   {"team_key": "나", "kind": "youtube", "id": "zzz", "source": "search"}]
+        tags = qt.team_tags(["가", "나"], {"가": team("가"), "나": team("나")}, [], [], players, src)
+        self.assertEqual(find(tags, "가", "player")["checked_at"], "2026-11-28")
+        self.assertEqual(find(tags, "나", "player")["checked_at"], "")
+
+    def test_video_checked_keeps_latest_collection_day(self):
+        rows = [{"video_id": "v", "collected_at": "2026-11-27T10:00:00+09:00"}, {"video_id": "v", "collected_at": "2026-11-28T10:00:00+09:00"},
+                {"video_id": "", "collected_at": "2026-11-28T10:00:00+09:00"}]
+        self.assertEqual(qt.video_checked(rows), {"v": "2026-11-28"})
+
+
 class VenueOutcomeTagsTest(unittest.TestCase):
     def test_venue_tags(self):
         master = [{"name": "클럽A", "lat": 37.5, "lon": 126.9, "geo_checked": "2026-11-27", "geo_confidence": "high",

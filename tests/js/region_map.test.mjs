@@ -173,3 +173,15 @@ test('작은 지도(팀 공연 탭): 단추 없음, 공연 있는 시·도만 �
   assert.match(html, /aria-label="서울특별시 공연 수 \(최근 2년\) 12회/);
   assert.match(html, /data-region-map data-compact/);
 });
+
+test('작은 지도: 숫자 없는 광역시는 이음선도 없음, 범례는 같은 시작 숫자를 한 번만', () => {
+  const g = { regions: [
+    { code: 'KR-11', name: '서울', full: '서울특별시', bbox: [126.8, 37.4, 127.1, 37.7], rings: [square(126.8, 37.4, 0.3)] },
+    { code: 'KR-28', name: '인천', full: '인천광역시', bbox: [126.4, 37.3, 126.8, 37.6], rings: [square(126.4, 37.3, 0.3)] },
+  ] };
+  const by = { 서울: { venues: 0, nights: 9, teams: 0, base_cands: 0, cities: ['서울'] } };
+  const html = regionMapHtml({ geo: g, bySido: by, metric: 'nights', compact: { label: '공연 수 (최근 2년)', unit: '회' } });
+  assert.equal((html.match(/class="rm-leader"/g) || []).length, 1);   // 서울만 (인천은 0 → 이음선 없음)
+  const legendNums = [...html.matchAll(/rm-legend-num">([^<]+)</g)].map(m => m[1]);
+  assert.equal(new Set(legendNums).size, legendNums.length);
+});

@@ -14,9 +14,11 @@ CONFIG = ROOT / "config"
 EXCLUDED_FOREIGN = ("haklo", "allica",          # 일본 밴드 — 내한 공연만 잡힘
                     # 101~300위 점검: 소개·공연 제목으로 확인한 해외 팀
                     "coatl", "hardons", "davidgrubbs", "akuruyosheep", "tamuraryo", "badnasty", "상심욕절",
-                    "thedododos", "wanmini", "morbidmonke", "monchmonch")
+                    "thedododos", "wanmini", "morbidmonke", "monchmonch", "ガガガsp")
 EXCLUDED_NOT_TEAM = ("도심과약과", "란비", "유자기")   # 공연 목록에 섞인 가게·판매자 (Asian Summerise)
-DEBUT_FIXED = {"신주협": "2020-08-22", "김의엽": "2017-02-15", "제임스키스": "2019-04-05", "cherryboy17": "2021-01-01"}
+DEBUT_FIXED = {"신주협": "2020-08-22", "김의엽": "2017-02-15", "제임스키스": "2019-04-05", "cherryboy17": "2021-01-01",
+               # 신인 미확인에 섞여 있던 기성 정답 팀 (위키 근거)
+               "볼빨간사춘기": "2016-01-01", "딘": "2016-03-25", "유키카": "2019-01-01"}
 BLOCKED = [("bandits", "melon", "3752676")]     # 다른 'Bandits'(Eurosong 2014 옴니버스)
 CONFIRMED_REASONS = {"newcomer_unverified", "link_mid", "genre"}   # '맞음' = 지금 데이터가 맞다는 뜻인 이유만
 

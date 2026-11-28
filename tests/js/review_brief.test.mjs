@@ -165,3 +165,18 @@ test("예측 명단 줄: 가장 최근 명단의 '고정 N일째 · 적중 M', �
   assert.equal(f.go.href, '#/verify/forward');
   assert.equal(briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] }, predictions: { lists: [] } }).some(i => i.kind === 'forward'), false);
 });
+
+test("검수 '오늘 먼저 볼' 줄: 확인할 것 글의 프로그램 코드(hello_rookie_applicant)를 읽기 쉬운 이름으로 (2026-11-29)", async () => {
+  const { todayRowHtml } = await import('../../docs/app/review_data.js');
+  const html = todayRowHtml({ today_order: '1', team_key: 'a', display_name: '아토', reason: 'established', reason_label: '기성 의심',
+    detail: '가장 이른 기록 2018-07-31 — 우리 신호(선정·지원 hello_rookie_applicant) 2018-07-31', summary: '', evidence_url: '' }, null);
+  assert.doesNotMatch(html, /hello_rookie_applicant/);
+  assert.match(html, /헬로루키 응모/);
+});
+
+// 공연장 종류·크기 확인(venue_type) 줄 — 이름은 공연장 페이지로, 판단 도움말은 메모에 종류·수용 인원
+import { subjectHref as subjectHref2, verdictHelp as verdictHelp2 } from '../../docs/app/review_data.js';
+test('공연장 종류·크기 확인 줄: 공연장 페이지 링크 · 메모 도움말', () => {
+  assert.equal(subjectHref2({ team_key: 'venue_type:Club 빵', display_name: 'Club 빵' }), '#/venue/Club%20%EB%B9%B5');
+  assert.match(verdictHelp2("venue_type"), /메모에 종류/);
+});

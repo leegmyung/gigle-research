@@ -1,7 +1,7 @@
 // 주간 품질 점수판 표(docs/app/quality_scorecard.js) · 검수 화면 표본 묶음(docs/app/review_data.js) (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { scorecardBlockHtml, scorecardCellHtml } from '../../docs/app/quality_scorecard.js';
+import { scorecardBlockHtml, scorecardCellHtml, baselineLineHtml } from '../../docs/app/quality_scorecard.js';
 import { parseReviewCsv, withSampleRows, isSampleRow } from '../../docs/app/review_data.js';
 
 const CARD = {
@@ -87,4 +87,14 @@ test('검수 화면 줄 = 검수 목록 + 표본 줄(표본 이유만), 표본�
   assert.equal(isSampleRow(rows[1]), true);
   assert.equal(isSampleRow(rows[0]), false);
   assert.deepEqual(withSampleRows(QUEUE, []).length, 1);
+});
+
+test("홈 '이번 주 숫자' 안 한 줄: 데이터 품질의 고정 시점 대비 요약 + 자세히 링크, 없으면 빈 글자", () => {
+  const html = baselineLineHtml({ baseline: { text: '11-28 아침 대비 (상위 300): 데뷔일 27.3 → 47.3% (▲20.0) · <b>' } });
+  assert.match(html, /^<p class="home-sub-line small muted" id="homeQualityLine">/);
+  assert.match(html, /데이터 품질 — 11-28 아침 대비 \(상위 300\): 데뷔일 27\.3 → 47\.3%/);
+  assert.match(html, /href="#\/verify\/quality"/);
+  assert.ok(!html.includes('<b>'));
+  assert.equal(baselineLineHtml(null), '');
+  assert.equal(baselineLineHtml({ rows: [] }), '');
 });

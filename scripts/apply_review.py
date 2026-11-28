@@ -59,6 +59,8 @@ RULES: Dict[Tuple[str, str], Tuple[str, str, Tuple[str, ...]]] = {
     ("venue", "right"): ("config/venue_aliases.json", "같은 공연장 — 다른 표기로 묶기 (넣은 뒤 kopis_venue_link --redo --apply, "
                          "collect_kopis --rebuild)", ()),
     ("venue", "wrong"): ("config/venues_kr.json (kopis_venue_link)", "다른 공연장 — KOPIS 시설을 새 공연장으로 넣게 표시", ()),
+    ("venue_type", "wrong"): ("config/venues_kr.json · config/venue_capacity.json",
+                              "공연장 종류·수용 인원 고치기 — type 에 '수동:' 근거로, 수용 인원은 venue_capacity(출처·확인 날짜·확신도)", ("type", "capacity")),
 }
 
 
@@ -130,6 +132,8 @@ def _draft(base: str, r: Mapping) -> dict:
         draft["other_key"] = m.group(1) if m else ""
     elif base in ("genre", "sample_genre"):
         draft["genre_hint"] = r["memo"]
+    elif base == "venue_type":
+        draft.update({"venue": str(r["team_key"]).split(":", 1)[-1], "memo": r.get("memo", "")})
     elif base == "venue":
         kopis, _, ours = (r.get("display_name") or "").partition(" ↔ ")
         draft.update({"venue": ours.strip(), "variants": [kopis.strip()] if kopis.strip() else [],

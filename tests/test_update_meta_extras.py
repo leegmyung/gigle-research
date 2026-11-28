@@ -189,3 +189,14 @@ class AppSlimTest(unittest.TestCase):
             meta_path = _setup(Path(d))
             self.assertEqual(um.main(["--data-dir", d]), 0)
             self.assertNotIn("app_slim", json.loads(meta_path.read_text(encoding="utf-8")))
+
+
+class FirstPaintExtraTest(unittest.TestCase):
+    """첫 화면 미리 그린 것(scripts/first_paint.py) — meta.extras 에 있어야 앱이 받는다(없는 파일 404 를 내지 않게)."""
+
+    def test_listed_when_present(self):
+        self.assertIn("first_paint.json", um.EXTRAS)
+        with tempfile.TemporaryDirectory() as d:
+            _setup(Path(d))
+            (Path(d) / "first_paint.json").write_text('{"version": 1, "screens": {}}', encoding="utf-8")
+            self.assertIn("first_paint", um.app_list(um.scan(Path(d))))

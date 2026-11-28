@@ -20,6 +20,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quality_tags as qt  # noqa: E402
+import sample_precheck as sp  # noqa: E402
 
 OUT = qt.LAB / "quality_sample.csv"
 SAMPLE_N = 30
@@ -109,13 +110,82 @@ def is_current(existing: Sequence[Mapping], month: str) -> bool:
 
 
 # ---------- 실행 ----------
+def _machine_text(rows: Sequence[Mapping]) -> str:
+    total = {"agree": 0, "disagree": 0, "unknown": 0}
+    for c in sp.summary(rows).values():
+        for k in total:
+            total[k] += c[k]
+    return f"일치 {total['agree']} · 불일치 {total['disagree']} · 판단 안 함 {total['unknown']}"
+
+
+def precheck_context(rows: Sequence[Mapping]) -> "sp.Context":
+    """표본 팀들에 대해 다른 출처가 뭐라고 하는지 모은다 (scripts/sample_precheck.py 의 재료)."""
+    import genre as genre_mod
+    import newcomer_audit as na
+    import review_assist as ra
+    keys = {r["team_key"] for r in rows}
+    key_of = qt.make_key_of()
+    bugs = {k: e for k, e in qt.read_json(qt.STATE / "bugs_artists.json", {}).items() if e.get("match") in ("linked", "search")}
+    labels = {k: b["label"] for k, b in genre_mod.load_config()["buckets"].items()}
+    year_name = {"itunes": "iTunes", "mb_begin": "MusicBrainz", "mb_first": "MusicBrainz"}
+    years: Dict[str, Dict[str, str]] = {}
+    for team, sources in na.earliest_by_source(na.gather_rows(key_of)).items():
+        if team in keys:
+            for source, (day, _what) in sources.items():
+                name = year_name.get(source)
+                if name and day[:4] < years.setdefault(team, {}).get(name, "9999"):
+                    years[team][name] = day[:4]
+    for team in keys & set(bugs):
+        year = min([y for y in (str(bugs[team].get("debut") or ""), str(bugs[team].get("first_album") or "")[:4]) if y], default="")
+        if year:
+            years.setdefault(team, {})["벅스"] = year
+    source_name = {"melon": "멜론", "spotify": "스포티파이", "bugs": "벅스", "genie": "지니", "flo": "FLO", "poclanos": "포크라노스"}
+    tags: Dict[str, Dict[str, List[str]]] = {}
+    for pattern in ("raw_artist_profile_*.csv", "raw_kr_release_*.csv"):
+        for f in sorted(qt.RAW.glob(pattern)):
+            for r in qt.read_csv(f):
+                if r.get("artist_key") in keys and r.get("genre"):
+                    tags.setdefault(r["artist_key"], {}).setdefault(source_name.get(r.get("source", ""), r.get("source", "")), []).append(r["genre"])
+    for team in keys & set(bugs):
+        if bugs[team].get("genre"):
+            tags.setdefault(team, {}).setdefault("벅스", []).append(bugs[team]["genre"])
+    votes = {team: {s: labels[genre_mod.bucket_of("|".join(g))] for s, g in by.items() if genre_mod.bucket_of("|".join(g)) in labels}
+             for team, by in tags.items()}
+    other_ig: Dict[str, set] = {}
+    for team, handle in ra.confirmed_instagram({s: qt.read_json(qt.STATE / f"{s}_sns.json", {}) for s in ("indiego", "indistreet")},
+                                               qt.read_json(qt.STATE / "musicbrainz.json", {})):
+        other_ig.setdefault(team, set()).add(handle)
+    conf = {(t["key"], t["field"].split(":", 1)[1]): t["confidence"] for t in qt.read_csv(qt.OUT)
+            if t["field"].startswith("link:") and t.get("confidence")}
+    gigs: Dict[tuple, set] = {}
+    for s in qt.read_csv(qt.LAB / "signals.csv"):
+        if s.get("team_key") in keys and s.get("branch") == qt.GIG_BRANCH:
+            gigs.setdefault((s["team_key"], s.get("signal_date", "")), set()).add(s.get("source", ""))
+    evidence: Dict[tuple, set] = {}
+    for f in sorted(qt.RAW.glob("raw_outcome_*.csv")):
+        for r in qt.read_csv(f):
+            k = (key_of(r.get("artist_text") or ""), (r.get("announced_at") or "")[:10])
+            if k[0] in keys and r.get("url"):
+                evidence.setdefault(k, set()).add(r["url"])
+    return sp.Context(teams={r["team_key"]: r for r in qt.read_csv(qt.LAB / "teams.csv") if r["team_key"] in keys},
+                      other_years=years, genre_votes=votes, other_instagram=other_ig, link_confidence=conf, gig_sources=gigs,
+                      outcome_evidence={k: len(v) for k, v in evidence.items()})
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="정확도 표본 검사 목록 만들기")
     ap.add_argument("--month", default=date.today().strftime("%Y-%m"), help="표본 달 YYYY-MM (기본: 이번 달)")
     ap.add_argument("--force", action="store_true", help="같은 달 표본이 있어도 다시 뽑기")
     args = ap.parse_args(argv)
-    if not args.force and is_current(qt.read_csv(OUT), args.month):
-        print(f"ℹ️ {args.month} 표본이 이미 있어 그대로 둡니다 ({OUT.relative_to(qt.ROOT)})")
+    existing = qt.read_csv(OUT)
+    if not args.force and is_current(existing, args.month):
+        # 표본은 그대로 두고, '기계가 먼저 본 답'(다른 출처와 일치·불일치)만 다시 붙인다 — 출처가 늘면 답도 바뀌므로 매번
+        if qt.STATE.exists():
+            rows = sp.annotate(existing, precheck_context(existing))
+            qt.write_csv(rows, OUT, COLUMNS + sp.COLUMNS)
+            print(f"ℹ️ {args.month} 표본은 그대로 · 기계 미리 보기 갱신 ({_machine_text(rows)}) → {OUT.relative_to(qt.ROOT)}")
+        else:
+            print(f"ℹ️ {args.month} 표본이 이미 있어 그대로 둡니다 ({OUT.relative_to(qt.ROOT)})")
         return 0
     _as_of, ranks, scope_keys, outcomes = qt.load_scope()
     scope = {k: ranks.get(k) if ranks.get(k, 10 ** 9) <= qt.TOP_N else None for k in scope_keys}
@@ -123,7 +193,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     urls = {k: v.get("url", "") for k, v in qt.raw_outcome_index(qt.make_key_of()).items()} if qt.RAW.exists() else {}
     outcomes = [{**o, "evidence_url": urls.get((o["team_key"], o.get("announced_date", "")), "")} for o in outcomes]
     rows = build_sample(args.month, scope, teams, qt.read_csv(qt.LAB / "links.csv"), qt.read_csv(qt.LAB / "signals.csv"), outcomes)
-    qt.write_csv(rows, OUT, COLUMNS)
+    if qt.STATE.exists():
+        rows = sp.annotate(rows, precheck_context(rows))
+    qt.write_csv(rows, OUT, COLUMNS + sp.COLUMNS)
     counts = ", ".join(f"{label} {sum(1 for r in rows if r['item'] == item)}" for item, label in ITEMS.items())
     print(f"✅ {args.month} 표본 {len(rows)}줄 ({counts}) → {OUT.relative_to(qt.ROOT)}")
     return 0

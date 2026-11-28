@@ -57,6 +57,13 @@ class TitleNamesTest(unittest.TestCase):
     def test_solo_in_later_segment(self):
         self.assertEqual(ck.title_names("먼데이 프로젝트 IN 라이브 클럽, roon 단독 콘서트"), ["roon"])
 
+    def test_solo_strips_season_words_before_dandok(self):
+        self.assertEqual(ck.title_names("박소은 연말 단독 공연, 일기: 이런 게 나의 매일이기를"), ["박소은"])
+        self.assertEqual(ck.title_names("잭킹콩 새해 단독 콘서트, JKC NEW YEAR: UNISON"), ["잭킹콩"])
+        self.assertEqual(ck.title_names("다양성 크리스마스 단독 공연"), ["다양성"])
+        self.assertEqual(ck.title_names("사기소멀 첫 번째 단독 공연: UNMUTE [부산]"), ["사기소멀"])
+        self.assertEqual(ck.title_names("Tuesday Beach Club EP 발매 기념 단독 콘서트: Color"), ["Tuesday Beach Club"])
+
     def test_no_solo(self):
         self.assertEqual(ck.title_names("AZITO PLAY: 오피스 룩"), [])
 

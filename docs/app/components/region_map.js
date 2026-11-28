@@ -293,8 +293,9 @@ function markLabelsHtml(geo, vb) {
   }).join('');
 }
 
-function leadersSvg(geo) {
-  return geo.regions.filter(r => LABEL_AT[r.name]).map(r => {
+/** 좁은 광역시 라벨 이음선 — keep(시·도 이름)을 주면 그 시·도만 (작은 지도: 숫자 있는 곳만) */
+function leadersSvg(geo, keep = null) {
+  return geo.regions.filter(r => LABEL_AT[r.name] && (!keep || keep(r.name))).map(r => {
     const [x1, y1] = project(...anchorOf(r));
     const [x2, y2] = project(...LABEL_AT[r.name]);
     return `<line class="rm-leader" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/><circle class="rm-anchor" cx="${r1(x1)}" cy="${r1(y1)}" r="1.6"/>`;
@@ -304,7 +305,10 @@ function leadersSvg(geo) {
 function legendHtml(bySido, metric, compact = null) {
   const max = maxOf(bySido, metric);
   const item = (l, txt) => `<span class="rm-legend-item"><span class="rm-swatch lv-${l}"></span><span class="rm-legend-num">${txt}</span></span>`;
-  const steps = [1, 2, 3, 4, 5].map(l => item(l, `${fmt(levelFloor(l, max))}${l === 5 ? '' : '~'}`));
+  // 값이 작으면(최댓값 9 등) 두 단계의 시작 숫자가 같아진다 — 같은 시작 숫자는 한 번만(뒤 단계 = 더 진한 색을 남김)
+  const floors = [1, 2, 3, 4, 5].map(l => levelFloor(l, max));
+  const steps = [1, 2, 3, 4, 5].filter((l, i) => l === 5 || floors[i] !== floors[i + 1])
+    .map(l => item(l, `${fmt(floors[l - 1])}${l === 5 ? '' : '~'}`));
   return `<span class="rm-legend-lbl">${esc(metricLabel(metric, compact))}</span>${item(0, '0')}${steps.join('')}`;
 }
 
@@ -347,7 +351,7 @@ export function regionMapHtml({ geo, bySido, metric = 'venues', uid = 'rm', comp
       <svg class="rm-svg" viewBox="${vb.map(r1).join(' ')}" role="group" aria-label="시·도별 ${esc(metricLabel(metric, compact))} 지도">
         <defs><filter id="${uid}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur data-map-blur stdDeviation="4"/></filter></defs>
         <g class="rm-regions">${paths}</g>
-        <g class="rm-leaders">${leadersSvg(geo)}</g>
+        <g class="rm-leaders">${leadersSvg(geo, compact ? name => metricValue(bySido, name, metric) > 0 : null)}</g>
         <g class="rm-marks" data-map-marks>${marksSvg(geo, bySido, metric)}</g>
         <g class="rm-heat" data-map-heat filter="url(#${uid}-blur)"></g>
         <g class="rm-dots" data-map-dots></g>

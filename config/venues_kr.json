@@ -102,13 +102,17 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 동교로22길 14",
-   "type": "",
+   "type": "live_club",
    "capacity": 150,
    "status": "open",
    "sources": [
     {
      "url": "https://www.indiego.co.kr/venues/118-astra-live",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://astralive.kr/",
+     "note": "공식 계정·누리집"
     }
    ],
    "indiego_url": "https://www.indiego.co.kr/venues/118-astra-live",
@@ -117,7 +121,7 @@
    "our_venue": "ASTRA Live",
    "in_our_data": true,
    "status_note": "인디고 최근 공연 2026-10-09 (2026-11-27 확인)",
-   "type_basis": "",
+   "type_basis": "수동: 공식 누리집 '라이브 공연·팬미팅·기업행사·강연을 위한 전문 방송 시스템 구비 공연장 … 스탠딩 350명, 좌석 150명' (https://astralive.kr/, 2026-11-29 확인 — 인디고 공연장 페이지 sameAs로 찾음)",
    "geo_checked": "2026-11-27",
    "lat": 37.555206,
    "lon": 126.91904,
@@ -126,7 +130,9 @@
    "capacity_note": "KOPIS 등록 객석 수 150석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC004646"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "BOLERO",
@@ -2506,13 +2512,17 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울 마포구 동교로 147 청람빌딩 지하",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/a04dkhvxe678ynf2585zwrp3",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://www.instagram.com/hallrollercoaster/",
+     "note": "공식 계정·누리집"
     }
    ],
    "our_names": [],
@@ -2520,12 +2530,15 @@
    "checked": "2026-11-27",
    "our_venue": "롤러코스터",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: 공식 인스타 소개 '라이브홀 롤러코스터 — 서교동에 위치한 라이브클럽' (https://www.instagram.com/hallrollercoaster/, 2026-11-29 확인 — 인디스트릿 공연장 페이지의 인스타 링크로 찾음)",
    "geo_checked": "2026-11-27",
    "lat": 37.555555,
    "lon": 126.918349,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high",
+   "instagram": "hallrollercoaster"
   },
   {
    "name": "롤링홀",
@@ -5338,6 +5351,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=%EC%9E%AC%EB%AF%B8%EA%B3%B5%EC%9E%91%EC%86%8C%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 재미공작소 블로그 2026-12 행사 공지"
+    },
+    {
+     "url": "https://www.instagram.com/studio_zemi/",
+     "note": "공연장 공식 인스타그램"
     }
    ],
    "indiego_url": "https://www.indiego.co.kr/venues/172-%EC%9E%AC%EB%AF%B8%EA%B3%B5%EC%9E%91%EC%86%8C",
@@ -5350,7 +5367,8 @@
    "lon": 126.891177,
    "geo_confidence": "high",
    "geo_method": "address",
-   "status_note": "재미공작소 블로그 2026-12 행사 공지 (2026-11-28 확인)"
+   "status_note": "재미공작소 블로그 2026-12 행사 공지 (2026-11-28 확인)",
+   "instagram": "studio_zemi"
   },
   {
    "name": "재즈클럽 그루브",
@@ -9680,7 +9698,7 @@
    "city": "인천",
    "district": "남동구",
    "address": "인천 남동구 인주대로591번길 32 3층",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "open",
    "sources": [
@@ -9695,6 +9713,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/178-%EB%88%84%EA%B5%AC%EC%9D%98%EC%A7%91",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://www.instagram.com/noogoo_jeeb/",
+     "note": "공식 계정·누리집"
     }
    ],
    "status_note": "2026 라랄라온 소공연장(2026-10~11 공연)",
@@ -9707,7 +9729,7 @@
    "indiego_url": "https://www.indiego.co.kr/venues/178-%EB%88%84%EA%B5%AC%EC%9D%98%EC%A7%91",
    "indiego_past": 1,
    "merge_note": "Whose House = 누구의 집 (같은 인천 공연장의 영문·한글 이름)",
-   "type_basis": "",
+   "type_basis": "수동: 공식 인스타 소개 '누구의 집 — 인천 어쿠스틱 공연장 & 라이브 촬영 스튜디오' (https://www.instagram.com/noogoo_jeeb/, 2026-11-29 확인 — KOPIS 공연시설 누리집 주소로 찾음)",
    "geo_checked": "2026-11-27",
    "lat": 37.452109,
    "lon": 126.702839,
@@ -9715,7 +9737,10 @@
    "geo_method": "address",
    "kopis_ids": [
     "FC004312"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high",
+   "instagram": "noogoo_jeeb"
   },
   {
    "name": "Club GP",
@@ -10959,19 +10984,23 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울 성북구 길음로7길 20 4층",
-   "type": "",
+   "type": "theater",
    "capacity": 323,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/qbu8m7pqux92zf323voica8z",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://indistreet.com/ko/venues/ggumbicgeugjang",
+     "note": "인디스트릿 공연장 페이지"
     }
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2021-10-23 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
-   "type_basis": "",
+   "type_basis": "수동: 이름 '극장' + 인디스트릿 공연장 페이지(서울 성북구 길음로7길 20 4층) (https://indistreet.com/ko/venues/ggumbicgeugjang, 2026-11-29 확인 — 인디스트릿 공연 페이지의 공연장 링크로 찾음)",
    "lat": 37.603755,
    "lon": 127.022158,
    "geo_confidence": "low",
@@ -10981,7 +11010,9 @@
    "capacity_note": "KOPIS 등록 객석 수 323석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC002770"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "난지한강공원",
@@ -12505,6 +12536,10 @@
     {
      "url": "https://indistreet.com/gigs/z07ask9j6jvxcb92ps4o98sb",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://www.instagram.com/zak_eun_mul/",
+     "note": "공연장 공식 인스타그램"
     }
    ],
    "checked": "2026-11-28",
@@ -12516,7 +12551,8 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "instagram": "zak_eun_mul"
   },
   {
    "name": "재즈클럽 에반스",
@@ -12554,25 +12590,31 @@
    "city": "서울",
    "district": "중구",
    "address": "서울 중구 정동길 43",
-   "type": "",
+   "type": "theater",
    "capacity": null,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/fbodhz6nn9aqdrnmc7e1xqli",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://indistreet.com/ko/venues/jeongdonggeugjang",
+     "note": "인디스트릿 공연장 페이지"
     }
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2021-07-11 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
-   "type_basis": "",
+   "type_basis": "수동: 이름 '극장' + 인디스트릿 공연장 페이지(서울 중구 정동길 43, 극장 공연) (https://indistreet.com/ko/venues/jeongdonggeugjang, 2026-11-29 확인 — 인디스트릿 공연 페이지의 공연장 링크로 찾음)",
    "lat": 37.565865,
    "lon": 126.972772,
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "제주대학교 아라뮤즈홀",
@@ -12641,7 +12683,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울 영등포구 도림로126길 1",
-   "type": "",
+   "type": "theater",
    "capacity": null,
    "status": "unknown",
    "sources": [
@@ -12652,12 +12694,16 @@
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003053",
      "note": "KOPIS 공연시설 정보 '주말극장' — 객석 ?석, 주소·좌표"
+    },
+    {
+     "url": "https://blog.naver.com/lsstudio",
+     "note": "공식 계정·누리집"
     }
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-08-20 — 1년 넘게 기록 없음, 운영 여부 확인 필요 · 같은 주소에 '숲세권'가 있음(이름이 바뀌었거나 문을 닫았을 수 있음)",
-   "type_basis": "",
+   "type_basis": "수동: 공식 블로그 '주말극장 — 시즌7 정기공연팀' (소극장 정기 공연) (https://blog.naver.com/lsstudio, 2026-11-29 확인 — KOPIS 공연시설 누리집 주소로 찾음)",
    "geo_checked": "2026-11-29",
    "added_by": "scripts/add_missing_venues.py",
    "lat": 37.513979,
@@ -12666,7 +12712,9 @@
    "geo_method": "kopis",
    "kopis_ids": [
     "FC003053"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "중구 문화의전당 함월홀",
@@ -19927,6 +19975,10 @@
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004816",
      "note": "KOPIS 공연시설 정보 — 음악의집: 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/la_casa_dei_suoni/",
+     "note": "공연장 공식 인스타그램"
     }
    ],
    "checked": "2026-11-29",
@@ -19938,7 +19990,8 @@
    "lon": 127.040876,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "la_casa_dei_suoni"
   },
   {
    "name": "스튜디오 엔텐바흐(Studio ENTENBACH)",
@@ -19948,8 +20001,8 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 동교로 178",
-   "type": "",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "type": "live_club",
+   "type_basis": "수동: 공식 인스타 소개 '동교로 178, 홍대입구역 1번 출구 앞 공연장 · 대관 신청, 무대 신청' (https://www.instagram.com/studio_entenbach/, 2026-11-29 확인 — KOPIS 공연시설 누리집 주소로 찾음)",
    "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 5일, 마지막 2026-11-04 (2026-11-29 확인)",
@@ -19957,6 +20010,10 @@
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004928",
      "note": "KOPIS 공연시설 정보 — 스튜디오 엔텐바흐(Studio ENTENBACH): 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/studio_entenbach/",
+     "note": "공식 계정·누리집"
     }
    ],
    "checked": "2026-11-29",
@@ -19968,7 +20025,10 @@
    "lon": 126.921757,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high",
+   "instagram": "studio_entenbach"
   },
   {
    "name": "성남아트센터",
