@@ -31,7 +31,7 @@ UNKNOWN = "모름"
 TOTAL = "합계"
 TOP_N = 300
 YEARS_DAYS = 730
-BIG_FLAGS = frozenset({"대형 공연장", "투어·팬미팅", "트로트", "팝페라", "뮤지컬"})
+BIG_FLAGS = ck.BIG_FLAGS
 
 
 def area_province(area: str) -> str:

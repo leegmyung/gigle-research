@@ -536,6 +536,11 @@ ROLES = {"default_role": "pending",
 
 
 class RoleTest(unittest.TestCase):
+    def test_big_show_gig_is_excluded(self):
+        # KOPIS 대형 기획(gig_scale=big → 신호의 program 칸)은 '남의 언급'·떠오르는 팀·점수 어디에도 안 쓰게 제외
+        self.assertEqual(ex.signal_role({"branch": "공연", "source": "indistreet", "program": "big"}, ROLES), "excluded")
+        self.assertEqual(ex.signal_role({"branch": "공연", "source": "indistreet", "program": "small"}, ROLES), "discovery")
+
     def test_signal_role_uses_program_for_selection_and_source_otherwise(self):
         self.assertEqual(ex.signal_role({"branch": "공연", "source": "indistreet", "program": ""}, ROLES), "discovery")
         self.assertEqual(ex.signal_role({"branch": "큐레이션", "source": "izm", "program": "izm"}, ROLES), "context")

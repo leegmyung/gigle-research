@@ -93,6 +93,15 @@ class PerformersTest(unittest.TestCase):
         d2 = detail(prfnm="신인류 단독 콘서트", prfcast="신인류")
         self.assertEqual(ck.performers(d2, known=lambda name: False), [("신인류", "cast_in_title")])
 
+    def test_title_pairs_used_when_cast_empty(self):
+        d = detail(prfnm="친구가 되자 VOL.7: 전기뱀장어 X 팔칠댄스", prfcast="")
+        self.assertEqual(ck.performers(d, known=lambda name: False),
+                         [("전기뱀장어", "title_pair"), ("팔칠댄스", "title_pair")])
+
+    def test_title_names_skip_own_venue_and_duplicates(self):
+        d = detail(prfnm="가리온 x 롤링홀: 모두의 마이크", prfcast="가리온", fcltynm="롤링홀 (롤링홀)")
+        self.assertEqual(ck.performers(d, known=lambda name: False), [("가리온", "cast_in_title")])
+
     def test_short_name_needs_word_match_in_title(self):
         d = detail(prfnm="이소라의 프러포즈", prfcast="이소")
         self.assertEqual(ck.performers(d, known=lambda name: False), [])
@@ -143,6 +152,53 @@ class RowsTest(unittest.TestCase):
             self.assertEqual(errors, [])
             with open(path, encoding="utf-8") as fh:
                 self.assertEqual(len(list(csv.DictReader(fh))), 1)
+
+
+class GigScaleTest(unittest.TestCase):
+    def test_scale_from_flags_and_seats(self):
+        self.assertEqual(ck.gig_scale(["투어·팬미팅"], 120), "big")
+        self.assertEqual(ck.gig_scale(["대형 공연장"], 5000), "big")
+        self.assertEqual(ck.gig_scale([], 120), "small")
+        self.assertEqual(ck.gig_scale(["출연진 없음", "페스티벌"], 300), "small")
+        self.assertEqual(ck.gig_scale([], 800), "")
+        self.assertEqual(ck.gig_scale([], None), "")
+
+    def test_schema_has_optional_gig_scale(self):
+        from csv_schema import TABLES
+        f = {x.name: x for x in TABLES["raw_kr_gig"]["fields"]}["gig_scale"]
+        self.assertFalse(f.required)
+        self.assertEqual(set(f.choices), {"big", "small"})
+
+    def test_row_carries_scale_and_validates(self):
+        d = detail(prfnm="A 단독 공연", prfcast="A")
+        rows = ck.rows_from_detail(d, [("A", "cast_in_title")], "2026-11-29T10:00:00+09:00", scale="big")
+        self.assertEqual(rows[0]["gig_scale"], "big")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = ck.write_csv(rows, Path(tmp), "2026-11-29")
+            self.assertEqual([i for i in validate_file(path) if i.level == "error"], [])
+
+    def test_old_file_without_column_still_valid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "raw_kr_gig_2026-11-29_x.csv"
+            p.write_text("collected_at,source,collector,gig_date,artist_text,gig_url\n"
+                         "2026-11-29T10:00:00+09:00,kopis,script,2026-11-29,A,https://kopis.or.kr/x\n", encoding="utf-8")
+            self.assertEqual([i for i in validate_file(p) if i.level == "error"], [])
+
+
+class RebuildTest(unittest.TestCase):
+    def test_rebuild_moves_old_kopis_files_and_writes_one(self):
+        d = detail(prfnm="A 단독 공연", prfcast="A")
+        rows = ck.rows_from_detail(d, [("A", "cast_in_title")], "t")
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            old = ck.write_csv(rows, raw, "2026-11-28")
+            (raw / "raw_kr_gig_2026-11-28_indiego.csv").write_text("x", encoding="utf-8")
+            new = ck.rebuild_file(rows, raw, "2026-11-29")
+            self.assertTrue(new.exists())
+            self.assertFalse(old.exists())
+            self.assertTrue((raw / "_replaced" / old.name).exists())
+            self.assertTrue((raw / "raw_kr_gig_2026-11-28_indiego.csv").exists())
+            self.assertEqual(sorted(p.name for p in raw.glob("raw_kr_gig_*_kopis*.csv")), [new.name])
 
 
 class VenueTextTest(unittest.TestCase):

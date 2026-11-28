@@ -3,6 +3,7 @@
     python3 scripts/collect_kopis.py               # 매일: 지난 7일 ~ 앞으로 60일
     python3 scripts/collect_kopis.py --backfill    # 처음 한 번: 최근 2년 되짚기 (오래 걸림, 끊겨도 이어서 받음)
     python3 scripts/collect_kopis.py --dry-run     # 파일은 안 쓰고 숫자만
+    python3 scripts/collect_kopis.py --rebuild     # 이름 규칙을 바꾼 뒤: 인터넷 없이 상세 모음으로 원본을 다시 만듦
 
 왜: 인디스트릿·인디고는 서울·홍대 위주라 지방 공연이 적다. KOPIS 는 예매처(인터파크·예스24 등)가 넘긴 공연이 전국에서
 모이는 공공 전산망이라 지역 공연이 많이 잡힌다. 출처 표시 필요: kopis_api.ATTRIBUTION.
@@ -17,6 +18,8 @@
   2) 출연진 이름 중 이미 아는 팀(팀 표·이름 연결표)  → cast_known — 출연진 3명 이하이거나 페스티벌일 때만
      (재즈·합창·문화재단 기획 공연은 개인 연주자 7명씩 나열되고, 흔한 사람 이름이 우연히 팀 키와 같음)
   3) 제목의 'X 단독 콘서트/공연/라이브'의 X           → title_solo
+  4) 제목의 'A X B' 짝·'A 콘서트/쇼케이스/내한공연'·콜론 뒤 'A, B 합동 공연' → title_pair·title_concert·title_list
+     (scripts/kopis_title_names.py, 정답지 tests/test_kopis_title_names.py — 공연장 이름·일반 낱말은 뺌)
 만 행으로 쓴다. 나머지 이름은 상세 모음(state)에만 남긴다.
 대형 기획(출연진 없음·트로트·팝페라·뮤지컬·투어·팬미팅·대형 공연장)은 상세 모음의 flags 에 표시만 하고 행은 그대로 쓴다 —
 인디 여부는 기존 규칙(공연장 크기·후보 제외 규칙)에 맡긴다.
@@ -30,6 +33,7 @@ import argparse
 import csv
 import json
 import re
+import shutil
 import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -37,6 +41,7 @@ from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import kopis_api as ka
+import kopis_title_names as ktn
 from csv_schema import TABLES
 from normalize import artist_key
 
@@ -59,6 +64,8 @@ REFRESH_DAYS = 7           # 앞으로 열릴 공연 상세를 다시 받는 간
 SAVE_EVERY = 200           # 상세 이만큼 받을 때마다 모음 저장 (끊겨도 이어서)
 DEFAULT_MAX_DETAILS = 3000  # 한 번에 받을 상세 수 상한 (되짚기는 --max-details 로 늘림)
 BIG_SEATS = 2000           # 이 이상 객석이면 '대형 공연장' 표시
+SMALL_SEATS = 300          # 이 이하 객석이고 대형 표시가 없으면 gig_scale = small
+BIG_FLAGS = frozenset({"대형 공연장", "투어·팬미팅", "트로트", "팝페라", "뮤지컬"})   # gig_scale = big
 MIN_NAME_LEN = 2
 KNOWN_CAST_MAX = 3         # 출연진이 이보다 많으면(재즈·합창·기획 공연의 개인 연주자 목록) 제목에 없는 이름은 페스티벌에서만 '아는 팀'으로 씀
 FESTIVAL_TITLE = re.compile(r"페스티벌|페스타|festival|\bfest\b|뮤직\s*페어", re.I)
@@ -155,11 +162,13 @@ def performers(d: Dict[str, str], known: Known) -> List[Tuple[str, str]]:
         if basis and k and k not in seen:
             seen.add(k)
             out.append((name, basis))
-    for name in title_names(title):
+    extra = [(n, "title_solo") for n in title_names(title)]
+    extra += ktn.title_team_names(title, venue_text(d.get("fcltynm", "")))
+    for name, basis in extra:
         k = artist_key(name)
         if k and k not in seen:
             seen.add(k)
-            out.append((name, "title_solo"))
+            out.append((name, basis))
     return out
 
 
@@ -195,7 +204,15 @@ def _gig_time(dtguidance: str) -> str:
     return times.pop() if len(times) == 1 else ""
 
 
-def rows_from_detail(d: Dict[str, str], names: Sequence[Tuple[str, str]], collected_at: str) -> List[Dict[str, str]]:
+def gig_scale(flags: Sequence[str], seats: Optional[int]) -> str:
+    """공연 규모 칸(csv_schema gig_scale): big = 대형 기획 표시, small = 객석 300 이하·대형 표시 없음, 그 밖 = 빈 값."""
+    if set(flags) & BIG_FLAGS:
+        return "big"
+    return "small" if seats and seats <= SMALL_SEATS else ""
+
+
+def rows_from_detail(d: Dict[str, str], names: Sequence[Tuple[str, str]], collected_at: str,
+                     scale: str = "") -> List[Dict[str, str]]:
     rows = []
     for name, _basis in names:
         row = {c: "" for c in COLUMNS}
@@ -203,7 +220,7 @@ def rows_from_detail(d: Dict[str, str], names: Sequence[Tuple[str, str]], collec
                     "gig_date": d.get("prfpdfrom", ""), "gig_time": _gig_time(d.get("dtguidance", "")),
                     "title": d.get("prfnm", ""), "venue_text": venue_text(d.get("fcltynm", "")),
                     "artist_text": name, "gig_url": ka.performance_url(d["mt20id"]),
-                    "lineup_size": str(len(names))})
+                    "lineup_size": str(len(names)), "gig_scale": scale})
         rows.append(row)
     return rows
 
@@ -365,9 +382,30 @@ def build_rows(ids: Iterable[str], cache: dict, fac: dict, known: Known, collect
         flags.update(d["flags"])
         basis.update(b for _, b in names)
         no_team += not names
-        rows.extend(rows_from_detail(d, names, collected_at))
+        rows.extend(rows_from_detail(d, names, collected_at, gig_scale(d["flags"], seats)))
     report.append(f"  팀 이름 근거: {dict(basis)} · 팀을 못 찾은 공연 {no_team}건 · 표시: {dict(flags)}")
     return rows
+
+
+def rebuild_file(rows: Sequence[Dict[str, str]], raw_dir: Path, day: str) -> Path:
+    """규칙을 바꾼 뒤 KOPIS 원본을 상세 모음에서 다시 만든다: 예전 kopis 파일은 data/raw/_replaced/ 로 옮기고 새 파일 하나를 쓴다."""
+    old = sorted(raw_dir.glob(f"raw_kr_gig_*_{FILE_TAG}*.csv"))
+    replaced = raw_dir / "_replaced"
+    replaced.mkdir(parents=True, exist_ok=True)
+    for path in old:
+        shutil.move(str(path), str(replaced / path.name))
+    return write_csv(rows, raw_dir, day)
+
+
+def rebuild(now: datetime, report: List[str]) -> None:
+    """인터넷 없이 상세 모음(state)만으로 행을 다시 만든다 (--rebuild)."""
+    cache, fac = load_cache(PERF_CACHE), load_cache(FAC_CACHE)
+    ids = sorted(i for i, d in cache.items() if d.get("fetched"))
+    rows = build_rows(ids, cache, fac, known_checker(), now.isoformat(timespec="seconds"), report)
+    save_cache(PERF_CACHE, cache)
+    scale = Counter(r["gig_scale"] or "모름" for r in rows)
+    report.append(f"  다시 만든 행 {len(rows)}개 (규모: {dict(scale)})")
+    report.append(f"  → {rebuild_file(rows, RAW_DIR, now.date().isoformat()).relative_to(ROOT)} (예전 파일은 data/raw/_replaced/)")
 
 
 def main(argv: Sequence[str]) -> int:
@@ -375,9 +413,15 @@ def main(argv: Sequence[str]) -> int:
     ap.add_argument("--backfill", action="store_true", help="최근 2년 되짚기")
     ap.add_argument("--max-details", type=int, default=DEFAULT_MAX_DETAILS, help="한 번에 받을 공연상세 수 상한")
     ap.add_argument("--dry-run", action="store_true", help="CSV 를 쓰지 않음 (상세 모음은 저장)")
+    ap.add_argument("--rebuild", action="store_true", help="인터넷 없이 상세 모음으로 KOPIS 원본을 다시 만듦 (규칙 바꾼 뒤)")
     args = ap.parse_args(argv)
     now = datetime.now(KST)
     today = now.date()
+    if args.rebuild:
+        report = ["KOPIS 원본 다시 만들기"]
+        rebuild(now, report)
+        print("\n".join(report))
+        return 0
     report = [f"KOPIS 공연 수집 ({'최근 2년 되짚기' if args.backfill else '매일 갱신'})"]
     try:
         client = ka.Client(ka.load_key())

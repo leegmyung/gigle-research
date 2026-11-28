@@ -35,6 +35,7 @@ export const SOURCE_LABELS = {
   gbsound: '경북 음악창작소',
   routenote: '슈퍼루키챌린지(루트노트)',
   manual: '손으로 모은 기록',
+  kopis: 'KOPIS',
   dmz_lineup: 'DMZ 피스트레인',
   gb_creation: '경북 음악창작소',
   muse_sejong: '세종 뮤즈세종',

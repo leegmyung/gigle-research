@@ -79,6 +79,7 @@ OUTCOME_FIELDS = ["team_key", "program", "program_label", "tier", "result", "ann
                   "same_house_sources", "same_house_scored"]
 SCORED_ROLES = ("discovery", "context")   # 점수에 들어가는 출처 역할
 ROLES_FILE = ROOT / "config" / "source_roles.json"
+BIG_SHOW = "big"           # 공연 신호의 program 칸 = raw_kr_gig.gig_scale (core.v_signal_base 가 넘겨줄 때)
 DEBUT_OVERRIDES_FILE = ROOT / "config" / "debut_overrides.json"   # 사람이 확인한 데뷔일 (근거 필수)
 GENRE_OVERRIDES_FILE = ROOT / "config" / "genre_overrides.json"   # 사람이 확인한 장르 갈래 (근거 필수)
 DEFAULT_GRADE = ("B", 1)
@@ -300,6 +301,8 @@ def load_roles(path: Path = ROLES_FILE) -> dict:
 def signal_role(row: dict, roles: dict) -> str:
     """config/source_roles.json 기준 신호 역할. 선정·지원은 프로그램, 나머지는 출처로 찾는다."""
     branch = row.get("branch", "")
+    if branch == "공연" and row.get("program") == BIG_SHOW:
+        return "excluded"      # 대형 기획 공연(raw_kr_gig.gig_scale = big, KOPIS) — 점수·'남의 언급'·떠오르는 팀에서 뺌
     name = row.get("program") if branch == "선정·지원" else row.get("source")
     entry = (roles.get("signals") or {}).get(f"{branch}:{name}") or {}
     return entry.get("role") or roles.get("default_role", "pending")

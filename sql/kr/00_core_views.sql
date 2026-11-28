@@ -23,7 +23,7 @@ WHERE NOT EXISTS (SELECT 1 FROM raw.raw_kr_selection e   -- 같은 팀·같은 �
                     AND e.announced_end < s.announced_end)
 UNION   -- 같은 날 다시 돌린 파일의 똑같은 줄은 하나로 (UNION = 중복 제거)
 SELECT g.artist_key, g.alias_key, g.artist_text,
-       '공연', g.source, NULL, NULL, NULL,
+       '공연', g.source, g.gig_scale, NULL, NULL,   -- program 칸 = 공연 규모 표시(big=대형 기획 → export에서 excluded)
        g.gig_date, split_part(g.venue_text, ' (', 1)
 FROM raw.raw_kr_gig g
 UNION   -- 같은 날 다시 돌린 파일의 똑같은 줄은 하나로 (UNION = 중복 제거)

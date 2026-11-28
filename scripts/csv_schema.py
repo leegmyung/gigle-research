@@ -174,6 +174,9 @@ TABLES = {
             F("lineup_order", "int_pos"),   # 실제 출연 순서(1 = 첫 무대) — 설명의 타임테이블에서만, 없으면 빈 값
             F("lineup_time", "time_hm"),    # 그 팀 무대 시작 시각(타임테이블)
             F("lineup_size", "int_pos"),    # 그 공연 페이지의 출연 팀 수
+            # 공연 규모 (선택 칸, 2026-11-29~ collect_kopis — 옛 파일·다른 수집기는 빈 값):
+            # big = 대형 기획 표시(객석 2,000+ 공연장·투어·팬미팅·트로트·팝페라·뮤지컬), small = 객석 300 이하·대형 표시 없음
+            F("gig_scale", "code", False, {"big", "small"}),
         ],
         "key": ("source", "gig_url", "artist_text"),
     },

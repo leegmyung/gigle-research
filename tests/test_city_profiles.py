@@ -136,3 +136,20 @@ class FeaturesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CreditTest(unittest.TestCase):
+    """KOPIS 이용 조건: KOPIS 공연이 도시 숫자에 들어가면 앱 도시 화면에 출처 줄 (payload credits)."""
+
+    def test_credit_sources_only_counted_kopis_gigs(self):
+        rows = [{"branch": "공연", "source": "kopis", "role": "pending"},
+                {"branch": "공연", "source": "indistreet", "role": "discovery"},
+                {"branch": "큐레이션", "source": "kopis", "role": "pending"}]
+        self.assertEqual(cp.gig_credit_sources(rows), ["kopis"])
+        self.assertEqual(cp.gig_credit_sources([{"branch": "공연", "source": "kopis", "role": "excluded"}]), [])
+        self.assertEqual(cp.gig_credit_sources([]), [])
+
+    def test_payload_carries_credits(self):
+        out = cp.payload({}, {}, date(2026, 11, 29), credits=["kopis"])
+        self.assertEqual(out["credits"], ["kopis"])
+        self.assertEqual(cp.payload({}, {}, date(2026, 11, 29))["credits"], [])

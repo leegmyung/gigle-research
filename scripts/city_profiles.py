@@ -38,6 +38,7 @@ YEAR = timedelta(days=365)
 LOOKBACK_YEARS = 3
 TOP_N = 5
 TOP_WINNERS = 10
+CREDIT_SOURCES = frozenset({"kopis"})   # 출처 표시가 이용 조건인 공연 출처 (app components/source_credit.js)
 TEAM_CITY_FIELDS = ("team_key", "home_city", "cities", "first_city", "first_date", "seoul_first_date",
                     "months_to_seoul", "nights")
 FEATURES: Tuple[Tuple[str, str, str], ...] = (
@@ -177,9 +178,15 @@ def _city(c: str, items: List[Tuple[str, date, str]], first_city: Dict[str, Tupl
     }
 
 
-def payload(profiles: Dict[str, dict], flow: dict, as_of: date) -> dict:
+def gig_credit_sources(signal_rows: Iterable[dict]) -> List[str]:
+    """도시 숫자에 들어간(제외 아닌) 공연 중 출처 표시가 필요한 출처 — 앱 도시 화면이 출처 줄을 그린다 (KOPIS 이용 조건)."""
+    return sorted({r.get("source", "") for r in signal_rows
+                   if r.get("branch") == "공연" and r.get("role") != "excluded"} & CREDIT_SOURCES)
+
+
+def payload(profiles: Dict[str, dict], flow: dict, as_of: date, credits: Sequence[str] = ()) -> dict:
     order = sorted(profiles, key=lambda c: (-profiles[c]["nights"], c))
-    return {"as_of": as_of.isoformat(),
+    return {"as_of": as_of.isoformat(), "credits": list(credits),
             "notes": {"venues_master": "config/venues_kr.json 의 그 도시 공연장 수 (venues_master_in_data = 그중 우리 공연 기록 있음)",
                       "nights": "공연 날짜 수(같은 날·같은 공연장 = 1), 기준 날짜까지",
                       "first_stage_teams": "우리 데이터의 첫 공연(도시 아는 것)이 이 도시였던 팀",
@@ -376,7 +383,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ev = None if args.no_eval else evaluate(args.data_dir, city_of)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "city_profiles.json").write_text(
-        json.dumps(payload(profiles, flow, as_of), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        json.dumps(payload(profiles, flow, as_of, gig_credit_sources(vp._read_csv(args.data_dir / "signals.csv"))),
+                   ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     write_team_cities(team_rows, args.out_dir / "team_cities.csv")
     if args.doc:
         args.doc.write_text(render(profiles, flow, team_rows, cov, ev, as_of), encoding="utf-8")

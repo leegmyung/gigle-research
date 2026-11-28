@@ -8,6 +8,7 @@ import {
   STAGE_META, stageBadgeHtml, triggerTableCsvExport, updateSortHeaders, wireAvatarFallbacks,
 } from '../ui.js';
 import { entityCellHtml } from '../components/entity_cell.js';
+import { kopisCreditHtml, showGroupSources } from '../components/source_credit.js';
 
 const TEAMS_FIRST = 20;
 const SHOWS_FIRST = 15;
@@ -148,6 +149,7 @@ export function mountVenueTables(root, ctx) {
           </table>
         </div>
         ${sorted.length > shown.length ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(sorted.length)}일</span><button type="button" class="btn btn-sm" data-vs-more="1">20일 더 보기</button></div>` : ''}
+        ${kopisCreditHtml(showGroupSources(ctx.showGroups))}
       ` : '<p class="muted small" style="margin:0;">현재 데이터에 이 공연장의 공연 기록이 없습니다.</p>'}`;
     updateSortHeaders(el.querySelector('#venueShowsTable'), 'date', showDir, 'vsSort');
   }
