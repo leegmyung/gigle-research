@@ -541,7 +541,7 @@
    "district": "마포구",
    "address": "서울 마포구 독막로 308",
    "type": "hall",
-   "capacity": null,
+   "capacity": 60,
    "status": "open",
    "sources": [
     {
@@ -551,6 +551,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=DGT%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 네이버 플레이스 '운영 중', 2026-03 글"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003882",
+     "note": "KOPIS 공연시설 정보 'DGT 아트센터' — 객석 60석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -563,7 +567,8 @@
    "lat": 37.543639,
    "lon": 126.946866,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 60석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "Deeper (이태원)",
@@ -627,7 +632,7 @@
    "district": "강남구",
    "address": "서울특별시 강남구 삼성로 534",
    "type": "hall",
-   "capacity": null,
+   "capacity": 329,
    "status": "open",
    "sources": [
     {
@@ -637,6 +642,10 @@
     {
      "url": "https://www.instagram.com/seongam_arthall/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001832",
+     "note": "KOPIS 공연시설 정보 'GB가빈아트홀' — 객석 329석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -650,7 +659,8 @@
    "lat": 37.509678,
    "lon": 127.055536,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 329석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "H.O.Ë",
@@ -723,7 +733,7 @@
    "district": "마포구",
    "address": "서울 마포구 와우산로 97 지하2층",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 100,
    "status": "open",
    "sources": [
     {
@@ -733,6 +743,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=H%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%20%EB%A7%88%ED%8F%AC%EA%B5%AC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 2026-10-30 공연(YONU THE RETURN) 안내"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003003",
+     "note": "KOPIS 공연시설 정보 'H-스테이지' — 객석 100석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -745,7 +759,8 @@
    "lat": 37.553104,
    "lon": 126.924358,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "KSPO DOME",
@@ -1374,12 +1389,16 @@
    "district": "중구",
    "address": "서울 중구 남대문시장10길 2 10층",
    "type": "",
-   "capacity": null,
+   "capacity": 637,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/2026-11-28-jeon-sang-keun-10th-anniversary-concert-epilogue-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%9A%B0%EB%A6%AC%EB%8A%94-1128-u8uc63kq7unq4x653tnmbgg0",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004693",
+     "note": "KOPIS 공연시설 정보 'XSCALA(엑스칼라)' — 객석 637석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -1392,7 +1411,8 @@
    "lat": 37.560374,
    "lon": 126.979601,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 637석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "hertz",
@@ -1475,12 +1495,16 @@
    "district": "강남구",
    "address": "서울특별시 강남구 강남대로 652",
    "type": "hall",
-   "capacity": null,
+   "capacity": 144,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/2026-11-26-%EC%9C%A0%EC%84%B1%EC%9D%80-%EC%9E%AC%EC%A6%88%EC%BD%98%EC%84%9C%ED%8A%B8-l21cldvachpl83auq60v7rly",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003195",
+     "note": "KOPIS 공연시설 정보 '거암아트홀' — 객석 144석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -1493,7 +1517,8 @@
    "lat": 37.51994,
    "lon": 127.01906,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 144석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "고고스2",
@@ -2264,7 +2289,7 @@
    "district": "중구",
    "address": "서울특별시 중구 퇴계로88가길 8 1층",
    "type": "",
-   "capacity": null,
+   "capacity": 180,
    "status": "open",
    "sources": [
     {
@@ -2278,6 +2303,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/208-%EB%A0%88%EB%93%9C%ED%8F%AC%EC%9D%B8%ED%8A%B8",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004748",
+     "note": "KOPIS 공연시설 정보 '레드포인트' — 객석 180석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -2292,7 +2321,8 @@
    "lat": 37.563229,
    "lon": 127.022056,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 180석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "레진코믹스 브이홀",
@@ -2985,12 +3015,16 @@
    "district": "마포구",
    "address": "서울특별시 마포구 독막로15길 3-12",
    "type": "hall",
-   "capacity": null,
+   "capacity": 200,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/2026-11-27-%EB%B0%95%EA%B0%95%EC%88%98-%EC%BD%98%EC%84%9C%ED%8A%B8-11%EC%9B%94-%EA%B0%80%EC%9D%84%EC%9D%98-%EC%9C%84%EB%A1%9C-nrwyg3jpdkhw3278getmw9nl",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001838",
+     "note": "KOPIS 공연시설 정보 '베짱이홀' — 객석 200석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -3003,7 +3037,8 @@
    "lat": 37.548494,
    "lon": 126.921522,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "벨로주 홍대",
@@ -3457,7 +3492,7 @@
    "district": "강남구",
    "address": "서울 강남구 강남대로110길 51",
    "type": "",
-   "capacity": null,
+   "capacity": 20,
    "status": "open",
    "sources": [
     {
@@ -3467,6 +3502,10 @@
     {
      "url": "https://www.instagram.com/sss_itv/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004627",
+     "note": "KOPIS 공연시설 정보 '서울스트리밍스테이션' — 객석 20석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -3480,7 +3519,8 @@
    "lat": 37.503806,
    "lon": 127.029096,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 20석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "석촌호수 아뜰리에",
@@ -3626,7 +3666,7 @@
    "district": "금천구",
    "address": "서울특별시 금천구 금하로24길 7",
    "type": "",
-   "capacity": null,
+   "capacity": 35,
    "status": "open",
    "sources": [
     {
@@ -3636,6 +3676,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/136-%EC%88%98%EC%83%81%ED%95%9C%EC%B0%BD%EA%B3%A0",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003365",
+     "note": "KOPIS 공연시설 정보 '수상한창고' — 객석 35석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -3650,7 +3694,8 @@
    "lat": 37.450666,
    "lon": 126.908716,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 35석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "숲세권",
@@ -4040,7 +4085,7 @@
    "district": "강남구",
    "address": "서울 강남구 영동대로 326 컬쳐랜드타워 1층",
    "type": "",
-   "capacity": null,
+   "capacity": 156,
    "status": "open",
    "sources": [
     {
@@ -4050,6 +4095,10 @@
     {
      "url": "https://www.instagram.com/c_square_culture/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004134",
+     "note": "KOPIS 공연시설 정보 '씨스퀘어(C-SQUARE)' — 객석 156석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -4063,7 +4112,8 @@
    "lat": 37.503837,
    "lon": 127.066498,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 156석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "아메노히커피점",
@@ -4329,7 +4379,7 @@
    "district": "마포구",
    "address": "서울특별시 마포구 서강로 78",
    "type": "",
-   "capacity": null,
+   "capacity": 30,
    "status": "open",
    "sources": [
     {
@@ -4339,6 +4389,10 @@
     {
      "url": "https://www.instagram.com/mpmg.co.kr/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002622",
+     "note": "KOPIS 공연시설 정보 '엠피엠지' — 객석 30석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -4352,7 +4406,8 @@
    "lat": 37.548402,
    "lon": 126.93179,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 30석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "연남스페이스",
@@ -4423,12 +4478,16 @@
    "district": "강남구",
    "address": "서울특별시 강남구 언주로 337",
    "type": "hall",
-   "capacity": null,
+   "capacity": 468,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/2026-11-28-one-pact-3rd-anniversary-fan-concert-momentum-b6lcndop3riouhm2fdfhsmwb",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000168",
+     "note": "KOPIS 공연시설 정보 '예림당아트홀' — 객석 468석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -4441,7 +4500,8 @@
    "lat": 37.49792,
    "lon": 127.04436,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 468석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "예스24 라이브홀",
@@ -4863,7 +4923,7 @@
    "district": "서대문구",
    "address": "서울특별시 서대문구 이화여대길 52",
    "type": "hall",
-   "capacity": null,
+   "capacity": 702,
    "status": "open",
    "sources": [
     {
@@ -4873,6 +4933,10 @@
     {
      "url": "https://www.instagram.com/ecc_samsunghall/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001799",
+     "note": "KOPIS 공연시설 정보 '이화여자대학교 삼성홀' — 객석 702석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -4886,7 +4950,8 @@
    "lat": 37.564337,
    "lon": 126.946893,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 702석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "인피니티클럽",
@@ -4935,7 +5000,7 @@
    "district": "강남구",
    "address": "서울특별시 강남구 선릉로 806 (청담동) 킹콩빌딩 지하2층",
    "type": "hall",
-   "capacity": null,
+   "capacity": 240,
    "status": "open",
    "sources": [
     {
@@ -4945,6 +5010,10 @@
     {
      "url": "https://www.instagram.com/ilchiarthall/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000226",
+     "note": "KOPIS 공연시설 정보 '일지아트홀' — 객석 240석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -4958,7 +5027,8 @@
    "lat": 37.523832,
    "lon": 127.039629,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 240석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "재미공작소",
@@ -5000,12 +5070,16 @@
    "district": "서초구",
    "address": "서울특별시 서초구 신반포로47길 52",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 70,
    "status": "open",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/2026-11-26-%EA%B7%B8%EB%A3%A8%EB%B8%8C%EC%9E%AC%EC%A6%88%EB%8D%B0%EC%9D%B4-groove-in-november-1126-mly4qbnlzw9ligj6fmalu16i",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002228",
+     "note": "KOPIS 공연시설 정보 '재즈클럽 그루브' — 객석 70석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -5018,7 +5092,8 @@
    "lat": 37.515237,
    "lon": 127.018833,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 70석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "잼라운지 홍대",
@@ -5800,7 +5875,7 @@
    "district": "중구",
    "address": "서울 중구 을지로4가 323",
    "type": "hall",
-   "capacity": null,
+   "capacity": 280,
    "status": "open",
    "sources": [
     {
@@ -5810,6 +5885,10 @@
     {
      "url": "https://www.instagram.com/prugio_arthall/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002246",
+     "note": "KOPIS 공연시설 정보 '푸르지오아트홀' — 객석 280석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -5823,7 +5902,8 @@
    "lat": 37.566338,
    "lon": 126.99676,
    "geo_confidence": "low",
-   "geo_method": "name"
+   "geo_method": "name",
+   "capacity_note": "KOPIS 등록 객석 수 280석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "프리즘홀",
@@ -6723,7 +6803,7 @@
    "district": "동구",
    "address": "광주 동구 문화전당로 43 지하",
    "type": "theater",
-   "capacity": null,
+   "capacity": 100,
    "status": "open",
    "sources": [
     {
@@ -6745,6 +6825,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/156-%EB%B3%B4%ED%97%A4%EB%AF%B8%EC%95%88-%EC%86%8C%EA%B7%B9%EC%9E%A5",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002045",
+     "note": "KOPIS 공연시설 정보 '보헤미안 소극장' — 객석 100석, 주소·좌표"
     }
    ],
    "status_note": "2026-07 공연 안내",
@@ -6759,7 +6843,8 @@
    "lat": 35.143651,
    "lon": 126.919978,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "부드러운 직선",
@@ -6795,6 +6880,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/63-%EB%B6%80%EB%93%9C%EB%9F%AC%EC%9A%B4%EC%A7%81%EC%84%A0",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002298",
+     "note": "KOPIS 공연시설 정보 '부드러운 직선' — 객석 50석, 주소·좌표"
     }
    ],
    "status_note": "인디고 최근 공연 2026-10-31 (2026-11-27 확인)",
@@ -6806,7 +6895,11 @@
    "our_venue": "부드러운직선",
    "in_our_data": true,
    "type_basis": "이름 'Club Boojik'에 'Club' → 라이브클럽",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.174893,
+   "lon": 126.914953,
+   "geo_confidence": "high",
+   "geo_method": "kopis"
   },
   {
    "name": "소촌아트팩토리",
@@ -7155,7 +7248,7 @@
    "district": "남구",
    "address": "대구 남구 중앙대로45길 53",
    "type": "creation_center",
-   "capacity": null,
+   "capacity": 90,
    "status": "open",
    "sources": [
     {
@@ -7169,6 +7262,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=%EB%8C%80%EA%B5%AC%EC%9D%8C%EC%95%85%EC%B0%BD%EC%9E%91%EC%86%8C%20%EB%8C%80%EA%B5%AC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 2026-04-19 세미나 공지, 운영시간"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001816",
+     "note": "KOPIS 공연시설 정보 '대구음악창작소' — 객석 90석, 주소·좌표"
     }
    ],
    "checked": "2026-11-27",
@@ -7180,7 +7277,8 @@
    "lon": 128.589381,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "capacity_note": "KOPIS 등록 객석 수 90석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "라이브소극장 락왕",
@@ -7596,7 +7694,7 @@
    "district": "중구",
    "address": "대전 중구 중교로 40",
    "type": "hall",
-   "capacity": null,
+   "capacity": 150,
    "status": "open",
    "sources": [
     {
@@ -7614,6 +7712,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/147-%EA%B7%B8%EB%A6%B0%EB%B9%88%EB%B2%84%EC%B0%8C%EB%9D%BC%EC%9D%B4%EB%B8%8C%ED%95%98%EC%9A%B0%EC%8A%A4",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002472",
+     "note": "KOPIS 공연시설 정보 '그린빈 버찌라이브하우스' — 객석 150석, 주소·좌표"
     }
    ],
    "status_note": "공연 안내 페이지",
@@ -7628,7 +7730,8 @@
    "lat": 36.325888,
    "lon": 127.42539,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 150석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "비호소",
@@ -8583,7 +8686,7 @@
    "district": "",
    "address": "세종특별자치시 갈매로 387",
    "type": "creation_center",
-   "capacity": null,
+   "capacity": 182,
    "status": "open",
    "sources": [
     {
@@ -8593,6 +8696,10 @@
     {
      "url": "https://www.instagram.com/nurirock/",
      "note": "공연장 공식 인스타그램 (인디스트릿 공연장 페이지에 공개된 링크)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002784",
+     "note": "KOPIS 공연시설 정보 '세종 음악창작소 누리락' — 객석 182석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -8606,7 +8713,8 @@
    "lat": 36.512333,
    "lon": 127.266639,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 182석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "세종예술의전당",
@@ -8837,7 +8945,7 @@
    "district": "부평구",
    "address": "인천 부평구 경인로1104번길 24 지하1층",
    "type": "",
-   "capacity": null,
+   "capacity": 100,
    "status": "unknown",
    "sources": [
     {
@@ -8847,6 +8955,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=%EC%98%AC%EB%9E%98%EA%B3%B5%EC%97%B0%EC%9E%A5%20%EC%9D%B8%EC%B2%9C",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 근거 못 찾음"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003451",
+     "note": "KOPIS 공연시설 정보 '올래공연장' — 객석 100석, 주소·좌표"
     }
    ],
    "our_names": [],
@@ -8859,7 +8971,8 @@
    "lat": 37.48494,
    "lon": 126.742139,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "인천맥주호랑이",
@@ -9580,7 +9693,7 @@
    "district": "",
    "address": "충북 충주시 사직로 140",
    "type": "creation_center",
-   "capacity": null,
+   "capacity": 200,
    "status": "open",
    "sources": [
     {
@@ -9590,6 +9703,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=%EB%AE%A4%EC%A7%80%ED%8A%B8%20%EC%B6%A9%EC%A3%BC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 충주시 블로그 2026-11 방문 후기(충주 사직로 140)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004176",
+     "note": "KOPIS 공연시설 정보 '충주음악창작소' — 객석 200석, 주소·좌표"
     }
    ],
    "checked": "2026-11-27",
@@ -9601,7 +9718,8 @@
    "lon": 127.940051,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "더뮤지션",
@@ -9937,12 +10055,16 @@
    "district": "강서구",
    "address": "서울 강서구 공항대로 376",
    "type": "",
-   "capacity": null,
+   "capacity": 3587,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/dd7ymeqizpkl56ils1lc66xo",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001589",
+     "note": "KOPIS 공연시설 정보 'KBS스포츠월드(아레나)' — 객석 3587석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -9954,7 +10076,8 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 3587석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "LG아트센터",
@@ -10674,12 +10797,16 @@
    "district": "",
    "address": "제주특별자치도 제주시 구좌읍 해맞이해안로 1652",
    "type": "",
-   "capacity": null,
+   "capacity": 70,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/gb7vmty69v6p8qk1ne5yf2ek",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002060",
+     "note": "KOPIS 공연시설 정보 '벨롱' — 객석 70석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -10691,7 +10818,8 @@
    "geo_confidence": "medium",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 70석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "복합문화공간 야.시.시",
@@ -11021,12 +11149,16 @@
    "district": "광진구",
    "address": "서울 광진구 능동로 209",
    "type": "",
-   "capacity": null,
+   "capacity": 3149,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/h14iywam207at02zoha3gdua",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000197",
+     "note": "KOPIS 공연시설 정보 '세종대학교 대양홀' — 객석 3149석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -11038,7 +11170,8 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 3149석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "소공연장 Studio SR",
@@ -11314,12 +11447,16 @@
    "district": "",
    "address": "전남 순천시 연자로 10 지하1층",
    "type": "",
-   "capacity": null,
+   "capacity": 49,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/n5c5gwnu8z0hpnej0oeu1pga",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003431",
+     "note": "KOPIS 공연시설 정보 '썬더그라운드' — 객석 49석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -11331,7 +11468,8 @@
    "geo_confidence": "medium",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 49석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "아로아로홀",
@@ -11819,12 +11957,16 @@
    "district": "",
    "address": "제주특별자치도 제주시 제주대학로 102",
    "type": "",
-   "capacity": null,
+   "capacity": 448,
    "status": "unknown",
    "sources": [
     {
      "url": "https://indistreet.com/gigs/okd71x3rtat6iaqqh9ke2s8t",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000398",
+     "note": "KOPIS 공연시설 정보 '제주대학교 아라뮤즈홀' — 객석 448석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -11836,7 +11978,8 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 448석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "탑동해변공연장",
@@ -11878,14 +12021,22 @@
     {
      "url": "https://indistreet.com/gigs/zmlq4cls49v7hijalkowfq5w",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003053",
+     "note": "KOPIS 공연시설 정보 '주말극장' — 객석 ?석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-08-20 — 1년 넘게 기록 없음, 운영 여부 확인 필요 · 같은 주소에 '숲세권'가 있음(이름이 바뀌었거나 문을 닫았을 수 있음)",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 37.513979,
+   "lon": 126.896507,
+   "geo_confidence": "high",
+   "geo_method": "kopis"
   },
   {
    "name": "중구 문화의전당 함월홀",
@@ -13214,7 +13365,7 @@
    "district": "",
    "address": "제주 제주시 탑동로 81 1층",
    "type": "cafe",
-   "capacity": null,
+   "capacity": 100,
    "status": "open",
    "sources": [
     {
@@ -13224,6 +13375,10 @@
     {
      "url": "https://www.instagram.com/uzupa_theuniversewave/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005225",
+     "note": "KOPIS 공연시설 정보 '우주파 [제주]' — 객석 100석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -13238,7 +13393,8 @@
    "lon": 126.516679,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "강릉스톤",
@@ -13280,12 +13436,16 @@
    "district": "",
    "address": "강원특별자치도 강릉시 경강로2046번길 5",
    "type": "theater",
-   "capacity": null,
+   "capacity": 100,
    "status": "unknown",
    "sources": [
     {
      "url": "https://state.gwd.go.kr/portal/partinfo/culturePhysical/culture/theater",
      "note": "강원도 등록공연장 목록(공공, 2013 개관)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001625",
+     "note": "KOPIS 공연시설 정보 '작은공연장 단' — 객석 100석, 주소·좌표"
     }
    ],
    "checked": "2026-11-28",
@@ -13299,7 +13459,8 @@
    "lon": 128.892954,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   }
  ]
 }

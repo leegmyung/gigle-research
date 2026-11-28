@@ -23,7 +23,7 @@ export const TEAM_TAB_DEFS = {
   gigs: {
     label: '공연',
     evidence: [['공연 근거', '#/verify/evidence'], ['공연장 크기 출처·수집 상태', '#/verify/quality']],
-    note: '공연은 인디스트릿·상상마당·인디고·공연장 인스타 기록',
+    note: '공연은 인디스트릿·상상마당·인디고·공연장 인스타·KOPIS(공연예술통합전산망) 기록',
   },
   network: {
     label: '관계',
