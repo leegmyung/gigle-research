@@ -168,6 +168,31 @@ class LinkageTest(unittest.TestCase):
         self.assertTrue(c.details[0].startswith("높음"))
         self.assertTrue(any("최춘목밴드" in d for d in c.details))
 
+    def test_catalog_only_pairs_are_dropped(self):
+        """벅스 발매·KOPIS 목록에만 있는 팀(catalog_only)이 낀 쌍: 둘 다 목록 팀이면 빼고,
+        한쪽만이면 한 글자 차이·짧은 이름 흔들림만 뺀다. 같은 링크 주소는 늘 남긴다."""
+        keys = ["그리즐리", "그리너리", "해서웨이", "헤서웨이", "january", "thejanuary", "초춘목밴드", "최춘목밴드"]
+        links = [{"team_key": "a1", "url": "https://www.instagram.com/same/"},
+                 {"team_key": "a2", "url": "https://www.instagram.com/same/"}]
+        weak = {"그리너리", "헤서웨이", "january", "thejanuary", "a1", "a2"}
+        got = {(a, b) for _, a, b, _ in dc.duplicate_candidates(keys + ["a1", "a2"], links, catalog_only=weak)}
+        self.assertNotIn(("그리너리", "그리즐리"), got)          # 한쪽 목록 팀 + 한 글자 차이 → 뺌
+        self.assertNotIn(("january", "thejanuary"), got)        # 둘 다 목록 팀 → 뺌
+        self.assertIn(("해서웨이", "헤서웨이"), got)             # 한쪽만 목록 팀이고 표기 흔들림(높음) → 남김
+        self.assertIn(("a1", "a2"), got)                        # 같은 링크 주소는 목록 팀끼리여도 남김
+        self.assertIn(("초춘목밴드", "최춘목밴드"), got)          # 목록 팀이 아니면 그대로
+
+    def test_check_duplicate_names_reports_dropped_catalog_pairs(self):
+        c = dc.check_duplicate_names(["그리즐리", "그리너리", "초춘목밴드", "최춘목밴드"], catalog_only={"그리너리"})
+        self.assertIn("벅스·KOPIS 목록에만 있는 팀이 낀 쌍 1개 뺌", c.value)
+
+    def test_catalog_only_keys_from_signals_and_outcomes(self):
+        signals = [{"team_key": "a", "source": "bugs"}, {"team_key": "a", "source": "kopis"},
+                   {"team_key": "b", "source": "bugs"}, {"team_key": "b", "source": "indistreet"},
+                   {"team_key": "c", "source": "kopis"}]
+        outcomes = [{"team_key": "c"}]
+        self.assertEqual(dc.catalog_only_keys(signals, outcomes), {"a"})   # c 는 정답이 있어 목록 팀 아님
+
     def test_check_duplicate_names_low_only_passes(self):
         c = dc.check_duplicate_names(["초춘목밴드", "최춘목밴드"])
         self.assertEqual(c.status, "pass")     # 한 글자 차이(낮음)만 있으면 목록만 보여 주고 통과
