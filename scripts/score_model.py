@@ -27,6 +27,7 @@ import score_tune as st  # noqa: E402
 
 OUT = lab_sql.ROOT / "docs" / "score_model.md"
 LEAK_AUDIT = lab_sql.ROOT / "docs" / "data" / "score_leak_audit.json"   # 같은 기준 판 (scripts/score_leak_audit.py)
+FESTIVAL_BOARD = lab_sql.ROOT / "docs" / "data" / "festival_validation.json"   # 페스티벌 판 (scripts/festival_outcome_retest.py --json)
 SNAP_DIR = lab_sql.DATA_DIR / "snapshots"
 L2_GRID = (0.001, 0.01, 0.1, 1.0)
 GD_LR = 0.5
@@ -378,6 +379,31 @@ def fair_baseline_line(audit: Optional[dict]) -> str:
             "[점수 입력 사후 수집 편향 점검](score_leak_audit_2026-11-28.md)).")
 
 
+def festival_board_line(fv: Optional[dict]) -> str:
+    """두 번째 검증 지표 한 줄: 수상·선정 판(지금 정답)과 페스티벌 판(큰 페스티벌 본무대 첫 출연만 정답)을 나란히.
+    결과(festival_validation.json)가 없으면 ''."""
+    aw, fe = (fv or {}).get("awards") or {}, (fv or {}).get("festival") or {}
+    vals = [aw.get("auc_v2"), aw.get("auc_cv"), fe.get("auc_v2"), fe.get("auc_cv"), fe.get("auc_gigs")]
+    if not all(isinstance(v, (int, float)) for v in vals):
+        return ""
+    a2, acv, f2, fcv, fg = vals
+    d = fe.get("v2_minus_gigs") or []
+    gap = (f", v2 − 공연 수만 {d[0]:+.3f} (95% 구간 {d[1]:+.3f} ~ {d[2]:+.3f})"
+           if len(d) == 3 and all(isinstance(x, (int, float)) for x in d) else "")
+    return (f"- **두 번째 검증 지표 — 수상·선정 판 {a2:.3f} (교차 검증 {acv:.3f}) · 페스티벌 판 {f2:.3f} (교차 검증 {fcv:.3f})** — "
+            f"페스티벌 판은 큰 페스티벌 본무대 첫 출연만 정답으로 채점한 것(정답에는 섞지 않음). 기준선 공연 수만 {fg:.3f}{gap} "
+            "— 큰 페스티벌은 이미 공연을 많이 하는 팀을 부르는 경향이 커서 공연 수만과 차이가 작다 "
+            "([큰 페스티벌 정답 재시험](festival_outcome_test_2026-11-29.md)).")
+
+
+def _load_festival_board() -> Optional[dict]:
+    try:
+        import json
+        return json.loads(FESTIVAL_BOARD.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def _load_audit() -> Optional[dict]:
     try:
         import json
@@ -504,6 +530,7 @@ def section_models(data: Dict[str, List[dict]]) -> Tuple[List[str], dict]:
         f"- **평균 AUC**: 손 공식(교차) **{mean['grid']:.3f}** · 로지스틱 **{mean['lr']:.3f}** · 공연 수만 {mean['g']:.3f} · "
         f"갈래 수만 {mean['b']:.3f} · (참고: v2 고정 {mean['v2']:.3f})",
         *([fair] if (fair := fair_baseline_line(_load_audit())) else []),
+        *([fest] if (fest := festival_board_line(_load_festival_board())) else []),
         f"- **상위 20 / 50 적중 합계**: 손 공식(교차) {hits['grid'][0]} / {hits['grid'][1]} · 로지스틱 {hits['lr'][0]} / {hits['lr'][1]} · "
         f"(참고: v2 고정 {hits['v2'][0]} / {hits['v2'][1]})",
         f"- **로지스틱이 이긴 기준일**: 손 공식(교차)보다 {res['wins_lr_grid']}/{len(cutoffs)}, v2 고정보다 {res['wins_lr_v2']}/{len(cutoffs)}",

@@ -71,6 +71,7 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/key_aliases.py || echo "⚠️ 옛 팀 키 → 새 키 표(key_aliases.csv) 갱신 실패"   # 랩 내보내기 뒤·점수 스냅샷 앞: 키가 바뀐 팀의 관심·비교·주소·지난주 순위 비교를 잇는다
 [ "$(TZ=Asia/Seoul date +%u)" = 1 ] && { "$PY" scripts/source_roles_doc.py || echo "⚠️ 출처 분류 문서 갱신 실패"; }   # 월요일: 출처 성적표 표 자동 갱신
 "$PY" scripts/source_review.py || echo "⚠️ 출처 재분류 제안 실패"
+if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then "$PY" scripts/festival_outcome_retest.py --json docs/data/festival_validation.json || echo "⚠️ 페스티벌 판(두 번째 검증 지표) 실패"; fi   # 월요일만: score_review 앞 (그 결과를 읽음)
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then "$PY" scripts/score_review.py || echo "⚠️ 점수 재검토 실패"; fi   # 월요일만 (약 3분)
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then bash scripts/refresh_analyses.sh || echo "⚠️ 분석 문서 일부 다시 만들기 실패"; fi   # 월요일만 (약 2분, 부하 높으면 더)
 "$PY" scripts/collect_video_stats.py || echo "⚠️ 유튜브 지표 수집 실패"
@@ -86,7 +87,7 @@ if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then "$PY" scripts/quality_scorecard.py 
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then bash scripts/e2e_check.sh > records/e2e_check.log 2>&1 || echo "⚠️ 앱 화면 점검 실패 (records/e2e_check.log)"; fi   # 월요일만 (약 5분, 크롬 필요)
 "$PY" scripts/build_status_report.py || echo "⚠️ 진행 점검표 실패"   # 일일 기록까지 끝난 뒤 (최근 기록 링크 포함)
 
-git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md
+git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json
 if git diff --cached --quiet; then
   echo "바뀐 내용 없음 → 커밋 안 함"
 else

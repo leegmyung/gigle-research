@@ -387,7 +387,7 @@ export async function renderTodayView(root) {
         ${chartsPreviewHtml}
         ${upcomingHtml}
         ${healthWarnBannerHtml}
-        ${renderEvidenceFooterHtml({ extraNote: tuningSummary?.fairShort || '' })}
+        ${renderEvidenceFooterHtml({ extraNote: [tuningSummary?.fairShort, tuningSummary?.festShort].filter(Boolean).join(' · ') })}
       </div>
     `;
 

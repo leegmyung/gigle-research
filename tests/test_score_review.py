@@ -105,3 +105,26 @@ class NoteAndStatusTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FestivalBoardTest(unittest.TestCase):
+    """두 번째 검증 지표: 수상·선정 판(지금 정답)과 페스티벌 판(큰 페스티벌 첫 출연)을 나란히 (docs/data/festival_validation.json)."""
+
+    FV = {"data_end": "2026-11-29", "awards": {"auc_v2": 0.868, "auc_cv": 0.884, "hits50_v2": 32, "pos": 111},
+          "festival": {"auc_v2": 0.860, "auc_cv": 0.888, "auc_gigs": 0.856, "hits50_v2": 21, "pos": 99,
+                       "v2_minus_gigs": [0.036, -0.008, 0.084]}}
+
+    def test_section_and_line(self):
+        sec = sr.festival_section(self.FV)
+        self.assertEqual(sec["festival"]["auc_v2"], 0.860)
+        self.assertEqual(sec["awards"]["auc_v2"], 0.868)
+        self.assertEqual(sec["data_end"], "2026-11-29")
+        line = sr.festival_line(self.FV)
+        self.assertIn("수상·선정 판 0.868", line)
+        self.assertIn("페스티벌 판 0.860", line)
+        self.assertIn("공연 수만 0.856", line)
+
+    def test_missing_file_gives_none(self):
+        self.assertIsNone(sr.festival_section(None))
+        self.assertIsNone(sr.festival_section({"festival": {"auc_v2": "x"}}))
+        self.assertEqual(sr.festival_line(None), "")

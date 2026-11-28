@@ -206,6 +206,24 @@ class FairBaselineTest(unittest.TestCase):
         self.assertEqual(sm.fair_baseline_line({"base": {"auc_v2": 0.8}}), "")
 
 
+class FestivalBoardLineTest(unittest.TestCase):
+    """두 번째 검증 지표(페스티벌 판) 한 줄 — docs/festival_outcome_test_2026-11-29.md, docs/data/festival_validation.json."""
+
+    FV = {"awards": {"auc_v2": 0.868, "auc_cv": 0.884}, "festival": {"auc_v2": 0.860, "auc_cv": 0.888, "auc_gigs": 0.856,
+                                                                    "v2_minus_gigs": [0.036, -0.008, 0.084], "pos": 99}}
+
+    def test_line(self):
+        line = sm.festival_board_line(self.FV)
+        self.assertIn("수상·선정 판 0.868 (교차 검증 0.884)", line)
+        self.assertIn("페스티벌 판 0.860 (교차 검증 0.888)", line)
+        self.assertIn("공연 수만 0.856", line)
+        self.assertIn("festival_outcome_test_2026-11-29.md", line)
+
+    def test_missing_gives_empty(self):
+        self.assertEqual(sm.festival_board_line(None), "")
+        self.assertEqual(sm.festival_board_line({"festival": {"auc_v2": 0.86}}), "")
+
+
 if __name__ == "__main__":
     unittest.main()
 

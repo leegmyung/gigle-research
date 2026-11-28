@@ -127,3 +127,32 @@ class GridEvalTest(unittest.TestCase):
             for c in data:
                 self.assertAlmostEqual(auc[c][i], e[c]["auc"], places=12)
                 self.assertEqual(int(hits[c][i]), e[c]["hits50"])
+
+
+class SummaryJsonTest(unittest.TestCase):
+    """두 번째 검증 지표(페스티벌 판) 공개 결과 docs/data/festival_validation.json — 숫자만, 두 판 나란히."""
+
+    RUN = {"mean_v2": 0.868, "mean_pick": 0.884, "mean_gigs": 0.836, "hits50_v2": 32, "hits20_v2": 21, "pos": 111, "n": 24752}
+    RUN_F = {"mean_v2": 0.860, "mean_pick": 0.888, "mean_gigs": 0.856, "hits50_v2": 21, "hits20_v2": 16, "pos": 99, "n": 24919}
+    BOOT = {"A": {"mean": 0.856, "ci": (0.82, 0.889)}, "B": {"mean": 0.84, "ci": (0.81, 0.87), "diff": (-0.016, -0.032, -0.0)},
+            "C": {"mean": 0.85, "ci": (0.81, 0.88), "diff": (-0.005, -0.011, -0.001)}}
+    BOOT_F = {"v2": {"mean": 0.84, "ci": (0.798, 0.877), "diff": (0.036, -0.008, 0.084)}, "gigs": {"mean": 0.80, "ci": (0.75, 0.85)}}
+
+    def test_two_boards_side_by_side(self):
+        runs = {"A": self.RUN, "B": {**self.RUN, "mean_v2": 0.854}, "C": {**self.RUN, "mean_v2": 0.863}, "F": self.RUN_F}
+        stats = {"counted": 91, "appearances": 1006, "teams_first": 424, "excluded": 22, "established": 100,
+                 "unknown_release": 211, "superrookie_same_year": 33, "brand_new": ["a"] * 35, "earlier": ["b"] * 17,
+                 "already_answered": ["c"] * 39, "by_festival": {"penta": 26}}
+        out = fr.summary_json(runs, self.BOOT, self.BOOT_F, stats, data_end="2026-11-29", reps=1000)
+        self.assertEqual(out["awards"]["auc_v2"], 0.868)
+        self.assertEqual(out["awards"]["auc_cv"], 0.884)
+        self.assertEqual(out["festival"]["auc_v2"], 0.860)
+        self.assertEqual(out["festival"]["auc_gigs"], 0.856)
+        self.assertEqual(out["festival"]["v2_minus_gigs"], [0.036, -0.008, 0.084])
+        self.assertEqual(out["festival"]["ci"], [0.798, 0.877])
+        self.assertEqual(out["answers"]["teams"], 91)
+        self.assertEqual(out["answers"]["brand_new"], 35)
+        self.assertEqual(out["mixed"]["C"]["diff"], [-0.005, -0.011, -0.001])
+        self.assertEqual(out["data_end"], "2026-11-29")
+        self.assertNotIn("brand_new_examples", out["answers"])          # 팀 이름 목록은 공개 파일에 안 넣음
+        self.assertIn("festival_outcome_test_2026-11-29.md", out["doc"])

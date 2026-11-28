@@ -1,0 +1,86 @@
+{
+ "generated_at": "2026-11-29T02:32:42+09:00",
+ "data_end": "2026-11-29",
+ "doc": "docs/festival_outcome_test_2026-11-29.md",
+ "rule": "큰 페스티벌(펜타포트·그랜드민트·뷰민라·렛츠락·사운드플래닛·전주 얼티밋·히어로 락) 본무대 첫 출연 = 정답(페스티벌 판). 지금 정답에는 섞지 않는다(2026-11-29 사용자 결정) — 성적을 두 판 나란히 본다.",
+ "festivals": [
+  "penta",
+  "gmf",
+  "bml",
+  "letsrock",
+  "soundplanet",
+  "jumf",
+  "herorock"
+ ],
+ "reps": 1000,
+ "answers": {
+  "teams": 93,
+  "appearances": 1006,
+  "first_appearance_teams": 424,
+  "excluded": 22,
+  "established": 105,
+  "unknown_release": 204,
+  "superrookie_same_year": 33,
+  "brand_new": 33,
+  "earlier": 18,
+  "already_answered": 42,
+  "by_festival": {
+   "bml": 17,
+   "penta": 27,
+   "letsrock": 6,
+   "gmf": 22,
+   "soundplanet": 12,
+   "herorock": 3,
+   "jumf": 6
+  }
+ },
+ "awards": {
+  "auc_v2": 0.8585,
+  "auc_cv": 0.8532,
+  "auc_gigs": 0.8177,
+  "hits50_v2": 30,
+  "hits20_v2": 20,
+  "pos": 117,
+  "n": 24366,
+  "ci": [
+   0.8115,
+   0.8831
+  ]
+ },
+ "festival": {
+  "auc_v2": 0.8617,
+  "auc_cv": 0.8893,
+  "auc_gigs": 0.8533,
+  "hits50_v2": 23,
+  "hits20_v2": 16,
+  "pos": 99,
+  "n": 24576,
+  "ci": [
+   0.8066,
+   0.8788
+  ],
+  "v2_minus_gigs": [
+   0.0375,
+   -0.0061,
+   0.0839
+  ]
+ },
+ "mixed": {
+  "B": {
+   "auc_v2": 0.8536,
+   "diff": [
+    -0.0076,
+    -0.0254,
+    0.0103
+   ]
+  },
+  "C": {
+   "auc_v2": 0.8589,
+   "diff": [
+    -0.0008,
+    -0.0094,
+    0.0126
+   ]
+  }
+ }
+}

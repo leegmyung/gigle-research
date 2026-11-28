@@ -28,7 +28,7 @@ import csv
 import json
 import random
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -319,12 +319,45 @@ def _strip(r: dict) -> dict:
     return {k: v for k, v in r.items() if not k.startswith("boot_")}
 
 
+def _r(v):
+    """공개 파일용 반올림(소수 넷째 자리) — 튜플·리스트는 리스트로."""
+    if isinstance(v, (list, tuple)):
+        return [_r(x) for x in v]
+    return round(v, 4) if isinstance(v, float) else v
+
+
+def summary_json(runs: Dict[str, dict], boot: Dict[str, dict], boot_f: Dict[str, dict], stats: dict,
+                 data_end: str, reps: int) -> dict:
+    """두 번째 검증 지표 공개 결과(docs/data/festival_validation.json): 수상·선정 판(지금 정답)과 페스티벌 판을 나란히.
+    숫자·팀 수만 넣는다(팀 이름 목록은 안 넣음). 성적을 내는 곳(score_review·score_model·앱 백테스트·홈)이 이 파일을 읽는다."""
+    def board(run: dict, b: dict) -> dict:
+        return {"auc_v2": _r(run["mean_v2"]), "auc_cv": _r(run["mean_pick"]), "auc_gigs": _r(run["mean_gigs"]),
+                "hits50_v2": run["hits50_v2"], "hits20_v2": run["hits20_v2"], "pos": run["pos"], "n": run["n"],
+                "ci": _r(list(b["ci"]))}
+    fest = board(runs["F"], boot_f["v2"])
+    fest["v2_minus_gigs"] = _r(list(boot_f["v2"]["diff"]))
+    return {"generated_at": datetime.now().astimezone().isoformat(timespec="seconds"), "data_end": data_end,
+            "doc": "docs/festival_outcome_test_2026-11-29.md",
+            "rule": "큰 페스티벌(펜타포트·그랜드민트·뷰민라·렛츠락·사운드플래닛·전주 얼티밋·히어로 락) 본무대 첫 출연 = 정답(페스티벌 판). "
+                    "지금 정답에는 섞지 않는다(2026-11-29 사용자 결정) — 성적을 두 판 나란히 본다.",
+            "festivals": list(BIG), "reps": reps,
+            "answers": {"teams": stats["counted"], "appearances": stats["appearances"], "first_appearance_teams": stats["teams_first"],
+                        "excluded": stats["excluded"], "established": stats["established"],
+                        "unknown_release": stats["unknown_release"], "superrookie_same_year": stats["superrookie_same_year"],
+                        "brand_new": len(stats["brand_new"]), "earlier": len(stats["earlier"]),
+                        "already_answered": len(stats["already_answered"]), "by_festival": stats["by_festival"]},
+            "awards": board(runs["A"], boot["A"]),
+            "festival": fest,
+            "mixed": {v: {"auc_v2": _r(runs[v]["mean_v2"]), "diff": _r(list(boot[v]["diff"]))} for v in ("B", "C")}}
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     global ANNOUNCE_LEAD_DAYS
     ap = argparse.ArgumentParser(description="큰 페스티벌 본무대 첫 출연 = 시험용 정답 — 메모리에서만 비교")
     ap.add_argument("--reps", type=int, default=BOOT_REPS)
     ap.add_argument("--lead-days", type=int, default=ANNOUNCE_LEAD_DAYS, help="발표일 모를 때 첫 공연일 며칠 전으로 둘지(민감도 확인)")
-    ap.add_argument("--out", type=Path, help="결과 JSON (저장소 밖 권장)")
+    ap.add_argument("--out", type=Path, help="자세한 결과 JSON — 팀 이름 포함이라 저장소 밖 권장")
+    ap.add_argument("--json", type=Path, help="공개 요약(두 판 숫자) — 예: docs/data/festival_validation.json")
     args = ap.parse_args(argv)
     ANNOUNCE_LEAD_DAYS = args.lead_days
     inp = load_inputs()
@@ -350,6 +383,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
               f" · 상위20 {r['hits20_v2']}" + (f" · A와 차이 {d[0]:+.3f} [{d[1]:+.3f}~{d[2]:+.3f}]" if d else ""))
     g = boot_f["v2"]["diff"]
     print(f"[F] v2 − 공연 수만: {g[0]:+.3f} [{g[1]:+.3f}~{g[2]:+.3f}]")
+    if args.json:
+        meta = json.loads((lab_sql.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+        summary = summary_json(runs, boot, boot_f, stats, str(meta.get("data_end", "")), args.reps)
+        args.json.write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"✅ → {args.json}")
     if args.out:
         report = {"stats": stats, "rows": [{**r, "announced_date": r["announced_date"].isoformat()} for r in rows],
                   "runs": {v: _strip(r) for v, r in runs.items()}, "boot": boot, "boot_f": boot_f, "reps": args.reps}

@@ -2,7 +2,7 @@ import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0
 import { ALL_BRANCHES, appState, DEFAULT_WEIGHTS } from './state.js';
 import { parsePlayersRows } from './player_pick.js';
 import { easyAlertTypeLabel, easyText } from './easy_terms.js';
-import { fairnessLine, fairnessShort } from './score_fairness.js';
+import { fairnessLine, fairnessShort, festivalLine, festivalShort } from './score_fairness.js';
 import { parseVenueTierRows, venueTierValuesSql } from './venue_tiers.js';
 import { signalsParquetOk } from './boot_files.js';
 
@@ -2267,14 +2267,18 @@ export async function loadScoreTuningSummary() {
   if (scoreTuningCache !== undefined) return scoreTuningCache;
   if (scoreTuningPromise) return scoreTuningPromise;
   scoreTuningPromise = (async () => {
-    const [md, audit] = await Promise.all([
+    const [md, audit, festival] = await Promise.all([
       fetchText('score_tuning.md', true),
       fetchJson('data/score_leak_audit.json', true),   // 같은 기준 판 (docs/score_leak_audit_2026-11-28.md)
+      fetchJson('data/festival_validation.json', true),   // 두 번째 검증 지표 — 페스티벌 판 (docs/festival_outcome_test_2026-11-29.md)
     ]);
     const aucMatch = md ? md.match(/\*\*평균 AUC[^*]*\*\*:\s*(.+)/) : null;
     const aucLine = aucMatch ? aucMatch[1].trim() : '';
     const fairLine = fairnessLine(audit);
-    scoreTuningCache = aucLine || fairLine ? { aucLine, fairLine, fairShort: fairnessShort(audit) } : null;
+    const festLine = festivalLine(festival);
+    scoreTuningCache = aucLine || fairLine || festLine
+      ? { aucLine, fairLine, fairShort: fairnessShort(audit), festLine, festShort: festivalShort(festival) }
+      : null;
     return scoreTuningCache;
   })();
   try {

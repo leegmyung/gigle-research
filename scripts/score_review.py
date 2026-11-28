@@ -10,6 +10,9 @@
   (예: 협업 데이터가 쌓여 w_collab 이 골라지면). 추천 가중치는 기준일 전체로 고르므로 아주 작은 차이로도 0 아닌 값이
   뽑힐 수 있어서, 의미 있는 차이가 날 때만 제안한다.
 - 결과: docs/data/score_review.json (공개: 숫자·제안만). 일일 기록·진행 점검표가 이 파일을 읽는다.
+- 두 번째 검증 지표(2026-11-29 사용자 결정): 큰 페스티벌 본무대 첫 출연을 정답에 섞지 않고 '페스티벌 판'으로 따로 본다.
+  scripts/festival_outcome_retest.py --json 이 만든 docs/data/festival_validation.json 을 읽어 festival_board 로 나란히 싣는다
+  (월요일 실행 순서: festival_outcome_retest → score_review). 파일이 없으면 생략.
 """
 from __future__ import annotations
 
@@ -25,6 +28,7 @@ import lab_sql  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "data" / "score_review.json"
+FESTIVAL = ROOT / "docs" / "data" / "festival_validation.json"   # 페스티벌 판 (scripts/festival_outcome_retest.py --json)
 SCORE_MIN_GAIN = 0.01   # 평균 AUC 0.01 미만 차이는 정답 1~2팀 순서로도 생기는 흔들림 수준 → 그보다 커야 바꿀 만함
 MIN_WINS = 4            # 기준일 6개 중 4개 이상에서 앞서야 한두 시점의 우연이 아니라고 봄
 RULES = {"change": f"교차 검증 평균 가중 AUC가 기본값보다 {SCORE_MIN_GAIN} 이상 높고 기준일 {MIN_WINS}개 이상에서 앞서면 점수 변경 제안",
@@ -76,6 +80,30 @@ def compare(res: dict, defaults: Dict[str, float], default_eval: Dict[str, dict]
             "default_mean_all": def_all, "defaults": defaults, "proposals": proposals}
 
 
+def _num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def festival_section(fv: Optional[dict]) -> Optional[dict]:
+    """페스티벌 판 결과(festival_validation.json)에서 두 판 숫자만 — 없거나 깨졌으면 None."""
+    aw, fe = (fv or {}).get("awards") or {}, (fv or {}).get("festival") or {}
+    if not (_num(aw.get("auc_v2")) and _num(fe.get("auc_v2"))):
+        return None
+    keep = ("auc_v2", "auc_cv", "auc_gigs", "hits50_v2", "hits20_v2", "pos", "n", "ci")
+    return {"data_end": fv.get("data_end"), "awards": {k: aw[k] for k in keep if k in aw},
+            "festival": {**{k: fe[k] for k in keep if k in fe}, "v2_minus_gigs": fe.get("v2_minus_gigs")}}
+
+
+def festival_line(fv: Optional[dict]) -> str:
+    """두 판 나란히 한 줄 — '수상·선정 판 0.868 · 페스티벌 판 0.860 (공연 수만 0.856)'."""
+    sec = festival_section(fv)
+    if not sec:
+        return ""
+    fe = sec["festival"]
+    gigs = f" (공연 수만 {fe['auc_gigs']:.3f})" if _num(fe.get("auc_gigs")) else ""
+    return f"수상·선정 판 {sec['awards']['auc_v2']:.3f} · 페스티벌 판 {fe['auc_v2']:.3f}{gigs}"
+
+
 def build_report(cmp: dict, today: str, prev: Optional[dict]) -> dict:
     key = lambda items: sorted((p["kind"], p["text"]) for p in items)   # noqa: E731
     changed_on = today
@@ -101,11 +129,15 @@ def main() -> int:
     defaults = default_weights(lab_sql.DEFAULTS, st.GRID)
     cmp = compare(res, defaults, st.evaluate(res["data"], defaults), st.CUTOFFS)
     report = build_report(cmp, date.today().isoformat(), _load(OUT))
+    fv = _load(FESTIVAL)
+    report["festival_board"] = festival_section(fv)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     mins = (time.time() - started) / 60
     print(f"✅ 점수 재검토 ({mins:.1f}분): 교차 검증 평균 {cmp['mean_pick']:.3f} vs 기본값 {cmp['mean_default']:.3f}, "
           f"우세 {cmp['wins']}/{cmp['compared']}, 제안 {len(cmp['proposals'])}건 → {OUT.relative_to(ROOT)}")
+    if festival_line(fv):
+        print(f"  두 번째 검증 지표(v2 평균 AUC): {festival_line(fv)} — 기준 데이터 {fv.get('data_end')}")
     for p in cmp["proposals"]:
         print(f"  - {p['text']} · {p['reason']}")
     return 0
