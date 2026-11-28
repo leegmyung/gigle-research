@@ -36,6 +36,7 @@ export const SOURCE_LABELS = {
   routenote: '슈퍼루키챌린지(루트노트)',
   manual: '손으로 모은 기록',
   kopis: 'KOPIS',
+  hello_rookie_applicant: '헬로루키 응모',   // programs.csv 이름이 코드 그대로라 앱에서 읽기 쉬운 이름
   dmz_lineup: 'DMZ 피스트레인',
   gb_creation: '경북 음악창작소',
   muse_sejong: '세종 뮤즈세종',
@@ -123,7 +124,8 @@ export function roleBadgeHtml(role, opts = {}) {
   const m = ROLE_META[key];
   const isTimeline = opts.context === 'timeline';
   const isUnscored = key === 'pending' || key === 'excluded';
-  const txt = isTimeline ? m.timelineLabel : (opts.full ? m.fullLabel : m.label);
+  // showPending: 사건 탭 새 출처 줄(발매·응모·KOPIS)은 '참고' 대신 '검증 대기'라고 그대로
+  const txt = isTimeline ? (key === 'pending' && opts.showPending ? m.label : m.timelineLabel) : (opts.full ? m.fullLabel : m.label);
   const unscoredCls = isTimeline && isUnscored ? ' is-unscored' : '';
   const compactCls = opts.compact ? ' is-compact' : '';
   let tip;

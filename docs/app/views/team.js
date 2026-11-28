@@ -33,6 +33,7 @@ import {
 import { renderScoreBodyHtml, wireScoreBlock } from './team_score.js';
 import { renderEventLogHtml } from './team_events.js';
 import { renderGigBlockHtml } from './team_gigs.js';
+import { isFreshSourceRow, signalTagHtml, storyHtml, storyPoints } from '../team_story.js';
 import { queryPeerCompare } from '../db_peer.js';
 import {
   loadEventStars, loadLineupRoles, loadVenueMeta, querySimilarTeams, queryTeamGigActs,
@@ -274,6 +275,8 @@ export async function renderTeamView(root, teamKey) {
       sortDate: s.signal_date || '',
       dateDisp: formatSignalDate(s.signal_date, s.branch),
       branch: s.branch || '',
+      source: s.source || '',
+      program: s.program || '',
       isOutcome: false,
       grade: '',
       role,
@@ -431,6 +434,11 @@ export async function renderTeamView(root, teamKey) {
   let showAllTimeline = false;
   let showAllEvents = false;
   let teamEvents = eventStarsMap ? (eventStarsMap.get(teamKey) || []) : null;
+  // 개요 '지금까지' — 앞으로의 공연(예정)은 빼고 지나간 일만
+  const pastTimeline = timeline.filter(s => !s.is_upcoming && (!s.signal_date || s.signal_date <= asOf));
+  const teamStoryHtml = () => storyHtml(storyPoints({
+    timeline: pastTimeline, outcomes, events: teamEvents, tiers: venueMeta?.tiers || null,
+  }), teamKey);
   let showAllStageRel = false;
 
   // Section 1: 요약
@@ -576,7 +584,7 @@ export async function renderTeamView(root, teamKey) {
               <span class="timeline-detail">
                 ${m.isOutcome
                   ? gradeBadgeHtml(m.grade, { weight: m.weight, isNominee: m.isNominee })
-                  : roleBadgeHtml(m.role, { context: 'timeline', title: m.roleReason })}
+                  : `${roleBadgeHtml(m.role, { context: 'timeline', title: m.roleReason, showPending: isFreshSourceRow(m) })}${signalTagHtml(m)}`}
                 <span>${m.venue
                   ? `${escapeHtml(m.baseName || '')} — <a class="inline-venue-link" href="#/venue/${encodeURIComponent(m.venue)}">${escapeHtml(m.venue)}</a>`
                   : escapeHtml(m.text)}</span>
@@ -663,6 +671,7 @@ export async function renderTeamView(root, teamKey) {
     stageInfo,
     rc: rcRow,
     homeCity: appState.teamCitiesByTeam.get(teamKey)?.home_city || rcRow?.home_city || '',
+    cityInfo: appState.teamCitiesByTeam.get(teamKey) || null,   // 지방 기반 표시 (team_base.js)
     hasCityData: appState.teamCitiesByTeam.size > 0,
     firstRelease: profile?.first_release || appState.firstReleaseByTeam.get(teamKey) || stageInfo?.first_release || '',
     genre,
@@ -721,6 +730,7 @@ export async function renderTeamView(root, teamKey) {
         ${anomalyHtml}
         ${renderChangeRowHtml(pulseCtx)}
       </section>
+      <div id="teamStoryHost">${teamStoryHtml()}</div>
       ${summarySectionHtml}
     `)}
 
@@ -731,7 +741,7 @@ export async function renderTeamView(root, teamKey) {
     ${teamPanelHtml('gigs', activeTab, `<section class="block" id="teamGigsBlock">${renderGigBlockHtml({
       teamKey, asOf, gigActs, venueMeta, lineupMap,
       teamCity: appState.teamCitiesByTeam.get(teamKey) || null,
-      upcomingList,
+      upcomingList, timeline,
     })}</section>`)}
 
     ${teamPanelHtml('network', activeTab, `
@@ -830,6 +840,8 @@ export async function renderTeamView(root, teamKey) {
       if (!m || !root.isConnected || appState.routeParam !== teamKey) return eventStarsCache;
       teamEvents = m.get(teamKey) || [];
       paintActivity();
+      const storyHost = root.querySelector('#teamStoryHost');
+      if (storyHost) storyHost.innerHTML = teamStoryHtml();   // 사건 별점이 오면 '첫 큰 무대·첫 페스티벌'을 그 기록으로 다시
       return eventStarsCache;
     }).catch(() => { eventStarsCache = null; return null; });
   };

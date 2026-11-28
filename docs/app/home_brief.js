@@ -22,10 +22,11 @@ function evidenceText(a) {
 }
 
 /**
- * @param {{ alerts?: {alerts: object[]}, health?: object, review?: {teams:number, rows:number, byReason:[string, number][]}|null }} d
+ * @param {{ alerts?: {alerts: object[]}, health?: object, review?: {teams:number, rows:number, byReason:[string, number][]}|null,
+ *           releases?: {team_key:string, name?:string, date:string, rank?:number}[] }} d  releases = 이번 주 새로 발매한 상위 후보
  * @returns {{kind:string, tone:string, text:string, evidence:{href:string,label:string}, go:{href:string,label:string}}[]}
  */
-export function briefItems({ alerts = null, health = null, review = null } = {}) {
+export function briefItems({ alerts = null, health = null, review = null, releases = [] } = {}) {
   const list = Array.isArray(alerts?.alerts) ? alerts.alerts : [];
   const items = [];
 
@@ -56,6 +57,15 @@ export function briefItems({ alerts = null, health = null, review = null } = {})
       go: { href: stage.length === 1 ? `#/team/${encodeURIComponent(stage[0].team_key)}` : '#/alerts', label: stage.length === 1 ? '팀 보기' : '모두 보기' } });
   }
 
+  const rel = (Array.isArray(releases) ? releases : []).slice()
+    .sort((x, y) => (Number(x.rank) || Infinity) - (Number(y.rank) || Infinity));
+  if (rel.length) {
+    items.push({ kind: 'release', tone: 'focus',
+      text: `이번 주 새로 발매한 상위 후보 ${rel.length}팀 — ${names(rel)}`,
+      evidence: { href: '#/discover', label: '후보 목록' },
+      go: { href: `#/team/${encodeURIComponent(rel[0].team_key)}/events`, label: '맨 위 팀 보기' } });
+  }
+
   const issues = Array.isArray(health?.issues) ? health.issues : [];
   if (issues.length) {
     const first = issues[0];
@@ -79,6 +89,29 @@ export function briefItems({ alerts = null, health = null, review = null } = {})
       go: { href: '#/review', label: '검수하기' } });
   }
   return items;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const RELEASE_WEEK_DAYS = 7;
+
+/** 기준일 전 7일 안에 새로 발매한 팀 (signals 발매 줄) — 기준일 형식이 이상하면 '' (묻지 않음) */
+export function releaseWeekSql(asOf) {
+  if (!ISO_DATE.test(String(asOf || ''))) return '';
+  return `SELECT team_key, CAST(MAX(signal_date) AS VARCHAR) AS date FROM signals
+    WHERE branch = '발매' AND signal_date > DATE '${asOf}' - INTERVAL ${RELEASE_WEEK_DAYS} DAY AND signal_date <= DATE '${asOf}'
+    GROUP BY team_key`;
+}
+
+/**
+ * 이번 주 발매 팀 중 상위 후보만, 순위순
+ * @param {{team_key:string, date:string}[]|null} rows
+ * @param {Map<string,{rank:number, display_name:string}>} candRankMap
+ */
+export function weekReleases(rows, candRankMap) {
+  return (Array.isArray(rows) ? rows : [])
+    .filter(r => candRankMap?.has(r.team_key))
+    .map(r => ({ team_key: r.team_key, date: String(r.date || ''), rank: candRankMap.get(r.team_key).rank, name: candRankMap.get(r.team_key).display_name || r.team_key }))
+    .sort((a, b) => a.rank - b.rank);
 }
 
 /** '지금 확인할 것' 블록 — 홈 맨 위(화면 제목 h1) */

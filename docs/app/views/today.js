@@ -8,7 +8,7 @@
  * 6. 이번 주 다가오는 공연 (관심 팀 · 구독 공연장 먼저)
  * 7. 근거 줄 (데이터 갱신 시각 · 수집 이상 배너(조용할 때 숨김) · 검증 성적 → #/verify)
  */
-import { briefHtml, briefItems } from '../home_brief.js';
+import { briefHtml, briefItems, releaseWeekSql, weekReleases } from '../home_brief.js';
 import { loadReviewQueue } from '../review_data.js';
 import {
   appState, getWatchlist, hasCustomWeights, setExportContext,
@@ -16,7 +16,7 @@ import {
 import {
   buildNextGigByTeam, getSnapshotDiff, groupUpcomingEvents,
   loadAlertsJson, loadScoreTuningSummary, queryCandidates, queryDebutCandidates, queryRisingPreset,
-  queryUpcomingGigs, queryWeeklyDigestExtras,
+  queryUpcomingGigs, queryWeeklyDigestExtras, runRawSql,
 } from '../db.js';
 import { loadEventStars } from '../db_team_extras.js';
 import { listVenueSubs } from '../venue_subs.js';
@@ -206,6 +206,10 @@ export async function renderTodayView(root) {
     teams: new Set(reviewRows.map(r => r.team_key)).size,
     byReason: Object.entries(reviewRows.reduce((m, r) => ({ ...m, [r.reason_label]: (m[r.reason_label] || 0) + 1 }), {})),
   } : null;
+  // 이번 주 새로 발매한 상위 후보(지금 확인할 것) — 못 읽으면 그 줄만 빠짐
+  const releaseSql = releaseWeekSql(asOf);
+  const weekReleaseRows = releaseSql ? await runRawSql(releaseSql).then(res => res.rows).catch(() => []) : [];
+  const releaseList = weekReleases(weekReleaseRows, candRankMap);
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
     const subVenues = new Set(listVenueSubs());
@@ -377,7 +381,7 @@ export async function renderTodayView(root) {
 
     root.innerHTML = `
       <div class="home-page" id="homePageRoot">
-        ${briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary }), { asOf })}
+        ${briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList }), { asOf })}
         ${weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf))}
         ${headlineHtml}
         ${renderOnboardingStripHtml()}

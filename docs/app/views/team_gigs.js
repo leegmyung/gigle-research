@@ -6,6 +6,8 @@ import { gigSummary, lineupSplit } from '../components/team_metrics.js';
 import {
   escapeHtml, fmtInt, formatNextGigText, INFO_TIPS, infoTip, naCell, renderNoRecordLine,
 } from '../ui.js';
+import { recentGigRows, recentGigsHtml } from '../team_story.js';
+import { baseLabel, isLocalBase } from '../team_base.js';
 
 const UPCOMING_MAX = 5;
 const TIER_ORDER = [['S', 'S'], ['M', 'M'], ['L', 'L'], ['XL', 'XL'], ['unknown', '모름']];
@@ -51,12 +53,14 @@ function cityCell(s, teamCity) {
   const lines = [];
   if (teamCity) {
     const parts = [`활동 도시 <strong>${escapeHtml(teamCity.home_city || '모름')}</strong>`];
+    const label = baseLabel(teamCity);
+    if (label) parts.push(`<span class="gig-base-chip${isLocalBase(teamCity) ? ' is-local' : ''}" title="최근 2년 공연 도시 분포로 정함">${escapeHtml(label)}</span>`);
     if (teamCity.cities) parts.push(`도시 ${fmtInt(teamCity.cities)}곳`);
     if (teamCity.first_city && teamCity.first_city !== teamCity.home_city) parts.push(`첫 무대 ${escapeHtml(teamCity.first_city)}`);
     lines.push(`<div>${parts.join(' · ')}</div>`);
   }
   if (s.cityCounts && s.cityCounts.length) {
-    const chips = s.cityCounts.slice(0, 5).map(c => `<span class="gig-city-chip">${escapeHtml(c.city)} ${fmtInt(c.n)}</span>`).join('');
+    const chips = s.cityCounts.slice(0, 5).map(c => `<span class="gig-city-chip${c.city !== '서울' ? ' is-local' : ''}">${escapeHtml(c.city)} ${fmtInt(c.n)}</span>`).join('');
     const unk = s.cityUnknown ? `<span class="small muted">도시 모름 ${fmtInt(s.cityUnknown)}</span>` : '';
     lines.push(`<div class="gig-city-chips">${chips}${unk}</div>`);
   }
@@ -79,6 +83,17 @@ function lineupCell(lineupMap, teamKey) {
   return cellHtml('라인업 역할', `${stackHtml(parts, sp.total, '라인업 역할 비율')}${note}`);
 }
 
+/** 최근 공연 8 — KOPIS 에 등록된 공연은 꼬리표, 서울 밖 공연은 도시 칩 강조 */
+function recentCell(ctx) {
+  const rows = recentGigRows(ctx.timeline, ctx.venueMeta?.cities || null, { asOf: ctx.asOf });
+  if (!rows.length) return cellHtml('최근 공연', renderNoRecordLine('지난 공연 기록 없음'));
+  const local = rows.filter(r => r.isLocal).length;
+  const kopis = rows.filter(r => r.isKopis).length;
+  const bits = [local ? `서울 밖 공연 ${fmtInt(local)}회 강조` : '', kopis ? `KOPIS 등록 ${fmtInt(kopis)}회` : ''].filter(Boolean);
+  const note = bits.length ? `<div class="small muted">${bits.join(' · ')}</div>` : '';
+  return `<div class="gig-cell gig-cell-wide"><div class="gig-cell-title">최근 공연</div>${recentGigsHtml(rows)}${note}</div>`;
+}
+
 function upcomingCell(upcomingList) {
   if (!upcomingList.length) return cellHtml('다가오는 공연', renderNoRecordLine('예정된 공연 기록 없음'));
   const items = upcomingList.slice(0, UPCOMING_MAX).map(g => {
@@ -92,7 +107,7 @@ function upcomingCell(upcomingList) {
 
 /**
  * @param {{ teamKey: string, asOf: string, gigActs: object[], venueMeta: {tiers: Map|null, cities: Map|null}|null,
- *           lineupMap: Map|null, teamCity: object|null, upcomingList: object[] }} ctx
+ *           lineupMap: Map|null, teamCity: object|null, upcomingList: object[], timeline?: object[] }} ctx  timeline = 팀 신호(최근 공연 줄)
  */
 export function renderGigBlockHtml(ctx) {
   const s = gigSummary({
@@ -115,5 +130,6 @@ export function renderGigBlockHtml(ctx) {
       ${cityCell(s, ctx.teamCity)}
       ${lineupCell(ctx.lineupMap, ctx.teamKey)}
       ${upcomingCell(ctx.upcomingList)}
+      ${recentCell(ctx)}
     </div>`;
 }
