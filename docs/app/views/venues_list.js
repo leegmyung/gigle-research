@@ -25,7 +25,7 @@ const SORTS = {
   winners: { label: '나중에 상 받은 팀', fn: v => v.later_winners_total ?? 0 },
   name: { label: '이름', fn: v => v.name },
 };
-const st = { q: '', city: '', type: '', tiers: new Set(), upcoming: false, showAccounts: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
+const st = { q: '', city: '', type: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
 
 /** 보기 전환 [표 | 지도 | 씬] — 표·지도는 이 화면 안에서, 씬은 #/venues/network (정보 구조 v2 묶음 D) */
 export function setVenueListMode(mode) {
@@ -81,6 +81,7 @@ function matchesType(v) {
 
 function filtered(all) {
   return all.filter(v => (st.showAccounts || !isInstaAccountName(v.name))
+    && (st.showBig || v.scene !== 'mainstream')   // 기본 = 인디 공연이 있었던 곳 (venue_profiles.scene)
     && matchesVenueQuery(v, st.q)
     && matchesType(v)
     && (!st.city || v.city === st.city)
@@ -104,6 +105,7 @@ function tierBarsHtml(list) {
 
 function filtersHtml(all) {
   const accounts = all.filter(v => isInstaAccountName(v.name)).length;
+  const big = all.filter(v => v.scene === 'mainstream').length;
   const venues = all.filter(v => st.showAccounts || !isInstaAccountName(v.name));
   const cities = [...new Set(all.map(v => v.city).filter(Boolean))]
     .map(c => [c, all.filter(v => v.city === c).length])
@@ -120,12 +122,13 @@ function filtersHtml(all) {
         ${venueTypeOptions(venues).map(o => `<option value="${escapeHtml(o.value)}"${st.type === o.value ? ' selected' : ''}>${escapeHtml(o.label)} (${fmtInt(o.n)})</option>`).join('')}
       </select>
       <label class="vl-check"><input type="checkbox" data-vl-upcoming${st.upcoming ? ' checked' : ''}> 예정 공연 있음</label>
+      ${big ? `<label class="vl-check" title="후보·수상 팀 공연 없이 401명 넘는 큰 공연장이거나 대형·공공 공연장 — 기본으로 숨김"><input type="checkbox" data-vl-big${st.showBig ? ' checked' : ''}> 대형·대중 공연장 ${fmtInt(big)}곳 보기</label>` : ''}
       ${accounts ? `<label class="vl-check" title="공연장 이름 대신 인스타 기획·레이블 계정이 공연장 칸에 적힌 표기 — 공연장이 아니라 기본으로 숨김"><input type="checkbox" data-vl-accounts${st.showAccounts ? ' checked' : ''}> 인스타 계정 표기 ${fmtInt(accounts)}곳 보기</label>` : ''}
       <select class="select" data-vl-sort aria-label="정렬">
         ${Object.entries(SORTS).map(([k, s]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>정렬: ${s.label}</option>`).join('')}
       </select>
     </div>
-    ${tierBarsHtml(all.filter(v => (!st.city || v.city === st.city)))}`;
+    ${tierBarsHtml(all.filter(v => (!st.city || v.city === st.city) && (st.showBig || v.scene !== 'mainstream')))}`;
 }
 
 let vlMapGeo = null; // 시·도 경계(app/data/kr_sido.json) — 처음 그릴 때 받아 두고 다시 씀
@@ -290,6 +293,7 @@ export async function renderVenueListTab(host) {
     if (el.matches('[data-vl-city]')) st.city = el.value;
     else if (el.matches('[data-vl-type]')) st.type = el.value;
     else if (el.matches('[data-vl-accounts]')) st.showAccounts = el.checked;
+    else if (el.matches('[data-vl-big]')) st.showBig = el.checked;
     else if (el.matches('[data-vl-sort]')) st.sort = el.value;
     else if (el.matches('[data-vl-upcoming]')) st.upcoming = el.checked;
     else return;

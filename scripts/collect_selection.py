@@ -24,6 +24,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import run_log
 from csv_schema import TABLES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -266,6 +267,7 @@ def collect(site, wayback=False):
             continue
         if rows:
             paths.append(write_csv(rows, RAW_DIR, day, name))
+        run_log.record_run(name, "raw_kr_selection", len(rows), day)   # 새 행 0개여도 '잘 돈 날'을 남김
         report.append(f"✅ {name}: 새 행 {len(rows)}개")
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(sorted(seen), ensure_ascii=False, indent=0), encoding="utf-8")

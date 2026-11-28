@@ -257,3 +257,41 @@ class MasterMetaTest(unittest.TestCase):
         small = p["작은클럽"]                                                       # 마스터·별칭·출처가 없으면 빈 값
         self.assertEqual((small["type"], small["aliases"], small["not_merged"]), (None, [], []))
         self.assertIsNone(small["capacity_source"])
+
+
+class SceneTest(unittest.TestCase):
+    """scene = indie(인디 공연이 있었던 곳) / mainstream(대형·대중 공연장) — 앱 공연장 목록 기본 보기는 indie 만 (2026-11-29)."""
+
+    def prof(self, **kw):
+        base = {"tier": None, "later_winners_total": 0, "top_candidates": [], "mainstream": False}
+        base.update(kw)
+        return base
+
+    def test_indie_evidence_beats_size(self):
+        s, why = vp.venue_scene(self.prof(tier="XL", later_winners_total=2))
+        self.assertEqual(s, "indie")
+        self.assertIn("수상·선정 전", why)
+        s, why = vp.venue_scene(self.prof(tier="L", mainstream=True, top_candidates=[{"team_key": "a"}]))
+        self.assertEqual(s, "indie")
+        self.assertIn("후보", why)
+
+    def test_big_or_mainstream_without_indie_evidence(self):
+        self.assertEqual(vp.venue_scene(self.prof(tier="XL"))[0], "mainstream")
+        self.assertEqual(vp.venue_scene(self.prof(tier="L"))[0], "mainstream")
+        self.assertEqual(vp.venue_scene(self.prof(tier="M", mainstream=True))[0], "mainstream")
+
+    def test_small_or_unknown_size_is_indie(self):
+        self.assertEqual(vp.venue_scene(self.prof(tier="S"))[0], "indie")
+        self.assertEqual(vp.venue_scene(self.prof(tier="M"))[0], "indie")
+        self.assertEqual(vp.venue_scene(self.prof())[0], "indie")
+
+    def test_master_meta_carries_mainstream_flag_and_profile_has_scene(self):
+        master = {"venues": [{"name": "큰홀", "aliases": [], "type": "hall", "mainstream": True}]}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "v.json"
+            p.write_text(json.dumps(master, ensure_ascii=False), encoding="utf-8")
+            meta = vp.load_master_meta(["큰홀"], p)
+        self.assertTrue(meta["큰홀"]["mainstream"])
+        prof = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, meta=meta, alias_notes={})
+        self.assertIn(prof["큰홀"]["scene"], ("indie", "mainstream"))
+        self.assertTrue(prof["큰홀"]["scene_basis"])

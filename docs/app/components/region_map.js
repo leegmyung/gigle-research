@@ -143,6 +143,35 @@ export function aggregateBySido(cities, asOf) {
   return { bySido, unknown };
 }
 
+/**
+ * 공연장 프로필(venue_profiles.venues) → 시·도 합계 { bySido, unknown } — 지도 '인디/전체' 단추용.
+ * scene 을 주면 그 공연장만(indie = 인디 공연이 있었던 곳). 공연장 수 = 공연 기록 있는 곳, 공연 날짜 = 최근 12개월.
+ * 팀 수는 공연장별로 더하면 겹치므로 teamsBySido(도시 프로필 합계)의 값을 그대로 쓴다.
+ * @param {Record<string, {city?: string, scene?: string, monthly?: Record<string, number>}>} venues
+ * @param {string} asOf
+ * @param {{scene?: string, teamsBySido?: Record<string, {teams?: number}>}} [opts]
+ */
+export function aggregateVenuesBySido(venues, asOf, { scene = '', teamsBySido = {} } = {}) {
+  const bySido = {};
+  const unknown = [];
+  for (const [name, v] of Object.entries(venues || {})) {
+    if (scene && v.scene !== scene) continue;
+    const sido = sidoOfCity(v.city || '');
+    if (!sido) {
+      unknown.push(name);
+      continue;
+    }
+    const cur = bySido[sido] || { venues: 0, nights: 0, teams: Number(teamsBySido?.[sido]?.teams) || 0, cities: [] };
+    bySido[sido] = {
+      ...cur,
+      venues: cur.venues + 1,
+      nights: cur.nights + sumRecentMonths(v.monthly, asOf, 12),
+      cities: cur.cities.includes(v.city) ? cur.cities : [...cur.cities, v.city],
+    };
+  }
+  return { bySido, unknown };
+}
+
 /** 색 단계 0(기록 없음)~5 — 로그 눈금(서울이 너무 커서 고른 눈금이면 지방이 다 옅어진다) */
 export function colorLevel(v, max) {
   if (!(Number(v) > 0) || !(Number(max) > 0)) return 0;

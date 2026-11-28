@@ -151,7 +151,8 @@ def load_master_meta(names: Iterable[str], path: Path = CITIES) -> Dict[str, dic
         out[n] = {"type": code, "type_label": labels.get(code) if code else None,
                   "type_basis": e.get("type_basis") or None, "aliases": sorted(alias - {n}),
                   "status": status, "status_label": status_labels.get(status) if status else None,
-                  "status_note": e.get("status_note") or None, "moved_to": e.get("moved_to") or None}
+                  "status_note": e.get("status_note") or None, "moved_to": e.get("moved_to") or None,
+                  "mainstream": bool(e.get("mainstream"))}
     return out
 
 
@@ -186,6 +187,26 @@ def _extra_fields(v: str, cap: dict, meta: dict, notes: dict) -> dict:
             "capacity_confidence": cap.get("confidence") or None, "capacity_checked": cap.get("checked") or None}
 
 
+BIG_TIERS = ("L", "XL")
+TIER_TEXT = {"S": "S(~150명)", "M": "M(151~400명)", "L": "L(401~1,000명)", "XL": "XL(1,001명~)"}
+
+
+def venue_scene(prof: dict) -> Tuple[str, str]:
+    """(scene, 근거): indie = 인디 공연이 있었던 곳 / mainstream = 대형·대중 공연장 (앱 공연장 목록 기본 보기는 indie).
+    지금 후보 상위 팀 공연·수상·선정 전에 선 팀이 있으면 크기와 관계없이 indie. 그런 흔적 없이 체급 L·XL 이거나
+    공연장 목록의 mainstream(대형·공공) 표시면 mainstream. 나머지(소형·중형·크기 모름)는 indie."""
+    if prof.get("later_winners_total"):
+        return "indie", f"수상·선정 전에 선 팀 {prof['later_winners_total']}팀"
+    if prof.get("top_candidates"):
+        return "indie", f"지금 후보 상위 팀 공연 {len(prof['top_candidates'])}팀"
+    tier = prof.get("tier")
+    if tier in BIG_TIERS:
+        return "mainstream", f"체급 {TIER_TEXT[tier]} · 후보·수상 팀 공연 없음"
+    if prof.get("mainstream"):
+        return "mainstream", "공연장 목록의 대형·공공 공연장 표시 · 후보·수상 팀 공연 없음"
+    return "indie", f"체급 {TIER_TEXT[tier]}" if tier in TIER_TEXT else "체급 모름 — 인디 쪽으로 둠"
+
+
 def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequence[dict],
                    snapshot: Dict[str, Tuple[int, float]], cfg: dict, cities: Dict[str, str],
                    as_of: date, geo: Optional[Dict[str, dict]] = None,
@@ -212,8 +233,10 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
         g = geo.get(v, {})
         prof = _profile(v, items, caps.get(v, {}), cities.get(v) or g.get("city", ""), first_gig, first_out,
                         snapshot, teams, journey.get(v, {"before": [], "after": []}), upcoming.get(v, 0), as_of)
+        scene, basis = venue_scene({**prof, "mainstream": meta.get(v, {}).get("mainstream")})
         out[v] = {**prof, "lat": g.get("lat"), "lon": g.get("lon"), "geo_confidence": g.get("geo_confidence"),
-                  **_extra_fields(v, caps.get(v, {}), meta.get(v, {}), alias_notes.get(v, {}))}
+                  **_extra_fields(v, caps.get(v, {}), meta.get(v, {}), alias_notes.get(v, {})),
+                  "scene": scene, "scene_basis": basis}
     prior_new, prior_win = discovery_priors(out)
     return {v: {**p, "discovery": discovery_block({**p, **p["discovery"]}, prior_new, prior_win)}
             for v, p in out.items()}
@@ -298,6 +321,9 @@ def payload(profiles: Dict[str, dict], as_of: date) -> dict:
     return {"as_of": as_of.isoformat(),
             "notes": {"nights": "공연 날짜 수(같은 날·같은 공연장 = 1), 기준 날짜까지",
                       "later_winners": "센 정답 첫 발표일보다 먼저 이 공연장에 선 팀",
+                      "scene": "indie = 인디 공연이 있었던 곳(후보 상위·수상 전 팀 공연, 또는 소형·중형·크기 모름) / "
+                               "mainstream = 그런 흔적 없는 체급 L·XL 또는 대형·공공 공연장 — 앱 목록 기본 보기는 indie, "
+                               "scene_basis = 근거",
                       "first_timers_1y": "최근 1년 이 공연장에 선 팀 중 우리 데이터의 첫 공연이 여기였던 팀",
                       "top_candidates": f"최근 {CANDIDATE_LOOKBACK_YEARS}년 이 공연장에 선 팀 중 최신 점수 순위 상위",
                       "before_after": "이 공연장에 처음 선 팀들이 그 전 1년에 선 곳 / 그 뒤 1년에 처음 선 곳 (팀 수, 페스티벌 제외)",

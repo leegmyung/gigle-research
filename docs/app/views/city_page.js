@@ -80,13 +80,13 @@ export function mapVenues(vp, asOf) {
  * 시·도 지도 붙이기 (도시 목록·도시 페이지 같이 씀). 경계 자료가 없으면 안내 문구만.
  * @returns {ReturnType<typeof mountRegionMap>|null}
  */
-export function mountCityRegionMap(el, { geo, cp, vp, asOf, initial = null, highlightCity = null, metric, onMetric, onZoom }) {
+export function mountCityRegionMap(el, { geo, cp, vp, asOf, initial = null, highlightCity = null, metric, onMetric, onZoom, bySido: given = null }) {
   if (!el) return null;
   if (!geo) {
     el.innerHTML = naCell('시·도 경계 자료(app/data/kr_sido.json)를 불러오지 못했습니다', { block: true });
     return null;
   }
-  const { bySido } = aggregateBySido(cp?.cities || {}, asOf);
+  const bySido = given || aggregateBySido(cp?.cities || {}, asOf).bySido;   // given = 도시 목록의 '인디 공연장만' 숫자
   return mountRegionMap(el, {
     geo, bySido, venues: mapVenues(vp, asOf), initial, highlightCity, metric, onMetric, onZoom,
   });

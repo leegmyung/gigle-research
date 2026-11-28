@@ -1,6 +1,62 @@
 {
- "generated": "2026-11-28T23:18:08+09:00",
+ "generated": "2026-11-29T02:47:08+09:00",
  "runs": [
+  {
+   "date": "2026-11-29",
+   "source": "spotify",
+   "table": "raw_artist_profile",
+   "rows": 40,
+   "file_ok": true,
+   "prev_rows": 33
+  },
+  {
+   "date": "2026-11-29",
+   "source": "melon",
+   "table": "raw_artist_profile",
+   "rows": 180,
+   "file_ok": true,
+   "prev_rows": 618
+  },
+  {
+   "date": "2026-11-29",
+   "source": "manual",
+   "table": "raw_outcome",
+   "rows": 73,
+   "file_ok": true,
+   "prev_rows": 139
+  },
+  {
+   "date": "2026-11-29",
+   "source": "kopis",
+   "table": "raw_kr_gig",
+   "rows": 8594,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-11-29",
+   "source": "indiego",
+   "table": "raw_kr_gig",
+   "rows": 471,
+   "file_ok": true,
+   "prev_rows": 240
+  },
+  {
+   "date": "2026-11-29",
+   "source": "hello",
+   "table": "raw_kr_selection",
+   "rows": 5184,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-11-29",
+   "source": "bugs",
+   "table": "raw_kr_release",
+   "rows": 39065,
+   "file_ok": true,
+   "prev_rows": 32
+  },
   {
    "date": "2026-11-28",
    "source": "weiv",
@@ -61,7 +117,7 @@
    "date": "2026-11-28",
    "source": "melon",
    "table": "raw_artist_profile",
-   "rows": 508,
+   "rows": 718,
    "file_ok": true,
    "prev_rows": 518
   },
@@ -131,6 +187,15 @@
   },
   {
    "date": "2026-11-27",
+   "source": "yjh",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-11-27",
    "source": "visla",
    "table": "raw_press",
    "rows": 1063,
@@ -151,6 +216,15 @@
    "table": "raw_kr_selection",
    "rows": 104,
    "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-11-27",
+   "source": "sejong",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
    "prev_rows": null
   },
   {
@@ -243,6 +317,15 @@
   },
   {
    "date": "2026-11-27",
+   "source": "gb",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-11-27",
    "source": "flo",
    "table": "raw_kr_release",
    "rows": 5,
@@ -255,6 +338,7 @@
    "table": "raw_kr_selection",
    "rows": 3,
    "file_ok": true,
+   "ran": true,
    "prev_rows": null
   },
   {
@@ -451,6 +535,110 @@
   }
  ],
  "recent_releases": [
+  {
+   "released_at": "2026-11-28",
+   "artist": "정밀아",
+   "title": "동경의 별",
+   "type": "LP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858354"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "노르웨이 숲",
+   "title": "Porto",
+   "type": "LP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4148077"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "비제로 (BASEMENTZEROFLOOR)",
+   "title": "Match Composition",
+   "type": "EP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858070"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "정원진",
+   "title": "쏠롱구스 노래들 #29",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20859140"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "kenessi(케네시)",
+   "title": "24/7 Love&b",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858914"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "MELDY (멜디)",
+   "title": "이뻐서 그래",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858910"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "Avii Garde",
+   "title": "Metropole",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858887"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "TODAY LOVER",
+   "title": "크리스마스엔",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858512"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "Switcbak",
+   "title": "눈보라",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858502"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "Eyal(이얄)",
+   "title": "매일 밤 떠올려",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858059"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "채하은",
+   "title": "낭떠러지",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20856342"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "IMOC(이모씨)",
+   "title": "My Gravity (feat. 그루 (groo))",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159053"
+  },
+  {
+   "released_at": "2026-11-28",
+   "artist": "ABOUT (어바웃)",
+   "title": "Where We At",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159004"
+  },
   {
    "released_at": "2026-11-27",
    "artist": "ecru (에크루)",
@@ -826,969 +1014,9 @@
    "type": "",
    "source": "genie",
    "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88452780"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "softpicasso",
-   "title": "mumbling.....",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88432770"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "오월오일 ( 五月五日 )",
-   "title": "그 마음은 곧, 평화",
-   "type": "LP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209164"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "이라온",
-   "title": "마음의 한계",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15204075"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "Maggie’s Garden",
-   "title": "Oh, Caroline",
-   "type": "EP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209737"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "손지연",
-   "title": "synch breath",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15210008"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "치인",
-   "title": "GYARU!",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15210017"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "키드밀리 (Kid Milli)",
-   "title": "MAINSTREAM2",
-   "type": "LP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209754"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "OKASHII",
-   "title": "MAINSTREAM2",
-   "type": "LP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209754"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "ASH ISLAND",
-   "title": "GOOD MOURNING",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209985"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "Slevin",
-   "title": "Ebb & Flow",
-   "type": "LP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15204137"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "폴킴",
-   "title": "My Only One",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209734"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "나르샤 (Brown Eyed Girls)",
-   "title": "어느 별에서 왔길래",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15209700"
-  },
-  {
-   "released_at": "2026-11-27",
-   "artist": "이라온",
-   "title": "마음의 한계",
-   "type": "single",
-   "source": "poclanos",
-   "url": "https://poclanos.com/album/%eb%a7%88%ec%9d%8c%ec%9d%98-%ed%95%9c%ea%b3%84/"
   }
  ],
  "upcoming_gigs": [
-  {
-   "date": "2026-11-28",
-   "time": "",
-   "venue": "달빛산책",
-   "title": "🌙 2026.11.28 (토) JJJ Band – Live at 달빛산책",
-   "artists": [
-    "JJJ Band"
-   ],
-   "source": "regional",
-   "url": "https://blog.naver.com/moonlight_walk_bar/224486787181"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "",
-   "venue": "세종 음악창작소 누리락",
-   "title": "디깅라이브세종 [ep23] 우희준",
-   "artists": [
-    "우희준"
-   ],
-   "source": "regional",
-   "url": "https://www.nurirock.or.kr/base/nrr/performance/read?performanceNo=169"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "05:00",
-   "venue": "공상온도",
-   "title": "구름 단독공연: What If - vol.2",
-   "artists": [
-    "구름"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B5%AC%EB%A6%84-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-what-if-vol.2-c1khd9zfj09y9qklqdj3cwwn"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "05:00",
-   "venue": "이들스",
-   "title": "신촌블루스 콘서트 (11/28)",
-   "artists": [
-    "신촌블루스"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EC%8B%A0%EC%B4%8C%EB%B8%94%EB%A3%A8%EC%8A%A4-%EC%BD%98%EC%84%9C%ED%8A%B8-1128-f2cbick3gvtj29m2m4f0b7hd"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "06:00",
-   "venue": "공연장 미정",
-   "title": "-ist 2026",
-   "artists": [
-    "신예훈"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-ist-2026-ic7g6fuc3namb329b6ibiq0n"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "06:00",
-   "venue": "언플러그드 라운지",
-   "title": "고공행진",
-   "artists": [
-    "웰컴투초초랜드",
-    "일루반"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B3%A0%EA%B3%B5%ED%96%89%EC%A7%84-mwk851th1asg5p4jtkj2h5v2"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "06:00",
-   "venue": "웨스트브릿지 라이브홀",
-   "title": "CUSE HACKER 2ND RELEASE EVENT",
-   "artists": [
-    "BE++ER!!",
-    "solanin",
-    "CUSE HACKER"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-cuse-hacker-2nd-release-event-omojifc5lpszciqxkp4w7010"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "07:00",
-   "venue": "예림당아트홀",
-   "title": "ONE PACT 3RD ANNIVERSARY FAN CONCERT: MOMENTUM",
-   "artists": [
-    "ONE PACT"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-one-pact-3rd-anniversary-fan-concert-momentum-b6lcndop3riouhm2fdfhsmwb"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "08:00",
-   "venue": "Hukez",
-   "title": "Orchid Brand New Day",
-   "artists": [
-    "WOOD",
-    "올키드"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-orchid-brand-new-day-n9lwzz047nqdxdq9oylg02ma"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "08:00",
-   "venue": "롤링홀",
-   "title": "mono sapa (모노사파) presents, 反骨 (반골)",
-   "artists": [
-    "Ruru",
-    "최성",
-    "mono sapa",
-    "스카이민혁"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-mono-sapa-%EB%AA%A8%EB%85%B8%EC%82%AC%ED%8C%8C-presents-%E5%8F%8D%E9%AA%A8-%EB%B0%98%EA%B3%A8-qbw8xrr7wiqk83aginsdj4b3"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "08:00",
-   "venue": "북두칠성도서관 아트훌",
-   "title": "김승민 &lt;11월 해질녘 콘서트 - KIM&gt;",
-   "artists": [
-    "김승민"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B9%80%EC%8A%B9%EB%AF%BC-11%EC%9B%94-%ED%95%B4%EC%A7%88%EB%85%98-%EC%BD%98%EC%84%9C%ED%8A%B8-kim-ekxtvywe2i9cdp958zb1u8zv"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "08:00",
-   "venue": "숲세권 라이브 카인드스퀘어점",
-   "title": "숲세권 라이브, 보이드 단독 공연: Evergreen",
-   "artists": [
-    "보이드"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EC%88%B2%EC%84%B8%EA%B6%8C-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%B3%B4%EC%9D%B4%EB%93%9C-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-evergreen-s0sk59yj5am7n9s3x80jmeys"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "08:00",
-   "venue": "현대카드 언더스테이지",
-   "title": "JUNG DAE HYUN FAN-CONCERT: CRITICAL [서울] (11/28)",
-   "artists": [
-    "정대현"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-jung-dae-hyun-fan-concert-critical-%EC%84%9C%EC%9A%B8-1128-j7qxcufm4l9zcw76oadvtkdv"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "SPACE SODA2002",
-   "title": "예람 정규 3집 발매 기념 공연: 흐르는 물결 하나",
-   "artists": [
-    "예람"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EC%98%88%EB%9E%8C-%EC%A0%95%EA%B7%9C-3%EC%A7%91-%EB%B0%9C%EB%A7%A4-%EA%B8%B0%EB%85%90-%EA%B3%B5%EC%97%B0-%ED%9D%90%EB%A5%B4%EB%8A%94-%EB%AC%BC%EA%B2%B0-%ED%95%98%EB%82%98-dgqn13gz8dva4qmupwumrrb5"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "공상온도",
-   "title": "구름 단독공연: What If - vol.2",
-   "artists": [
-    "구름"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B5%AC%EB%A6%84-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-what-if-vol.2-z1n18klsay944xguuchcrm19"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "대구 제임스레코드",
-   "title": "베리코이버니 Re-make EP 「Extra Sweet」 Club Tour - DAEGU",
-   "artists": [
-    "베리코이버니"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EB%B2%A0%EB%A6%AC%EC%BD%94%EC%9D%B4%EB%B2%84%EB%8B%88-re-make-ep-extra-sweet-club-tour-daegu-q4nrqnzbq3e49n4oiuebd0o8"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "언드",
-   "title": "SMOKING GOOSE &apos;Small Talks&apos; Release Tour — 15th Stage (GEOJE)",
-   "artists": [
-    "스모킹구스",
-    "이디어츠",
-    "몽키피콰르텟",
-    "사이드카",
-    "위닝샷",
-    "NCMC"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-smoking-goose-small-talks-release-tour-15th-stage-geoje-zsly89mdwbvs1mi86gyz10xk"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "연남장",
-   "title": "한해 데뷔 15주년 기념 콘서트: 15 Vintage (11/28)",
-   "artists": [
-    "한해"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%ED%95%9C%ED%95%B4-%EB%8D%B0%EB%B7%94-15%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90-%EC%BD%98%EC%84%9C%ED%8A%B8-15-vintage-1128-of3pven3ahhcz7t6yb6fvjcs"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "예스24 원더로크홀",
-   "title": "이츠 (IT’S) 단독공연: 영원 (01) / YOUNGONE (01)",
-   "artists": [
-    "이츠"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EC%9D%B4%EC%B8%A0-its-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EC%98%81%EC%9B%90-01-youngone-01-dbuzesq0cpbiru9cmumumu84"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "우무지",
-   "title": "MIGHT GET LOUD",
-   "artists": [
-    "서울부인",
-    "향우회",
-    "데킬라올드패션드"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-might-get-loud-saukq4qjc4rr3sruoru4f6dn"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:00",
-   "venue": "톤스튜디오 서울",
-   "title": "JEONJINHEE: Where Seasons Flow (11/28)",
-   "artists": [
-    "전진희"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-jeonjinhee-where-seasons-flow-1128-hlcjv5w1fgj5tzy3wleyytir"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:10",
-   "venue": "축제",
-   "title": "Loud Enough? Vol. 2",
-   "artists": [
-    "음질병",
-    "브리커즈",
-    "셔츠안자켓",
-    "원퍼센트",
-    "종이유람선",
-    "갓 오브 유니버스"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-loud-enough-vol.-2-pk5uh5xiwki1rm9o0pz0dmb6"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:30",
-   "venue": "신도시",
-   "title": "MUSIMUSI",
-   "artists": [
-    "nuh",
-    "데이드림",
-    "MULTIVEK : FIRST QUESTION"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-musimusi-wqt31kqiv2xqvhjp69vrun3t"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:30",
-   "venue": "클럽 프리버드",
-   "title": "HIDE &amp; SEEK",
-   "artists": [
-    "웬즈데이",
-    "천둥오리",
-    "아스라이",
-    "칵투스",
-    "FLEET"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-hide-seek-z1qf84mqie4lg7wky2sodr8o"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:30",
-   "venue": "펫사운즈",
-   "title": "SWIM, DANCE, LOVE",
-   "artists": [
-    "불고기디스코",
-    "폴리아모리",
-    "스위머스"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-swim-dance-love-i45n3thw89hnagqbpggmt55k"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "09:40",
-   "venue": "채널1969",
-   "title": "그리고윤성혁과 오이스터즈 &lt;얼큰롤&gt;",
-   "artists": [
-    "그리고윤성혁",
-    "오이스터즈",
-    "DJ이기철"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B7%B8%EB%A6%AC%EA%B3%A0%EC%9C%A4%EC%84%B1%ED%98%81%EA%B3%BC-%EC%98%A4%EC%9D%B4%EC%8A%A4%ED%84%B0%EC%A6%88-%EC%96%BC%ED%81%B0%EB%A1%A4-hrd7gkgspx8onw0tbiyhtnqw"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "XSCALA(엑스칼라)",
-   "title": "JEON SANG KEUN 10th Anniversary Concert, EPILOGUE: 그리고, 우리는 (11/28)",
-   "artists": [
-    "전상근"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-jeon-sang-keun-10th-anniversary-concert-epilogue-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%9A%B0%EB%A6%AC%EB%8A%94-1128-u8uc63kq7unq4x653tnmbgg0"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "공연장 미정",
-   "title": "잔물결절 《사랑의 히치하이커》 쇼케이스 &amp; 생일잔치",
-   "artists": [
-    "잔물결"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EC%9E%94%EB%AC%BC%EA%B2%B0%EC%A0%88-%EC%82%AC%EB%9E%91%EC%9D%98-%ED%9E%88%EC%B9%98%ED%95%98%EC%9D%B4%EC%BB%A4-%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4-%EC%83%9D%EC%9D%BC%EC%9E%94%EC%B9%98-tvgzecsywb1pf50ocib98ujf"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "구름아래소극장",
-   "title": "모브닝 10주년 콘서트: 10번의 사계",
-   "artists": [
-    "모브닝"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EB%AA%A8%EB%B8%8C%EB%8B%9D-10%EC%A3%BC%EB%85%84-%EC%BD%98%EC%84%9C%ED%8A%B8-10%EB%B2%88%EC%9D%98-%EC%82%AC%EA%B3%84-mdfkd0q6fe9a5cfcx0xo6b6v"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "꼬뮨",
-   "title": "Match Composition in 대구",
-   "artists": [
-    "비제로",
-    "EWE (Erøtic Wørms Exhibitiøn)"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-match-composition-in-%EB%8C%80%EA%B5%AC-hn45s9u07qalt6n4voz6oa0a"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "롤링홀",
-   "title": "PM Kenobi (피엠 케노비) Live [서울]",
-   "artists": [
-    "PM KENOBI",
-    "Luci Gang"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-pm-kenobi-%ED%94%BC%EC%97%A0-%EC%BC%80%EB%85%B8%EB%B9%84-live-%EC%84%9C%EC%9A%B8-ui7mystnsu79cvwf317tmrlb"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "무신사개러지",
-   "title": "공원 첫 번째 단독 콘서트 [TAKE 01]",
-   "artists": [
-    "공원"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B3%B5%EC%9B%90-%EC%B2%AB-%EB%B2%88%EC%A7%B8-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-take-01-u1xfvtdfzsqdhoro664rv3cn"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "베이비돌",
-   "title": "Time for Tolerance – The Harmony",
-   "artists": [
-    "애리",
-    "랜딩기어",
-    "올드잉글리쉬쉽독",
-    "잠",
-    "지아",
-    "zzzaam",
-    "AIRY"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-time-for-tolerance-the-harmony-mzhch8zl8doth9apog2yzz3v"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "벨르",
-   "title": "iVy live in seoul",
-   "artists": [
-    "담담구구",
-    "iVy"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-ivy-live-in-seoul-d1yaykatb6sdskws58d4ugbc"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "세종 음악창작소 누리락",
-   "title": "디깅라이브세종, EP.23 우희준 [세종]",
-   "artists": [
-    "우희준"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EB%94%94%EA%B9%85%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%84%B8%EC%A2%85-ep.23-%EC%9A%B0%ED%9D%AC%EC%A4%80-%EC%84%B8%EC%A2%85-e309eilsvs3eb96fsr8gjh66"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "카페 언플러그드 홍대점",
-   "title": "&lt;Peace Of Mind..&gt;",
-   "artists": [
-    "MOMBRIMZ",
-    "PEEPPEEP",
-    "Bendersea"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-peace-of-mind-xvu7pfz18j6o5xoerw2tfwuh"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:00",
-   "venue": "코스모스루비",
-   "title": "Red C: An Intimate Night",
-   "artists": [
-    "Red C",
-    "NIBUY"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-red-c-an-intimate-night-bit3cm75mdwjak15921xnbmf"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "10:30",
-   "venue": "언플러그드 라운지",
-   "title": "LIVE CATHARSIS",
-   "artists": [
-    "시인을 위하여",
-    "원니",
-    "최춘목밴드"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-live-catharsis-hez1w0ld3gow7x997k463bkk"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "11:00",
-   "venue": "베리어스 재즈클럽",
-   "title": "강재훈 트리오",
-   "artists": [
-    "강재훈 트리오"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-%EA%B0%95%EC%9E%AC%ED%9B%88-%ED%8A%B8%EB%A6%AC%EC%98%A4-tz4v536q8shxn2wu60ahsk2w"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "11:30",
-   "venue": "Club FF",
-   "title": "FROM THE START@FF",
-   "artists": [
-    "나타샤",
-    "양치기소년단",
-    "다다다"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-from-the-startff-hd56umufxohtak1zm4ky6j3w"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "11:30",
-   "venue": "라이브펍 타락",
-   "title": "2026년 11월 28일 라이브펍 타락 공연",
-   "artists": [
-    "라펠코프",
-    "뮤움",
-    "팡크레인",
-    "네켄킴"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-2026%EB%85%84-11%EC%9B%94-28%EC%9D%BC-%EB%9D%BC%EC%9D%B4%EB%B8%8C%ED%8E%8D-%ED%83%80%EB%9D%BD-%EA%B3%B5%EC%97%B0-ifh9qxi5wbuj8l5ewr4wxgxd"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "13:00",
-   "venue": "OL'55",
-   "title": "The Soul Experiment presents Midnight Drive",
-   "artists": [
-    "The Soul Experiment"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-the-soul-experiment-presents-midnight-drive-z04cdux4oopah2kfjg8b4fi0"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "13:00",
-   "venue": "아차산로5길 24-14",
-   "title": "RAMPAGE FEST 2026",
-   "artists": [
-    "할로우 잰",
-    "슬랜트"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1292-rampage-fest-2026"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "13:00",
-   "venue": "언더시티",
-   "title": "MUSHROOM HOUSE Vol.5",
-   "artists": [
-    "힙노시스테라피"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-11-28-mushroom-house-vol.5-rkpoazcxiy8s02l5umjk6jpd"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "14:00",
-   "venue": "공상온도",
-   "title": "구름 단독공연: What If - vol.2",
-   "artists": [
-    "구름"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1787-%EA%B5%AC%EB%A6%84-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-what-if-vol-2"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "14:00",
-   "venue": "언플러그드",
-   "title": "오디오 기상청 : 청춘예보 486호",
-   "artists": [
-    "오예린밴드",
-    "파아란",
-    "밴드 그린!"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1732-%EC%98%A4%EB%94%94%EC%98%A4-%EA%B8%B0%EC%83%81%EC%B2%AD-%EC%B2%AD%EC%B6%98%EC%98%88%EB%B3%B4-486%ED%98%B8"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "15:00",
-   "venue": "언플러그드 라운지",
-   "title": "고공행진",
-   "artists": [
-    "웰컴투초초랜드",
-    "일루반"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1868-%EA%B3%A0%EA%B3%B5%ED%96%89%EC%A7%84"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "16:00",
-   "venue": "문씨어터",
-   "title": "2nd. WEST JINJU IC ROCK FESTA",
-   "artists": [
-    "램넌츠오브더폴른",
-    "크랙베리",
-    "뱀파이어호텔",
-    "퍼거토리"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2036-2nd-west-jinju-ic-rock-festa"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:00",
-   "venue": "언드",
-   "title": "SMALL TALKS Release TOUR IN GEOJE",
-   "artists": [
-    "스모킹구스",
-    "몽키피콰르텟",
-    "사이드카",
-    "위닝샷",
-    "이디어츠",
-    "Nobody Calls Me Chicken"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1747-small-talks-release-tour-in-geoje"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:00",
-   "venue": "우무지",
-   "title": "MIGHT GET LOUD VOL.3",
-   "artists": [
-    "서울부인",
-    "향우회",
-    "데킬라올드패션드"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1666-might-get-loud-vol-3"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:10",
-   "venue": "축제",
-   "title": "Loud Enough? Vol. 2",
-   "artists": [
-    "종이유람선",
-    "갓 오브 유니버스",
-    "셔츠안자켓",
-    "브리커즈",
-    "원퍼센트",
-    "음질병"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1738-loud-enough-vol-2"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:30",
-   "venue": "마더스 오피스",
-   "title": "ALONERS Listening Session",
-   "artists": [
-    "아시안 글로우",
-    "khc"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2004-aloners-listening-session"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:30",
-   "venue": "신도시",
-   "title": "MUSIMUSI",
-   "artists": [
-    "누",
-    "데이드림",
-    "MULTIVEK"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1582-musimusi"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:30",
-   "venue": "펫사운즈",
-   "title": "SWIM DANCE LOVE",
-   "artists": [
-    "불고기디스코",
-    "폴리아모리",
-    "스위머스"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1853-swim-dance-love"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "18:30",
-   "venue": "프리버드",
-   "title": "HIDE & SEEK",
-   "artists": [
-    "아스라이",
-    "칵투스",
-    "웬즈데이",
-    "천둥오리",
-    "플릿"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1843-hide-seek"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "꼬뮨",
-   "title": "Match Composition in 대구",
-   "artists": [
-    "비제로",
-    "에로틱웜즈익스히비션"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1879-match-composition-in-%EB%8C%80%EA%B5%AC"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "무신사 개러지",
-   "title": "공원 첫 번째 단독 콘서트 [TAKE 01]",
-   "artists": [
-    "공원"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1546-%EA%B3%B5%EC%9B%90-%EC%B2%AB-%EB%B2%88%EC%A7%B8-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-take-01"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "벨르",
-   "title": "iVy live in seoul",
-   "artists": [
-    "담담구구"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1800-ivy-live-in-seoul"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "비호소",
-   "title": "WANT TO MAKE YOU SMILE, TOO",
-   "artists": [
-    "최제니"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1811-want-to-make-you-smile-too"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "사이드킥프로덕션",
-   "title": "2026 잔물결절",
-   "artists": [
-    "잔물결"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1848-2026-%EC%9E%94%EB%AC%BC%EA%B2%B0%EC%A0%88"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "언플러그드",
-   "title": "Peace Of Mind..",
-   "artists": [
-    "벤더씨",
-    "핍핍",
-    "맘브림즈"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1867-peace-of-mind"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:00",
-   "venue": "코스모스루비",
-   "title": "Red C: An Intimate Night",
-   "artists": [
-    "레드씨",
-    "니바이"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2059-red-c-an-intimate-night"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:20",
-   "venue": "고요의 방",
-   "title": "결(結) : 겨울에게 건네는 온기",
-   "artists": [
-    "조서현",
-    "슬",
-    "스원"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1742-%EA%B2%B0-%E7%B5%90-%EA%B2%A8%EC%9A%B8%EC%97%90%EA%B2%8C-%EA%B1%B4%EB%84%A4%EB%8A%94-%EC%98%A8%EA%B8%B0"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:30",
-   "venue": "베이비돌",
-   "title": "Time for Tolerance – The Harmony",
-   "artists": [
-    "랜딩기어",
-    "올드 잉글리쉬 쉽독",
-    "잠",
-    "애리",
-    "지아"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1707-time-for-tolerance-the-harmony"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:30",
-   "venue": "언플러그드 라운지",
-   "title": "LIVE CATHARSIS",
-   "artists": [
-    "시인을 위하여",
-    "원니",
-    "최춘목밴드"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1791-live-catharsis"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "19:30",
-   "venue": "채널1969",
-   "title": "그리고윤성혁과 Vol.4 그리고윤성혁과 오이스터즈 <얼큰롤>",
-   "artists": [
-    "그리고윤성혁",
-    "오이스터즈"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1782-%EA%B7%B8%EB%A6%AC%EA%B3%A0%EC%9C%A4%EC%84%B1%ED%98%81%EA%B3%BC-vol-4-%EA%B7%B8%EB%A6%AC%EA%B3%A0%EC%9C%A4%EC%84%B1%ED%98%81%EA%B3%BC-%EC%98%A4%EC%9D%B4%EC%8A%A4%ED%84%B0%EC%A6%88-%EC%96%BC%ED%81%B0%EB%A1%A4"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "20:00",
-   "venue": "제비다방",
-   "title": "안녕바다",
-   "artists": [
-    "안녕바다"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2025-%EC%95%88%EB%85%95%EB%B0%94%EB%8B%A4"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "20:30",
-   "venue": "클럽FF",
-   "title": "FROM THE START@FF",
-   "artists": [
-    "다다다",
-    "양치기소년단",
-    "나타샤"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1725-from-the-start-ff"
-  },
-  {
-   "date": "2026-11-28",
-   "time": "22:00",
-   "venue": "언더시티",
-   "title": "MUSHROOM HOUSE VOLUME 5",
-   "artists": [
-    "디모렉스",
-    "기나이직",
-    "힙노시스테라피",
-    "autopilot77_77",
-    "et1c",
-    "Porcelain Boy",
-    "aya"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1756-mushroom-house-volume-5"
-  },
   {
    "date": "2026-11-29",
    "time": "05:00",
@@ -3192,6 +2420,40 @@
    "url": "https://www.nurirock.or.kr/base/nrr/performance/read?performanceNo=182"
   },
   {
+   "date": "2026-12-05",
+   "time": "19:00",
+   "venue": "킨텍스",
+   "title": "칼리드 내한공연 [고양]",
+   "artists": [
+    "칼리드"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF296039"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "19:00",
+   "venue": "킨텍스",
+   "title": "FKJ 내한공연 [고양]",
+   "artists": [
+    "FKJ"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295528"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "11:00",
+   "venue": "성산아트홀 소극장",
+   "title": "모닝콘서트, 홍대광의 하얀 겨울콘서트: 잘됐으면 좋겠다 [창원] (12월)",
+   "artists": [
+    "홍대광",
+    "홍대광의 하얀"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295827"
+  },
+  {
    "date": "2026-12-11",
    "time": "",
    "venue": "KT&G 상상마당 홍대 라이브홀",
@@ -3280,6 +2542,28 @@
    "url": "https://www.sangsangmadang.com/show/detail/3220"
   },
   {
+   "date": "2026-12-30",
+   "time": "19:30",
+   "venue": "수성아트피아 소극장",
+   "title": "수성르네상스 프로젝트, 젊은 예술가 리사이틀 Ⅷ. 베이시스트 이기욱 리사이틀 [대구]",
+   "artists": [
+    "이기욱"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF293218"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "19:30",
+   "venue": "마포아트센터 아트홀맥",
+   "title": "부활 연말 콘서트: Where Is Here",
+   "artists": [
+    "부활"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295829"
+  },
+  {
    "date": "2027-01-02",
    "time": "18:00",
    "venue": "KT&G 상상마당 부산 3F 라이브홀",
@@ -3289,6 +2573,28 @@
    ],
    "source": "sangsangmadang",
    "url": "https://www.sangsangmadang.com/show/detail/3212"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "venue": "명화라이브홀",
+   "title": "시에나 스파이로 첫 내한공연",
+   "artists": [
+    "시에나 스파이로"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF294000"
+  },
+  {
+   "date": "2027-01-09",
+   "time": "18:00",
+   "venue": "고척스카이돔",
+   "title": "후지이 카제 Prema 월드 투어 [서울]",
+   "artists": [
+    "후지이 카제"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF294073"
   }
  ],
  "selections": [
@@ -4904,7 +4210,97 @@
    ]
   },
   {
+   "artist": "406호프로젝트",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "4shyrd",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "615",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "9와 숫자들",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "BrokenTeeth",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "CHS",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Confined White (컨파인드 화이트)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "D82",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "DORI",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "EPILEPSY",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Eddie and the Bricks",
    "branches": [
     "공연",
     "발매",
@@ -4922,7 +4318,376 @@
    ]
   },
   {
+   "artist": "FuturePeerClub",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Gu is 9",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "IMF",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "LUAMEL",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Lacuna(라쿠나)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Mischiefers",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Mombrimz",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "OurR(아월)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "PEEPPEEP",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Peach Truck Hijackers",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "RIOT KIDZ",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Room306",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "SURL(설)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Tokai",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Tuesday Beach Club",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "Valo",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "can't be blue",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "creespy",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "n@di(나디)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "off the menu (오프더메뉴)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "summersnow",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "umzi",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "we hate jh",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "감귤서리단",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "강민정",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "강백수",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "강아솔",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "강연우",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "갤럭시익스프레스",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "검은잎들",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "게이트플라워즈",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "고고학",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "공",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "공원(gongwon)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "공중그늘",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "구남과여라이딩스텔라",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "구름",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "구만(9.10000)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "구원찬",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "권나무",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "권소정",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "그린",
    "branches": [
     "공연",
     "발매",
@@ -4940,7 +4705,79 @@
    ]
   },
   {
+   "artist": "급한노새",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "기쿠하시",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "기프트",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김결",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김늑",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김도균",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "김뜻돌",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김마리",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김민성",
    "branches": [
     "공연",
     "발매",
@@ -4967,6 +4804,15 @@
    ]
   },
   {
+   "artist": "김승민",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "김승주",
    "branches": [
     "공연",
@@ -4977,6 +4823,33 @@
   },
   {
    "artist": "김오키",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김제형",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김지우",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "김초원",
    "branches": [
     "공연",
     "발매",
@@ -5003,7 +4876,34 @@
    ]
   },
   {
+   "artist": "김현철",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "깃임",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "까데호",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "까르",
    "branches": [
     "공연",
     "발매",
@@ -5021,7 +4921,115 @@
    ]
   },
   {
+   "artist": "나노말",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "나상현씨밴드",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "나우 (The Now)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "나진악단",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "너드커넥션",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "네요(Neyyo)",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "노드",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "노리플라이",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "노브",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "노브레인",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "녹이녹",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "놀이도감",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
+   "artist": "놀플라워(Nollflower)",
    "branches": [
     "공연",
     "발매",
@@ -5039,6 +5047,15 @@
    ]
   },
   {
+   "artist": "다린",
+   "branches": [
+    "공연",
+    "발매",
+    "선정·지원",
+    "큐레이션"
+   ]
+  },
+  {
    "artist": "다브다",
    "branches": [
     "공연",
@@ -5048,7 +5065,7 @@
    ]
   },
   {
-   "artist": "레이브릭스",
+   "artist": "다양성",
    "branches": [
     "공연",
     "발매",
@@ -5057,7 +5074,7 @@
    ]
   },
   {
-   "artist": "모스크바 서핑클럽",
+   "artist": "다정",
    "branches": [
     "공연",
     "발매",
@@ -5066,7 +5083,7 @@
    ]
   },
   {
-   "artist": "민채영",
+   "artist": "단편선 순간들",
    "branches": [
     "공연",
     "발매",
@@ -5075,681 +5092,11 @@
    ]
   },
   {
-   "artist": "박소은",
+   "artist": "달담",
    "branches": [
     "공연",
     "발매",
     "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "버둥",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "베리코이버니",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "비공정",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "사뮈",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "새소년",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "세이수미",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "소음발광",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "술탄 오브 더 디스코",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "숨비",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "시인을 위하여",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "신인류",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "신지훈",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "실리카겔",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "심아일랜드",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "안다영",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "야자수",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "양치기소년단",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "오마르와 동방전력",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "오아!",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "오헬렌",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "우주왕복선싸이드미러",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "유인원",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "윤지영",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "이랑",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "이설아",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "이주영",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "임헌일(메이트)",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "전기뱀장어",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "전유동",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "전자양",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "전호권",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "정밀아",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "초록불꽃소년단",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "한로로",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "해파",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "해파리",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "혁오",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "화노",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "10CM",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "18Fevers(18피버스)",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "24아워즈 (24Hours)",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "250",
-   "branches": [
-    "공연",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "2단지",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "4shyrd",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "92914",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "9와 숫자들",
-   "branches": [
-    "공연",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "ANDOR",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원"
-   ]
-  },
-  {
-   "artist": "An0",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "BABO",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "BULGOGI DISCO",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Beautiful Disco",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "BrokenTeeth",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Changyunflug",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Closet Yi",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Colde (콜드)",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Cultgazer",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Dante",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원"
-   ]
-  },
-  {
-   "artist": "EK",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "ELDON",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Eddie and the Bricks",
-   "branches": [
-    "공연",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "FACE 2 WAYS",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원"
-   ]
-  },
-  {
-   "artist": "Hukky Shibaseki",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "I.M.F",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Jampad",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "KIRARA (키라라)",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "LOBOTOME",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Lacuna(라쿠나)",
-   "branches": [
-    "공연",
-    "선정·지원",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Lamp",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Leaveourtears",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Liu Lee",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Maalib",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Men And Them",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Monday Off With Bluesy",
-   "branches": [
-    "공연",
-    "발매",
-    "선정·지원"
-   ]
-  },
-  {
-   "artist": "Mount XLR",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "NECTA",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Original Love",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "Otis Lim",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "PAR",
-   "branches": [
-    "공연",
-    "발매",
-    "큐레이션"
-   ]
-  },
-  {
-   "artist": "PATZ",
-   "branches": [
-    "공연",
-    "발매",
     "큐레이션"
    ]
   }

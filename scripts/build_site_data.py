@@ -14,6 +14,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import run_log
 import validate_csv
 from normalize import artist_key
 from venue_xref import gig_detail
@@ -111,6 +112,8 @@ def _merge_runs(runs):
         m = merged.setdefault(key, {k: v for k, v in r.items() if k != "backfill"} | {"rows": 0, "file_ok": True})
         m["rows"] += r["rows"]
         m["file_ok"] = m["file_ok"] and r["file_ok"]
+        if r.get("ran"):                           # 수집기 성공 실행 기록(run_log, 새 줄 0개여도)
+            m["ran"] = True
         if not r.get("backfill"):
             daily[key] = daily.get(key, 0) + r["rows"]
     history = {}                                 # (표, 소스) → [(날짜, 평소 하루치 행 수)]
@@ -124,9 +127,11 @@ def _merge_runs(runs):
     return sorted(merged.values(), key=lambda x: (x["date"], x["source"]), reverse=True)
 
 
-def build(raw_dir, recent_limit=RECENT_LIMIT, today=None, gig_limit=GIG_LIMIT):
-    """today 를 주면 그날 이후 공연만 '다가오는 공연'에 넣는다."""
+def build(raw_dir, recent_limit=RECENT_LIMIT, today=None, gig_limit=GIG_LIMIT, run_log_path=None):
+    """today 를 주면 그날 이후 공연만 '다가오는 공연'에 넣는다. run_log_path 를 주면 수집기 성공 실행 기록(새 줄 0개 포함)도 넣는다."""
     runs, releases, gigs, selections, cross = [], {}, {}, {}, {}
+    if run_log_path:
+        runs.extend(run_log.load_runs(run_log_path))
     files = sorted(p for p in Path(raw_dir).glob("raw_*.csv") if validate_csv.table_for(p))
     for path in files:
         table, day, source = _file_meta(path)
@@ -161,7 +166,7 @@ def build(raw_dir, recent_limit=RECENT_LIMIT, today=None, gig_limit=GIG_LIMIT):
 
 
 def main():
-    data = build(RAW_DIR, today=f"{datetime.now(KST):%Y-%m-%d}")
+    data = build(RAW_DIR, today=f"{datetime.now(KST):%Y-%m-%d}", run_log_path=run_log.RUN_LOG)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     bad = [r for r in data["runs"] if not r["file_ok"]]

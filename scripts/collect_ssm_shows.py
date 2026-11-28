@@ -23,6 +23,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import run_log
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -355,6 +356,7 @@ def collect(since=""):
         time.sleep(REQUEST_DELAY_SEC)
     path = write_csv(rows, RAW_DIR, day) if rows else None
     _save_state(done, seen)
+    run_log.record_run(SOURCE, "raw_kr_gig", len(rows), day)   # 새 행 0개여도 '잘 돈 날'을 남김
     report = [f"목록 {len(items)}건 · 음악 공연 {len(music)}건 · 이번에 읽은 상세 {len(todo)}건 "
               f"(출연 팀 찾음 {named}건, 실패 {failed}건) · 새 행 {len(rows)}개"]
     return path, report
@@ -366,7 +368,11 @@ def main(argv):
     args = ap.parse_args(argv)
     if args.since and not re.match(r"^\d{4}-\d{2}-\d{2}$", args.since):
         ap.error("--since 는 YYYY-MM-DD 형식")
-    path, report = collect(args.since)
+    try:
+        path, report = collect(args.since)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:   # 인터넷 끊김 등 — 줄 단위 경고만
+        print(f"⚠️ 상상마당 공연 목록 읽기 실패 ({e})")
+        return 1
     print("\n".join(report + ([f"  → {path}"] if path else [])))
     return 0
 

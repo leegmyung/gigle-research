@@ -40,6 +40,10 @@ STATUS_ICON = {"pass": "✅", "warn": "⚠️", "fail": "❌", "skip": "➖"}
 STATUS_ORDER = {"fail": 0, "warn": 1, "pass": 2, "skip": 3}
 
 # ---------- 기준값 ----------
+ONE_TIME_SOURCES = {        # 매일 수집기가 없는 한 번만 받은 출처 — '마지막 수집' 경고에서 뺌 (2026-11-29 확인)
+    "dmz(raw_kr_selection)",              # DMZ 피스트레인 라인업(2026-11-26 한 번)
+    "sangsangmadang(raw_kr_selection)",   # 상상마당 밴드 디스커버리 선정(2026-11-26 한 번)
+}
 COLLECT_WARN_DAYS = 2        # 마지막 성공 수집이 이틀보다 오래되면 경고 (진행 점검표 STALE_DAYS와 같음)
 COLLECT_FAIL_DAYS = 7        # 일주일보다 오래되면 실패 (출처가 끊김)
 RECENCY_WARN_DAYS = 14       # 매일 받는 갈래(공연·발매·큐레이션)의 가장 최근 신호가 2주보다 오래되면 경고
@@ -127,9 +131,11 @@ def check_collect_freshness(runs: List[dict], today: str) -> Check:
     fix = "records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다"
     last: Dict[str, str] = {}
     for r in runs:
-        if (r.get("rows") or 0) > 0 and r.get("date"):
+        if ((r.get("rows") or 0) > 0 or r.get("ran")) and r.get("date"):   # ran = 새 줄 0개여도 잘 돈 날 (run_log)
             k = f"{r.get('source')}({r.get('table')})"
             last[k] = max(last.get(k, ""), r["date"])
+    once = sorted(k for k in last if k in ONE_TIME_SOURCES)
+    last = {k: d for k, d in last.items() if k not in ONE_TIME_SOURCES}
     if not last:
         return Check("collect_fresh", name, rule, "수집 기록 없음", "skip", fix)
     ages = {k: _days(d, today) or 0 for k, d in last.items()}
@@ -138,6 +144,8 @@ def check_collect_freshness(runs: List[dict], today: str) -> Check:
     value = f"출처 {len(last)}개 중 오래된 것 {len(stale)}개"
     if stale:
         value += ": " + _examples(f"{k} {ages[k]}일" for k in stale)
+    if once:
+        value += f" · 한 번만 받은 출처 {len(once)}개는 뺌({', '.join(once)})"
     return Check("collect_fresh", name, rule, value, status, fix)
 
 
@@ -350,9 +358,37 @@ def _curated_groups(curated: Optional[dict]) -> List[Set[str]]:
     return groups
 
 
+CATALOG_SOURCES = frozenset({"bugs", "kopis"})   # 대량 목록 출처: 벅스 발매 목록·KOPIS 공연 목록 (팀 정체 근거가 약함)
+CATALOG_WEAK_KINDS = ("한 글자 차이", "짧은 이름 표기 흔들림")
+
+
+def catalog_only_keys(signals: Iterable[dict], outcomes: Iterable[dict] = ()) -> Set[str]:
+    """신호가 벅스·KOPIS 목록에서만 온 팀(정답이 있는 팀은 뺌) — 중복 의심에서 잡음이 많은 쪽."""
+    seen: Dict[str, Set[str]] = defaultdict(set)
+    for r in signals:
+        if r.get("team_key"):
+            seen[r["team_key"]].add(r.get("source") or "")
+    with_outcome = {o.get("team_key") for o in outcomes}
+    return {k for k, srcs in seen.items() if srcs and srcs <= CATALOG_SOURCES and k not in with_outcome}
+
+
+def split_catalog_pairs(cands: Iterable[Tuple[str, str, str, str]], catalog_only: Set[str]):
+    """(남길 쌍, 뺄 쌍): 둘 다 목록 팀이면 빼고, 한쪽만 목록 팀이면 한 글자 차이·짧은 이름 흔들림만 뺀다.
+    같은 링크 주소는 목록 팀끼리여도 남긴다 (같은 인스타 주소면 같은 팀일 가능성이 큼)."""
+    keep, drop = [], []
+    for c in cands:
+        kind, a, b, _ = c
+        weak_a, weak_b = a in catalog_only, b in catalog_only
+        gone = kind != "같은 링크 주소" and ((weak_a and weak_b) or ((weak_a or weak_b) and kind in CATALOG_WEAK_KINDS))
+        (drop if gone else keep).append(c)
+    return keep, drop
+
+
 def duplicate_candidates(team_keys: Iterable[str], links: Iterable[dict] = (),
-                         curated: Optional[dict] = None) -> List[Tuple[str, str, str, str]]:
-    """같은 팀 중복 의심 (종류, 키1, 키2, 메모). 연결표(config/artist_aliases.json)의 같은 팀·다른 팀 짝은 뺀다."""
+                         curated: Optional[dict] = None,
+                         catalog_only: Optional[Set[str]] = None) -> List[Tuple[str, str, str, str]]:
+    """같은 팀 중복 의심 (종류, 키1, 키2, 메모). 연결표(config/artist_aliases.json)의 같은 팀·다른 팀 짝은 뺀다.
+    catalog_only(벅스·KOPIS 목록에만 있는 팀)를 주면 split_catalog_pairs 규칙으로 잡음 쌍을 뺀다."""
     keys = sorted(set(team_keys))
     sq = {k: squash(k) for k in keys}
     found: Dict[Tuple[str, str], Tuple[str, str]] = {}
@@ -394,18 +430,23 @@ def duplicate_candidates(team_keys: Iterable[str], links: Iterable[dict] = (),
             continue
         out.append((kind, a, b, note))
     order = list(DUP_PRIORITY)
+    if catalog_only:
+        out = split_catalog_pairs(out, set(catalog_only))[0]
     return sorted(out, key=lambda x: (order.index(x[0]), x[1], x[2]))
 
 
-def check_duplicate_names(team_keys: Iterable[str], links: Iterable[dict] = (), curated: Optional[dict] = None) -> Check:
+def check_duplicate_names(team_keys: Iterable[str], links: Iterable[dict] = (), curated: Optional[dict] = None,
+                          catalog_only: Optional[Set[str]] = None) -> Check:
     name = "같은 팀 중복 의심"
     rule = ("띄어쓰기·대소문자·the, 표기 흔들림(쓰/스·애/에·챠/차·즈/스·앞의 더), 같은 링크 주소(높음), 한글 로마자 표기(중간)가 "
-            "있으면 경고 — 한 글자 차이(낮음)는 목록만")
+            "있으면 경고 — 한 글자 차이(낮음)는 목록만. 벅스·KOPIS 목록에만 있는 팀끼리의 쌍, 그런 팀이 낀 한 글자 차이는 뺌")
     fix = "같은 팀이면 config/artist_aliases.json aliases에 근거와 함께 묶고, 다른 팀이면 distinct에 적는다 (목록은 아래 '자세히')"
-    cands = duplicate_candidates(team_keys, links, curated)
+    cands, dropped = split_catalog_pairs(duplicate_candidates(team_keys, links, curated), set(catalog_only or ()))
     by_kind = Counter(k for k, _, _, _ in cands)
     strong = [c for c in cands if DUP_PRIORITY[c[0]] != "낮음"]
     value = f"{len(cands)}쌍" + (" (" + ", ".join(f"{k} {n}" for k, n in by_kind.items()) + ")" if cands else "")
+    if dropped:
+        value += f" · 벅스·KOPIS 목록에만 있는 팀이 낀 쌍 {len(dropped)}개 뺌"
     if strong:
         value += ": " + _examples(f"{a} = {b}" for _, a, b, _ in strong)
     details = tuple(f"{DUP_PRIORITY[k]} · {k} · {a} ↔ {b}" + (f" ({note})" if note else "")
@@ -679,7 +720,8 @@ def run_all(root: Path, today: str, run: Optional[Run]) -> List[Check]:
         check_future_signals(tables["signals"], data_day),
         check_orphan_signals(tables["signals"], keys, excluded),
         check_orphan_side({n: tables[n] for n in ("links", "images", "videos", "collabs")}, keys, excluded),
-        check_duplicate_names(keys, tables["links"], _read_json(root / "config" / "artist_aliases.json")),
+        check_duplicate_names(keys, tables["links"], _read_json(root / "config" / "artist_aliases.json"),
+                              catalog_only_keys(tables["signals"], tables["outcomes"])),
         check_counted(tables["outcomes"], teams, set(CAREER_FILTERED), CAREER_FILTER_YEARS),
         check_b_grade_rule(roles, set(CAREER_FILTERED)),
         check_same_house(tables["outcomes"], roles),
