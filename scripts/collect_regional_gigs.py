@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Sequence
 
 import collect_regional_busan as crb
+import run_log
 import collect_regional_lineups as crl
 from csv_schema import TABLES
 
@@ -243,6 +244,8 @@ def main(argv: Sequence[str]) -> int:
     fresh = only_new(rows, existing_keys(RAW_DIR))
     report.append(f"  합계 {len(rows)}행 중 새 행 {len(fresh)}행 (이미 쓴 지역 원본과 겹치는 행은 안 씀)")
     rows = fresh
+    if not args.no_fetch and not args.dry_run and not any("읽기 실패" in line for line in report):
+        run_log.record_run(SOURCE, "raw_kr_gig", len(rows))   # 새 행 0개여도 '잘 돈 날' (data_checks 마지막 수집)
     if rows and not args.dry_run:
         report.append(f"  → {write_csv(rows, RAW_DIR, now.date().isoformat())}")
     print("\n".join(report))

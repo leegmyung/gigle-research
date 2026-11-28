@@ -43,6 +43,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 import kopis_api as ka
 import kopis_title_names as ktn
 import kopis_venue_link as kvl
+import run_log
 from csv_schema import TABLES
 from normalize import artist_key
 
@@ -464,6 +465,8 @@ def main(argv: Sequence[str]) -> int:
     save_cache(PERF_CACHE, cache)
     fresh = only_new(rows, existing_keys(RAW_DIR))
     report.append(f"  행 {len(rows)}개 중 새 행 {len(fresh)}개 · KOPIS 호출 {client.calls}번")
+    if not args.dry_run and not any("⚠️" in line for line in report):
+        run_log.record_run(SOURCE, "raw_kr_gig", len(fresh))   # 새 행 0개여도 '잘 돈 날' (data_checks 마지막 수집)
     if fresh and not args.dry_run:
         report.append(f"  → {write_csv(fresh, RAW_DIR, today.isoformat()).relative_to(ROOT)}")
     print("\n".join(report))

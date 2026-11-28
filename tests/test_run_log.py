@@ -116,3 +116,31 @@ class CollectorsRecordRunsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RegionalCollectorsRecordRunsTest(unittest.TestCase):
+    """지방 공연 수집기도 새 줄 0개인 날 '잘 돈 날'을 남김 (2026-11-29 지방 수집 점검)."""
+
+    def test_regional_gigs_records_success_and_not_failure(self):
+        import collect_regional_gigs as crg
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "runs.json"
+            ok = lambda at, rep: (rep.append("  누리락 …"), [])[1]                       # noqa: E731
+            bad = lambda at, rep: (rep.append("  누리락 1쪽 읽기 실패: x"), [])[1]        # noqa: E731
+            with mock.patch.object(run_log, "RUN_LOG", log), mock.patch.object(crg, "RAW_DIR", Path(tmp)), \
+                    mock.patch.object(crg, "collect_nurirock", ok), mock.patch.object(crg, "collect_busan", ok), \
+                    redirect_stdout(io.StringIO()):
+                crg.main([])
+            self.assertEqual([r["source"] for r in run_log.load_runs(log)], ["regional"])
+            log.unlink()
+            with mock.patch.object(run_log, "RUN_LOG", log), mock.patch.object(crg, "RAW_DIR", Path(tmp)), \
+                    mock.patch.object(crg, "collect_nurirock", bad), mock.patch.object(crg, "collect_busan", ok), \
+                    redirect_stdout(io.StringIO()):
+                crg.main([])
+            self.assertEqual(run_log.load_runs(log), [])
+
+    def test_kopis_records_success(self):
+        import collect_kopis as ck
+        self.assertTrue(hasattr(ck, "run_log"))
+        src = Path(ck.__file__).read_text(encoding="utf-8")
+        self.assertIn('run_log.record_run(SOURCE, "raw_kr_gig"', src)

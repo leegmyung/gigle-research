@@ -349,11 +349,100 @@ def render(out: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ---------- 검증 대기 출처 승격 시험 (--promotion, 2026-11-29) ----------
+
+PROMO_DOC = ROOT / "docs" / "pending_promotion_2026-11-29.md"
+PROMOTIONS = {   # 키 → (이름, 발굴로 바꿀 신호 조건) — docs/pending_sources_2026-11-29.md 의 승격 후보 + KOPIS 소형 공연
+    "r": ("공연:regional = 발굴", "source = 'regional'"),
+    "t": ("큐레이션:trackzero = 발굴", "source = 'trackzero'"),
+    "k": ("공연:kopis 소형 = 발굴", "source = 'kopis' AND program = 'small'"),
+}
+PROMO_SETS = {"r": ["r"], "t": ["t"], "k": ["k"], "r+t": ["r", "t"], "r+t+k": ["r", "t", "k"]}
+PROMO_LABELS = {k: " + ".join(PROMOTIONS[p][0] for p in parts) for k, parts in PROMO_SETS.items()}
+PROMO_RISKS = {"r": "지역 음악창작소·지역 페스티벌 라인업 — 2018~ 기록이라 과거 기준일에도 신호가 있음",
+               "t": "많은 팀을 실어 후보군이 커짐(11-27 시험에선 구분력이 흐려짐)",
+               "k": "KOPIS 2024-11~ 되짚기라 기준일 10개 중 대부분(2021~2025-07)엔 신호가 거의 없음",
+               "r+t": "두 출처 위험을 모두 가짐", "r+t+k": "세 출처 위험을 모두 가짐"}
+
+
+def promotion_sql(keys: Sequence[str]) -> List[str]:
+    return [f"UPDATE signals SET role = 'discovery' WHERE {PROMOTIONS[k][1]}" for k in keys]
+
+
+def run_promotion(reps: int = REPS) -> dict:
+    """검증 대기 출처를 메모리에서만 발굴로 바꿔(가중치는 v2 그대로) 수상·선정 판·페스티벌 판을 v2와 짝 비교."""
+    import score_tune as st
+    import validation_expand as ve
+    cutoffs = ve.CUTOFFS_EARLY + ve.CUTOFFS_ORIGINAL
+    fest = festival_rows()
+    v2 = dict(ve.V2)
+
+    def rows_for(board: str, keys: Sequence[str]) -> dict:
+        con = board_con(board, False, fest)
+        for sql in promotion_sql(keys):
+            con.execute(sql)
+        return {c: st.features(con, c) for c in cutoffs}
+
+    base = {b: rows_for(b, []) for b in ("award", "festival")}
+    base_scores = {b: _scores(base[b], v2, {}, {}) for b in base}
+    results = {}
+    for name, keys in PROMO_SETS.items():
+        res = {"label": PROMO_LABELS[name], "risk": PROMO_RISKS[name], "weights": {}}
+        for b in ("award", "festival"):
+            new = rows_for(b, keys)
+            res[b] = _compare(base[b], new, base_scores[b], _scores(new, v2, {}, {}), reps)
+        res["verdict"] = verdict(res)
+        results[name] = res
+    meta = json.loads((lab_sql.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
+    return {"data_end": meta.get("data_end"), "reps": reps, "cutoffs": cutoffs, "results": results,
+            "positives": {b: int(sum(int(r["is_hit"]) for rs in base[b].values() for r in rs)) for b in base}}
+
+
+def render_promotion(out: dict) -> str:
+    res, p = out["results"], out["positives"]
+    lines = ["# 검증 대기 출처를 '발굴'로 바꾸면 — 확대 검증 (2026-11-29)", "",
+             f"> 자동 생성: `scripts/score_options.py --promotion` (테스트 `tests/test_score_options_promotion.py`) · 랩 데이터 기준일 "
+             f"{out['data_end']} · 부트스트랩 {out['reps']:,}번. 출처 역할·점수는 **바꾸지 않았다**(메모리 시험) — 승격은 제안만, 결정은 사용자.",
+             f"> 정답 행(기준일 10개 합): 수상·선정 판 {p['award']} · 페스티벌 판 {p['festival']}. 가중치는 v2 그대로, 바뀌는 것은 "
+             "발굴 신호(후보군·공연 수·공연장 수 등 특징)뿐. 출처별 성적은 [검증 대기 출처 성적표](pending_sources_2026-11-29.md).", "",
+             "## 0. 한 장 표 (v2 대비 AUC 차이 [95% 구간])", "",
+             "| 후보 | 수상·선정 판 기준일 10개 | 안 본 기준일 4개 | 상위 50 적중 (10개 합) | 페스티벌 판 10개 | 위험 |",
+             "|---|---|---|---|---|---|"]
+    lines += [table_row(k, res[k]) for k in PROMO_SETS]
+    buckets = defaultdict(list)
+    for k in PROMO_SETS:
+        buckets[res[k]["verdict"]].append(res[k]["label"])
+    lines += ["", "## 1. 쉬운 말 (제안만)", ""]
+    lines += [f"- **{VERDICT_TEXT[v]}:** " + (", ".join(buckets[v]) or "없음") for v in ("now", "later", "drop")]
+    lines += ["", "규칙은 [점수 후보 종합 비교](score_options_2026-11-29.md)와 같다 — '지금 바꿀 것'은 기준일 10개와 안 본 기준일 4개 "
+              "모두 구간이 0 위이고 페스티벌 판이 분명히 나빠지지 않는 것.", "",
+              "## 2. 자세한 숫자 (수상·선정 판 · 페스티벌 판, 안 본 기준일 따로)", "",
+              "| 후보 | 판 | 범위 | v2 AUC | 새 AUC | 정답 행 v2→새 | 상위 50 v2→새 |", "|---|---|---|---|---|---|---|"]
+    for k in PROMO_SETS:
+        r = res[k]
+        for b, bl in (("award", "수상·선정"), ("festival", "페스티벌")):
+            for s, sl in (("all_10", "10개"), ("unseen_4", "안 본 4개"), ("original_6", "원래 6개")):
+                m = r[b][s]
+                lines.append(f"| {r['label']} | {bl} | {sl} | {m['v2_auc']:.3f} | {m['new_auc']:.3f} | "
+                             f"{m['v2_pos']}→{m['new_pos']} | {m['v2_hits']}→{m['new_hits']} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="점수 후보 종합 비교 (메모리 시험)")
     ap.add_argument("--reps", type=int, default=REPS)
     ap.add_argument("--no-write", action="store_true", help="문서·요약을 쓰지 않고 출력만")
+    ap.add_argument("--promotion", action="store_true",
+                    help="검증 대기 출처(regional·trackzero·KOPIS 소형)를 발굴로 바꾼 시험만 → docs/pending_promotion_2026-11-29.md")
     args = ap.parse_args(argv)
+    if args.promotion:
+        out = run_promotion(args.reps)
+        for k, r in out["results"].items():
+            print(f"{table_row(k, r)} {VERDICT_TEXT[r['verdict']]}")
+        if not args.no_write:
+            PROMO_DOC.write_text(render_promotion(out), encoding="utf-8")
+            print(f"✅ → {PROMO_DOC.relative_to(ROOT)}")
+        return 0
     out = run(args.reps)
     for k, r in out["results"].items():
         print(f"{r['label']}: {r['skipped']}" if r.get("skipped") else f"{table_row(k, r)} {VERDICT_TEXT[r['verdict']]}")
