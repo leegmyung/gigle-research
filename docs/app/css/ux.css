@@ -482,3 +482,6 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .home-more-fold-body { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
 .home-more-fold-body .block,
 .home-more-fold-body .home-headline { margin: 0; border: 0; padding: 0; background: transparent; box-shadow: none; }
+
+/* 공연장 머리 숫자 칸이 2칸이 됨(2026-11-29 같은 숫자 정돈, venue_overview.js) — 4칸 자리에 왼쪽 반만 차던 것을 너비 가득 */
+.venue-head .venue-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

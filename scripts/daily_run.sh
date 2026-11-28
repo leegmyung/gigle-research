@@ -67,6 +67,8 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/yt_channel_search.py --max-searches 30 || echo "⚠️ 유튜브 채널 검색 일부 실패"
 "$PY" scripts/collect_yt_channels.py --budget 400 || echo "⚠️ 유튜브 공식 채널 일부 실패"
 "$PY" scripts/build_site_data.py || echo "⚠️ 진행판 데이터 갱신 실패"
+case "$(TZ=Asia/Seoul date +%m)" in 01|02|03) "$PY" scripts/collect_outcome_pages.py --site khha || echo "⚠️ 한국힙합어워즈 후보·수상 수집 실패" ;; esac   # 1~3월만 (정답)
+case "$(TZ=Asia/Seoul date +%m)" in 08|09|10) "$PY" scripts/collect_outcome_pages.py --site burock || echo "⚠️ 부산록페 라인업 수집 실패" ;; esac   # 8~10월만 (정답, 루키즈는 자동으로 뺌)
 case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookies.py || echo "⚠️ 연말 결산(음악취향Y·IZM 올해의 신인) 수집 실패" ;; esac   # 12월·1월만 (정답)
 "$PY" scripts/collect_bugs_artists.py --max 150 || echo "⚠️ 벅스 아티스트(장르·데뷔) 받기 실패"   # aside, 장르 빈칸·짐작 팀 검색
 "$PY" scripts/collect_bugs_genre.py --max 120 || echo "⚠️ 벅스 앨범 장르 받기 실패"   # aside, 장당 약 4초 (장르 짐작·빈칸 팀의 벅스 앨범)

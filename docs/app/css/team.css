@@ -22,3 +22,22 @@
 .team-evidence-line { margin: var(--space-2, 8px) 0 var(--space-4, 16px); color: var(--ink-muted); font-size: var(--text-xs, 12px); }
 .team-evidence-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .team-evidence-line a:hover { color: var(--accent); }
+
+/* 팀 공연 탭 '어디서 공연했나' (views/team_gigs.js whereCell) — 표 전체 폭, 작은 지도는 너무 크지 않게 */
+.gig-cell.gig-where {
+  grid-column: 1 / -1;
+}
+
+.gig-where-line {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.gig-where-map {
+  max-width: 460px;
+}
+
+.gig-where-map .rm-svg {
+  max-height: 360px;
+}
