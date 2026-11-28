@@ -737,7 +737,7 @@
    "district": "영등포구",
    "address": "서울 영등포구 경인로 715",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 100,
    "status": "open",
    "sources": [
     {
@@ -755,7 +755,7 @@
    "checked": "2026-11-27",
    "our_venue": "Hukez",
    "in_our_data": true,
-   "type_basis": "수동: 예매 페이지 공연 안내 '전석 스탠딩' — 대영빌딩 지하 1층 스탠딩 공연장 (https://popga.co.kr/popup/11995) (2026-11-27 확인)",
+   "type_basis": "수동: 공식 인스타 소개 'HUKEZ OFFICIAL 후케즈 · 단독 공연 공지·예매 링크' (https://www.instagram.com/hukez/, 2026-11-29 확인) · 공식 누리집 '문래동 공연장, 녹음실' (https://www.hukez.com/home) · 예매 안내 '전석 스탠딩' (https://popga.co.kr/popup/11995)",
    "geo_checked": "2026-11-27",
    "lat": 37.5119,
    "lon": 126.893143,
@@ -763,7 +763,10 @@
    "geo_method": "address",
    "kopis_ids": [
     "FC003016"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high",
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 전석 스탠딩 공연은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "H스테이지",
@@ -3600,7 +3603,7 @@
    "district": "용산구",
    "address": "서울 용산구 신흥로7길 1 지하 1층",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 80,
    "status": "open",
    "sources": [
     {
@@ -3627,7 +3630,7 @@
    "our_venue": "서브라이엇 해방촌",
    "in_our_data": true,
    "merge_note": "같은 공간: 더 스튜디오 HBC(2024년 말 폐업) → 새 운영자가 서브라이엇(Subriot)으로 2025-02 재개장 (Korea Times 2025-02)",
-   "type_basis": "수동: Korea Times 2025-02-11 — 해방촌 지하 라이브 공연장, 최대 80명 (https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20250211/live-music-returns-to-haebangchon) (2026-11-27 확인)",
+   "type_basis": "수동: 공식 인스타 소개 '해방촌의 새로운 재즈바 · 예약 및 대관문의 · 공연 예매 · 공연 신청' (https://www.instagram.com/subriot_hbc/, 2026-11-29 확인) · Korea Times 2025-02-11 해방촌 지하 라이브 공연장, 최대 80명 (https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20250211/live-music-returns-to-haebangchon) — 소개는 재즈바, 운영은 예매제 라이브 공연장이라 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 37.543208,
    "lon": 126.985983,
@@ -3635,7 +3638,10 @@
    "geo_method": "address",
    "kopis_ids": [
     "FC004582"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid",
+   "capacity_note": "Korea Times 2025-02-11 '최대 80명' (2026-11-29 확인)"
   },
   {
    "name": "서울 노들섬 라이브하우스",
@@ -3868,7 +3874,7 @@
    "city": "서울",
    "district": "금천구",
    "address": "서울특별시 금천구 금하로24길 7",
-   "type": "",
+   "type": "theater",
    "capacity": 35,
    "status": "open",
    "sources": [
@@ -3892,7 +3898,7 @@
    "checked": "2026-11-27",
    "our_venue": "수상한창고",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: KOPIS 공연시설 '수상한창고' 민간 공연장 35석, 지하1층, 수상한협동조합의 정기 공연 '수상한스테이지' (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003365, 2026-11-29 확인) — 35석 소극장형, 공식 계정 소개는 못 봄, 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 37.450666,
    "lon": 126.908716,
@@ -3901,7 +3907,9 @@
    "capacity_note": "KOPIS 등록 객석 수 35석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC003365"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "숲세권",
@@ -4688,7 +4696,7 @@
    "checked": "2026-11-27",
    "our_venue": "연남스페이스",
    "in_our_data": true,
-   "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
+   "type_basis": "수동: 공식 인스타 소개 '연남동 유일의 복합문화 공연장 연남스페이스' (https://www.instagram.com/yeonnamspace/, 2026-11-29 확인) · KOPIS 등록 객석 280석",
    "geo_checked": "2026-11-29",
    "capacity_note": "KOPIS 등록 객석 수 280석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "lat": 37.562158,
@@ -4697,7 +4705,9 @@
    "geo_method": "kopis",
    "kopis_ids": [
     "FC003185"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "연남장",
@@ -5285,12 +5295,14 @@
    "checked": "2026-11-27",
    "our_venue": "인피니티클럽",
    "in_our_data": true,
-   "type_basis": "이름 '인피니티클럽'에 '클럽' → 라이브클럽",
+   "type_basis": "수동: 공식 인스타 소개 '인피니티클럽 (1nfinity Club) · 연세로7안길 34-3 지하 · 대관 신청 · 공연 정보/예매/일정' (https://www.instagram.com/1nfntclb/, 2026-11-29 확인) · 인디고 소개 '지하 1층에 있는 라이브 클럽'",
    "geo_checked": "2026-11-27",
    "lat": 37.558317,
    "lon": 126.934877,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "일지아트홀",
@@ -5515,13 +5527,15 @@
    "checked": "2026-11-27",
    "our_venue": "제이에스아트홀&뮤직바",
    "in_our_data": true,
-   "type_basis": "이름 '제이에스아트홀&뮤직바'에 '바' → 카페·바",
+   "type_basis": "수동: 공식 인스타 소개 '공연장 / Music Bar / 신청곡 틀어주는 music Bar · 공연/대관문의' (https://www.instagram.com/jsart.hall/, 2026-11-29 확인) — 공연장과 뮤직바를 함께 내세워 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 37.550842,
    "lon": 126.864053,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "instagram": "jsart.hall"
+   "instagram": "jsart.hall",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "채널1969",
@@ -5635,12 +5649,14 @@
    "checked": "2026-11-27",
    "our_venue": "카페 아이다호",
    "in_our_data": true,
-   "type_basis": "이름 '카페 아이다호'에 '카페' → 카페·바",
+   "type_basis": "수동: 공식 인스타 소개 'IDAHO. 아이다호. · cafe.idaho · Since 2016 · 2026 아이다호 시즌2' — 하이라이트에 전시·공연·위스키 (https://www.instagram.com/cafe.idaho/, 2026-11-29 확인)",
    "geo_checked": "2026-11-27",
    "lat": 37.559138,
    "lon": 126.923672,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "카페 언플러그드 홍대점",
@@ -6206,12 +6222,14 @@
    "checked": "2026-11-27",
    "our_venue": "펫사운즈",
    "in_our_data": true,
-   "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
+   "type_basis": "수동: 공식 인스타 소개 'Itaewon Music Pub Pet Sounds | DJing & Live' (https://www.instagram.com/petsoundsmusicpub/, 2026-11-29 확인) · 인디고 소개 'Rock/Indie/Pop Music Pub & Band Live'",
    "geo_checked": "2026-11-27",
    "lat": 37.539307,
    "lon": 126.989346,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "푸르지오아트홀",
@@ -6558,7 +6576,7 @@
    "checked": "2026-11-27",
    "our_venue": "KT&G 상상마당 춘천",
    "in_our_data": true,
-   "type_basis": "이름 'KT&G 상상마당 춘천 사운드홀 로비'에 '홀 ' → 홀·공연장",
+   "type_basis": "수동: 공식 인스타 소개 'KT&G 상상마당 춘천 아트센터 · 일상에 가까운 문화예술의 아지트' (https://www.instagram.com/ssmadang.cc/, 2026-11-29 확인) · KOPIS 공연시설(사운드홀 200석·야외공연장)",
    "geo_checked": "2026-11-29",
    "lat": 37.881315,
    "lon": 127.729971,
@@ -6567,7 +6585,9 @@
    "kopis_ids": [
     "FC001409-01",
     "FC001409-06"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "KT&G 상상마당 춘천 사운드홀",
@@ -6860,7 +6880,7 @@
    "city": "안양",
    "district": "동안구",
    "address": "경기 안양시 동안구 평촌대로 221",
-   "type": "hall",
+   "type": "live_club",
    "capacity": null,
    "status": "open",
    "sources": [
@@ -6885,12 +6905,14 @@
    "checked": "2026-11-27",
    "our_venue": "퍼플홀",
    "in_our_data": true,
-   "type_basis": "이름 '퍼플홀'에 '홀' → 홀·공연장",
+   "type_basis": "수동: 공식 인스타 소개 '경기도 최고의 복합문화공간 퍼플홀 · 범계로데오 클럽, 공연장, 칵테일, 위스키, 생맥주 · 18:00-02:00 · 공연 및 대관' (https://www.instagram.com/purple_hall/, 2026-11-29 확인) — 이름은 '홀'이지만 술을 파는 밤 영업 클럽형 공연장, 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 37.391128,
    "lon": 126.955305,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "언드",
@@ -7621,7 +7643,7 @@
    "checked": "2026-11-27",
    "our_venue": "꼬뮨",
    "in_our_data": true,
-   "type_basis": "스탠딩 수용 70명(마스터 목록, 스탠딩 기준 값) — 400명 이하 스탠딩 공연장은 라이브클럽",
+   "type_basis": "수동: 공식 인스타 소개 'Commune 꼬뮨 · 공연문의 @jamesrecord · Open 8PM / Closed 3:30AM' (https://www.instagram.com/communeslive/, 2026-11-29 확인) · Korea Times 2024-05 대구 편 '풀타임 라이브 공연장, 수용 약 70명' (https://www.koreatimes.co.kr/www/nation/2024/05/177_374451.html)",
    "geo_checked": "2026-11-27",
    "lat": 35.867415,
    "lon": 128.597621,
@@ -7629,7 +7651,10 @@
    "geo_method": "address",
    "kopis_ids": [
     "FC002921"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "high",
+   "capacity_note": "Korea Times 2024-05-19 대구 편 'capacity of about 70' (2026-11-29 확인)"
   },
   {
    "name": "대구음악창작소",
@@ -8468,12 +8493,14 @@
    "checked": "2026-11-27",
    "our_venue": "OL'55",
    "in_our_data": true,
-   "type_basis": "수동: Korea Times 2024 부산 편 — 2006년부터 부산 씬의 중심인 바(bar) (https://www.koreatimes.co.kr/www/nation/2024/05/177_373661.html) (2026-11-27 확인)",
+   "type_basis": "수동: 공식 인스타 소개 'Always Live! Always good vibes! · NY pizza · 화 노래방/다트 · 수 오픈 마이크 · 목 노래방/DJ' (https://www.instagram.com/ol55busan/, 2026-11-29 확인) · Korea Times 2024 부산 편 — 2006년부터 부산 씬의 중심인 바(bar) (https://www.koreatimes.co.kr/www/nation/2024/05/177_373661.html)",
    "geo_checked": "2026-11-27",
    "lat": 35.136087,
    "lon": 129.10214,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "UNDER 힙합 클럽 (부산)",
@@ -8808,7 +8835,7 @@
    "city": "부산",
    "district": "동구",
    "address": "부산 동구 충장대로 160 협성마리나G7 B동",
-   "type": "",
+   "type": "hall",
    "capacity": null,
    "status": "open",
    "sources": [
@@ -8827,12 +8854,14 @@
    "checked": "2026-11-27",
    "our_venue": "북두칠성도서관 아트훌",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: 공식 인스타 소개 '북두칠성도서관 · 누구나 자유롭게 이용할 수 있는 문화 공간' (https://www.instagram.com/book7_library/, 2026-11-29 확인) — 도서관 안 공연 공간(아트홀), 소개에 공연장 규모가 없어 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 35.114612,
    "lon": 129.043429,
    "geo_confidence": "medium",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "사상인디스테이션 소란동",
@@ -8967,7 +8996,7 @@
    "city": "부산",
    "district": "수영구",
    "address": "부산 수영구 민락로33번길 16 지하1층",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "closed",
    "sources": [
@@ -8990,13 +9019,15 @@
    "checked": "2026-11-27",
    "our_venue": "유기체",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: 공식 인스타 소개 '유기체 [ORGANISM] · 운영 종료 2017.08.10 ~ 2026.09.03' (https://www.instagram.com/yugiche/, 2026-11-29 확인) · Korea Times 2024-05 부산 편이 라이브 공연장으로 언급(Yugiche) (https://www.koreatimes.co.kr/www/nation/2024/05/177_373661.html) — 소개에 공간 성격이 없어 확신 보통",
    "geo_checked": "2026-11-27",
    "lat": 35.157323,
    "lon": 129.12073,
    "geo_confidence": "medium",
    "geo_method": "address",
-   "status_checked": "2026-11-29"
+   "status_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "인터플레이 부산",
@@ -11075,7 +11106,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울 마포구 와우산로29길 15 2층",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "closed",
    "sources": [
@@ -11091,13 +11122,15 @@
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "행정안전부 공연장 인허가 자료에 '네스트 나다'(와우산로29길 15 2층, 인허가 2021-08-03) 폐업 2023-07-12 — 우리 공연 데이터 마지막 공연 2023-06-30과 맞음 · 같은 주소에 지금 '언플러그드 라운지'가 있음 (2026-11-28 확인)",
-   "type_basis": "",
+   "type_basis": "수동: KOPIS 공연시설 '네스트나다' 민간 공연장 70석(2012년 개관) (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001596, 2026-11-29 확인) — 홍대 인디 공연 360밤, 폐업해 공식 계정 소개는 못 봄, 확신 보통",
    "lat": 37.554881,
    "lon": 126.928896,
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "다대포예술기지",
@@ -11424,7 +11457,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울 종로구 경희궁1가길 7",
-   "type": "",
+   "type": "theater",
    "capacity": null,
    "status": "unknown",
    "sources": [
@@ -11436,13 +11469,15 @@
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-09-24 — 1년 넘게 기록 없음, 운영 여부 확인 필요 · 같은 주소에 '팡타 개라지'가 있음(이름이 바뀌었거나 문을 닫았을 수 있음)",
-   "type_basis": "",
+   "type_basis": "수동: KOPIS 공연시설 '복합문화공간에무' — 공연장 '팡타 개라지' 100석·야외 뒷뜰 50석·에무시네마 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001645, 2026-11-29 확인) — 100석 안팎 소극장, 어느 공간 공연인지 몰라 확신 보통",
    "lat": 37.572086,
    "lon": 126.969013,
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "부산시청자미디어센터 공개홀",
@@ -14029,14 +14064,16 @@
    "our_venue": null,
    "in_our_data": false,
    "status_note": "공식 블로그 'Live Stage' 공연 게시물 2026-11-14 (2026-11-28 확인) — 뮤직바 겸 공연장·대관",
-   "type_basis": "수동: 공연 무대가 있는 뮤직바(공식 블로그 소개)",
+   "type_basis": "수동: 공식 블로그 제목 '달빛산책 | 천안 공연장 & 라이브 대관 | 뮤직바' (https://blog.naver.com/moonlight_walk_bar, 2026-11-29 확인)",
    "added_by": "지역 공연장 조사 2026-11-28 (인디고·인스타·네이버 블로그·카카오맵)",
    "blog": "moonlight_walk_bar",
    "lat": 36.782494,
    "lon": 127.155202,
    "geo_confidence": "high",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "type_checked": "2026-11-29",
+   "type_confidence": "high"
   },
   {
    "name": "커먼 뮤직 펍",
@@ -14456,7 +14493,7 @@
    "district": "연수구",
    "address": "인천광역시 연수구 인천타워대로132번길 24",
    "type": "cafe",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "type_basis": "수동: KOPIS 공연시설 '카페와안' 시설 특성 '기타(비공연장)', 공연장 이름 '2층 공연장' (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003749, 2026-11-29 확인) — 카페 2층 공연 공간, 공식 계정 소개는 못 봄, 확신 보통",
    "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 28일, 마지막 2026-08-08 (2026-11-29 확인)",
@@ -14475,7 +14512,9 @@
    "lon": 126.643248,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "성남아트센터 오페라하우스",
@@ -14771,7 +14810,7 @@
    "district": "종로구",
    "address": "서울특별시 종로구 동숭길 145",
    "type": "theater",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로)'",
+   "type_basis": "수동: KOPIS 공연시설 '스케치홀 (구.소극장 선물 1관)' 시설 특성 '민간(대학로)', 대학로 동숭길 145 — 3층 스케치홀 211석·지하1층 SA Hall(객석 수 미등록) (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003462, 2026-11-29 확인) — 대학로 소극장",
    "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 23일, 마지막 2026-09-19 (2026-11-29 확인)",
@@ -14790,7 +14829,9 @@
    "lon": 127.00228,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "네이버 아레나 앳 인스파이어(구. 인스파이어 엔터테인먼트 리조트)",
@@ -37217,6 +37258,189 @@
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "비유아트홀",
+   "aliases": [
+    "효천아트센터 그라운드씬"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "종로구",
+   "address": "서울특별시 종로구 성균관로 87 (명륜1가)",
+   "type": "theater",
+   "type_basis": "수동: KOPIS 등록 200석(민간·대학로) — 같은 주소 1층 Cafe PPnF(KOPIS FC002066, 30석, 기타·비공연장)와 시설 번호·객석 수가 다른 별도 공연장 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001600)",
+   "capacity": 200,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001600",
+     "note": "KOPIS 공연시설 정보 — 비유아트홀(구. 효천아트센터 그라운드씬): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001600"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.589921,
+   "lon": 126.998267,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
+  },
+  {
+   "name": "광야아트센터",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강남구",
+   "address": "서울특별시 강남구 선릉로 806 (청담동)",
+   "type": "theater",
+   "type_basis": "수동: KOPIS 등록 3층 216석(2019년 개관, 기독 뮤지컬 전용관) — 같은 건물 지하2층 일지아트홀(KOPIS FC000226, 240석, 2011년 개관)과 층·시설 번호가 다른 별도 공연장 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002226)",
+   "capacity": 216,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002226",
+     "note": "KOPIS 공연시설 정보 — 광야아트센터: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC002226"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 216석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.523865,
+   "lon": 127.039617,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
+  },
+  {
+   "name": "오닉스 홍대",
+   "aliases": [
+    "ONYX 홍대",
+    "club onyx hongdae"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 와우산로 63 (서교동)",
+   "type": "live_club",
+   "type_basis": "수동: KOPIS 공연시설 '오닉스 홍대'(공연장 이름 '오닉스', 누리집 칸이 클럽 인스타 club_onyx_hongdae — 2026-11-29 현재 계정 없음) — 같은 건물 2층 재즈클럽 에반스와 이름·운영 주체가 다른 클럽 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004265)",
+   "capacity": null,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004265",
+     "note": "KOPIS 공연시설 정보 — 오닉스 홍대: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004265"
+   ],
+   "lat": 37.550273,
+   "lon": 126.922879,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
+  },
+  {
+   "name": "소리들",
+   "aliases": [
+    "대전 소리들",
+    "SORIDEUL"
+   ],
+   "our_names": [],
+   "province": "대전",
+   "city": "대전",
+   "district": "중구",
+   "address": "대전광역시 중구 보문로260번길 17 (대흥동)",
+   "type": "cafe",
+   "type_basis": "수동: KOPIS 공연시설 '소리들 [대전]'(2F, 기타·비공연장), 공식 인스타 @sorideul 소개 '카페 영업 종료. 언젠가 다시 만나요!' (2026-11-29 확인) — 같은 자리에 있던 맞배집(KOPIS FC002919 '구. 맞배집 (폐관)')이 문 닫은 뒤 들어온 다른 가게 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004508)",
+   "capacity": null,
+   "status": "closed",
+   "status_note": "공식 인스타 소개 '카페 영업 종료' (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004508",
+     "note": "KOPIS 공연시설 정보 — 소리들 [대전]: 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/sorideul/",
+     "note": "공연장 공식 인스타그램"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004508"
+   ],
+   "instagram": "sorideul",
+   "lat": 36.32613,
+   "lon": 127.423031,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
+  },
+  {
+   "name": "더헨즈",
+   "aliases": [
+    "THE HENZ CLUB",
+    "더헨즈클럽"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 와우산로 64 (상수동)",
+   "type": "live_club",
+   "type_basis": "수동: KOPIS 공연시설 '더헨즈(THE HENZ CLUB)' 공연장 '더헨즈(B1)', 공식 인스타 @thehenzclub 소개 'Wausan-ro, 64, Seoul · Table Reservation' (2026-11-29 확인) — 같은 건물 5층 MODECi와 층·계정이 다른 지하 1층 클럽 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004762)",
+   "capacity": null,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004762",
+     "note": "KOPIS 공연시설 정보 — 더헨즈(THE HENZ CLUB): 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/thehenzclub/",
+     "note": "공연장 공식 인스타그램"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004762"
+   ],
+   "instagram": "thehenzclub",
+   "lat": 37.550254,
+   "lon": 126.92328,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   }
  ]
 }

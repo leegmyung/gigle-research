@@ -74,8 +74,8 @@ class Top100CheckDataTest(unittest.TestCase):
         import csv
         conf = load("review_confirmed.json")["confirmed"]
         queue = ROOT / "docs" / "lab" / "data" / "review_queue.csv"
-        rows = {f"{r['team_key']}|{r['reason']}": r["detail"] for r in csv.DictReader(open(queue, encoding="utf-8"))}
-        stale = [k for k, v in conf.items() if k in rows and v["detail_hash"] != rq.detail_hash(rows[k])]
+        rows = {f"{r['team_key']}|{r['reason']}": r for r in csv.DictReader(open(queue, encoding="utf-8"))}
+        stale = [k for k, v in conf.items() if k in rows and not rq._is_confirmed(rows[k], v)]
         self.assertEqual(stale, [], f"근거 문장이 바뀐 확인 {len(stale)}줄")
 
     def test_top100_confirmations_use_data_is_right_reasons(self):
