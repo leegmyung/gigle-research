@@ -85,6 +85,10 @@ SELECTION_PROGRAMS = {
     "yoojaeha_finalist",        # 유재하음악경연대회 본선 10팀 (상 등급은 note에, 점수 가중치로만)
     "band_discovery",           # KT&G 상상마당 밴드 디스커버리 TOP6·우승 (2020년 이후 데뷔 팀 공모)
     "dmz_lineup",               # DMZ 피스트레인 출연 (기획자 섭외 큐레이션, 루키 공모 없음)
+    # 2026-11-29 신인 경연 공개 명단 (collect_contest_lists.py · config/contest_lists.json, 후보 신호)
+    "univ_song_festival",       # MBC 대학가요제 본선·수상 (대학생 창작곡 경연, 2025 부활)
+    "indie_contest_fkmp",       # 음실련 인디뮤지션 발굴 콘테스트 결선
+    "cn_musician",              # 충남음악창작소 I AM A MUSICIAN 선정
 }
 STAGES = {"applied", "document", "challenger", "lineup", "showcase", "selected", "final"}
 # 단계를 '몇 번째 관문'으로 통일 (실연 단계 가점용). 프로그램마다 부르는 이름이 달라도 이 순위로 비교한다.
@@ -104,7 +108,7 @@ SAME_PROGRAM = {
 NO_LINKED_OUTCOME = frozenset({
     "indiscovery", "our_musician", "gw_creation", "seoul_busking", "regional_contest", "cmyk",
     "senggi_curation", "liveclubday", "tumblbug_debut", "muse_sejong", "gb_creation", "yoojaeha_finalist", "band_discovery", "dmz_lineup",
-    "superrookie",
+    "superrookie", "univ_song_festival", "indie_contest_fkmp", "cn_musician",
 })
 
 

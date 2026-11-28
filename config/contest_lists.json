@@ -1,0 +1,54 @@
+{
+  "_설명": "신인 경연 공개 명단 (후보 신호: 작고 이른 단계 · 선정·지원 갈래). 해마다 한 번 나오는 명단이라 매일 긁지 않고, 기사·공지에서 팀 이름을 옮겨 적은 뒤 `collect_contest_lists.py --verify`로 원문에 이름이 있는지 확인한다. 팀 이름만 적는다(연락처·소개 글 없음). robots: enews.imbc.com·heraldk.com·asiae.co.kr 모두 일반 로봇 허용(2026-11-29 확인). 연결된 정답 프로그램 없음(csv_schema.NO_LINKED_OUTCOME).",
+  "lists": [
+    {
+      "program": "univ_song_festival",
+      "round": "2025",
+      "stage": "final",
+      "announced_at": "2025-10-26",
+      "url": "https://enews.imbc.com/News/RetrieveNewsInfo/481725",
+      "note": "2025 MBC 대학가요제 - 청춘을 켜다 수상 (본선 11팀 중, 전체 본선 명단은 공개 기사에 없음)",
+      "teams": [
+        {"name": "카덴차", "note": "대상"},
+        {"name": "H.i.M", "note": "금상"},
+        {"name": "Y507", "note": "금상"},
+        {"name": "김가연", "note": "은상"},
+        {"name": "초동", "note": "동상"}
+      ]
+    },
+    {
+      "program": "indie_contest_fkmp",
+      "round": "2025",
+      "stage": "selected",
+      "announced_at": "2025-08-29",
+      "url": "https://www.heraldk.com/article/2025082918041407202",
+      "note": "2025 인디뮤지션 발굴 콘테스트(한국음악실연자연합회) 결선 진출 9팀 (신청 120여 팀 → 본선 20 → 결선 9)",
+      "teams": [
+        {"name": "Rock ship"},
+        {"name": "Ueoo band"},
+        {"name": "Row brother"},
+        {"name": "MRDW(무릉도원)"},
+        {"name": "노슬"},
+        {"name": "적바림"},
+        {"name": "yimae"},
+        {"name": "엘로은"},
+        {"name": "EZF"}
+      ]
+    },
+    {
+      "program": "cn_musician",
+      "round": "2025",
+      "stage": "selected",
+      "announced_at": "2025-05-22",
+      "url": "https://www.asiae.co.kr/en/article/2025052215285072718",
+      "note": "2025 충남음악창작소 I AM A MUSICIAN 최종 5팀 (지원 20 → 1차 9 → 최종 5). 영문 기사 표기라 한글 이름은 확인 필요",
+      "teams": [
+        {"name": "Deardot"},
+        {"name": "Zenda"},
+        {"name": "Yoon Siyan"},
+        {"name": "Junhong"},
+        {"name": "Yauri"}
+      ]
+    }
+  ]
+}

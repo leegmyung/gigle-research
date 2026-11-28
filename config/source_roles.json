@@ -121,6 +121,10 @@
       "role": "pending",
       "reason": "신보 목록은 2026-11부터만"
     },
+    "발매:muzeplatform": {
+      "role": "pending",
+      "reason": "셀프 유통 뮤즈플랫폼 공개 발매 목록(2026-11-29 첫 수집 1,637행·1,106팀, collect_muzeplatform.py). 우리 팀 표와 겹치는 팀 220·센 정답 팀 1(동명 의심)뿐이라 성적이 쌓일 때까지 검증 대기 — 후보 신호(작고 이른 단계)"
+    },
     "선정·지원:band_discovery": {
       "role": "discovery",
       "reason": "적중률 9.09% — 가장 정확",
@@ -186,6 +190,18 @@
     "큐레이션:hiphople": {
       "role": "pending",
       "reason": "힙합엘이 국내 뉴스(발매 소식, 2021~ 3,530건). 한국힙합어워즈 신인 30팀 중 22팀을 시상 전에 실었지만(중앙값 12.4개월) 힙합엘이가 그 시상식 공동 주최사라 '같은 집안' 효과 — 한국힙합어워즈를 빼면 적중 18→2팀. 같은 집안 적중을 빼는 규칙을 정하기 전까지 점수에 안 씀 (조사: docs/research_2026-11-27_hiphop_rnb_sources.md 5절)"
+    },
+    "선정·지원:univ_song_festival": {
+      "role": "pending",
+      "reason": "MBC 대학가요제 수상 5팀(2025, config/contest_lists.json · collect_contest_lists.py). 작은 신인 경연 — 연결된 정답 없음, 성적이 쌓일 때까지 검증 대기"
+    },
+    "선정·지원:indie_contest_fkmp": {
+      "role": "pending",
+      "reason": "음실련 인디뮤지션 발굴 콘테스트 결선 9팀(2025). 작은 신인 경연 — 연결된 정답 없음, 검증 대기"
+    },
+    "선정·지원:cn_musician": {
+      "role": "pending",
+      "reason": "충남음악창작소 I AM A MUSICIAN 선정 5팀(2025, 영문 기사 표기). 지역 신인 선정 — 연결된 정답 없음, 검증 대기"
     },
     "선정·지원:superrookie": {
       "role": "pending",
@@ -391,6 +407,20 @@
       "upper": "해외 팀(일본 밴드) — TORTIONALS와 2024-01 내한 투어 이틀 공연만 잡힘 (휴면 점검 2026-11-28, docs/dormant_check.md, 근거 https://www.koreatimes.co.kr/southkorea/globalcommunity/20240112/japanese-bands-flock-to-korea-this-month)",
       "haklo": "해외 팀(일본 그런지·얼터너티브 밴드 Haklo) — 인스타 소개 'Haklo from Japan !', 내한 공연만 잡힘 (상위 100 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/haklo_band/)",
       "allica": "해외 팀(일본 밴드 ALLiCA) — 인스타 소개 '2022年9月4日 #ALLiCA 始動'(일본 활동 시작), 내한 공연만 잡힘 (상위 100 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/allica_official/)",
+      "coatl": "해외 팀(미국 로스앤젤레스 얼터너티브 메탈 밴드 COATL) — 인스타 소개 'Alt Metal Band from Los Angeles', 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/coatlmusic/)",
+      "hardons": "해외 팀(호주 시드니 펑크 밴드 Hard-Ons, 1982년 결성) — 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/hardonsband/)",
+      "davidgrubbs": "해외 팀(미국 음악가 David Grubbs, Drag City) — 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/blackfaurest/)",
+      "akuruyosheep": "해외 팀(일본 지바 밴드 明くる夜の羊) — 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/akuruyo.sheep/)",
+      "tamuraryo": "해외 팀(일본 싱어송라이터 タムラリョウ) — 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/tamuraryo_official/)",
+      "badnasty": "해외 팀 — 공연 제목 'BAD NASTY 2026 KOREA TOUR'(내한 투어)만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://indistreet.com/gigs/2026-10-03-bad-nasty-2026-korea-tour-fmqk7vcczdj3ooy)",
+      "상심욕절": "해외 팀(대만 밴드 傷心欲絕 Wayne's So Sad, 인스타 팔로워 4.6만) — 내한 공연만 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/waynes_so_sad/)",
+      "thedododos": "해외 팀(일본 밴드 THE DO DO DO's) — 공연 제목 'THE DO DO DO's in KOREA 2026' (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/thedododos/)",
+      "wanmini": "해외 팀(일본 록 밴드 WANMINI) — 인스타 소개 'We are Japanese Rock Band', 'ASIA UNDERGROUND TOUR 2026' 내한 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/wanmini_official/)",
+      "morbidmonke": "해외 팀(인도네시아 펑크 밴드 Morbid Monke) — 공연 제목 'SUNFLOWERS(PT) x MONCHMONCH(BR) x Morbid Monke(ID)', 잔다리페스타 2026 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://indistreet.com/gigs/2026-09-07-sunflowerspt-x-monchmonchbr-x-morbid-monke-id)",
+      "monchmonch": "해외 팀(브라질 록 밴드 MONCHMONCH) — 공연 제목 'MONCHMONCH(BR)', 잔다리페스타 2026 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/monch_monch_/)",
+      "도심과약과": "팀 아님 — 약과 가게(인스타 소개에 가게 주소·수능선물세트). 생기스튜디오 'Asian Summerise'(2026-09-19, 공연과 장터를 함께 한 행사)의 판매자가 출연자로 잡힘 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/doyak_gwa/)",
+      "란비": "팀 아님 — 차·커피 가게(인스타 소개에 주소·영업시간). 'Asian Summerise'(2026-09-19 생기스튜디오) 판매자 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/lanbi_hours/)",
+      "유자기": "팀 아님 — 도자기·직물 공예 판매자(인스타 소개 'ceramics, textile & objects made by hand'). 'Asian Summerise'(2026-09-19 생기스튜디오) 판매자 (상위 101~300 점검 2026-11-29, docs/top100_check_2026-11-29.md, 근거 https://www.instagram.com/yu.jagi/)",
       "다이섹티스트": "기성 팀(2015년 이전 데뷔) — 2014 EP·2020 정규 1집, 첫 발매 기록이 없어 신인으로 잘못 잡힘 (휴면 점검 2026-11-28, 근거 https://namu.moe/w/Dissektist)",
       "코카뮤직": "한국콘텐츠진흥원(KOCCA) 음악 계정 — 팀이 아닌 기관",
       "14년만의": "힙합엘이 기사 제목이 잘려 팀 이름처럼 잡힌 문구 — 팀 아님 (팀 아닌 계정 점검 2026-11-27)",

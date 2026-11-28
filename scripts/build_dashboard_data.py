@@ -52,6 +52,9 @@ PROGRAM_NAMES = {
     "muse_sejong": "세종 뮤즈세종",
     "gb_creation": "경북 음악창작소 음반지원",
     "dmz_lineup": "DMZ 피스트레인 출연",
+    "univ_song_festival": "MBC 대학가요제",
+    "indie_contest_fkmp": "음실련 인디뮤지션 발굴 콘테스트",
+    "cn_musician": "충남 I AM A MUSICIAN",
     "burock_rookies": "부산록페 루키즈",
     "indiestance": "인디스땅스 결선",
     "mucon": "뮤콘(MU:CON)",
@@ -60,6 +63,7 @@ PROGRAM_NAMES = {
     "burock_main": "부산록페 본무대",
     "hello_rookie": "헬로루키 월간",
     "hello_rookie_year": "올해의 헬로루키",
+    "hello_rookie_applicant": "헬로루키 응모",   # 응모작 목록(정답 아님, 2026-11-29 수집)
     "kma_rookie": "한대음 올해의 신인",
     "kma_genre": "한대음 장르 부문",
     "khha_rookie": "한국힙합어워즈 신인",

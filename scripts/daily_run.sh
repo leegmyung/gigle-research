@@ -22,6 +22,7 @@ fi
 rm -f "$ROOT/records/daily_run.offline"
 
 "$PY" scripts/collect_poclanos.py --days 3 || echo "⚠️ 포크라노스 수집 실패"
+"$PY" scripts/collect_muzeplatform.py || echo "⚠️ 뮤즈플랫폼 신보 수집 실패"   # 셀프 유통 신보 목록 (공개 페이지, 검증 대기 출처)
 "$PY" scripts/collect_selection.py --site all || echo "⚠️ 선정 명단(부산 루키즈·세종·경북) 수집 실패"
 "$PY" scripts/collect_superrookie.py || echo "⚠️ 슈퍼루키챌린지 수집 실패"
 "$PY" scripts/collect_regional_gigs.py || echo "⚠️ 지역 공연(세종 누리락 등) 수집 일부 실패"   # 공개 페이지(aside 안 씀)
