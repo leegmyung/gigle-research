@@ -494,3 +494,43 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .rm-table th { word-break: keep-all; }
 /* 화면 머리 안내 상자 글: '지났습니 / 다.'처럼 낱말 중간에서 끊기지 않게 (2026-11-29) */
 .action-banner-lead, .action-banner-todo { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---------- 검증 첫 화면 '이 점수, 믿을 만한가' 한 장 요약 · 질문형 탭 묶음 (2026-11-29, docs/app/verify_summary.js) ---------- */
+.verify-summary { border-left: 3px solid var(--accent); }
+.vs-lead { margin: 0 0 var(--space-3); font-size: var(--text-base, 1rem); }
+.vs-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.vs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-alt);
+}
+.vs-kpi-lbl { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-muted); }
+.vs-kpi-val { font-size: 1.35rem; font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.vs-kpi-sub { font-size: var(--text-xs); color: var(--ink-muted); word-break: keep-all; }
+.vs-limits-title { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-sm); }
+.vs-limits { margin: 0; padding-left: var(--space-4); font-size: var(--text-sm); color: var(--ink); }
+.vs-limit + .vs-limit { margin-top: 4px; }
+.vs-links { margin: var(--space-3) 0 0; }
+
+.verify-nav-tabs.is-grouped { gap: 0; align-items: stretch; }
+.verify-nav-group { display: flex; flex-direction: column; min-width: 0; padding: 0 var(--space-2); }
+.verify-nav-group + .verify-nav-group { border-left: 1px solid var(--line); }
+.verify-nav-q { padding: 6px 12px 0; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-muted); white-space: nowrap; }
+.verify-nav-group.is-current .verify-nav-q { color: var(--accent); }
+.verify-nav-group-tabs { display: flex; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .vs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .vs-kpis { grid-template-columns: 1fr; }
+  .verify-nav-tabs.is-grouped { flex-direction: column; }
+  .verify-nav-group { padding: 0; }
+  .verify-nav-group + .verify-nav-group { border-left: 0; border-top: 1px solid var(--line); }
+  .verify-nav-group-tabs .verify-tab { min-height: 44px; }
+}

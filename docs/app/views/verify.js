@@ -4,7 +4,8 @@
  * 하나의 상단 탭 줄로 통합한다. quality.js 와 sql.js 도 renderVerifyNavHtml()을 같이 쓴다.
  */
 import { appState, hasCustomWeights, setExportContext } from '../state.js';
-import { loadSourceRoles, queryOutcomeGradeSummary } from '../db.js';
+import { fetchJson, loadSourceRoles, queryOutcomeGradeSummary } from '../db.js';
+import { groupedPages, verifySummary, verifySummaryHtml } from '../verify_summary.js';
 import {
   escapeHtml, fmtInt, renderActionBanner, renderOutcomeGradeGuideHtml,
   SOURCE_LABELS, TERMS,
@@ -29,30 +30,26 @@ const TAB_LOADERS = {
   forward: () => import('./forward.js').then(m => m.renderForwardView),
 };
 
-/** 검증 묶음 공통 상단 탭 줄 — verify.js · quality.js · sql.js 공용 */
+/** 검증 묶음 공통 상단 탭 줄 — verify.js · quality.js · sql.js 공용.
+ *  2026-11-29: 탭이 8개로 불어나 질문형 묶음 4개(점수가 맞나 / 데이터가 깨끗한가 / 출처별 성적 / 앞으로 맞는지)로 — 탭 id·주소는 그대로 */
 export function renderVerifyNavHtml(activeId) {
   const customW = hasCustomWeights();
   const healthOk = appState.dataHealth ? appState.dataHealth.ok : true;
+  const tabHtml = (p) => {
+    const active = p.id === activeId;
+    const badge = p.id === 'backtest' && customW
+      ? '<span class="verify-tab-badge">수정됨</span>'
+      : (p.id === 'quality' && !healthOk ? '<span class="verify-tab-dot" title="수집 점검 필요" aria-label="수집 점검 필요"></span>' : '');
+    return `<a class="verify-tab${active ? ' is-active' : ''}" href="${p.href}" data-verify-nav="${p.id}"${active ? ' aria-current="page"' : ''}><span>${escapeHtml(p.label)}</span>${badge}</a>`;
+  };
   return `
     <div class="verify-nav-wrap">
-      <nav class="verify-nav-tabs" role="tablist" aria-label="검증 하위 화면">
-        ${VERIFY_PAGES.map(p => {
-          const active = p.id === activeId;
-          const badge = p.id === 'backtest' && customW
-            ? '<span class="verify-tab-badge">수정됨</span>'
-            : (p.id === 'quality' && !healthOk ? '<span class="verify-tab-dot" title="수집 점검 필요" aria-label="수집 점검 필요"></span>' : '');
-          return `
-            <a
-              class="verify-tab${active ? ' is-active' : ''}"
-              role="tab"
-              aria-selected="${active ? 'true' : 'false'}"
-              href="${p.href}"
-              data-verify-nav="${p.id}"
-            >
-              <span>${escapeHtml(p.label)}</span>${badge}
-            </a>
-          `;
-        }).join('')}
+      <nav class="verify-nav-tabs is-grouped" aria-label="검증 하위 화면">
+        ${groupedPages(VERIFY_PAGES).map(g => `
+          <div class="verify-nav-group${g.pages.some(p => p.id === activeId) ? ' is-current' : ''}" role="group" aria-label="${escapeHtml(g.label)}">
+            <span class="verify-nav-q">${escapeHtml(g.label)}</span>
+            <div class="verify-nav-group-tabs">${g.pages.map(tabHtml).join('')}</div>
+          </div>`).join('')}
       </nav>
     </div>
   `;
@@ -201,17 +198,26 @@ export async function renderVerifyView(root) {
   const activeTab = validIds.has(appState.verifyTab) ? appState.verifyTab : 'backtest';
   appState.verifyTab = activeTab;
 
-  const [sourceRoles, gradeRows, renderSub] = await Promise.all([
+  const [sourceRoles, gradeRows, renderSub, summaryData] = await Promise.all([
     loadSourceRoles(),
     queryOutcomeGradeSummary(),
     activeTab === 'grades'
       ? Promise.resolve(null)
       : (TAB_LOADERS[activeTab] || TAB_LOADERS.backtest)(),
+    // 첫 화면(백테스트) 맨 위 '이 점수, 믿을 만한가' 한 장 요약 — 자료 파일이 없으면 그 칸만 —
+    activeTab === 'backtest'
+      ? Promise.all([
+        fetchJson('data/score_leak_audit.json', true).catch(() => null),
+        fetchJson('data/festival_validation.json', true).catch(() => null),
+        fetchJson('predictions/index.json', true).catch(() => null),
+      ]).then(([audit, festival, predictions]) => ({ audit, festival, predictions }))
+      : Promise.resolve(null),
   ]);
 
   delete root.dataset.skelPending;
   root.innerHTML = `
     <div class="verify-page" id="verifyPageRoot">
+      ${summaryData ? verifySummaryHtml(verifySummary(summaryData)) : ''}
       ${renderVerifyNavHtml(activeTab)}
       <div id="verifySubRoot"></div>
       <footer class="verify-foot-bar" aria-label="검증 참고 링크">

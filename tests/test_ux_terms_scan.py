@@ -27,6 +27,7 @@ TERMS = {
 SKIP_FILES = {
     "views/verify.js", "views/backtest.js", "views/scorecard.js", "views/quality.js", "views/sql.js",
     "views/signals.js", "views/evidence.js", "views/forward.js", "db.js", "score_fairness.js",
+    "verify_summary.js",   # 검증 첫 화면 '이 점수, 믿을 만한가' 요약 (2026-11-29)
     "components/region_map.js",
     "easy_terms.js",   # 옛 말 → 쉬운 말 바꾸기 표 자체
 }
