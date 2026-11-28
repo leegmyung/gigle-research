@@ -26,7 +26,7 @@ TERMS = {
 # 검증 화면 · 데이터 품질 라벨 · 다른 작업자 파일(관계망·지도)
 SKIP_FILES = {
     "views/verify.js", "views/backtest.js", "views/scorecard.js", "views/quality.js", "views/sql.js",
-    "views/signals.js", "views/evidence.js", "db.js", "score_fairness.js",
+    "views/signals.js", "views/evidence.js", "views/forward.js", "db.js", "score_fairness.js",
     "components/region_map.js",
     "easy_terms.js",   # 옛 말 → 쉬운 말 바꾸기 표 자체
 }

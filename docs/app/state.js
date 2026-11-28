@@ -48,7 +48,7 @@ export const LEGACY_ROUTES = {
   rising: 'charts/rising',
 };
 
-export const VERIFY_TABS = ['backtest', 'scorecard', 'grades', 'signals', 'evidence'];
+export const VERIFY_TABS = ['backtest', 'forward', 'scorecard', 'grades', 'signals', 'evidence'];
 
 export const WATCH_STATUSES = [
   { id: 'watching', label: '지켜보는 중' },

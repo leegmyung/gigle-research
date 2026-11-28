@@ -1,6 +1,6 @@
 /**
  * 정보 구조 v2 '검증' 묶음 (#/verify/<쪽>)
- * 7개 검증 화면(백테스트 · 출처 성적표 · 정답 등급·같은 집안 · 신호별 적중률 · 리드타임·연차 · 데이터 품질 · SQL)을
+ * 8개 검증 화면(백테스트 · 앞으로 검증(예측 명단) · 출처 성적표 · 정답 등급·같은 집안 · 신호별 적중률 · 리드타임·연차 · 데이터 품질 · SQL)을
  * 하나의 상단 탭 줄로 통합한다. quality.js 와 sql.js 도 renderVerifyNavHtml()을 같이 쓴다.
  */
 import { appState, hasCustomWeights, setExportContext } from '../state.js';
@@ -12,6 +12,7 @@ import {
 
 export const VERIFY_PAGES = [
   { id: 'backtest', label: '점수 신뢰도·백테스트', href: '#/verify/backtest' },
+  { id: 'forward', label: '앞으로 검증(예측 명단)', href: '#/verify/forward' },
   { id: 'scorecard', label: '출처 성적표', href: '#/verify/scorecard' },
   { id: 'grades', label: '정답 등급·같은 집안', href: '#/verify/grades' },
   { id: 'signals', label: '신호별 적중률', href: '#/verify/signals' },
@@ -25,6 +26,7 @@ const TAB_LOADERS = {
   scorecard: () => import('./scorecard.js').then(m => m.renderScorecardView),
   signals: () => import('./signals.js').then(m => m.renderSignalsView),
   evidence: () => import('./evidence.js').then(m => m.renderEvidenceView),
+  forward: () => import('./forward.js').then(m => m.renderForwardView),
 };
 
 /** 검증 묶음 공통 상단 탭 줄 — verify.js · quality.js · sql.js 공용 */
@@ -195,7 +197,7 @@ function renderGradesView(subRoot, { sourceRoles, gradeRows }) {
 }
 
 export async function renderVerifyView(root) {
-  const validIds = new Set(['backtest', 'scorecard', 'grades', 'signals', 'evidence']);
+  const validIds = new Set(['backtest', 'forward', 'scorecard', 'grades', 'signals', 'evidence']);
   const activeTab = validIds.has(appState.verifyTab) ? appState.verifyTab : 'backtest';
   appState.verifyTab = activeTab;
 

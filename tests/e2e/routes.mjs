@@ -3,7 +3,7 @@
 
 export const ROUTES = [
   'home', 'discover', 'charts', 'venues', 'cities', 'festivals', 'alerts', 'mine',
-  'verify/backtest', 'verify/signals', 'verify/evidence', 'verify/scorecard', 'verify/grades', 'verify/quality', 'verify/sql',
+  'verify/backtest', 'verify/forward', 'verify/signals', 'verify/evidence', 'verify/scorecard', 'verify/grades', 'verify/quality', 'verify/sql',
   `team/${encodeURIComponent('포져군단')}`,
   `compare?teams=${encodeURIComponent('포져군단')},pcr`,
   // 2026-11-28 추가: 씬 네트워크(캔버스) · 공연장 전후 흐름 탭 · 도시 지도 시·도 확대
