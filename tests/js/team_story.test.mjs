@@ -99,3 +99,10 @@ test('최근 공연: 공연장이 비었거나 미정이면 출처 이름을 흐
   assert.equal(rows[0].venue, '');
   assert.match(recentGigsHtml(rows), /인스타그램/);
 });
+
+test('팀 요약 첫 문장: 점수 숫자는 머리·점수 칸에 이미 있으니 되풀이하지 않고 근거만 (2026-11-29 한 바퀴 점검)', async () => {
+  const { summarizeWhyTeam } = await import('../../docs/app/ui.js');
+  const lines = summarizeWhyTeam({ scored: { display_name: '칩 포스트 갱', score: 7.58, parts: [] }, profile: null, timeline: [], precedents: [] });
+  assert.doesNotMatch(lines[0], /7\.58/);
+  assert.match(lines[0], /^칩 포스트 갱의 점수 근거/);
+});

@@ -90,3 +90,10 @@ class CurrentTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LabelTest(unittest.TestCase):
+    def test_item_labels_use_easy_words(self):
+        # 검수 화면 '표본 · …' 묶음 이름 — 안쪽 말 '정답' 대신 '수상·선정' (2026-11-29 한 바퀴 점검)
+        self.assertEqual(qs.ITEMS["outcome"], "수상·선정")
+        self.assertFalse(any("정답" in v for v in qs.ITEMS.values()))

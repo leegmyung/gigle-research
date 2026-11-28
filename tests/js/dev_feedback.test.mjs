@@ -122,3 +122,15 @@ test('CSV: 머리줄 + 쉼표·따옴표·줄바꿈 감싸기', () => {
   assert.ok(csv.includes(',블랙,'));
   assert.ok(csv.includes(',브라우저에 저장'));
 });
+
+// 피드백 들어가는 길 두 곳을 이름으로 구분 (2026-11-29): 오른쪽 아래 임시 단추 = '개발 중 의견', 팀·공연장 화면 아래 = '데이터 오류 신고'
+test("두 길 이름: 임시 단추 '개발 중 의견' · 화면 아래 신고 '데이터 오류 신고 ↗', 창 안에 다른 길 안내", async () => {
+  const { DEV_FEEDBACK_LABEL, PANEL_HTML } = await import('../../docs/app/dev_feedback.js');
+  const { DATA_REPORT_LABEL, DATA_REPORT_TITLE } = await import('../../docs/app/ui.js');
+  assert.equal(DEV_FEEDBACK_LABEL, '개발 중 의견');
+  assert.equal(DATA_REPORT_LABEL, '데이터 오류 신고 ↗');
+  assert.match(DATA_REPORT_TITLE, /공개/);
+  assert.match(DATA_REPORT_TITLE, /연락처/);
+  assert.match(PANEL_HTML, /<strong id="devFbTitle">개발 중 의견<\/strong>/);
+  assert.match(PANEL_HTML, /데이터 오류 신고/);   // 팀·공연장 정보가 틀리면 그쪽으로
+});

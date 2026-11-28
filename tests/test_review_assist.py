@@ -41,6 +41,15 @@ class EstablishedTest(unittest.TestCase):
         self.assertEqual(cands, [{"team_key": "b", "display_name": "B", "rank": 12, "debut": "2015-04-01", "sources": ["멜론", "iTunes"]}])
 
 
+class HintCandidateTest(unittest.TestCase):
+    def test_two_agreeing_press_sources_become_override_candidates(self):
+        hints = [{"team_key": "a", "debut_hint": "2021-12-28", "confidence": "press", "press_sources": "2", "sources": "bugs_album 2021 · itunes_titles 2021"},
+                 {"team_key": "b", "debut_hint": "2024-01-01", "confidence": "press", "press_sources": "1", "sources": "bugs_album 2024"},
+                 {"team_key": "c", "debut_hint": "2023-01-01", "confidence": "inferred", "press_sources": "", "sources": "release:bugs 2023"}]
+        out = ra.debut_hint_candidates(hints, {"a": {"display_name": "A"}}, {"a": 30})
+        self.assertEqual(out, [{"team_key": "a", "display_name": "A", "rank": 30, "debut": "2021-12-28", "sources": "bugs_album 2021 · itunes_titles 2021"}])
+
+
 class InstagramTest(unittest.TestCase):
     def test_second_source_confirms_same_handle(self):
         sns = {"indiego": {"가": {"instagram": "Ga_Band"}, "나": {"instagram": "other"}}, "indistreet": {}}

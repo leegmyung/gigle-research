@@ -5,15 +5,17 @@ import {
 } from '../db.js';
 import { loadVenueLadder, queryVenueTeams } from '../db_venue.js';
 import { buildVenueFlow } from '../components/venue_flow.js';
-import { mountVenueTables } from './venue_tables.js';
+import { mountVenueTables, qualityTagText, venueSourcesHtml } from './venue_tables.js';
 import { entityCellHtml } from '../components/entity_cell.js';
 import { alertsForSubscribedVenues, isVenueSubscribed, toggleVenueSub } from '../venue_subs.js';
 import { venueQuestions, venueSubForecastText } from '../insight_text.js';
 import { placeQaHtml } from '../components/place_qa.js';
+import { firstTimerCardHtml, headKpiHtml } from '../venue_overview.js';
+import { easyNotes } from '../easy_terms.js';
 import { confidenceLabel, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
 import {
   avatarHtml, emitToast, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml,
-  INFO_TIPS, infoTip, recentMonths, renderActionBanner, spotifyButtonHtml,
+  DATA_REPORT_LABEL, DATA_REPORT_TITLE, recentMonths, renderActionBanner, spotifyButtonHtml,
   wireAvatarFallbacks, wireSpotifyButtons,
   routeBackLabel,
 } from '../ui.js';
@@ -93,55 +95,6 @@ function renderVenueMonthlyBarsHtml(monthlyObj, anchorDate, noteText = '') {
           }).join('')}
         </div>
       ` : '<p class="muted small" style="margin:8px 0 0 0;">월별 공연 날짜 기록이 아직 없습니다.</p>'}
-      ${noteText ? `<p class="venue-card-note">${escapeHtml(noteText)}</p>` : ''}
-    </div>
-  `;
-}
-
-function renderFirstTimerCardHtml(profile, noteText = '') {
-  const teams1y = Number(profile.teams_1y || 0);
-  const firstTimers = Number(profile.first_timers_1y || 0);
-  const share = (profile.first_timer_share_1y !== null && profile.first_timer_share_1y !== undefined)
-    ? Number(profile.first_timer_share_1y)
-    : null;
-  const pctNum = share !== null && Number.isFinite(share) ? Math.max(0, Math.min(100, share * 100)) : null;
-
-  let badgeCls = 'is-neutral';
-  let badgeTxt = '기록 없음';
-  let descTxt = '최근 1년 출연 팀이 없어 첫 출연 비율을 계산하지 않았습니다.';
-
-  if (pctNum !== null && teams1y > 0) {
-    if (pctNum >= 40) {
-      badgeCls = 'is-high';
-      badgeTxt = '신인 첫 무대 비중 높음';
-      descTxt = '데이터상 처음 포착된 무대가 이 공연장인 팀이 많습니다. 극초기 신인을 가장 먼저 만날 수 있는 등용문 성격의 무대입니다.';
-    } else if (pctNum >= 20) {
-      badgeCls = 'is-mid';
-      badgeTxt = '신인·기성 혼합 무대';
-      descTxt = '처음 무대에 오르는 신인과 이미 다른 무대를 거친 팀이 고르게 섞여 출연하는 공연장입니다.';
-    } else {
-      badgeCls = 'is-low';
-      badgeTxt = '경험 팀 중심 무대';
-      descTxt = '대부분 다른 공연장에서 활동한 뒤 오르는 무대입니다. 신인의 첫 데뷔보다는 다음 단계로 올라서는 구간에 가깝습니다.';
-    }
-  }
-
-  return `
-    <div class="venue-first-timer-wrap">
-      <div class="venue-card-head">
-        <h2>첫 출연 비율${infoTip('첫 출연 비율', INFO_TIPS.first_timer_share)}</h2>
-        <span class="venue-stage-tag ${badgeCls}">${escapeHtml(badgeTxt)}</span>
-      </div>
-      ${pctNum !== null && teams1y > 0 ? `
-        <div class="venue-share-readout">
-          <strong class="venue-share-pct mono">${pctNum.toFixed(0)}%</strong>
-          <span class="venue-share-sub">최근 1년 출연 ${fmtInt(teams1y)}팀 중 <strong>${fmtInt(firstTimers)}팀</strong>의 첫 공연</span>
-        </div>
-        <div class="venue-share-bar" role="img" aria-label="첫 출연 비율 ${pctNum.toFixed(0)}%">
-          <div class="venue-share-fill ${badgeCls}" style="width:${pctNum.toFixed(1)}%"></div>
-        </div>
-      ` : ''}
-      <p class="venue-share-desc">${escapeHtml(descTxt)}</p>
       ${noteText ? `<p class="venue-card-note">${escapeHtml(noteText)}</p>` : ''}
     </div>
   `;
@@ -227,7 +180,7 @@ export async function renderVenueView(root, venueName) {
   const effectiveAsOf = profilesData?.as_of || asOf;
   const hasProfilesFile = Boolean(profilesData && profilesData.venues);
   const profile = hasProfilesFile ? (profilesData.venues[cleanVenue] || null) : null;
-  const notes = profilesData?.notes || {};
+  const notes = easyNotes(profilesData?.notes);   // 자료 파일 설명 글의 안쪽 말(센 정답 등)을 쉬운 말로
   const showGroups = groupRecentShows(recentShowRows, effectiveAsOf);
 
   // 이전 화면 이름(메뉴 이름) — 모르면 공연장 목록
@@ -267,7 +220,6 @@ export async function renderVenueView(root, venueName) {
           <h2>여기 섰다가 나중에 상 받은 팀</h2>
           <span class="block-meta">${escapeHtml(notes.later_winners || '큰 수상·선정 첫 발표일보다 먼저 이 공연장에 선 팀')}</span>
         </div>
-        <span class="badge-new">총 ${fmtInt(total)}팀</span>
       </div>
       ${visible.length ? `
         <div class="table-wrap">
@@ -355,7 +307,7 @@ export async function renderVenueView(root, venueName) {
     `;
   }
 
-  // 4-1 머리 상자 보탬: 발굴 주목도 · 좌표 · 구독(5-5) · '정보가 틀려요'
+  // 4-1 머리 상자 보탬: 발굴 주목도 · 좌표 · 구독(5-5) · '데이터 오류 신고'
   const reportUrl = 'https://github.com/leegmyung/gigle-research/issues/new?template=venue.yml'
     + `&title=${encodeURIComponent(`[공연장 정보] ${cleanVenue}`)}`
     + `&venue=${encodeURIComponent(cleanVenue)}`
@@ -365,14 +317,7 @@ export async function renderVenueView(root, venueName) {
     <div class="venue-hero-actions">
       <button type="button" class="btn btn-sm${subOn ? ' btn-active' : ''}" id="btnVenueSub" aria-pressed="${subOn}" title="내 목록에 담기 — 여기 처음 선 신인·큰 공연장 첫 무대·새 공연을 홈·알림에 모아 줍니다">${subOn ? '★ 담음' : '☆ 담기'}</button>
       <span class="small muted venue-sub-preview" id="venueSubPreview" aria-live="polite"></span>
-      <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="공개 저장소 이슈로 접수돼요 — 개인 연락처는 적지 마세요">정보가 틀려요 ↗</a>
-    </div>`;
-  const disc = profile?.discovery || null;
-  const discoveryKpiHtml = `
-    <div class="venue-kpi-card">
-      <span class="venue-kpi-lbl">발굴 주목도${infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true })}</span>
-      <strong class="venue-kpi-val mono">${disc && disc.score !== null && disc.score !== undefined ? fmtNum(disc.score, 1) : '—'}</strong>
-      <span class="venue-kpi-sub">${disc ? `0~100 · 최근 12개월 ${fmtInt(disc.nights_12m || 0)}일` : '최근 12개월 공연 없음'}</span>
+      <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a>
     </div>`;
   const geoLine = (profile && profile.lat !== null && profile.lat !== undefined && profile.lon !== null && profile.lon !== undefined)
     ? `<a class="venue-geo-link" href="https://www.openstreetmap.org/?mlat=${Number(profile.lat)}&mlon=${Number(profile.lon)}#map=17/${Number(profile.lat)}/${Number(profile.lon)}" target="_blank" rel="noopener noreferrer">지도에서 보기 ↗</a> <span class="small muted">좌표 확실도 ${escapeHtml({ high: '높음(건물)', medium: '보통(도로)', low: '낮음(이름 검색)' }[profile.geo_confidence] || profile.geo_confidence || '모름')}</span>`
@@ -385,17 +330,20 @@ export async function renderVenueView(root, venueName) {
     <p class="venue-hero-cap">수용 약 <strong>${fmtInt(profile.capacity)}명</strong>
       <span class="small muted">(${[
     capSrc ? (/^https?:\/\//.test(capSrc) ? `<a href="${escapeHtml(capSrc)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(profile.capacity_note || '')}">출처 ↗</a>` : escapeHtml(capSrc)) : '출처 미기록',
-    capConf ? `확실도 ${escapeHtml(capConf)}` : '',
+    capConf ? `확신도 ${escapeHtml(capConf)}` : '',
     profile.capacity_checked ? `확인 ${escapeHtml(profile.capacity_checked)}` : '',
   ].filter(Boolean).join(' · ')})</span></p>` : (profile ? '<p class="venue-hero-cap small muted">수용 인원 미확인</p>' : '');
   const aliases = Array.isArray(profile?.aliases) ? profile.aliases : [];
   const aliasLineHtml = aliases.length ? `<p class="venue-hero-alias small muted">다른 표기: ${aliases.map(a => escapeHtml(a)).join(' · ')}</p>` : '';
   const notMerged = Array.isArray(profile?.not_merged) ? profile.not_merged : [];
+  // 품질 기준(docs/metadata_quality.md): 종류에도 출처(type_basis)·확인 날짜·확신도 꼬리표
+  const typeTag = qualityTagText({ checked: profile?.type_checked, confidence: profile?.type_confidence });
   const basisFoldHtml = profile && (profile.type_basis || aliases.length || notMerged.length || profile.capacity_note) ? `
     <details class="info-fold venue-basis-fold">
       <summary>ⓘ 종류·표기·수용 인원 근거</summary>
       <div class="info-fold-body small">
-        ${profile.type_basis ? `<p><strong>종류</strong> ${escapeHtml(venueTypeLabel(profile))} — ${escapeHtml(profile.type_basis)}</p>` : '<p><strong>종류</strong> 유형 미정 (마스터 목록에 종류가 비어 있음)</p>'}
+        ${profile.type_basis ? `<p><strong>종류</strong> ${escapeHtml(venueTypeLabel(profile))} — ${escapeHtml(profile.type_basis)} <span class="muted">(${escapeHtml(typeTag)})</span></p>` : '<p><strong>종류</strong> 유형 미정 (마스터 목록에 종류가 비어 있음)</p>'}
+        ${profile.status && profile.status !== 'unknown' ? `<p><strong>운영 상태</strong> ${escapeHtml(profile.status_label || profile.status)}${profile.status_note ? ` — ${escapeHtml(profile.status_note)}` : ''} <span class="muted">(${escapeHtml(qualityTagText({ checked: profile.status_checked }))})</span></p>` : ''}
         ${aliases.length ? `<p><strong>한 곳으로 묶은 표기</strong> ${aliases.map(a => escapeHtml(a)).join(' · ')}</p>` : ''}
         ${notMerged.map(n => `<p><strong>묶지 않음</strong> ${escapeHtml((n.names || []).join(' / '))} — ${escapeHtml(n.reason || '')}</p>`).join('')}
         ${profile.capacity_note ? `<p><strong>수용 인원</strong> ${escapeHtml(profile.capacity_note)}</p>` : ''}
@@ -423,9 +371,6 @@ export async function renderVenueView(root, venueName) {
       ${VENUE_TABS.map(t => `<a class="venue-tab${t === tab ? ' is-active' : ''}" href="${tabHref(t)}"${t === tab ? ' aria-current="page"' : ''}>${TAB_LABELS[t]}</a>`).join('')}
     </nav>`;
 
-  const sharePct = (profile?.first_timer_share_1y !== null && profile?.first_timer_share_1y !== undefined)
-    ? `${Math.round(Number(profile.first_timer_share_1y) * 100)}%` : '—';
-  const nights12 = profile?.discovery?.nights_12m;
   const metaParts = [];
   if (profile?.city) metaParts.push(String(profile.city));
   if (profile?.first_night && profile?.last_night) metaParts.push(`공연 기록 ${profile.first_night} ~ ${profile.last_night}`);
@@ -444,7 +389,7 @@ export async function renderVenueView(root, venueName) {
       <div class="venue-sticky-row">
         <h1 class="venue-name">${escapeHtml(cleanVenue)}</h1>
         ${profile ? renderTierBadge(profile.tier) : '<span class="venue-prep-pill">프로필 준비 중</span>'}
-        ${profile ? `<span class="venue-type-chip${profile.type ? '' : ' is-unknown'}" title="${escapeHtml(profile.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(profile))}</span>` : ''}
+        ${profile ? `<span class="venue-type-chip${profile.type ? '' : ' is-unknown'}" title="${escapeHtml(profile.type_basis ? `${profile.type_basis} (${typeTag})` : '종류 근거 없음')}">${escapeHtml(venueTypeLabel(profile))}</span>` : ''}
         ${profile ? venueStatusBadge(profile, escapeHtml) : ''}
         ${Number(profile?.upcoming_nights || 0) > 0 ? `<span class="venue-upcoming-pill">예정 ${fmtInt(profile.upcoming_nights)}일</span>` : ''}
       </div>
@@ -453,24 +398,7 @@ export async function renderVenueView(root, venueName) {
     <section class="venue-head">
       ${qaHtml}
       ${profile ? `
-        <div class="venue-kpi-strip">
-          <div class="venue-kpi-card">
-            <span class="venue-kpi-lbl">최근 12개월 공연${infoTip('최근 12개월 공연', INFO_TIPS.venue_nights_12m, { compact: true })}</span>
-            <strong class="venue-kpi-val mono">${nights12 !== undefined && nights12 !== null ? `${fmtInt(nights12)}일` : '—'}</strong>
-            <span class="venue-kpi-sub">같은 날 = 1일 · 기준 ${escapeHtml(effectiveAsOf)}</span>
-          </div>
-          <div class="venue-kpi-card">
-            <span class="venue-kpi-lbl">첫 무대 신인 비율${infoTip('첫 무대 신인 비율', INFO_TIPS.first_timer_share, { compact: true })}</span>
-            <strong class="venue-kpi-val mono">${escapeHtml(sharePct)}</strong>
-            <span class="venue-kpi-sub">최근 1년 ${fmtInt(profile.teams_1y || 0)}팀 중 ${fmtInt(profile.first_timers_1y || 0)}팀</span>
-          </div>
-          <div class="venue-kpi-card">
-            <span class="venue-kpi-lbl">수상·선정 전에 선 팀${infoTip('수상·선정 전에 선 팀', INFO_TIPS.venue_pre_outcome, { compact: true })}</span>
-            <strong class="venue-kpi-val mono">${fmtInt(profile.later_winners_total || 0)}팀</strong>
-            <span class="venue-kpi-sub">수상·선정 전에 이곳</span>
-          </div>
-          ${discoveryKpiHtml}
-        </div>` : `
+${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
         <p class="venue-hero-meta">${showGroups.length ? `수집된 공연 날짜 ${fmtInt(showGroups.length)}일 · 마지막 기록 ${escapeHtml(showGroups[0].date)}` : '이 공연장의 공연 기록이 아직 없습니다.'}</p>`}
       ${actionsHtml}
       ${profile ? `
@@ -525,7 +453,7 @@ export async function renderVenueView(root, venueName) {
       ${upcomingHtml}
       <div class="venue-overview-grid">
         <section class="block venue-overview-card">${renderVenueMonthlyBarsHtml(profile.monthly, effectiveAsOf, notes.nights || '')}</section>
-        <section class="block venue-overview-card">${renderFirstTimerCardHtml(profile, notes.first_timers_1y || '')}</section>
+        <section class="block venue-overview-card">${firstTimerCardHtml(profile, notes.first_timers_1y || '')}</section>
       </div>
       <div class="venue-roster-grid">
         <section class="block" id="venueWinnersBlock"></section>
@@ -540,10 +468,11 @@ export async function renderVenueView(root, venueName) {
   const evidenceHtml = `
     <section class="venue-evidence" aria-label="근거">
       ${basisFoldHtml}
-      <p class="small muted">크기·수용 인원은 공개 자료 확인값(출처·확실도는 머리에) · 데이터 수집 상태는 <a href="#/verify/quality">검증 › 데이터 품질</a> ·
+      ${venueSourcesHtml(profile?.sources)}
+      <p class="small muted">크기·수용 인원·종류는 공개 자료 확인값(출처·확인 날짜·확신도는 '기본 정보'와 '근거' 접기에) · 데이터 수집 상태는 <a href="#/verify/quality">검증 › 데이터 품질</a> ·
         후보 점수의 '서로 다른 공연장'은 <strong>최근 2년</strong> 공연만 세고, 이 화면의 첫 무대 신인·흐름·발굴 주목도는 점수에 넣지 않는 참고 자료입니다 ·
         외부 서비스의 공연장 페이지와 달리 수상·선정 전에 선 팀을 따로 셉니다 ·
-        <a href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer">정보가 틀려요 ↗</a></p>
+        <a href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a></p>
     </section>`;
 
   root.innerHTML = `

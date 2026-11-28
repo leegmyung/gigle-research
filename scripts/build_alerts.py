@@ -171,6 +171,8 @@ def detect_new_selection(new_signals: Sequence[Signal], teams: Dict[str, str], p
     for s in new_signals:
         if s.get("branch") != "선정·지원" or not _mention(s):
             continue
+        if str(s.get("program") or "").endswith("_applicant"):   # 응모(누구나 응모)는 선정이 아님 — 2026-11-29
+            continue
         team, prog = str(s["team_key"]), str(s.get("program") or s.get("source") or "")
         if (team, prog) in seen:
             continue
@@ -206,6 +208,12 @@ def detect_new_outcomes(outcomes: Sequence[Dict[str, object]], known: Set[str], 
     return out
 
 
+# 알림 글에 코드 대신 쓸 출처 이름 (앱 docs/app/ui.js SOURCE_LABELS 의 일부) — 2026-11-29
+SOURCE_SHOWN = {"kopis": "KOPIS", "indistreet": "인디스트릿", "indiego": "인디고", "instagram": "인스타그램",
+                "regional": "지역 공연장", "sangsangmadang": "상상마당", "poclanos": "포크라노스", "ebs": "EBS",
+                "melon": "멜론", "bugs": "벅스", "genie": "지니", "flo": "플로", "izm": "이즘", "musicy": "음악취향Y"}
+
+
 def detect_blank_first_mention(new_signals: Sequence[Signal], before: Dict[str, int], teams: Dict[str, str],
                                programs: Dict[str, str]) -> List[Alert]:
     """지난번에 백지(0단계)였던 신인이 처음 남에게 언급됨. 선정·지원이면 더 중요."""
@@ -215,7 +223,8 @@ def detect_blank_first_mention(new_signals: Sequence[Signal], before: Dict[str, 
             continue
         sel = [s for s in rows if s.get("branch") == "선정·지원"]
         first = (sel or rows)[0]
-        where = programs.get(str(first.get("program") or ""), "") or first.get("program") or first.get("source")
+        prog, src = str(first.get("program") or ""), str(first.get("source") or "")
+        where = programs.get(prog, "") or SOURCE_SHOWN.get(src, "") or prog or src
         out.append(_alert("blank_first_mention", team, teams, str(first.get("signal_date") or ""),
                           f"백지 신인 첫 언급 — {first.get('branch')}: {where}", _evidence(sel + rows),
                           bonus=15 if sel else 0))

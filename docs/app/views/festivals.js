@@ -10,6 +10,7 @@ import { queryCandidates } from '../db.js';
 import { loadFestivalProfiles } from '../db_venue.js';
 import { escapeHtml, fmtInt, naCell } from '../ui.js';
 import { catalogTableHtml, dateOnlyRows, editionMatrixHtml, upcomingHtml, upcomingItems } from './festival_rows.js';
+import { collapseItems } from '../place_more.js';
 
 export { editionRowHtml, festivalKindLabel, pctText } from './festival_rows.js';
 
@@ -55,4 +56,7 @@ export async function renderFestivalsList(host) {
       ${catalogTableHtml(dateOnly)}
     </section>` : ''}
     <p class="small muted place-evidence">국내 팀 = 해외 팀을 뺀 라인업(동명 위험이 큰 이름은 팀에 붙이지 않음) · 그 뒤 수상·선정 = 회차 날짜보다 뒤에 받은 큰 수상·선정(같은 주최 수상·선정은 뺌) · 라인업은 우리가 모은 기록만이라 실제보다 적을 수 있음</p>`;
+  // 표마다 처음 15곳 + 더 보기 (5,600px 안팎이던 화면 — 2026-11-29)
+  collapseItems(host.querySelector('.fest-matrix-table tbody'), ':scope > tr');
+  collapseItems(host.querySelector('.fest-catalog-table tbody'), ':scope > tr');
 }

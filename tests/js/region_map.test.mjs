@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CITY_TO_SIDO, METRICS, aggregateBySido, colorLevel, fitViewBox, pointInRings, project, ringsPath,
-  alignMatrix, boundaryPaths, zoomBbox, sidoOfCity, sidoOfVenue, sumRecentMonths, venuesInSido, regionMapHtml,
+  alignMatrix, boundaryPaths, zoomBbox, dotClass, sidoTableHtml, sidoOfCity, sidoOfVenue, sumRecentMonths, venuesInSido, regionMapHtml,
 } from '../../docs/app/components/region_map.js';
 
 const square = (x, y, s) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s], [x, y]];
@@ -55,8 +55,8 @@ test('시·도 합계: 같은 시·도의 도시를 더하고, 모르는 도시�
     어딘가: { venues_with_gigs: 2, teams_1y: 1, monthly: {} },
   };
   const { bySido, unknown } = aggregateBySido(cities, '2026-11-28');
-  assert.deepEqual(bySido['서울'], { venues: 154, nights: 15, teams: 3518, cities: ['서울'] });
-  assert.deepEqual(bySido['경기'], { venues: 5, nights: 2, teams: 71, cities: ['안양', '수원'] });
+  assert.deepEqual(bySido['서울'], { venues: 154, nights: 15, teams: 3518, base_cands: 0, cities: ['서울'] });
+  assert.deepEqual(bySido['경기'], { venues: 5, nights: 2, teams: 71, base_cands: 0, cities: ['안양', '수원'] });
   assert.deepEqual(unknown, ['어딘가']);
   assert.deepEqual(Object.keys(METRICS), ['venues', 'nights', 'teams']);
 });
@@ -136,4 +136,30 @@ test('확대 범위: 가장 큰 땅 + 그 시·도 공연장 점 (멀리 떨어�
     rings: [square(128, 35.5, 1.5), square(130.8, 37.4, 0.1), square(131.86, 37.24, 0.003)] };
   assert.deepEqual(zoomBbox(gb, []), [128, 35.5, 129.5, 37]);
   assert.deepEqual(zoomBbox(gb, [{ lon: 129.6, lat: 36.0 }]), [128, 35.5, 129.6, 37]);
+});
+
+test('확대 지도 점 색: 인디 공연장은 주인공 색, 대형·공공(mainstream)은 회색, 이 도시 강조는 그대로', () => {
+  assert.equal(dotClass({ scene: 'indie', city: '부산' }, null), 'rm-dot');
+  assert.equal(dotClass({ scene: 'mainstream', city: '부산' }, null), 'rm-dot is-main');
+  assert.equal(dotClass({ city: '부산' }, null), 'rm-dot');                     // scene 칸이 없으면 예전처럼
+  assert.equal(dotClass({ scene: 'indie', city: '부산' }, '부산'), 'rm-dot is-here');
+  assert.equal(dotClass({ scene: 'mainstream', city: '대구' }, '부산'), 'rm-dot is-other is-main');
+});
+
+test('시·도 표: 이 지역 기반 후보 수 칸 (도시 프로필 base_candidates 를 시·도로 합침)', () => {
+  const { bySido } = aggregateBySido({
+    부산: { venues_with_gigs: 9, teams_1y: 5, monthly: {}, base_candidates: 18 },
+    거제: { venues_with_gigs: 1, teams_1y: 2, monthly: {}, base_candidates: 1 },
+    창원: { venues_with_gigs: 1, teams_1y: 1, monthly: {} },
+  }, '2026-11-28');
+  assert.equal(bySido['부산'].base_cands, 18);
+  assert.equal(bySido['경남'].base_cands, 1);
+  const geo2 = { regions: [
+    { code: 'KR-26', name: '부산', full: '부산광역시', bbox: [128.8, 35.0, 129.3, 35.4], rings: [square(128.8, 35.0, 0.4)] },
+    { code: 'KR-48', name: '경남', full: '경상남도', bbox: [127.6, 34.6, 129.2, 35.9], rings: [square(127.6, 34.6, 1.2)] },
+  ] };
+  const html = sidoTableHtml({ geo: geo2, bySido, metric: 'venues' });
+  assert.match(html, /이 지역 기반 후보/);
+  assert.match(html, /href="#\/discover\?region=non_seoul&hcity=%EB%B6%80%EC%82%B0"[^>]*>18</);   // 부산(도시 하나) → 그 도시 칩
+  assert.match(html, /href="#\/discover\?region=non_seoul"[^>]*>1</);                              // 경남(거제·창원) → 지방 씬 전체
 });

@@ -107,6 +107,70 @@ def apply(cfg: dict, capacity_cfg: Optional[dict] = None) -> Tuple[dict, List[Tu
     return {**cfg, "types": dict(vk.TYPES), "venues": venues}, changes
 
 
+KOPIS_PUBLIC = ("공공(문예회관)", "국립")      # KOPIS 공연시설 특성 — 문예회관·국립 = 홀·공연장
+KOPIS_DAEHAKRO = "민간(대학로)"              # 대학로 민간 공연장 = 소극장
+
+
+def _squash(name: str) -> str:
+    return re.sub(r"[\s\-_·().\[\]]+", "", str(name or "")).lower()
+
+
+def _intro_for(e: dict, intros: Dict[str, dict]) -> Optional[dict]:
+    """인디고 소개 글 짝: 마스터 indiego_url 이 같으면 바로, 아니면 이름(대표·별칭·우리 이름)이 같은 곳."""
+    if e.get("indiego_url") and e["indiego_url"] in intros:
+        return intros[e["indiego_url"]]
+    keys = {_squash(n) for n in [e.get("name"), e.get("our_venue"), *(e.get("aliases") or []), *(e.get("our_names") or [])] if n}
+    return next((x for x in intros.values() if _squash(x.get("name")) in keys), None)
+
+
+def _kopis_evidence(e: dict, facilities: Dict[str, dict]) -> Tuple[str, str]:
+    """KOPIS 공연시설 특성·객석으로 종류: 문예회관·국립 = 홀, 대학로 민간 = 소극장, 짝지은 홀(또는 홀이 하나인 시설) 객석 401석 이상 = 홀.
+    비공연장(카페·교회 등 섞임)·작은 민간 시설은 근거가 모자라 정하지 않는다."""
+    for kid in e.get("kopis_ids") or []:
+        fid = str(kid).split("-")[0]
+        f = facilities.get(fid)
+        if not f:
+            continue
+        kind_txt = f.get("fcltychartr") or ""
+        url = f"https://www.kopis.or.kr/por/db/pblprfrPlace/selectPrfplcView.do?mt10id={fid}"
+        if kind_txt in KOPIS_PUBLIC:
+            return "hall", f"KOPIS 공연시설 특성 '{kind_txt}'({f.get('fcltynm', fid)}) → 홀·공연장 ({url})"
+        if kind_txt == KOPIS_DAEHAKRO:
+            return "theater", f"KOPIS 공연시설 특성 '{kind_txt}'({f.get('fcltynm', fid)}) → 소극장 ({url})"
+        halls = f.get("halls") or []
+        hall = next((h for h in halls if h.get("id") == kid), None) or (halls[0] if len(halls) == 1 else None)
+        if hall and int(hall.get("seats") or 0) >= HALL_MIN:
+            return "hall", f"KOPIS 객석 {int(hall['seats'])}석({f.get('fcltynm', fid)} {hall.get('name', '')}) — {HALL_MIN}석 이상은 홀 ({url})"
+    return "", ""
+
+
+def fill_undecided(cfg: dict, capacity_cfg: Optional[dict] = None, intros: Optional[Dict[str, dict]] = None,
+                   facilities: Optional[Dict[str, dict]] = None) -> Tuple[dict, List[Tuple[str, str, str, str]]]:
+    """종류가 빈('미정') 공연장에만 근거를 찾아 채운다 — 순서: 기존 규칙(이름·수용 인원·근거 메모) → 인디고 소개 글 → KOPIS 공연시설.
+    이미 종류가 있는 곳·'수동:' 근거가 있는 곳은 그대로. 원본은 바꾸지 않는다."""
+    import venue_intros as vi
+    intros, facilities = intros or {}, facilities or {}
+    venues, changes = [], []
+    for e in cfg.get("venues", []):
+        if e.get("type") or str(e.get("type_basis") or "").startswith(MANUAL_PREFIX):
+            venues.append(e)
+            continue
+        kind, basis = classify(e, capacity_cfg)
+        if not kind:
+            x = _intro_for(e, intros)
+            k, quote = vi.intro_type((x or {}).get("description", ""))
+            if k:
+                kind, basis = k, f"인디고 공연장 소개 '{quote}' → {vk.TYPES[k]} ({x.get('url')})"
+        if not kind:
+            kind, basis = _kopis_evidence(e, facilities)
+        if kind:
+            changes.append((str(e.get("name")), "", kind, basis))
+            venues.append({**e, "type": kind, "type_basis": basis})
+        else:
+            venues.append(e)
+    return {**cfg, "venues": venues}, changes
+
+
 def _load(path: Path) -> Optional[dict]:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -117,12 +181,19 @@ def _load(path: Path) -> Optional[dict]:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="공연장 종류를 공개 근거로 정하기 → config/venues_kr.json type·type_basis")
     ap.add_argument("--write", action="store_true", help="config/venues_kr.json 에 씀")
+    ap.add_argument("--fill-undecided", action="store_true",
+                    help="종류가 빈 곳만 채움(인디고 소개 글 data/raw/state/indiego_venue_intros.json · KOPIS 공연시설 특성)")
     args = ap.parse_args(argv)
     cfg = _load(CONFIG)
     if not cfg:
         print(f"{CONFIG} 를 읽을 수 없음", file=sys.stderr)
         return 1
-    new, changes = apply(cfg, _load(CAPACITY))
+    if args.fill_undecided:
+        import venue_intros as vi
+        new, changes = fill_undecided(cfg, _load(CAPACITY), intros=vi.load_cache(),
+                                      facilities=_load(ROOT / "data" / "raw" / "state" / "kopis_facilities.json") or {})
+    else:
+        new, changes = apply(cfg, _load(CAPACITY))
     count = Counter(vk.TYPES.get(e["type"], vk.TYPE_UNKNOWN) for e in new["venues"])
     print("종류별: " + " · ".join(f"{k} {v}" for k, v in count.most_common()))
     print(f"바뀌는 곳 {len(changes)}곳")

@@ -4,7 +4,7 @@ import { parsePlayersRows } from './player_pick.js';
 import { easyAlertTypeLabel, easyText } from './easy_terms.js';
 import { fairnessLine, fairnessShort, festivalLine, festivalShort } from './score_fairness.js';
 import { parseVenueTierRows, venueTierValuesSql } from './venue_tiers.js';
-import { signalsParquetOk } from './boot_files.js';
+import { appSlimOk, signalsParquetOk, slimPaths } from './boot_files.js';
 
 const DUCKDB_CDN = 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/dist';
 const MANUAL_BUNDLES = {
@@ -31,6 +31,12 @@ let macroReloadPromise = null;
 let rawAuxCsv = { links: null, videos: null, images: null };
 let auxTablesCreated = false;
 let auxTablesPromise = null;
+
+// 앱 날씬한 파일 (scripts/app_slim_data.py): 첫 화면은 lab/data/app/*_core.csv 만, *_rest.csv 는 그린 뒤 뒤에서·필요한 화면에서
+// (boot_files.js appSlimOk·needsFullData). 날씬한 파일이 옛 것이면 예전처럼 전체 파일(lab/data/signals.csv 등)을 받는다.
+let slimMode = false;
+let fullDataPromise = null;
+const FULL_DATA_IDLE_MS = 2000;   // 첫 화면을 그린 뒤 한가할 때(늦어도 이 시간 안에) rest 받기 시작
 
 // 무대 영상(videos.csv, 약 0.7MB)은 시작 때 받지 않고 쓰는 화면(팀·발굴·차트·내 목록·SQL)에서 처음 한 번만 받는다 (속도 점검 2026-11-28)
 let videosAvailable = false;  // meta.json 에 영상 행이 있는지
@@ -797,6 +803,7 @@ export async function ensureAuxDuckDbTables() {
   if (auxTablesCreated || !dbInstance || !connInstance) return;
   if (auxTablesPromise) return auxTablesPromise;
   auxTablesPromise = (async () => {
+    await ensureFullData();   // links 표는 core+rest 를 합쳐 만든다
     await ensureVideosLoaded();
     const reg = [];
     let sql = '';
@@ -825,6 +832,75 @@ export async function ensureAuxDuckDbTables() {
   }
 }
 
+/** CSV 두 덩이 이어 붙이기 (둘째의 머리줄은 뺌) */
+function joinCsvText(a, b) {
+  if (!a) return b || '';
+  if (!b) return a;
+  const body = b.slice(b.indexOf('\n') + 1);
+  return a.endsWith('\n') ? a + body : `${a}\n${body}`;
+}
+
+function mergeMaps(a, b) {
+  return new Map([...(a || new Map()), ...(b || new Map())]);
+}
+
+function byDisplayName(a, b) {
+  return a.display_name < b.display_name ? -1 : a.display_name > b.display_name ? 1 : 0;
+}
+
+/**
+ * 날씬한 파일로 시작했으면 나머지(rest) 신호·팀·링크를 받아 브라우저 DB 와 색인에 더한다 — 한 번만.
+ * 실패하면 false (화면은 core 로 계속, 다음 호출 때 다시 시도). 성공·필요 없음이면 true.
+ */
+export function ensureFullData() {
+  if (!slimMode || appState.fullDataLoaded) return Promise.resolve(true);
+  if (fullDataPromise) return fullDataPromise;
+  fullDataPromise = (async () => {
+    const [sigTxt, teamsTxt, linksTxt] = await Promise.all(
+      ['signals', 'teams', 'links'].map(t => fetchText(`lab/data/app/${t}_rest.csv`)));
+    await Promise.all([
+      dbInstance.registerFileText('signals_rest.csv', sigTxt),
+      dbInstance.registerFileText('teams_rest.csv', teamsTxt),
+    ]);
+    try {
+      await connInstance.query(`BEGIN TRANSACTION;
+        INSERT INTO signals BY NAME SELECT * FROM read_csv('signals_rest.csv', header=true, all_varchar=true);
+        INSERT INTO teams BY NAME SELECT * FROM read_csv('teams_rest.csv', header=true, all_varchar=true);
+        COMMIT;`);
+    } catch (err) {
+      await connInstance.query('ROLLBACK').catch(() => null);
+      throw err;
+    }
+    const extra = parseTeamsCsvIndex(teamsTxt);
+    appState.teamIndex = [...appState.teamIndex, ...extra.teamIndex].sort(byDisplayName);
+    appState.newcomerCheckByTeam = mergeMaps(appState.newcomerCheckByTeam, extra.newcomerCheckByTeam);
+    appState.firstReleaseByTeam = mergeMaps(appState.firstReleaseByTeam, extra.firstReleaseByTeam);
+    appState.genreConfidenceByTeam = mergeMaps(appState.genreConfidenceByTeam, extra.genreConfidenceByTeam);
+    const links = new Map(appState.linksByTeam);
+    for (const [k, plats] of indexLinksRows(parseCsvObjects(linksTxt))) links.set(k, mergeMaps(links.get(k), plats));
+    appState.linksByTeam = links;
+    rawAuxCsv = { ...rawAuxCsv, links: joinCsvText(rawAuxCsv.links, linksTxt) };
+    clearQueryCaches();
+    appState.fullDataLoaded = true;
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('app:full-data'));
+    return true;
+  })().catch((err) => {
+    fullDataPromise = null;
+    appState.fullDataError = String(err?.message || err);
+    console.warn('나머지 데이터(rest)를 받지 못해 첫 화면 데이터로 계속합니다:', appState.fullDataError);
+    return false;
+  });
+  return fullDataPromise;
+}
+
+/** 첫 화면을 그린 뒤 한가할 때 rest 받기 시작 (app.js boot) */
+export function scheduleFullDataLoad() {
+  if (!slimMode || appState.fullDataLoaded || fullDataPromise) return;
+  const start = () => { ensureFullData(); };
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(start, { timeout: FULL_DATA_IDLE_MS });
+  else setTimeout(start, 0);
+}
+
 export async function bootstrapData(onStatus = () => {}) {
   onStatus('데이터·SQL·DuckDB-WASM 불러오는 중...');
   const enginePromise = initEngine();
@@ -835,6 +911,11 @@ export async function bootstrapData(onStatus = () => {}) {
   auxTablesCreated = false;
   auxTablesPromise = null;
   clearQueryCaches();
+  slimMode = appSlimOk(meta);
+  fullDataPromise = null;
+  appState.fullDataLoaded = !slimMode;
+  appState.slimNewcomerYears = slimMode ? Number(meta.app_slim.newcomer_years) || 0 : 0;
+  const bootPaths = slimPaths(slimMode);
 
   const hasLinksMeta = !meta?.rows || meta.rows.links === undefined || meta.rows.links > 0;
   videosAvailable = Boolean(meta?.rows && Number(meta.rows.videos) > 0);
@@ -884,8 +965,8 @@ export async function bootstrapData(onStatus = () => {}) {
     linksCsv,
     imagesCsv,
   ] = await Promise.all([
-    loadSignalsSource(meta),
-    fetchText('lab/data/teams.csv'),
+    slimMode ? fetchText(bootPaths.signals).then(text => ({ kind: 'csv', text })) : loadSignalsSource(meta),
+    fetchText(bootPaths.teams),
     fetchText('lab/data/outcomes.csv'),
     fetchText('lab/data/programs.csv'),
     fetchText('lab/sql/features.sql'),
@@ -893,7 +974,7 @@ export async function bootstrapData(onStatus = () => {}) {
     fetchText('lab/sql/debut_candidates.sql', true),
     snapBundlePromise,
     fetchJson('data/collect.json', true),
-    hasLinksMeta ? fetchText('lab/data/links.csv', true) : Promise.resolve(null),
+    hasLinksMeta ? fetchText(bootPaths.links, true) : Promise.resolve(null),
     hasImagesMeta ? fetchText('lab/data/images.csv', true) : Promise.resolve(null),
     enginePromise,
   ]);
@@ -976,7 +1057,8 @@ export async function bootstrapData(onStatus = () => {}) {
     firstReleaseByTeam,
     genreConfidenceByTeam,
   } = parseTeamsCsvIndex(teamsCsv);
-  appState.validGenres = validGenres;
+  // 날씬한 파일이면 장르 순서는 전체 팀 기준(app_slim.valid_genres) — 필터·차트 기본 장르가 전체 파일과 같게
+  appState.validGenres = slimMode && Array.isArray(meta.app_slim.valid_genres) ? meta.app_slim.valid_genres : validGenres;
   appState.teamIndex = teamIndex;
   appState.newcomerCheckByTeam = newcomerCheckByTeam;
   appState.firstReleaseByTeam = firstReleaseByTeam;
@@ -1045,6 +1127,7 @@ export async function queryPendingGigs1y(asOf) {
  * 팀별 최근 신호 날짜 맵 (검색 드롭다운용, 1회 캐시).
  */
 export async function queryTeamLastSeenMap() {
+  await ensureFullData();   // 팀별 전체 신호·링크가 필요 (날씬한 파일이면 rest 를 먼저)
   if (teamLastSeenCache) return teamLastSeenCache;
   try {
     const { rows } = await runRawSql(`
@@ -1172,13 +1255,20 @@ export async function ensureTeamCitiesLoaded() {
         seoul_first_date: String(r.seoul_first_date || '').trim(),
         months_to_seoul: r.months_to_seoul || '',
         nights: Number(r.nights) || 0,
+        // 2026-11-29: 최근 2년 분포 — base = local(지방 기반)·seoul·mixed·''(근거 부족). 옛 파일엔 없음 → ''
+        base: r.base === undefined ? undefined : String(r.base).trim(),   // 칸이 없으면 undefined (team_base.js 가 옛 규칙)
+        nights_2y: Number(r.nights_2y) || 0,
+        home_share_2y: r.home_share_2y === undefined || r.home_share_2y === '' ? null : Number(r.home_share_2y),
+        seoul_nights_2y: Number(r.seoul_nights_2y) || 0,
+        away_cities_2y: Number(r.away_cities_2y) || 0,
       });
     }
     appState.teamCitiesByTeam = map;
     if (dbInstance && connInstance && parsed.length) {
       try {
         await dbInstance.registerFileText('team_cities.csv', csvTxt);
-        await connInstance.query(`DELETE FROM team_cities; INSERT INTO team_cities SELECT * FROM read_csv('team_cities.csv', header=true, all_varchar=true);`);
+        // 앞 8칸만 — scripts/city_profiles.py 가 뒤에 칸(nights_2y·base 등)을 더해도 SQL 표 정의는 그대로 (scripts/lab_sql.py 와 같음)
+        await connInstance.query(`DELETE FROM team_cities; INSERT INTO team_cities SELECT team_key, home_city, cities, first_city, first_date, seoul_first_date, months_to_seoul, nights FROM read_csv('team_cities.csv', header=true, all_varchar=true);`);
       } catch (_) {}
     }
     return map;
@@ -1391,6 +1481,7 @@ export async function querySourceScorecard({
 }
 
 export async function queryTeamDetail(teamKey) {
+  await ensureFullData();   // 팀별 전체 신호·링크가 필요 (날씬한 파일이면 rest 를 먼저)
   const videosP = ensureVideosLoaded().catch(() => null); // 다른 질의와 같이 받기
   const keyLit = sqlStringLiteral(teamKey);
   const p = buildParams({ team_key: teamKey });
@@ -1536,6 +1627,7 @@ export async function queryTopPrecedent(teamKey) {
 }
 
 export async function queryWatchlistEnriched(watchItems) {
+  await ensureFullData();   // 팀별 전체 신호·링크가 필요 (날씬한 파일이면 rest 를 먼저)
   if (!watchItems.length) return [];
   const keys = watchItems.map(it => sqlStringLiteral(it.team_key)).join(', ');
   const p = buildParams();
@@ -2538,6 +2630,7 @@ export async function queryEgoNetwork(teamKey, { period = 'all', limitPerKind = 
  * - scene: 해당 씬 묶음의 상위 후보·허브 팀
  */
 export async function queryNodeExpansion(node, { period = 'all', limit = 10 } = {}) {
+  await ensureFullData();   // 팀별 전체 신호·링크가 필요 (날씬한 파일이면 rest 를 먼저)
   if (!node || !node.node_type || !node.node_key) return [];
   const type = node.node_type;
   const key = String(node.node_key);

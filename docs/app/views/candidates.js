@@ -30,6 +30,7 @@ import { buildHeatRows, nextHeatSort, renderHeatmapHtml } from './candidates_hea
 import { queryPeerCompare } from '../db_peer.js';
 import { wireSavedRow } from './cand_saved.js';
 import { loadReviewQueue, reviewBadgeHtml } from '../review_data.js';
+import { countLocalBase, isLocalBase, localCityCounts, REGIONAL_DEPTH } from '../team_base.js';
 
 const DEBUT_MIN_SAMPLE = 5;
 const HEAT_MIN_ROWS = 25; // 색 지도는 촘촘해서 한 화면 25줄부터
@@ -615,8 +616,11 @@ export async function renderCandidatesView(root) {
 
   const asOf = appState.cfg.as_of || appState.dataEnd || '2026-11-27';
   const isRisingPreset = appState.candPreset === 'rising';
-  const [rawRows, upcomingRaw, stageData, rankChangeData, risingRaw, ladder] = await Promise.all([
-    queryCandidates(),
+  // '지방 씬'은 상위 300까지 본다 (지방 기반 팀은 상위 100 안에 적음) — 같은 SQL 결과를 캐시에서 잘라 쓰므로 한 번만 계산됨
+  const regionalOn = appState.candRegion === 'non_seoul';
+  const regionalLimit = Math.max(Number(appState.cfg.limit) || 100, REGIONAL_DEPTH);
+  const [rawRows, upcomingRaw, stageData, rankChangeData, risingRaw, ladder, , , regionalRows] = await Promise.all([
+    regionalOn ? queryCandidates({ limit: regionalLimit }) : queryCandidates(),
     queryUpcomingGigs({ asOf }),
     queryDiscoveryStages({ as_of: asOf }),
     queryRankChange({ as_of: asOf }),
@@ -624,6 +628,7 @@ export async function renderCandidatesView(root) {
     loadVenueLadder(),
     ensureVideosLoaded().catch(() => null), // 표의 '영상' 버튼(스포티파이·유튜브 채널 없는 팀)용
     loadReviewQueue().catch(() => []),        // 팀 줄 '검수 필요' 배지 (scripts/review_queue.py)
+    queryCandidates({ limit: regionalLimit }).catch(() => []),   // '지방 씬' 카드 숫자 (상위 300 기준)
   ]);
   // 가장 큰 무대 체급(venue_ladder.json teams[].max) — 발굴 '체급' 필터
   const TIER_RANK = { S: 1, M: 2, L: 3, XL: 4 };
@@ -831,7 +836,7 @@ export async function renderCandidatesView(root) {
   const newCount = defaultRows.filter(r => r.is_new).length;
   const riserCount = defaultRows.filter(r => Boolean(r.riser)).length;
   const upcomingCount = defaultRows.filter(r => Boolean(r.next_gig)).length;
-  const nonSeoulCount = defaultRows.filter(r => r.home_city && r.home_city !== '서울').length;
+  const nonSeoulCount = countLocalBase(regionalRows, appState.teamCitiesByTeam, k => stageByTeam.get(k)?.stage);   // 상위 300 기준
 
   const filterCounts = {
     total: defaultRows.length,
@@ -842,6 +847,7 @@ export async function renderCandidatesView(root) {
     moves: { new: newCount, riser: riserCount, upcoming: upcomingCount },
     hasCityData,
     nonSeoul: nonSeoulCount,
+    regionCities: localCityCounts(regionalRows, appState.teamCitiesByTeam, k => stageByTeam.get(k)?.stage),   // '지방 씬' 도시 칩
     cities: defaultRows.reduce((m, r) => (r.home_city ? m.set(r.home_city, (m.get(r.home_city) || 0) + 1) : m), new Map()),
     hasLadder: Boolean(ladder?.teams),
     tiers: Object.fromEntries(['S', 'M', 'L'].map(t => [t, defaultRows.filter(r => TIER_RANK[maxTierOf(r.team_key)] && TIER_RANK[maxTierOf(r.team_key)] <= TIER_RANK[t]).length])),
@@ -1039,7 +1045,8 @@ export async function renderCandidatesView(root) {
     }
 
     if (regionFilter === 'non_seoul') {
-      list = list.filter(r => r.home_city && r.home_city !== '서울');
+      // 지방 기반 팀만 (team_base.js — 최근 2년 공연 도시 분포, 동점·근거 부족 팀은 뺌)
+      list = list.filter(r => isLocalBase(appState.teamCitiesByTeam.get(r.team_key) || { home_city: r.home_city }));
     }
     // 발굴 패널의 새 조건: 활동 도시 · 가장 큰 무대 체급 상한 · 장르를 골랐을 때 추정 장르 빼기
     if (appState.candCity) list = list.filter(r => r.home_city === appState.candCity);
@@ -1334,7 +1341,7 @@ export async function renderCandidatesView(root) {
         if (closed.includes(sm.textContent.trim())) sm.parentElement.removeAttribute('open');
       });
     }
-    if (barHost) barHost.innerHTML = renderCandResultsBarHtml({ appState, panelOpen: discoverPanelOpen });
+    if (barHost) barHost.innerHTML = renderCandResultsBarHtml({ appState, panelOpen: discoverPanelOpen, regionCities: filterCounts.regionCities });
     const panel = host.querySelector('#candPanel');
     if (panel) {
       panel.classList.toggle('is-open', discoverPanelOpen);
@@ -1443,6 +1450,10 @@ export async function renderCandidatesView(root) {
       return refreshLocal();
     }
     if (d.removeFilter) return removeFilter(d.removeFilter);
+    if (d.setHcity !== undefined) {               // '지방 씬' 도시 칩 — 발굴 패널의 활동 도시와 같은 칸
+      appState.candCity = d.setHcity || '';
+      return refreshLocal();
+    }
     if (d.setGenre !== undefined) {
       appState.cfg.genre = d.setGenre || '';
       popoverOpen = false;

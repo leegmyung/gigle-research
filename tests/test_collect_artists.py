@@ -22,6 +22,9 @@ def setUpModule():
     _MODULE_TMP = tempfile.TemporaryDirectory()
     _MODULE_PATCHES[:] = [mock.patch.object(ca, "MISSES_STATE", Path(_MODULE_TMP.name) / "misses.json"),
                           mock.patch.object(ca, "GENRE_SEEN_STATE", Path(_MODULE_TMP.name) / "genre_first_seen.json"),
+                          # 진짜 멜론 잠금을 쓰면 회차 스크립트가 도는 동안 main() 테스트가 끝없이 기다림 (2026-11-29)
+                          mock.patch.object(ca, "LOCK_PATH", Path(_MODULE_TMP.name) / "melon.lock"),
+                          mock.patch.object(ca, "SEARCH_LOG", Path(_MODULE_TMP.name) / "search_log.jsonl"),
                           mock.patch.object(ca, "_known_melon_ids", return_value={})]
     for p in _MODULE_PATCHES:
         p.start()
@@ -166,6 +169,17 @@ class ProfileFallbackTest(unittest.TestCase):
         self.assertIn(ca.ARTIST_FALLBACK_URL, js)
         self.assertIn("if (!p.info)", js)
         self.assertIn("timeline.htm", ca.ARTIST_FALLBACK_URL)
+
+    def test_profile_js_skips_detail_after_first_failure_and_runs_in_parallel(self):
+        # 2026-11-29: 상세가 계속 '없음'이라 팀마다 한 쪽씩 버림 → 묶음 안에서 한 번 실패하면 그 뒤로는 채널부터.
+        # 프로필 페이지는 막히지 않아서 탭 PROFILE_PARALLEL 개를 동시에 연다 (검색 페이지는 그대로 하나씩)
+        js = ca._js(["3810290", "3810291"])
+        self.assertIn("detailDown", js)
+        self.assertIn("if (!detailDown)", js)
+        self.assertIn(f"const PAR = {ca.PROFILE_PARALLEL}", js)
+        self.assertIn("Promise.all", js)
+        self.assertGreaterEqual(ca.PROFILE_PARALLEL, 2)
+        self.assertNotIn("Promise.all", ca._search_js(["팀"]))
 
     def test_timeline_page_parses_to_a_row(self):
         page = {"info": """<div class="wrap_atist_info"><p class="title_atist"><strong class="none">아티스트명</strong>오예본</p>

@@ -6,17 +6,20 @@ import {
   escapeHtml, fmtInt, genreConfidenceBadgeHtml, infoTip, naCell, plainWhyLine,
 } from '../ui.js';
 import { keyStatTiles, platformLinks } from '../team_keystats.js';
+import { isLocalBase } from '../team_base.js';
 
 /**
  * 머리 띠 사실 줄: 발굴 단계 · 순위(지난주 ▲▼) · 지역 · 첫 발매 연도 · 장르(추정 꼬리표)
- * @param {{ teamKey: string, stageInfo: object|null, rc: object|null, homeCity: string,
+ * @param {{ teamKey: string, stageInfo: object|null, rc: object|null, homeCity: string, cityInfo?: object|null,
  *           hasCityData: boolean, firstRelease: string, genre: string }} f
  */
 export function renderTeamFactsHtml(f) {
   // 발굴 단계·순위는 여기서 빼고 한 곳씩만: 단계 = 아래 상태 칸, 순위·점수 = 한 줄 이유와 숫자 칸 (docs/ux_simplify_2026-11-28.md ②)
   const items = [];
+  const localChip = isLocalBase(f.cityInfo)
+    ? ' <span class="gig-base-chip is-local" title="최근 2년 공연 도시 분포로 정함 — 이 도시에서 꾸준히 공연">지방 기반</span>' : '';
   const cityHtml = f.homeCity
-    ? escapeHtml(f.homeCity)
+    ? `${escapeHtml(f.homeCity)}${localChip}`
     : naCell(f.hasCityData ? '이 팀의 공연 도시 기록이 없습니다' : '팀별 활동 지역 자료가 아직 없습니다');
   items.push(`<span class="team-fact"><span class="team-fact-lbl">지역</span>${cityHtml}</span>`);
 

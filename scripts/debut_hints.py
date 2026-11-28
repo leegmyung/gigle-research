@@ -7,10 +7,13 @@
 벅스 발매 기록은 2022년 하반기부터라 그 전에 낸 팀을 신인으로 잘못 볼 수 있어서(2026-11-29 결정: 힌트로만).
 
 출처와 확신도 (profile > press > inferred > inferred_low — 프로필 값은 이미 first_release 에 있어 여기엔 없음):
-  press         MusicBrainz 활동 시작·첫 발매 · iTunes(곡 제목이 우리 발매 기록과 일치한 프로필)
+  press         벅스 아티스트 화면(발매 앨범 목록의 가장 이른 발매일 · '데뷔' 칸 — scripts/collect_bugs_artists.py)
+                · MusicBrainz 활동 시작·첫 발매 · iTunes(곡 제목이 우리 발매 기록과 일치한 프로필)
   inferred      iTunes(이름·연도만 맞음) · 우리 발매 기록의 가장 이른 줄(벅스·포크라노스·멜론·지니·FLO 신보 목록)
   inferred_low  벅스 기록뿐이고 2022년(기록이 시작된 해) — 실제 데뷔는 더 이를 수 있음
 칸: team_key · debut_hint(YYYY-MM-DD) · confidence · source(고른 출처) · sources(본 출처 전부 '이름 연도') · note
+    · press_sources(힌트와 같은 해를 말하는 press 급 독립 출처 수 — 벅스·MusicBrainz·iTunes 제목 일치. 2 이상이면
+      scripts/review_queue.py 가 review_auto.json 에 debut_overrides 후보로 올린다. 적용은 사람이.)
 점수판(scripts/quality_scorecard.py)이 읽어 '데뷔일 (힌트 포함)' 채움률을 따로 보여 준다.
 """
 from __future__ import annotations
@@ -23,17 +26,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quality_tags as qt  # noqa: E402
 
 OUT = qt.LAB / "debut_hints.csv"
-COLUMNS = ["team_key", "debut_hint", "confidence", "source", "sources", "note"]
+COLUMNS = ["team_key", "debut_hint", "confidence", "source", "sources", "note", "press_sources"]
 RELEASE_BRANCH = "발매"
 BUGS_FLOOR = "2023-01-01"               # 벅스 과거 발매 기록이 시작된 해(2022) 다음 날짜
 RAW_GROUP = {"mb_begin": "musicbrainz", "mb_first": "musicbrainz"}
 # 고르는 순서와 확신도 — 앞에 있을수록 먼저 쓴다
-ORDER: Tuple[Tuple[str, str], ...] = (("musicbrainz", "press"), ("itunes_titles", "press"), ("itunes_year", "inferred"))
+ORDER: Tuple[Tuple[str, str], ...] = (("bugs_album", "press"), ("musicbrainz", "press"), ("itunes_titles", "press"),
+                                      ("bugs_profile", "press"), ("itunes_year", "inferred"))
+PRESS_GROUP = {"bugs_album": "bugs", "bugs_profile": "bugs", "musicbrainz": "musicbrainz", "itunes_titles": "itunes"}   # 독립 출처 묶음
+BUGS_OK = ("linked", "search")          # 동명 의심(suspect)·못 찾은 팀의 벅스 값은 쓰지 않는다
 Evidence = Mapping[str, Mapping[str, Tuple[str, str]]]
 
 
 # ---------- 순수 함수 (tests/test_debut_hints.py) ----------
-def source_dates(ev: Evidence, signals: Iterable[Mapping], itunes: Mapping[str, Mapping]) -> Dict[str, Dict[str, str]]:
+def source_dates(ev: Evidence, signals: Iterable[Mapping], itunes: Mapping[str, Mapping],
+                 bugs: Optional[Mapping[str, Mapping]] = None) -> Dict[str, Dict[str, str]]:
     """팀 → {출처: 가장 이른 날짜}. 프로필(멜론·스포티파이)과 공연·기사 신호는 뺀다(프로필은 first_release, 공연은 데뷔가 아님)."""
     out: Dict[str, Dict[str, str]] = {}
 
@@ -51,6 +58,10 @@ def source_dates(ev: Evidence, signals: Iterable[Mapping], itunes: Mapping[str, 
     for s in signals:
         if s.get("branch") == RELEASE_BRANCH and s.get("team_key"):
             put(s["team_key"], f"release:{s.get('source') or ''}", (s.get("signal_date") or "")[:10])
+    for team, e in (bugs or {}).items():
+        if e.get("match") in BUGS_OK:
+            put(team, "bugs_album", str(e.get("first_album") or ""))
+            put(team, "bugs_profile", f"{e['debut']}-01-01" if e.get("debut") else "")
     return {t: d for t, d in out.items() if d}
 
 
@@ -69,8 +80,11 @@ def pick_hint(dates: Mapping[str, str]) -> Optional[dict]:
     other_years = sorted({d[:4] for s, d in dates.items() if s != source and d[:4] != dates[source][:4]})
     if other_years:
         notes.append(f"다른 출처는 {'·'.join(other_years)}년")
+    year = dates[source][:4]
+    press = {PRESS_GROUP[s] for s, d in dates.items() if s in PRESS_GROUP and d[:4] == year} if confidence == "press" else set()
     return {"debut_hint": dates[source], "confidence": confidence, "source": source,
-            "sources": " · ".join(f"{s} {d[:4]}" for s, d in sorted(dates.items(), key=lambda kv: kv[1])), "note": " · ".join(notes)}
+            "sources": " · ".join(f"{s} {d[:4]}" for s, d in sorted(dates.items(), key=lambda kv: kv[1])), "note": " · ".join(notes),
+            "press_sources": len(press)}
 
 
 def build_hints(scope: Sequence[str], teams: Mapping[str, Mapping], dates: Mapping[str, Mapping[str, str]]) -> List[dict]:
@@ -93,7 +107,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     _as_of, _ranks, scope, _outcomes = qt.load_scope()
     teams = {r["team_key"]: r for r in qt.read_csv(qt.LAB / "teams.csv")}
     ev = na.earliest_by_source(na.gather_rows(qt.make_key_of()))
-    dates = source_dates(ev, qt.read_csv(qt.LAB / "signals.csv"), qt.read_json(qt.STATE / "itunes.json", {}))
+    dates = source_dates(ev, qt.read_csv(qt.LAB / "signals.csv"), qt.read_json(qt.STATE / "itunes.json", {}),
+                         qt.read_json(qt.STATE / "bugs_artists.json", {}))
     rows = build_hints(scope, teams, dates)
     qt.write_csv(rows, OUT, COLUMNS)
     blank = sum(1 for k in scope if k in teams and not (teams[k].get("first_release") or "").strip())

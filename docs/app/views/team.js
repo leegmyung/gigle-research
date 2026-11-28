@@ -14,7 +14,7 @@ import {
   renderActionBanner, renderCompactGradeSummary, renderEmptyState,
   renderNoRecordLine, renderScoreBar, recentMonths,
   renderTableCsvBtn, roleBadgeHtml, SOURCE_LABELS, spotifyButtonHtml,
-  spotifyUrlOf, summarizeWhyTeam, TERMS, triggerTableCsvExport,
+  DATA_REPORT_LABEL, DATA_REPORT_TITLE, spotifyUrlOf, summarizeWhyTeam, TERMS, triggerTableCsvExport,
   watchButtonHtml, wireAvatarFallbacks,
   routeBackLabel, STAGE_META,
 } from '../ui.js';
@@ -764,7 +764,7 @@ export async function renderTeamView(root, teamKey) {
     ${teamPanelHtml('precedents', activeTab, '<section class="block" id="teamPrecedentsBlock"></section>')}
 
     <div class="team-report-bar">
-      <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="공개 저장소 이슈로 접수돼요 — 개인 연락처는 적지 마세요">정보가 틀려요 ↗</a>
+      <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a>
     </div>
   `;
 

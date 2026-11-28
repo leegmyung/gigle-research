@@ -108,3 +108,74 @@ class VenuesKrRulesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FillUndecidedTest(unittest.TestCase):
+    """'미정'만 채우기(2026-11-29): 종류가 빈 곳에만 새 근거(인디고 소개 글·KOPIS 공연시설 특성·기존 규칙)를 적용하고,
+    이미 종류가 있는 곳·수동으로 정한 곳은 건드리지 않는다(전체 다시 정하기는 다른 도구 근거와 어긋나 783곳이 바뀜)."""
+
+    INTROS = {"https://www.indiego.co.kr/venues/9-nest": {"name": "네스트나다", "description": "홍대의 라이브 클럽이다",
+                                                           "url": "https://www.indiego.co.kr/venues/9-nest"}}
+    FAC = {"FC1": {"fcltychartr": "공공(문예회관)", "fcltynm": "어느 시설", "halls": [{"id": "FC1-01", "name": "대공연장", "seats": 900}]},
+           "FC2": {"fcltychartr": "민간(대학로)", "fcltynm": "어느 극장", "halls": [{"id": "FC2-01", "name": "1관", "seats": 120}]},
+           "FC3": {"fcltychartr": "민간(대학로 외)", "fcltynm": "어느 곳", "halls": [{"id": "FC3-01", "name": "홀", "seats": 650}]},
+           "FC4": {"fcltychartr": "기타(비공연장)", "fcltynm": "어느 가게", "halls": [{"id": "FC4-01", "name": "x", "seats": 0}]}}
+
+    def test_fill(self):
+        cfg = {"venues": [
+            v("네스트나다", type=""),
+            v("어느 시설", type="", kopis_ids=["FC1"]),
+            v("어느 극장", type="", kopis_ids=["FC2-01"]),
+            v("어느 곳", type="", kopis_ids=["FC3"]),
+            v("어느 가게", type="", kopis_ids=["FC4"]),
+            v("이미 클럽", type="live_club", type_basis="이전 조사"),
+            v("수동 곳", type="", type_basis="수동: 사람이 미정으로 둠"),
+        ]}
+        new, changes = vt.fill_undecided(cfg, CAP, intros=self.INTROS, facilities=self.FAC)
+        got = {e["name"]: e["type"] for e in new["venues"]}
+        self.assertEqual(got["네스트나다"], "live_club")
+        self.assertEqual(got["어느 시설"], "hall")
+        self.assertEqual(got["어느 극장"], "theater")
+        self.assertEqual(got["어느 곳"], "hall")              # KOPIS 객석 650석 → 401석 이상 홀
+        self.assertEqual(got["어느 가게"], "")                 # 비공연장은 근거 부족 — 미정 그대로
+        self.assertEqual(got["이미 클럽"], "live_club")
+        self.assertEqual(got["수동 곳"], "")
+        basis = {e["name"]: e.get("type_basis", "") for e in new["venues"]}
+        self.assertIn("인디고", basis["네스트나다"])
+        self.assertIn("https://www.indiego.co.kr/venues/9-nest", basis["네스트나다"])
+        self.assertIn("KOPIS", basis["어느 시설"])
+        self.assertEqual(sorted(c[0] for c in changes), ["네스트나다", "어느 곳", "어느 극장", "어느 시설"])
+        self.assertEqual(new["venues"][5], cfg["venues"][5])   # 이미 종류 있는 곳은 그대로
+
+
+class ManualCheck20261129Test(unittest.TestCase):
+    """2026-11-29 공연 밤 많은 '미정' 인디 공연장을 공식 인스타 소개로 사람이 확인 — '수동:' 근거·확인 날짜·확신도(자동 규칙이 못 덮음)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import json
+        root = Path(__file__).resolve().parent.parent
+        cls.master = {e["name"]: e for e in json.loads((root / "config" / "venues_kr.json").read_text(encoding="utf-8"))["venues"]}
+        cls.cap = json.loads((root / "config" / "venue_capacity.json").read_text(encoding="utf-8"))["venues"]
+
+    def test_types_with_tags(self):
+        for name, kind in (("Bender", "live_club"), ("인터플레이", "live_club"), ("고요의 방", "cafe"), ("옐로우택시", "live_club"),
+                           ("아트스페이스 흥학관", "theater"), ("사상인디스테이션 소란동", "creation_center")):
+            with self.subTest(venue=name):
+                e = self.master[name]
+                self.assertEqual(e["type"], kind)
+                self.assertTrue(e["type_basis"].startswith(vt.MANUAL_PREFIX))
+                self.assertIn("instagram.com", e["type_basis"])
+                self.assertEqual(e["type_checked"], "2026-11-29")
+                self.assertIn(e["type_confidence"], ("high", "mid"))
+
+    def test_capacity_from_official_bio(self):
+        self.assertEqual((self.cap["스페이스홍"]["capacity"], self.cap["스페이스홍"]["tier"]), (150, "S"))
+        self.assertEqual(self.cap["아트스페이스 흥학관"]["seats"], 135)
+        self.assertEqual(self.cap["스페이스홍"]["checked"], "2026-11-29")
+
+    def test_closed_confirmed(self):
+        e = self.master["유기체"]
+        self.assertEqual(e["status"], "closed")
+        self.assertIn("운영 종료", e["status_note"])
+        self.assertEqual(e["status_checked"], "2026-11-29")

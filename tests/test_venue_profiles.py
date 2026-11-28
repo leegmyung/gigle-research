@@ -295,3 +295,65 @@ class SceneTest(unittest.TestCase):
         prof = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, meta=meta, alias_notes={})
         self.assertIn(prof["큰홀"]["scene"], ("indie", "mainstream"))
         self.assertTrue(prof["큰홀"]["scene_basis"])
+
+
+class TeamMetaTest(unittest.TestCase):
+    """KOPIS 반영 뒤 공연장 숫자(2026-11-29): KOPIS 에만 나오는 이름(공연 제목일 수 있음)은 팀 수에서 빼고(공연 날짜 수는 그대로),
+    첫 무대 신인에서 기성 팀(첫 발매가 그 첫 공연보다 5년 넘게 앞섬)을 뺀다. '여기서 첫 무대를 연 신인이 어디까지'는 첫 발매를 아는 신인과
+    모르는 팀을 따로 센다."""
+
+    def test_kopis_only_names_not_counted_as_teams(self):
+        p = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, team_meta={"c": {"kopis_only": True}})
+        self.assertEqual(p["큰홀"]["teams_1y"], 2)                 # a·b (c 는 KOPIS 에만 나오는 이름)
+        self.assertEqual(p["큰홀"]["nights"], 4)                   # 공연 날짜 수는 그대로
+
+    def test_established_not_first_timer(self):
+        base = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF)
+        p = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF,
+                              team_meta={"a": {"first_release": date(2010, 1, 1)}})
+        self.assertEqual(p["큰홀"]["first_timers_1y"], base["큰홀"]["first_timers_1y"] - 1)
+
+    def test_debut_path_splits_known_and_unknown_debut(self):
+        meta = {"w": {"first_release": date(2023, 5, 1)}}          # w = 첫 발매 아는 신인, b = 첫 발매 모름
+        d = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, team_meta=meta)["작은클럽"]["debut_path"]
+        self.assertEqual((d["newcomers"], d["newcomers_big"], d["newcomers_won"]), (1, 1, 1))   # w → 큰홀(L), 정답
+        self.assertEqual((d["unknown"], d["unknown_big"]), (1, 1))                               # b → 큰홀
+        self.assertEqual(d["established"], 0)
+        self.assertEqual(d["examples"][0]["team_key"], "w")
+
+    def test_sources_passed_through(self):
+        meta = {"작은클럽": {"type": "live_club", "sources": [{"url": "https://www.indiego.co.kr/venues/1-x", "note": "인디고 공연장 페이지"}]}}
+        p = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, meta=meta)
+        self.assertEqual(p["작은클럽"]["sources"][0]["url"], "https://www.indiego.co.kr/venues/1-x")
+
+    def test_load_team_meta(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "teams.csv").write_text("team_key,display_name,first_release,newcomer_check\n"
+                                               "a,에이,2021-03-01,verified\nk,케이,,kopis_only\n", encoding="utf-8")
+            meta = vp.load_team_meta(Path(d))
+        self.assertEqual(meta["a"]["first_release"], date(2021, 3, 1))
+        self.assertTrue(meta["k"]["kopis_only"])
+        self.assertFalse(meta["a"]["kopis_only"])
+
+
+class TypeTagsTest(unittest.TestCase):
+    """품질 기준(docs/metadata_quality.md 4번 — 값마다 출처·확인 날짜·확신도): 공연장 종류에도 확인 날짜·확신도 꼬리표."""
+
+    def test_explicit_fields_win(self):
+        t = vp.type_tags({"type": "live_club", "type_basis": "수동: 공식 인스타 소개 'BENDER LIVEHOUSE' (https://www.instagram.com/bender_hongdae/, 2026-11-29 확인)",
+                          "type_checked": "2026-11-29", "type_confidence": "high", "checked": "2026-11-27"})
+        self.assertEqual(t, {"type_checked": "2026-11-29", "type_confidence": "high"})
+
+    def test_derived_from_basis(self):
+        self.assertEqual(vp.type_tags({"type": "hall", "type_basis": "수용 인원 637명(venue_capacity 확인값) — 401명 이상은 홀", "checked": "2026-11-28"}),
+                         {"type_checked": "2026-11-28", "type_confidence": "mid"})
+        self.assertEqual(vp.type_tags({"type": "live_club", "type_basis": "수동: 인디고 공연장 소개 '마포구 서교동의 라이브 클럽' (https://x) (2026-11-27 확인)"}),
+                         {"type_checked": "2026-11-27", "type_confidence": "mid"})
+        self.assertEqual(vp.type_tags({"type": "cafe", "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고", "checked": "2026-11-26"})["type_confidence"], "low")
+        self.assertEqual(vp.type_tags({"type": "", "type_basis": ""}), {"type_checked": None, "type_confidence": None})
+
+    def test_profile_carries_tags_and_status_checked(self):
+        meta = {"작은클럽": {"type": "live_club", "type_basis": "x", "type_checked": "2026-11-29", "type_confidence": "high",
+                          "status": "closed", "status_checked": "2026-11-29"}}
+        p = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, meta=meta)["작은클럽"]
+        self.assertEqual((p["type_checked"], p["type_confidence"], p["status_checked"]), ("2026-11-29", "high", "2026-11-29"))

@@ -68,6 +68,14 @@ def debut_candidates(notes: Mapping[str, Mapping], teams: Mapping[str, Mapping],
     return sorted(rows, key=lambda r: (r["rank"] is None, r["rank"] or 0, r["team_key"]))
 
 
+def debut_hint_candidates(hints: Iterable[Mapping], teams: Mapping[str, Mapping], ranks: Mapping[str, int]) -> List[dict]:
+    """데뷔 힌트(scripts/debut_hints.py) 중 press 급 독립 출처 2곳 이상이 같은 해를 말하는 팀 → debut_overrides 제안 후보."""
+    rows = [{"team_key": h["team_key"], "display_name": (teams.get(h["team_key"]) or {}).get("display_name") or h["team_key"],
+             "rank": ranks.get(h["team_key"]), "debut": h["debut_hint"], "sources": h.get("sources", "")}
+            for h in hints if str(h.get("press_sources") or "0").isdigit() and int(h.get("press_sources") or 0) >= 2]
+    return sorted(rows, key=lambda r: (r["rank"] is None, r["rank"] or 0, r["team_key"]))
+
+
 # ---------- 2. 연결 애매 ----------
 def confirmed_instagram(sns: Mapping[str, Mapping[str, Mapping]], musicbrainz: Mapping[str, Mapping]) -> Set[Tuple[str, str]]:
     """두 번째 출처가 적은 (팀, 인스타 계정 소문자) — 인디고·인디스트릿 팀 페이지, MusicBrainz 링크."""

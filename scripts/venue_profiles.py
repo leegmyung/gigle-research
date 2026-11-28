@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import math
 import sys
 from collections import Counter, defaultdict
@@ -131,6 +132,25 @@ def first_counted_outcome(outcomes: Iterable[dict]) -> Dict[str, dict]:
     return first
 
 
+_DATE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
+
+
+def type_tags(e: dict) -> dict:
+    """공연장 종류의 확인 날짜·확신도 (품질 기준 — 값마다 출처·확인 날짜·확신도). 마스터에 type_checked·type_confidence 가 있으면 그것,
+    없으면 근거 글로: 공식 소개를 사람이 확인('수동: 공식') = high, 그 밖의 수동·인디고·KOPIS·이름·수용 인원 규칙 = mid,
+    '이전 조사' = low. 확인 날짜는 근거 글 속 날짜 → 마스터 checked 순. 종류가 없으면 둘 다 None."""
+    basis = str(e.get("type_basis") or "")
+    if not e.get("type"):
+        return {"type_checked": None, "type_confidence": None}
+    conf = e.get("type_confidence")
+    if not conf:
+        conf = ("high" if basis.startswith("수동:") and "공식" in basis else
+                "low" if basis.startswith("이전 조사") else "mid" if basis else "low")
+    m = _DATE.search(basis)
+    checked = e.get("type_checked") or (m.group(1) if m else None) or e.get("checked") or None
+    return {"type_checked": checked, "type_confidence": conf}
+
+
 def load_master_meta(names: Iterable[str], path: Path = CITIES) -> Dict[str, dict]:
     """우리 공연장 이름 → 마스터 목록의 종류(type·type_label·type_basis)·별칭(마스터 aliases + 우리 이름과 다른 대표 이름).
     짝짓기는 load_geo 와 같은 규칙. type 이 비면 None(= 앱 '유형 미정')."""
@@ -152,7 +172,10 @@ def load_master_meta(names: Iterable[str], path: Path = CITIES) -> Dict[str, dic
                   "type_basis": e.get("type_basis") or None, "aliases": sorted(alias - {n}),
                   "status": status, "status_label": status_labels.get(status) if status else None,
                   "status_note": e.get("status_note") or None, "moved_to": e.get("moved_to") or None,
-                  "mainstream": bool(e.get("mainstream"))}
+                  "mainstream": bool(e.get("mainstream")), **type_tags(e),
+                  "status_checked": e.get("status_checked") or e.get("checked") or None,
+                  "sources": [{"url": x.get("url"), "note": x.get("note") or ""} for x in (e.get("sources") or [])
+                              if isinstance(x, dict) and str(x.get("url") or "").startswith("http")][:SOURCES_MAX]}
     return out
 
 
@@ -182,12 +205,36 @@ def _extra_fields(v: str, cap: dict, meta: dict, notes: dict) -> dict:
     return {"type": meta.get("type"), "type_label": meta.get("type_label"), "type_basis": meta.get("type_basis"),
             "status": meta.get("status"), "status_label": meta.get("status_label"),
             "status_note": meta.get("status_note"), "moved_to": meta.get("moved_to"),
+            "type_checked": meta.get("type_checked"), "type_confidence": meta.get("type_confidence"),
+            "status_checked": meta.get("status_checked"),
             "aliases": aliases, "not_merged": notes.get("not_merged", []),
             "capacity_source": cap.get("source") or None, "capacity_note": cap.get("source_note") or None,
-            "capacity_confidence": cap.get("confidence") or None, "capacity_checked": cap.get("checked") or None}
+            "capacity_confidence": cap.get("confidence") or None, "capacity_checked": cap.get("checked") or None,
+            "sources": meta.get("sources") or []}
 
 
 BIG_TIERS = ("L", "XL")
+SOURCES_MAX = 6          # 공연장 페이지 '근거 링크' 최대 개수 (마스터 목록 sources — 공식 인스타·인디고·KOPIS 등)
+CAREER_YEARS = 5         # 첫 발매가 첫 공연보다 이만큼 넘게 앞서면 기성 팀 — 첫 무대 신인에서 뺌 (정답의 5년 규칙과 같음)
+DEBUT_EXAMPLES = 5
+
+
+def load_team_meta(data_dir: Path = lab_sql.DATA_DIR) -> Dict[str, dict]:
+    """팀 → {first_release: date|None, kopis_only: bool} (teams.csv — kopis_only = KOPIS 에만 나오는 이름, 신인 후보 아님)."""
+    try:
+        rows = _read_csv(data_dir / "teams.csv")
+    except OSError:
+        return {}
+    return {r["team_key"]: {"first_release": _day(r.get("first_release") or ""),
+                            "kopis_only": (r.get("newcomer_check") or "") == "kopis_only"} for r in rows}
+
+
+def _established(meta: Optional[dict], first_day: date) -> Optional[bool]:
+    """첫 공연 날 기준 기성 팀인가 — 첫 발매를 모르면 None."""
+    fr = (meta or {}).get("first_release")
+    if not fr:
+        return None
+    return (first_day - fr).days / 365.25 > CAREER_YEARS
 TIER_TEXT = {"S": "S(~150명)", "M": "M(151~400명)", "L": "L(401~1,000명)", "XL": "XL(1,001명~)"}
 
 
@@ -210,12 +257,16 @@ def venue_scene(prof: dict) -> Tuple[str, str]:
 def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequence[dict],
                    snapshot: Dict[str, Tuple[int, float]], cfg: dict, cities: Dict[str, str],
                    as_of: date, geo: Optional[Dict[str, dict]] = None,
-                   meta: Optional[Dict[str, dict]] = None, alias_notes: Optional[Dict[str, dict]] = None
-                   ) -> Dict[str, dict]:
+                   meta: Optional[Dict[str, dict]] = None, alias_notes: Optional[Dict[str, dict]] = None,
+                   team_meta: Optional[Dict[str, dict]] = None) -> Dict[str, dict]:
+    """team_meta(load_team_meta): KOPIS 에만 나오는 이름은 팀 수·첫 출연·흐름에서 빼고(공연 날짜 수에는 남김),
+    첫 무대 신인에서 기성 팀(첫 발매 5년 넘음)을 뺀다."""
     skip = vl.not_venues(cfg)
-    rows = [g for g in gigs if g[2] not in skip and g[2] not in SKIP]
+    team_meta = team_meta or {}
+    kopis_only = {t for t, m in team_meta.items() if m.get("kopis_only")}
+    all_rows = [g for g in gigs if g[2] not in skip and g[2] not in SKIP]
+    rows = [g for g in all_rows if g[0] not in kopis_only]
     past = [g for g in rows if g[1] <= as_of]
-    upcoming = Counter(v for _, v in {(d, v) for _, d, v in rows if d > as_of})   # 예정 공연 날짜 수
     first_gig: Dict[str, Tuple[date, str]] = {}
     for t, d, v in sorted(past, key=lambda g: (g[1], g[2])):
         first_gig.setdefault(t, (d, v))
@@ -225,14 +276,26 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
     by_venue: Dict[str, List[Tuple[str, date]]] = defaultdict(list)
     for t, d, v in past:
         by_venue[v].append((t, d))
+    nights_by_venue: Dict[str, set] = defaultdict(set)             # 공연 날짜는 KOPIS 에만 나오는 이름까지 (공연이 열린 건 맞음)
+    for _, d, v in all_rows:
+        if d <= as_of:
+            nights_by_venue[v].add(d)
+    upcoming = Counter(v for _, v in {(d, v) for _, d, v in all_rows if d > as_of})
+    tier_of = {v: (c or {}).get("tier") for v, c in cfg["venues"].items()}
+    gigs_by_team: Dict[str, List[Tuple[date, str]]] = defaultdict(list)
+    for t, d, v in past:
+        gigs_by_team[t].append((d, v))
     geo = geo or {}
     meta = meta or {}
     alias_notes = alias_notes or {}
     out = {}
-    for v, items in by_venue.items():
+    for v in set(by_venue) | set(nights_by_venue):
+        items = by_venue.get(v, [])
         g = geo.get(v, {})
         prof = _profile(v, items, caps.get(v, {}), cities.get(v) or g.get("city", ""), first_gig, first_out,
-                        snapshot, teams, journey.get(v, {"before": [], "after": []}), upcoming.get(v, 0), as_of)
+                        snapshot, teams, journey.get(v, {"before": [], "after": []}), upcoming.get(v, 0), as_of,
+                        team_meta=team_meta, nights_all=nights_by_venue.get(v))
+        prof["debut_path"] = debut_path(v, items, first_gig, first_out, gigs_by_team, tier_of, team_meta, teams, as_of)
         scene, basis = venue_scene({**prof, "mainstream": meta.get(v, {}).get("mainstream")})
         out[v] = {**prof, "lat": g.get("lat"), "lon": g.get("lon"), "geo_confidence": g.get("geo_confidence"),
                   **_extra_fields(v, caps.get(v, {}), meta.get(v, {}), alias_notes.get(v, {})),
@@ -273,13 +336,47 @@ def discovery_block(raw: dict, prior_new: float, prior_win: float) -> dict:
             "winner_norm": round(winner_norm, 4)}
 
 
+def debut_path(v: str, items: List[Tuple[str, date]], first_gig: Dict[str, Tuple[date, str]], first_out: Dict[str, dict],
+               gigs_by_team: Dict[str, List[Tuple[date, str]]], tier_of: Dict[str, Optional[str]],
+               team_meta: Dict[str, dict], teams: Dict[str, str], as_of: date) -> dict:
+    """'여기서 첫 무대를 연 신인이 그 뒤 어디까지' — 우리 기록의 첫 공연이 여기인 팀을 첫 발매로 나눠
+    (신인 = 첫 발매 5년 이내 · 첫 발매 모름 · 기성 = 5년 넘음(뺌)), 그 뒤 다른 큰 공연장(L·XL)에 섰는지·수상·선정을 받았는지."""
+    out = {"newcomers": 0, "newcomers_big": 0, "newcomers_won": 0, "unknown": 0, "unknown_big": 0, "unknown_won": 0,
+           "established": 0, "examples": []}
+    ex = []
+    for t in sorted({t for t, _ in items if first_gig.get(t, (None, ""))[1] == v}):
+        d0 = first_gig[t][0]
+        est = _established(team_meta.get(t), d0)
+        if est:
+            out["established"] += 1
+            continue
+        bucket = "unknown" if est is None else "newcomers"
+        out[bucket] += 1
+        big = next(((d, u) for d, u in sorted(gigs_by_team.get(t, [])) if d0 < d <= as_of and u != v
+                    and tier_of.get(u) in BIG_TIERS), None)
+        o = first_out.get(t)
+        won = bool(o and d0 < o["announced_date"] <= as_of)
+        out[f"{bucket}_big"] += bool(big)
+        out[f"{bucket}_won"] += won
+        if bucket == "newcomers" and (big or won):
+            ex.append({"team_key": t, "name": teams.get(t, t), "big_venue": big[1] if big else None,
+                       "big_date": big[0].isoformat() if big else None, "outcome": o["program_label"] if won else None,
+                       "first_here": d0.isoformat()})
+    ex.sort(key=lambda x: (x["big_date"] or "9999", x["team_key"]))
+    out["examples"] = ex[:DEBUT_EXAMPLES]
+    return out
+
+
 def _profile(v: str, items: List[Tuple[str, date]], cap: dict, city: str, first_gig: Dict[str, Tuple[date, str]],
              first_out: Dict[str, dict], snapshot: Dict[str, Tuple[int, float]], teams: Dict[str, str],
-             journey: dict, upcoming: int, as_of: date) -> dict:
-    nights = sorted({d for _, d in items})
+             journey: dict, upcoming: int, as_of: date, team_meta: Optional[Dict[str, dict]] = None,
+             nights_all: Optional[set] = None) -> dict:
+    team_meta = team_meta or {}
+    nights = sorted(nights_all if nights_all else {d for _, d in items})
     year_ago = as_of - YEAR
     teams_1y = {t for t, d in items if d > year_ago}
-    first_timers = {t for t in teams_1y if first_gig[t][1] == v and first_gig[t][0] > year_ago}
+    first_timers = {t for t in teams_1y if first_gig[t][1] == v and first_gig[t][0] > year_ago
+                    and not _established(team_meta.get(t), first_gig[t][0])}
     first_here: Dict[str, date] = {}
     last_here: Dict[str, date] = {}
     for t, d in sorted(items, key=lambda x: x[1]):
@@ -371,7 +468,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     names = {v for _, _, v in gigs}
     geo = load_geo(names, args.cities)
     prof = build_profiles(gigs, teams, outcomes, snap, vl.load_config(args.config), load_cities(args.cities), as_of,
-                          geo=geo, meta=load_master_meta(names, args.cities), alias_notes=load_alias_notes(args.aliases))
+                          geo=geo, meta=load_master_meta(names, args.cities), alias_notes=load_alias_notes(args.aliases),
+                          team_meta=load_team_meta(args.data_dir))
     args.out.write_text(json.dumps(payload(prof, as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
                         encoding="utf-8")
     print(summary(prof))

@@ -13,7 +13,11 @@
 """
 from __future__ import annotations
 
+import argparse
+import csv
+import io
 import statistics
+import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -47,6 +51,10 @@ FRESH_FIELDS = (("debut", "데뷔일", "team"), ("genre", "장르", "team"), ("l
                 ("player", "바로 듣기", "team"), ("venue_coords", "공연장 좌표", "venue"), ("venue_size", "공연장 크기", "venue"),
                 ("outcome", "정답", "outcome"))
 ACC_ITEMS = (("debut", "데뷔일"), ("genre", "장르"), ("link", "링크"), ("lineup", "공연 출연진"), ("outcome", "정답"))
+BASELINE = qt.CONFIG / "quality_baseline.json"      # 고정 비교 시점(예: 11-28 아침)의 채움률 — 아침 보고용 한 줄 요약
+BASELINE_SCOPE = "top300"
+BASELINE_ITEMS = (("fill.debut", "데뷔일"), ("fill.genre_confirmed", "장르 확인"), ("fill.photo", "사진"),
+                  ("fill.player", "바로 듣기"), ("fill.link_instagram", "인스타"))
 Scopes = Mapping[str, Sequence[str]]
 
 
@@ -199,6 +207,23 @@ def accuracy_rows(results: Mapping, sample_sizes: Mapping[str, int], month: str)
     return rows
 
 
+def baseline_summary(rows: Sequence[Mapping], baseline: Mapping, scope: str = BASELINE_SCOPE) -> Optional[dict]:
+    """고정 비교 시점(config/quality_baseline.json) 대비 한 줄 요약 — {label, scope, items[{id,label,before,after,delta}], text}."""
+    if not (baseline or {}).get("values"):
+        return None
+    now = {r["id"]: (r["values"].get(scope) or {}).get("pct") for r in rows}
+    items, parts = [], []
+    for rid, label in BASELINE_ITEMS:
+        before, after = (baseline["values"].get(rid) or {}).get(scope), now.get(rid)
+        delta = round(after - before, 1) if before is not None and after is not None else None
+        items.append({"id": rid, "label": label, "before": before, "after": after, "delta": delta})
+        arrow = "" if delta is None else " (→)" if delta == 0 else f" ({'▲' if delta > 0 else '▼'}{abs(delta)})"
+        parts.append(f"{label} {'없음' if before is None else before} → {'없음' if after is None else f'{after}%'}{arrow}")
+    scope_label = dict(SCOPES).get(scope, scope)
+    return {"label": baseline.get("label", ""), "scope": scope, "items": items,
+            "text": f"{baseline.get('label', '')} 대비 ({scope_label}): " + " · ".join(parts)}
+
+
 def week_label(day: date) -> str:
     iso = day.isocalendar()
     return f"{iso[0]}-W{iso[1]:02d}"
@@ -248,6 +273,8 @@ def render_md(card: Mapping) -> str:
              "> 기준과 읽는 법은 [metadata_quality.md](metadata_quality.md). 칸 = `값% ▲▼지난주와 차이 (분자/분모)`. "
              "최신성만 낮을수록 좋습니다.", "",
              "대상: " + " · ".join(f"{s['label']} {s['teams']}팀" for s in card["scopes"]), ""]
+    if card.get("baseline"):
+        lines += [f"**{card['baseline']['text']}**", ""]
     for gid, (name, note) in GROUPS.items():
         rows = [r for r in card["rows"] if r["group"] == gid]
         if not rows:
@@ -341,10 +368,47 @@ def build_card(today: date) -> dict:
             "scopes": [{"id": s, "label": label, "teams": len(scopes[s])} for s, label in SCOPES],
             "groups": [{"id": g, "label": name, "note": note} for g, (name, note) in GROUPS.items()],
             "rows": with_deltas(rows, history, week), "tag_coverage": qt.coverage(tags),
+            "baseline": baseline_summary(rows, qt.read_json(BASELINE, {})),
             "history": update_history(history, week, today.isoformat(), rows)}
 
 
+def _git_csv(rev: str, path: str) -> Optional[List[dict]]:
+    """그 커밋의 CSV 줄들 — 그때 파일이 없었으면 None."""
+    r = subprocess.run(["git", "-C", str(qt.ROOT), "show", f"{rev}:{path}"], capture_output=True, text=True)
+    return list(csv.DictReader(io.StringIO(r.stdout))) if r.returncode == 0 else None
+
+
+def make_baseline(rev: str, label: str) -> dict:
+    """지난 커밋의 랩 데이터로 그때의 채움률(BASELINE_ITEMS)을 다시 계산한다 — 그때의 상위 50·300·정답 팀 기준."""
+    lab = "docs/lab/data"
+    names = subprocess.run(["git", "-C", str(qt.ROOT), "ls-tree", "-r", "--name-only", rev, f"{lab}/snapshots"],
+                           capture_output=True, text=True).stdout.split()
+    snaps = sorted(n for n in names if n.rsplit("/", 1)[-1][:4].isdigit() and n.endswith(".csv"))
+    ranks = {r["team_key"]: int(r["rank"]) for r in (_git_csv(rev, snaps[-1]) or []) if (r.get("rank") or "").isdigit()} if snaps else {}
+    files = {n: _git_csv(rev, f"{lab}/{n}.csv") for n in ("teams", "links", "images", "players", "outcomes")}
+    scopes = scope_sets(ranks, files["outcomes"] or [])
+    rows = fill_rows(scopes, {r["team_key"]: r for r in files["teams"] or []}, files["links"] or [], files["images"] or [],
+                     files["players"] or [], {}, {})
+    missing = {"fill.photo": files["images"] is None, "fill.player": files["players"] is None}
+    values = {r["id"]: {sc: (None if missing.get(r["id"]) else v["pct"]) for sc, v in r["values"].items()}
+              for r in rows if r["id"] in dict(BASELINE_ITEMS)}
+    when = subprocess.run(["git", "-C", str(qt.ROOT), "show", "-s", "--format=%cI", rev], capture_output=True, text=True).stdout.strip()
+    return {"_설명": "품질 점수판의 고정 비교 시점 (scripts/quality_scorecard.py --make-baseline <커밋> --label <이름> 으로 다시 만듦). "
+                    "values = 그 커밋의 랩 데이터로 다시 계산한 채움률(%) — 그때의 상위 50·상위 300·정답 팀 기준, 그때 표가 없던 항목은 null.",
+            "label": label, "commit": rev, "committed_at": when, "snapshot": snaps[-1].rsplit("/", 1)[-1][:-4] if snaps else "",
+            "teams": {sc: len(keys) for sc, keys in scopes.items()}, "values": values}
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="주간 품질 점수판")
+    ap.add_argument("--make-baseline", metavar="커밋", help="그 커밋의 데이터로 고정 비교 시점(config/quality_baseline.json)을 만든다")
+    ap.add_argument("--label", default="", help="비교 시점 이름 (예: '11-28 아침')")
+    args = ap.parse_args(argv)
+    if args.make_baseline:
+        base = make_baseline(args.make_baseline, args.label or args.make_baseline)
+        qt.write_json(base, BASELINE)
+        print(f"✅ 비교 시점 '{base['label']}' ({base['commit']} · {base['committed_at']}) → {BASELINE.relative_to(qt.ROOT)}")
+        return 0
     if not qt.STATE.exists():
         print("ℹ️ 수집 원본(data/raw/state)이 없어 점수판을 그대로 둡니다")
         return 0

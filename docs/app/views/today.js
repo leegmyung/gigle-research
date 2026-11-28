@@ -9,6 +9,7 @@
  * 7. 근거 줄 (데이터 갱신 시각 · 수집 이상 배너(조용할 때 숨김) · 검증 성적 → #/verify)
  */
 import { briefHtml, briefItems, releaseWeekSql, weekReleases } from '../home_brief.js';
+import { homeLayoutHtml } from '../home_layout.js';
 import { loadReviewQueue } from '../review_data.js';
 import {
   appState, getWatchlist, hasCustomWeights, setExportContext,
@@ -236,10 +237,6 @@ export async function renderTodayView(root) {
             <span class="home-date-tag mono">${escapeHtml(periodLabel)}</span>
             ${customW ? '<span class="briefing-tag">사용자 가중치</span>' : ''}
           </div>
-          <div class="home-headline-actions">
-            <a class="btn btn-sm" href="#/alerts">알림 센터</a>
-            <a class="btn btn-sm btn-primary" href="#/discover">발굴 열기</a>
-          </div>
         </div>
         <p class="home-one-line">${weeklyOneLineHtml}</p>
         ${snapshotSublineHtml ? `<p class="home-sub-line small muted">${snapshotSublineHtml}</p>` : ''}
@@ -293,13 +290,6 @@ export async function renderTodayView(root) {
           </article>
         </div>
 
-        <nav class="home-quick-links" aria-label="빠른 이동">
-          <a class="home-quick-link" href="#/discover">발굴 · 전체 후보 (${fmtInt(candRows.length)}) →</a>
-          <a class="home-quick-link" href="#/charts">차트 순위표 →</a>
-          <a class="home-quick-link" href="#/venues">공연장 목록 →</a>
-          <a class="home-quick-link" href="#/cities">도시별 씬 →</a>
-          <a class="home-quick-link" href="#/festivals">페스티벌 →</a>
-        </nav>
       </section>
     `;
 
@@ -381,17 +371,19 @@ export async function renderTodayView(root) {
 
     root.innerHTML = `
       <div class="home-page" id="homePageRoot">
-        ${briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList }), { asOf })}
-        ${weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf))}
-        ${headlineHtml}
-        ${renderOnboardingStripHtml()}
-        <div id="todayAlertsHost">${alertsSummaryHtml}</div>
-        ${renderSavedCardShellHtml()}
-        ${venueSubsSectionHtml}
-        ${chartsPreviewHtml}
-        ${upcomingHtml}
-        ${healthWarnBannerHtml}
-        ${renderEvidenceFooterHtml({ extraNote: [tuningSummary?.fairShort, tuningSummary?.festShort].filter(Boolean).join(' · ') })}
+        ${homeLayoutHtml({
+          brief: briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList }), { asOf }),
+          picks: weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf)),
+          onboarding: renderOnboardingStripHtml(),
+          charts: chartsPreviewHtml,
+          upcoming: upcomingHtml,
+          saved: renderSavedCardShellHtml(),
+          venueSubs: venueSubsSectionHtml,
+          numbers: headlineHtml,
+          alerts: `<div id="todayAlertsHost">${alertsSummaryHtml}</div>`,
+          healthWarn: healthWarnBannerHtml,
+          footer: renderEvidenceFooterHtml({ extraNote: [tuningSummary?.fairShort, tuningSummary?.festShort].filter(Boolean).join(' · ') }),
+        })}
       </div>
     `;
 

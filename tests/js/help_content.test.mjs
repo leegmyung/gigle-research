@@ -1,0 +1,35 @@
+// 사용 안내 #/help 내용 (docs/app/help_content.js) — 2026-11-29 지금 화면에 맞게 다시 씀 (node --test)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { HELP_MENUS, MORNING_STEPS, HELP_FLOWS, HELP_TAGS, helpPlainText } from '../../docs/app/help_content.js';
+
+const NAV_HTML = readFileSync(new URL('../../docs/dashboard.html', import.meta.url), 'utf8');
+
+test("아침 10분 사용법: 홈 '지금 확인할 것' → 검수 '오늘 먼저 볼 20개' → 내 목록 관심 팀 변화, 순서대로 3단계", () => {
+  assert.equal(MORNING_STEPS.length, 3);
+  assert.deepEqual(MORNING_STEPS.map(s => s.href), ['#/home', '#/review', '#/mine']);
+  assert.match(MORNING_STEPS[0].text, /지금 확인할 것/);
+  assert.match(MORNING_STEPS[1].text, /오늘 먼저 볼 20개/);
+  assert.match(MORNING_STEPS[2].text, /관심 팀/);
+  assert.ok(MORNING_STEPS.every(s => /\d+분/.test(s.minutes)));
+});
+
+test('메뉴 설명이 왼쪽 메뉴 항목을 빠짐없이 덮음 (화면 이름 그대로)', () => {
+  const navHrefs = [...NAV_HTML.matchAll(/class="nav-link[^"]*" href="(#\/[a-z/]+)"/g)].map(m => m[1])
+    .map(h => h.replace(/\/(backtest|quality|sql)$/, '/backtest'));
+  const covered = new Set(HELP_MENUS.map(m => m.href.replace(/\/(backtest|quality|sql)$/, '/backtest')));
+  for (const h of new Set(navHrefs)) assert.ok(covered.has(h), `메뉴 ${h} 설명 없음`);
+});
+
+test('5분 안에 읽는 길이 (글자 2,600자 이하) · 스크린샷 없이 단추 이름으로', () => {
+  const text = helpPlainText();
+  assert.ok(text.length <= 2600, `길이 ${text.length}`);
+  for (const btn of ['☆ 담기', '☆ 이 조건 담기', '검수 결과 내보내기', '개발 중 의견', '데이터 오류 신고']) assert.ok(text.includes(btn), btn);
+  assert.ok(HELP_FLOWS.length >= 2 && HELP_FLOWS.length <= 4);
+  assert.ok(HELP_TAGS.length >= 3);
+});
+
+test('어려운 안쪽 말이 없음', () => {
+  assert.doesNotMatch(helpPlainText(), /백지|갈래|정답|체급|맥락 매체|발굴 매체|같은 집안|추정·약함/);
+});

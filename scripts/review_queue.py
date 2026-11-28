@@ -316,7 +316,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "as_of": as_of, "counts": {"before": before, "after": len(rows), "instagram_confirmed": before - after_links,
                                    "confirmed_by_human": by_human, "folded_profileless": folded, "newcomer_hints": hinted,
                                    "established": len(notes), "established_sure": len(candidates), "today": len(today)},
-        "debut_candidates": candidates}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        "debut_candidates": candidates,
+        # 첫 발매가 빈 팀 중 press 급 출처 2곳이 같은 해를 말하는 데뷔 힌트 (scripts/debut_hints.py) — 적용은 사람이
+        "debut_hint_candidates": ra.debut_hint_candidates(_csv(LAB / "debut_hints.csv"), teams, ranks)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     counts: Dict[str, int] = {}
     for r in rows:
         counts[r["reason_label"]] = counts.get(r["reason_label"], 0) + 1

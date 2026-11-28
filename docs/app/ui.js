@@ -438,6 +438,10 @@ export function spotifyButtonHtml(teamKey, small = false, opts = {}) {
 export function wireSpotifyButtons() {}
 
 /** '담기' 하나로 (docs/ux_simplify_2026-11-28.md ⑦) — 팀·공연장·발굴 조건 모두 같은 이름. 담은 것은 내 목록에 모인다. */
+/** 팀·공연장 화면 아래 '데이터 오류 신고' 링크 (공개 이슈) — 오른쪽 아래 임시 단추 '개발 중 의견'(dev_feedback.js)과 구분 (2026-11-29) */
+export const DATA_REPORT_LABEL = '데이터 오류 신고 ↗';
+export const DATA_REPORT_TITLE = '팀·공연장 정보가 틀렸을 때 — 공개 저장소 이슈로 접수돼요(누구나 볼 수 있어요). 개인 연락처는 적지 마세요';
+
 export const WATCH_LABELS = Object.freeze({ off: '담기', on: '담음', tip: '내 목록에 담기 — 새 소식이 홈·알림에 모여요' });
 
 export function watchButtonHtml(teamKey, displayName, small = true, reveal = false) {
@@ -491,7 +495,8 @@ export function summarizeWhyTeam({ scored, profile, timeline, precedents }) {
 
   if (scored) {
     lines.push(
-      `${josa(name, '은', '는')} 현재 설정 기준 ${fmtNum(scored.score, 2)}점입니다 (${scorePartsLine(scored)}).`
+      // 점수 숫자는 팀 머리 💡 줄과 '발굴 점수' 칸에 있으니 여기선 근거만 (2026-11-29 같은 숫자 세 번 → 두 번)
+      `${name}의 점수 근거: ${scorePartsLine(scored) || '점수 구성 자료 없음'}.`
     );
   } else {
     lines.push(`${josa(name, '은', '는')} 현재 필터·신호 기간 기준 점수 산정 대상 밖이지만 기록된 신호 ${timeline.length}건이 있습니다.`);

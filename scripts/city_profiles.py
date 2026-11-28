@@ -4,7 +4,14 @@ Chartmetric '도시(City)' 페이지처럼, 공연장을 도시로 묶어 본다
 - 도시마다: 공연장 수(마스터 목록 / 그중 우리 데이터에 있음 / 공연 기록이 있는 우리 공연장), 공연 날짜 수·월별,
   최근 1년 공연한 팀 수, 그 도시가 첫 무대였던 팀 수, 그 도시 공연 뒤 정답 받은 팀('정답 전에 섰던'만),
   지금 후보 상위 팀, 대표 공연장.
-- 팀마다(team_cities.csv): 활동 도시(공연 날짜 가장 많은 도시)·도시 수·첫 무대 도시·서울 첫 공연·서울까지 개월.
+- 팀마다(team_cities.csv): 활동 도시·도시 수·첫 무대 도시·서울 첫 공연·서울까지 개월 + (2026-11-29) 최근 2년 분포.
+  활동 도시(home_city) = 최근 2년 공연 날짜가 가장 많은 도시(2년 안 공연이 없으면 전체), 같으면 가장 최근에 공연한 도시.
+  base = local(서울 밖 활동 도시에 2번 이상 · 40% 이상, 또는 3번 이상 · 서울보다 많음 · 동점 없음) · seoul(서울 50% 이상 · 동점 없음) ·
+  mixed(나머지 — 여러 도시를 도는 팀) · foreign(해외 팀 — config/foreign_teams.json, scripts/foreign_teams.py) ·
+  ''(도시 아는 공연 1번 이하 — 근거 부족).
+  '지방 씬'(앱 발굴 필터)과 '지방 기반 팀' 표시는 base = local 만 쓴다.
+- 도시마다 (2026-11-29): 지난해 1년 출연 팀 수(teams_prev_1y — 추세), 서울 기반 팀의 원정(seoul_visitors — 최근 1년),
+  이 도시 기반 후보 수(base_candidates — 최신 후보 목록 300팀 중 활동 기반이 이 도시인 팀).
 - 지방 → 서울 흐름이 정답과 관련 있는지: 점수 v2에 특징으로 하나씩 더해 기준일 6개 교차 검증
   (feature_lab 과 같은 방법·채택 기준. 점수·계산식은 바꾸지 않음 — 효과 있으면 '요청'만).
 
@@ -30,6 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab_sql  # noqa: E402
 import venue_profiles as vp  # noqa: E402
 import venues_kr as vk  # noqa: E402
+import foreign_teams as ft  # noqa: E402
 
 UNKNOWN_CITY = vk.UNKNOWN_CITY
 SEOUL = "서울"
@@ -40,12 +48,22 @@ TOP_N = 5
 TOP_WINNERS = 10
 CREDIT_SOURCES = frozenset({"kopis"})   # 출처 표시가 이용 조건인 공연 출처 (app components/source_credit.js)
 TEAM_CITY_FIELDS = ("team_key", "home_city", "cities", "first_city", "first_date", "seoul_first_date",
-                    "months_to_seoul", "nights")
+                    "months_to_seoul", "nights",
+                    # 2026-11-29 추가 (앞 8칸은 그대로 — lab_sql·앱 SQL 표는 앞 8칸만 읽는다)
+                    "nights_2y", "home_share_2y", "seoul_nights_2y", "away_cities_2y", "base")
+BASE_WINDOW = timedelta(days=730)    # 주 활동 도시를 볼 기간(최근 2년)
+LOCAL_MIN_NIGHTS = 2                 # 지방 기반: 그 도시 공연 날짜가 이만큼 이상
+LOCAL_MIN_SHARE = 0.4                # 지방 기반: 그 도시 비율이 이만큼 이상 (투어 중인 지방 팀도 잡히게 서울보다 낮음)
+LOCAL_STRONG_NIGHTS = 3              # 또는 그 도시가 3번 이상 · 서울보다 많음 (투어가 많은 지방 팀 — 비제로: 부산 9·대구 8·서울 7)
+SEOUL_MIN_SHARE = 0.5
+TOP_VISITORS = 8
 FEATURES: Tuple[Tuple[str, str, str], ...] = (
     ("came_to_seoul", "지방에서 시작해 서울 진출", "기준일 전 첫 무대 도시가 서울이 아니고, 기준일 전에 서울 공연이 있음 (1/0)"),
     ("non_seoul_base", "지방 활동 팀", "기준일 전 공연 날짜가 가장 많은 도시가 서울이 아님 (1/0)"),
     ("city_count", "공연 도시 수", "기준일 전 3년 공연한 서로 다른 도시 수 − 1"),
     ("recent_seoul_arrival", "최근 1년 서울 진출", "지방에서 시작했고 서울 첫 공연이 기준일 전 1년 안 (1/0)"),
+    ("local_base_2y", "지방 기반(새 정의)", "기준일 전 2년 공연 도시 분포로 지방 기반(team_base: 2번 이상·40% 이상 또는 3번 이상·서울보다 많음, "
+                                           "동점·근거 부족·해외 팀 아님) (1/0) — 2026-11-29 추가, 점수에는 안 넣음(제안만)"),
 )
 NAMES = {k: n for k, n, _ in FEATURES}
 
@@ -73,8 +91,37 @@ def _months(a: date, b: date) -> int:
     return (b.year - a.year) * 12 + (b.month - a.month)
 
 
-def team_cities(gigs: Iterable[Gig], city_of: Dict[str, str], as_of: date) -> List[dict]:
-    """팀마다 활동 도시·도시 수·첫 무대 도시·서울 첫 공연·서울까지 개월 (기준 날짜까지 공연, 도시 모름은 셈에서 뺌)."""
+def team_base(known: Sequence[Tuple[date, str]], as_of: date) -> dict:
+    """도시 아는 공연 [(날짜, 도시)] → 주 활동 도시와 base (최근 2년, 없으면 전체)."""
+    recent = [x for x in known if x[0] > as_of - BASE_WINDOW]
+    use = recent or list(known)
+    per_city = Counter(c for _, c in use)
+    out = {"home_city": "", "nights_2y": len(recent), "home_share_2y": "",
+           "seoul_nights_2y": sum(1 for _, c in recent if c == SEOUL), "away_cities_2y": 0, "base": ""}
+    if not per_city:
+        return out
+    top = max(per_city.values())
+    tied = [c for c, n in per_city.items() if n == top]
+    last_seen = {c: d for d, c in sorted(use)}
+    home = max(tied, key=lambda c: (last_seen[c], c))           # 동점이면 가장 최근에 공연한 도시
+    share = top / len(use)
+    if len(use) < 2:
+        base = ""
+    elif len(tied) > 1:
+        base = "mixed"
+    elif home == SEOUL:
+        base = "seoul" if share >= SEOUL_MIN_SHARE else "mixed"
+    else:
+        strong = top >= LOCAL_STRONG_NIGHTS and top > per_city.get(SEOUL, 0)
+        base = "local" if (top >= LOCAL_MIN_NIGHTS and share >= LOCAL_MIN_SHARE) or strong else "mixed"
+    return {**out, "home_city": home, "home_share_2y": round(share, 2), "away_cities_2y": len(per_city) - 1,
+            "base": base}
+
+
+def team_cities(gigs: Iterable[Gig], city_of: Dict[str, str], as_of: date, foreign: Iterable[str] = ()) -> List[dict]:
+    """팀마다 활동 도시·도시 수·첫 무대 도시·서울 첫 공연·서울까지 개월·최근 2년 분포·base
+    (기준 날짜까지 공연, 도시 모름은 셈에서 뺌)."""
+    foreign_set = set(foreign)
     nights: Dict[str, set] = defaultdict(set)
     for t, d, v in gigs:
         if d <= as_of:
@@ -85,12 +132,14 @@ def team_cities(gigs: Iterable[Gig], city_of: Dict[str, str], as_of: date) -> Li
         per_city = Counter(c for _, c in known)
         first_d, first_c = known[0] if known else (None, "")
         seoul = next((d for d, c in known if c == SEOUL), None)
-        home = min(per_city, key=lambda c: (-per_city[c], c)) if per_city else ""
-        rows.append({"team_key": t, "home_city": home, "cities": len(per_city), "first_city": first_c,
+        base = team_base(known, as_of)
+        if t in foreign_set and base["base"]:
+            base["base"] = "foreign"          # 해외 팀(config/foreign_teams.json) — 지방 기반·서울 기반으로 치지 않음
+        rows.append({"team_key": t, "home_city": base.pop("home_city"), "cities": len(per_city), "first_city": first_c,
                      "first_date": first_d.isoformat() if first_d else "",
                      "seoul_first_date": seoul.isoformat() if seoul else "",
                      "months_to_seoul": _months(first_d, seoul) if seoul and first_c and first_c != SEOUL else "",
-                     "nights": len(nights[t])})
+                     "nights": len(nights[t]), **base})
     return rows
 
 
@@ -120,7 +169,7 @@ def seoul_flow(rows: Sequence[dict]) -> dict:
 
 def build_city_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequence[dict],
                         snapshot: Dict[str, Tuple[int, float]], city_of: Dict[str, str],
-                        master: Sequence[dict], as_of: date) -> Dict[str, dict]:
+                        master: Sequence[dict], as_of: date, team_rows: Optional[Sequence[dict]] = None) -> Dict[str, dict]:
     rows = [(t, d, v, city_for(v, city_of)) for t, d, v in gigs]
     rows = [r for r in rows if r[3] != UNKNOWN_CITY]
     past = [r for r in rows if r[1] <= as_of]
@@ -138,7 +187,28 @@ def build_city_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Se
     for c, items in by_city.items():
         out[c] = _city(c, items, first_city, first_out, snapshot, teams, as_of,
                        master_n.get(c, 0), master_in.get(c, 0), upcoming.get(c, 0))
+    if team_rows is not None:
+        seoul_teams = {r["team_key"] for r in team_rows if r.get("base") == "seoul"}
+        based = Counter(r["home_city"] for r in team_rows if r["team_key"] in snapshot
+                        and r.get("base") == ("seoul" if r["home_city"] == SEOUL else "local"))
+        for c, items in by_city.items():
+            out[c]["base_candidates"] = based.get(c, 0)     # 지금 후보 목록 중 이 도시 기반(지방 = local, 서울 = seoul)
+            if c != SEOUL:
+                out[c]["seoul_visitors"] = seoul_visitors(items, seoul_teams, teams, as_of)
     return out
+
+
+def seoul_visitors(items: Sequence[Tuple[str, date, str]], seoul_teams: set, teams: Dict[str, str], as_of: date) -> dict:
+    """이 도시에서 최근 1년 공연한 서울 기반 팀(원정) — 팀 수와 공연 날짜 많은 순 목록."""
+    year_ago = as_of - YEAR
+    nights: Dict[str, set] = defaultdict(set)
+    for t, d, v in items:
+        if t in seoul_teams and year_ago < d <= as_of:
+            nights[t].add((d, v))
+    ranked = sorted(nights, key=lambda t: (-len(nights[t]), -max(nights[t])[0].toordinal(), t))
+    return {"teams": len(nights),
+            "list": [{"team_key": t, "name": teams.get(t, t), "nights": len(nights[t]),
+                      "last": max(nights[t])[0].isoformat()} for t in ranked[:TOP_VISITORS]]}
 
 
 def _city(c: str, items: List[Tuple[str, date, str]], first_city: Dict[str, Tuple[date, str]],
@@ -169,6 +239,7 @@ def _city(c: str, items: List[Tuple[str, date, str]], first_city: Dict[str, Tupl
         "nights": len(nights), "upcoming_nights": upcoming,
         "monthly": dict(sorted(Counter(d.strftime("%Y-%m") for d, _ in nights).items())),
         "teams_1y": len({t for t, d, _ in items if d > year_ago}),
+        "teams_prev_1y": len({t for t, d, _ in items if year_ago - YEAR < d <= year_ago}),
         "first_stage_teams": len(starters),
         "first_stage_teams_1y": sum(1 for t in starters if first_city[t][0] > year_ago),
         "later_winners_total": len(winners), "later_winners": winners[:TOP_WINNERS],
@@ -197,9 +268,10 @@ def payload(profiles: Dict[str, dict], flow: dict, as_of: date, credits: Sequenc
 # ---------- 교차 검증 특징 ----------
 
 def city_features(gigs: Iterable[Gig], city_of: Dict[str, str], cutoff: date,
-                  lookback_years: int = LOOKBACK_YEARS) -> Dict[str, Dict[str, float]]:
+                  lookback_years: int = LOOKBACK_YEARS, foreign: Iterable[str] = ()) -> Dict[str, Dict[str, float]]:
     """기준일 전(lookback 년 안) 공연만으로 팀마다 도시 특징. 도시 모름 공연은 뺀다."""
     start = date(cutoff.year - lookback_years, cutoff.month, cutoff.day)
+    foreign_set = set(foreign)
     by_team: Dict[str, List[Tuple[date, str]]] = defaultdict(list)
     for t, d, v in gigs:
         c = city_for(v, city_of)
@@ -214,8 +286,10 @@ def city_features(gigs: Iterable[Gig], city_of: Dict[str, str], cutoff: date,
         seoul = next((d for d, c in items if c == SEOUL), None)
         came = first_c != SEOUL and seoul is not None
         home = min(per_city, key=lambda c: (-per_city[c], c))
+        local = t not in foreign_set and team_base(items, cutoff - timedelta(days=1))["base"] == "local"
         out[t] = {"came_to_seoul": float(came), "non_seoul_base": float(home != SEOUL),
-                  "city_count": float(len(per_city) - 1), "recent_seoul_arrival": float(came and seoul >= recent_from)}
+                  "city_count": float(len(per_city) - 1), "recent_seoul_arrival": float(came and seoul >= recent_from),
+                  "local_base_2y": float(local)}
     return out
 
 
@@ -230,7 +304,7 @@ def evaluate(data_dir: Path, city_of: Dict[str, str]) -> dict:
     zero = {f: 0.0 for f, _, _ in FEATURES}
     extra = {}
     for c in st.CUTOFFS:
-        feats = city_features(disc, city_of, date.fromisoformat(c))
+        feats = city_features(disc, city_of, date.fromisoformat(c), foreign=ft.load_foreign())
         extra[c] = {r["team_key"]: feats.get(r["team_key"], zero) for r in data[c]}
     res = {}
     for f, _, _ in FEATURES:
@@ -373,8 +447,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
     gigs, teams, outcomes, snap, as_of = vp.load_lab(args.data_dir)
     city_of, master = load_city_map(v for _, _, v in gigs)
-    team_rows = team_cities(gigs, city_of, as_of)
-    profiles = build_city_profiles(gigs, teams, outcomes, snap, city_of, master, as_of)
+    team_rows = team_cities(gigs, city_of, as_of, foreign=ft.load_foreign())
+    profiles = build_city_profiles(gigs, teams, outcomes, snap, city_of, master, as_of, team_rows=team_rows)
     flow = seoul_flow(team_rows)
     past = {(d, v) for _, d, v in gigs if d <= as_of}
     venues = {v for _, v in past}

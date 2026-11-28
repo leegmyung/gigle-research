@@ -30,10 +30,13 @@ export function briefItems({ alerts = null, health = null, review = null, releas
   const list = Array.isArray(alerts?.alerts) ? alerts.alerts : [];
   const items = [];
 
-  const fresh = list.filter(a => a.type === 'new_outcome' || a.type === 'new_selection');   // past_outcome(옛 기록 되짚기)는 뺌
+  // past_outcome(옛 기록 되짚기)은 빼고, '늦게 확인'(몇 달 전 일을 오늘 알게 된 것)은 이번 주 수에서 빼 따로 한마디
+  const news = list.filter(a => a.type === 'new_outcome' || a.type === 'new_selection');
+  const fresh = news.filter(a => !a.late);
+  const lateN = news.length - fresh.length;
   if (fresh.length) {
     items.push({ kind: 'outcome', tone: 'focus',
-      text: `이번 주 새 수상·선정 ${fresh.length}건 (수상 ${fresh.filter(a => a.type === 'new_outcome').length} · 선정·지원 ${fresh.filter(a => a.type === 'new_selection').length}) — ${names(fresh)}`,
+      text: `이번 주 새 수상·선정 ${fresh.length}건 (수상 ${fresh.filter(a => a.type === 'new_outcome').length} · 선정·지원 ${fresh.filter(a => a.type === 'new_selection').length}) — ${names(fresh)}${lateN ? ` · 늦게 확인 ${lateN}건은 알림에` : ''}`,
       evidence: { href: '#/alerts', label: '알림 근거' },
       go: { href: fresh.length === 1 ? `#/team/${encodeURIComponent(fresh[0].team_key)}` : '#/alerts', label: fresh.length === 1 ? '팀 보기' : '모두 보기' } });
   }

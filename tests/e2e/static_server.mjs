@@ -3,6 +3,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const [rootArg, portArg = '8792'] = process.argv.slice(2);
 if (!rootArg) {
@@ -10,6 +11,9 @@ if (!rootArg) {
   process.exit(2);
 }
 const ROOT = resolve(rootArg);
+// STATIC_GZIP=1 이면 글자 파일을 gzip 으로 보냄 — GitHub Pages 처럼 (첫 진입 받은 양 재기, tests/e2e/load_timing.mjs)
+const GZIP = process.env.STATIC_GZIP === '1';
+const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.csv', '.sql', '.md', '.svg']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.csv': 'text/csv; charset=utf-8',
@@ -27,7 +31,13 @@ http.createServer(async (req, res) => {
       return;
     }
     const body = await readFile(file);
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    const headers = { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' };
+    if (GZIP && TEXT_EXT.has(extname(file)) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+      res.end(gzipSync(body));
+      return;
+    }
+    res.writeHead(200, headers);
     res.end(body);
   } catch (_) {
     res.writeHead(404);

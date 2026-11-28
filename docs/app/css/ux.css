@@ -339,11 +339,15 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 }
 .review-badge:hover { text-decoration: underline; }
 .team-title-row .review-badge { margin-left: var(--space-1); }
+/* 표 안에서는 조용하게(2026-11-29 한 바퀴 점검): 이름보다 튀지 않게 흐린 점선 + '검수 필요'만, 이유는 말풍선·검수 화면에 */
+.cand-table .review-badge { border-style: dashed; border-color: var(--line-strong); background: transparent; color: var(--ink-muted); }
+.cand-table .review-badge .rb-why { display: none; }
 
 /* #/review */
 /* 주간 품질 점수판 표 (quality_scorecard.js) — 묶음 머리줄은 왼쪽, 옅은 바탕 */
 .qs-table tr.qs-group th { text-align: left; background: var(--surface-2, transparent); }
 .qs-table td.num .small { font-weight: 400; }
+.qs-baseline { margin: var(--space-2) 0 var(--space-3); white-space: normal; }
 
 /* 검수 줄의 근거: 링크 묶음 · 한 줄 요약 · 판정 뜻 / 맨 위 '오늘 먼저 볼 것' */
 .rv-table td.rv-links { white-space: normal; min-width: 96px; line-height: 1.9; }
@@ -371,7 +375,6 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   .rv-table td.rv-detail, .rv-act { min-width: 0; }
 }
 @media (max-width: 640px) {
-  .cand-table .review-badge .rb-why { display: none; }   /* 좁은 이름 칸: '검수 필요'만, 이유는 말풍선·검수 화면에 */
   .cand-table .row-team-sub { flex-wrap: wrap; row-gap: 2px; }   /* 배지가 붙으면 다음 줄로 */
 }
 
@@ -462,3 +465,20 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   .gig-recent-list > li { grid-template-columns: 56px minmax(0, 1fr); }
   .rg-tags { grid-column: 2; justify-content: flex-start; }
 }
+
+/* ---------- 홈: '이번 주 숫자 · 알림 요약' 접힘 (2026-11-29, docs/app/home_layout.js) ---------- */
+.home-more-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: var(--weight-bold);
+  list-style: none;
+}
+.home-more-fold > summary::-webkit-details-marker { display: none; }
+.home-more-fold > summary::before { content: '▸'; color: var(--ink-muted); }
+.home-more-fold[open] > summary::before { content: '▾'; }
+.home-more-fold-body { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+.home-more-fold-body .block,
+.home-more-fold-body .home-headline { margin: 0; border: 0; padding: 0; background: transparent; box-shadow: none; }

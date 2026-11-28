@@ -67,6 +67,7 @@ export function scorecardBlockHtml(card) {
         <span class="block-meta">${meta}</span>
       </div>
       <p class="small muted">팀 정보가 얼마나 채워졌고 · 출처끼리 맞고 · 최근에 확인됐고 · 실제로 맞는지 주마다 봅니다. 칸 아래 줄 = 지난 기록과의 차이(▲▼) · 분자/분모. 정확도는 <a href="#/review">검수 화면의 표본 묶음</a>을 확인하면 채워져요.</p>
+      ${card.baseline?.text ? `<p class="qs-baseline"><strong>${escapeHtml(card.baseline.text)}</strong></p>` : ''}
       <div class="table-wrap">
         <table class="data-table qs-table">
           <thead><tr><th class="col-name">항목</th>${head}</tr></thead>

@@ -43,3 +43,11 @@ test('알림 종류 이름: 앱의 쉬운 이름이 자료 파일 이름보다 �
   assert.equal(easyAlertTypeLabel('spike', { spike: '언급 급증' }), '언급 급증');
   assert.equal(easyAlertTypeLabel('odd', {}), 'odd');
 });
+
+test('자료 파일 notes(설명 글) 묶음도 쉬운 말로 — 공연장·도시 화면 블록 설명 (2026-11-29)', async () => {
+  const { easyNotes } = await import('../../docs/app/easy_terms.js');
+  const out = easyNotes({ later_winners: '센 정답 첫 발표일보다 먼저 이 공연장에 선 팀', nights: '공연 날짜 수' });
+  assert.equal(out.later_winners, '수상·선정 첫 발표일보다 먼저 이 공연장에 선 팀');
+  assert.equal(out.nights, '공연 날짜 수');
+  assert.deepEqual(easyNotes(null), {});
+});

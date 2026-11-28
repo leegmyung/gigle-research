@@ -103,11 +103,24 @@ def app_list(counts: Dict[str, Count]) -> List[str]:
                   if not n.endswith(".parquet") and (c is True or (not isinstance(c, bool) and c > 0)))
 
 
-def update(meta_path: Path, counts: Dict[str, Count], now: str) -> dict:
-    """meta.json 의 extras·extras_rows·extras_updated_at 만 바꿔 다시 쓴다(원자적으로 — 앱이 반쯤 쓴 파일을 읽지 않게)."""
+def read_app_slim(data_dir: Path) -> Optional[dict]:
+    """scripts/app_slim_data.py 가 쓴 app/slim_meta.json (없거나 깨졌으면 None — 앱은 전체 파일을 읽음)."""
+    path = data_dir / "app" / "slim_meta.json"
+    try:
+        slim = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return slim if isinstance(slim, dict) else None
+
+
+def update(meta_path: Path, counts: Dict[str, Count], now: str, app_slim: Optional[dict] = None) -> dict:
+    """meta.json 의 extras·extras_rows·extras_updated_at·app_slim 만 바꿔 다시 쓴다(원자적으로 — 앱이 반쯤 쓴 파일을 읽지 않게).
+    app_slim 은 지금 랩 데이터(generated_at)로 만든 것일 때만 넣는다 — 옛 것이면 빼서 앱이 전체 파일을 읽게."""
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
-    new = {k: v for k, v in meta.items() if k not in ("extras", "extras_rows", "extras_updated_at")}
+    new = {k: v for k, v in meta.items() if k not in ("extras", "extras_rows", "extras_updated_at", "app_slim")}
     new.update({"extras": app_list(counts), "extras_rows": dict(sorted(counts.items())), "extras_updated_at": now})
+    if app_slim and app_slim.get("source_generated_at") == meta.get("generated_at"):
+        new["app_slim"] = app_slim
     fd, tmp = tempfile.mkstemp(dir=meta_path.parent, prefix=".meta.", suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
@@ -129,7 +142,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
     counts = scan(args.data_dir)
     try:
-        new = update(meta_path, counts, datetime.now().astimezone().isoformat(timespec="seconds"))
+        new = update(meta_path, counts, datetime.now().astimezone().isoformat(timespec="seconds"), read_app_slim(args.data_dir))
     except ValueError as err:
         print(f"❌ meta.json 을 읽지 못했어요: {err}", file=sys.stderr)
         return 1

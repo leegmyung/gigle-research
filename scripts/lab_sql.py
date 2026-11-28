@@ -24,6 +24,7 @@ COLLABS_DDL = ("CREATE TABLE collabs(team_key VARCHAR, partner_key VARCHAR, part
 SNAPSHOTS_DDL = "CREATE TABLE snapshots(snap_date DATE, team_key VARCHAR, score DOUBLE, rank INTEGER)"
 TEAM_CITIES_DDL = ("CREATE TABLE team_cities(team_key VARCHAR, home_city VARCHAR, cities INTEGER, first_city VARCHAR, "
                    "first_date VARCHAR, seoul_first_date VARCHAR, months_to_seoul VARCHAR, nights INTEGER)")
+TEAM_CITIES_COLS = "team_key, home_city, cities, first_city, first_date, seoul_first_date, months_to_seoul, nights"
 VENUE_TIERS_DDL = "CREATE TABLE venue_tiers(venue VARCHAR, tier VARCHAR)"
 #   genre_seen: docs/lab/data/genre_seen.csv (scripts/genre_seen.py) — 확인된 장르를 처음 본 날(first_seen)·근거 공개일(known_from).
 #     기준일 시점 장르만 쓰는 판은 known_from < 기준일 (docs/methods.md '확인된 장르 = 사후 수집 편향')
@@ -88,7 +89,9 @@ def load_extras(con, data_dir: Path = DATA_DIR, capacity_path: Optional[Path] = 
     con.execute(TEAM_CITIES_DDL)
     cities = data_dir / "team_cities.csv"
     if cities.exists():
-        con.execute(f"INSERT INTO team_cities SELECT * FROM read_csv('{_sql_path(cities)}', header=true, all_varchar=true)")
+        # 앞 8칸만 (city_profiles.py 가 뒤에 칸을 더해도 표 정의는 그대로 — docs/app/db.js 와 같음)
+        con.execute(f"INSERT INTO team_cities SELECT {TEAM_CITIES_COLS} FROM read_csv('{_sql_path(cities)}', "
+                    "header=true, all_varchar=true)")
     con.execute(VENUE_TIERS_DDL)
     rows = venue_tier_rows(capacity_path) if capacity_path else []
     if rows:

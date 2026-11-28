@@ -53,6 +53,14 @@ test('표 한 장: 묶음 머리줄 + 숫자 칸 머리글도 오른쪽 정렬',
   assert.match(html, /href="#\/review"/);
 });
 
+test('고정 비교 시점 한 줄 요약(11-28 아침 대비)이 있으면 표 위에 보인다', () => {
+  const html = scorecardBlockHtml({ ...CARD, baseline: { text: '11-28 아침 대비 (상위 300): 데뷔일 27.3 → 48.0% (▲20.7) · <b>' } });
+  assert.match(html, /class="qs-baseline"><strong>11-28 아침 대비 \(상위 300\): 데뷔일 27\.3 → 48\.0% \(▲20\.7\)/);
+  assert.ok(!html.includes('<b>'));
+  assert.ok(html.indexOf('qs-baseline') < html.indexOf('<table'));
+  assert.ok(!scorecardBlockHtml(CARD).includes('qs-baseline'));
+});
+
 test('점수판 파일이 없으면 블록을 그리지 않는다', () => {
   assert.equal(scorecardBlockHtml(null), '');
   assert.equal(scorecardBlockHtml({ rows: [] }), '');

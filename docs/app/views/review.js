@@ -4,12 +4,13 @@
  */
 import { appState } from '../state.js';
 import { escapeHtml, fmtInt } from '../ui.js';
+import { easyText } from '../easy_terms.js';
 import {
-  groupByReason, linksHtml, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
+  groupByReason, linksHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
   subjectHref, verdictControlsHtml, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
-const ui = { reason: '', todoOnly: false };
+const ui = { reason: '', todoOnly: false, expanded: new Set() };
 
 function toast(msg) {
   window.dispatchEvent(new CustomEvent('app:toast', { detail: msg }));
@@ -22,7 +23,7 @@ function rowHtml(r, v) {
   return `
     <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
-      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(r.detail)}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyText(r.detail))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}
@@ -64,15 +65,18 @@ export async function renderReviewView(root) {
     const done = scoped.filter(r => verdicts[verdictKey(r)]?.verdict).length;
     const shownGroups = groups.filter(g => !ui.reason || g.reason === ui.reason);
     const chips = [`<button type="button" class="alerts-chip${ui.reason ? '' : ' is-active'}" data-rv-reason="" aria-pressed="${!ui.reason}">전체 <span class="alerts-chip-n">${fmtInt(scoped.length)}</span></button>`,
-      ...groups.map(g => `<button type="button" class="alerts-chip${ui.reason === g.reason ? ' is-active' : ''}" data-rv-reason="${escapeHtml(g.reason)}" aria-pressed="${ui.reason === g.reason}">${escapeHtml(g.label)} <span class="alerts-chip-n">${fmtInt(g.rows.length)}</span></button>`)].join('');
+      ...groups.map(g => `<button type="button" class="alerts-chip${ui.reason === g.reason ? ' is-active' : ''}" data-rv-reason="${escapeHtml(g.reason)}" aria-pressed="${ui.reason === g.reason}">${escapeHtml(easyText(g.label))} <span class="alerts-chip-n">${fmtInt(g.rows.length)}</span></button>`)].join('');
     const body = shownGroups.map((g) => {
       const rows = g.rows.filter(r => !ui.todoOnly || !verdicts[verdictKey(r)]?.verdict);
+      // 묶음마다 10줄만 먼저(이유 칩·팀을 골랐거나 '더 보기'를 누르면 전부) — 한 화면에 340줄·1,500단추가 한꺼번에 뜨지 않게
+      const { shown, hidden } = visibleGroupRows(rows, { expanded: Boolean(ui.reason || team) || ui.expanded.has(g.reason) });
       return `
         <section class="block rv-group">
-          <div class="block-head"><h2>${escapeHtml(g.label)}</h2><span class="block-meta">${fmtInt(g.rows.length)}건 · 우선순위 ${g.priority}</span></div>
+          <div class="block-head"><h2>${escapeHtml(easyText(g.label))}</h2><span class="block-meta">${fmtInt(g.rows.length)}건 · 우선순위 ${g.priority}</span></div>
           ${rows.length ? `<div class="table-wrap"><table class="data-table stack-table rv-table">
             <thead><tr><th class="col-name">팀</th><th>확인할 것</th><th>근거</th><th>검수</th></tr></thead>
-            <tbody>${rows.map(r => rowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>`
+            <tbody>${shown.map(r => rowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>
+            ${hidden > 0 ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(rows.length)}건</span><button type="button" class="btn btn-sm" data-rv-more="${escapeHtml(g.reason)}">${fmtInt(hidden)}건 더 보기</button></div>` : ''}`
             : '<p class="small muted">남은 것이 없습니다.</p>'}
         </section>`;
     }).join('');
@@ -100,6 +104,11 @@ export async function renderReviewView(root) {
   page.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.rvMore) {
+      ui.expanded.add(b.dataset.rvMore);
+      paint();
+      return;
+    }
     if (b.dataset.rvReason !== undefined) {
       ui.reason = b.dataset.rvReason;
       paint();

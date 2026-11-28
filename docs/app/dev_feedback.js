@@ -3,6 +3,8 @@
 // 지금 화면 주소·기준일·화면 폭·테마·보고 있는 팀·공연장 이름을 자동으로 같이 담는다. 순수 함수는 tests/js/dev_feedback.test.mjs.
 
 export const KINDS = ['디자인', '데이터 틀림', '기능', '기타'];
+/** 단추·창 이름 — 화면 아래 '데이터 오류 신고'(ui.js DATA_REPORT_LABEL)와 헷갈리지 않게 (2026-11-29) */
+export const DEV_FEEDBACK_LABEL = '개발 중 의견';
 export const ISSUE_BASE = 'https://github.com/leegmyung/gigle-research/issues/new';
 export const MAX_URL = 7000;          // GitHub·브라우저 주소 길이 한도(약 8KB)보다 여유 있게
 const TITLE_MAX = 80;
@@ -190,15 +192,16 @@ function download(name, text) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-const PANEL_HTML = `
+export const PANEL_HTML = `
   <div class="dev-fb-head">
-    <strong id="devFbTitle">피드백</strong>
+    <strong id="devFbTitle">${DEV_FEEDBACK_LABEL}</strong>
     <span class="dev-fb-tag">개발 중 임시</span>
-    <button type="button" class="dev-fb-x" data-fb="close" aria-label="피드백 창 닫기">×</button>
+    <button type="button" class="dev-fb-x" data-fb="close" aria-label="${DEV_FEEDBACK_LABEL} 창 닫기">×</button>
   </div>
-  <div class="dev-fb-kinds" role="radiogroup" aria-label="피드백 종류">
+  <div class="dev-fb-kinds" role="radiogroup" aria-label="의견 종류">
     ${KINDS.map((k, i) => `<button type="button" class="dev-fb-chip" role="radio" aria-checked="${i === 0}" data-kind="${k}">${k}</button>`).join('')}
   </div>
+  <p class="dev-fb-hint small muted">화면 쓰기·디자인 의견을 받아요. 팀·공연장 정보가 틀렸다면 그 화면 아래 '데이터 오류 신고 ↗'가 더 빨라요.</p>
   <label class="dev-fb-label" for="devFbText">무엇이 이상한가요?</label>
   <textarea id="devFbText" class="dev-fb-text" rows="4" placeholder="예: 이 팀 공연 수가 실제보다 많아요"></textarea>
   <p class="dev-fb-ctx" id="devFbCtx"></p>
@@ -208,7 +211,7 @@ const PANEL_HTML = `
   </div>
   <p class="dev-fb-status" id="devFbStatus" role="status" aria-live="polite"></p>
   <div class="dev-fb-saved">
-    <span id="devFbCount">모아 둔 피드백 0개</span>
+    <span id="devFbCount">모아 둔 의견 0개</span>
     <button type="button" class="dev-fb-link" data-fb="copy">복사</button>
     <button type="button" class="dev-fb-link" data-fb="csv">CSV</button>
     <button type="button" class="dev-fb-link" data-fb="clear">비우기</button>
@@ -242,7 +245,7 @@ function mount() {
   const css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: new URL('./css/dev_feedback.css', import.meta.url).href });
   document.head.append(css);
 
-  const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'devFbBtn', className: 'dev-fb-btn', textContent: '피드백' });
+  const btn = Object.assign(document.createElement('button'), { type: 'button', id: 'devFbBtn', className: 'dev-fb-btn', textContent: DEV_FEEDBACK_LABEL });
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'devFbPanel');
   const panel = Object.assign(document.createElement('section'), { id: 'devFbPanel', className: 'dev-fb-panel', hidden: true, innerHTML: PANEL_HTML });
@@ -255,7 +258,7 @@ function mount() {
 
   const refreshCount = () => {
     const n = readEntries(store()).length;
-    $('#devFbCount').textContent = `모아 둔 피드백 ${n}개`;
+    $('#devFbCount').textContent = `모아 둔 의견 ${n}개`;
     panel.querySelectorAll('[data-fb="copy"], [data-fb="csv"], [data-fb="clear"]').forEach(b => { b.disabled = n === 0; });
   };
   const status = msg => { $('#devFbStatus').textContent = msg; };

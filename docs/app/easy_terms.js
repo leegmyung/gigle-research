@@ -52,3 +52,9 @@ export function easyAlertTypeLabel(type, dataTypes = {}) {
   const t = String(type || '');
   return EASY_ALERT_TYPE_LABELS[t] || easyText(dataTypes?.[t] || t);
 }
+
+/** 자료 파일의 notes(블록 설명 글) 묶음 → 값마다 쉬운 말 (venue_profiles.json·city_profiles.json 의 notes) */
+export function easyNotes(notes) {
+  if (!notes || typeof notes !== 'object') return {};
+  return Object.fromEntries(Object.entries(notes).map(([k, v]) => [k, easyText(v)]));
+}

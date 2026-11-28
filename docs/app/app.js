@@ -4,7 +4,7 @@ import {
   resetViewFilters, setExportContext, syncHash, toggleWatch,
 } from './state.js';
 import {
-  bootstrapData, computeDataHealth, fetchText, getSnapshotDiff,
+  bootstrapData, computeDataHealth, ensureFullData, fetchText, getSnapshotDiff, scheduleFullDataLoad,
   loadAlertsJson, loadSourceReview, queryCandidates, queryWeeklyDigestExtras,
 } from './db.js';
 import { applyKeyAliases, parseAliasCsv, remapHash } from './key_aliases.js';
@@ -19,6 +19,7 @@ import { initCompareTray } from './components/compare_tray.js';
 import { initChartPng } from './chart_png.js';
 import { applyChartDefaults } from './chart_theme.js';
 import { skeletonAllowed } from './render_guard.js';
+import { needsFullData } from './boot_files.js';
 import './dev_feedback.js'; // 개발 중 임시 피드백 단추 — 지울 때 이 줄·dev_feedback.js·css/dev_feedback.css
 
 const ADVANCED_ROUTES = new Set(['verify', 'backtest', 'signals', 'evidence', 'scorecard', 'quality', 'sql']);
@@ -459,6 +460,9 @@ async function renderCurrentView() {
   try {
     const r = appState.route;
     const renderFn = await loadViewRenderer(r);
+    // 날씬한 파일로 시작했으면 홈·발굴·차트 밖 화면(또는 과거 기준일)은 나머지 데이터를 받은 뒤 그린다 (boot_files.js)
+    if (needsFullData(r, { asOf: appState.cfg.as_of, dataEnd: appState.dataEnd, newcomerYears: appState.cfg.newcomer_years,
+      slimNewcomerYears: appState.slimNewcomerYears })) await ensureFullData();
     if (seq !== renderSeq) return;
     if (r === 'team' || r === 'venue') await renderFn(root, appState.routeParam);
     else await renderFn(root);
@@ -652,6 +656,7 @@ async function boot() {
     }
 
     await renderCurrentView();
+    scheduleFullDataLoad();   // 첫 화면을 그린 뒤 한가할 때 나머지 데이터(rest)
   } catch (err) {
     console.error(err);
     setStatus('초기화 실패', false);

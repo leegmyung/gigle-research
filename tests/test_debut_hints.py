@@ -29,6 +29,16 @@ class PickHintTest(unittest.TestCase):
         self.assertEqual(h["confidence"], "inferred_low")
         self.assertIn("더 이를 수", h["note"])
 
+    def test_bugs_album_list_is_press_and_counts_agreeing_press_sources(self):
+        h = dh.pick_hint({"bugs_album": "2021-12-28", "bugs_profile": "2021-01-01", "itunes_titles": "2021-01-01", "release:bugs": "2022-08-01"})
+        self.assertEqual((h["debut_hint"], h["confidence"], h["source"]), ("2021-12-28", "press", "bugs_album"))
+        self.assertEqual(h["press_sources"], 2)                       # 벅스(앨범·프로필은 한 곳) + iTunes 제목 일치, 같은 해
+        one = dh.pick_hint({"bugs_album": "2021-12-28", "bugs_profile": "2021-01-01"})
+        self.assertEqual(one["press_sources"], 1)
+        off = dh.pick_hint({"bugs_album": "2021-12-28", "musicbrainz": "2019-03-01"})
+        self.assertEqual(off["press_sources"], 1)                     # 해가 다르면 같은 근거로 세지 않는다
+        self.assertEqual(dh.pick_hint({"release:bugs": "2024-05-01"})["press_sources"], 0)
+
     def test_nothing_known(self):
         self.assertIsNone(dh.pick_hint({}))
 
@@ -49,6 +59,13 @@ class BuildTest(unittest.TestCase):
                     {"team_key": "a", "branch": "공연", "source": "indistreet", "signal_date": "2017-05-01"}]
         dates = dh.source_dates(ev, releases, {"a": {"confidence": "titles"}})
         self.assertEqual(dates["a"], {"musicbrainz": "2021-03-01", "itunes_titles": "2020-01-01", "release:bugs": "2023-05-01"})
+
+    def test_bugs_artist_pages_add_album_and_profile_dates_unless_suspect(self):
+        bugs = {"a": {"match": "search", "debut": "2021", "first_album": "2021-12-28"},
+                "b": {"match": "suspect", "debut": "1998", "first_album": "1998-01-01"},
+                "c": {"match": "linked", "debut": "", "first_album": ""}}
+        dates = dh.source_dates({}, [], {}, bugs)
+        self.assertEqual(dates, {"a": {"bugs_album": "2021-12-28", "bugs_profile": "2021-01-01"}})
 
 
 if __name__ == "__main__":

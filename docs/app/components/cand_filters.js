@@ -34,7 +34,7 @@ export const CAND_PRESETS = [
   },
   {
     id: 'regional',
-    desc: '서울 밖에서 활동',
+    desc: '서울 밖 한 도시 기반 · 상위 300',
     label: '지방 씬',
     tipTitle: '지방 씬',
     tip: INFO_TIPS.preset_regional,
@@ -243,7 +243,17 @@ export function renderCandPanelHtml({ appState, counts }) {
 }
 
 /** 발굴 결과 위 줄 — [+ 필터 추가](패널 여닫기) · 검색 · 보기 [표 | 색 지도] · 조건 꼬리표(ⓧ) · 모두 지우기 */
-export function renderCandResultsBarHtml({ appState, panelOpen = false }) {
+/** '지방 씬'일 때 도시 칩 줄 — regionCities = [[도시, 지방 기반 팀 수]] (team_base.localCityCounts) */
+function regionCityChipsHtml(appState, regionCities) {
+  if (appState.candRegion !== 'non_seoul' || !regionCities?.length) return '';
+  const btn = (city, label) => {
+    const on = (appState.candCity || '') === city;
+    return `<button type="button" class="cf-city-chip${on ? ' is-active' : ''}" data-set-hcity="${escapeHtml(city)}" aria-pressed="${on ? 'true' : 'false'}">${escapeHtml(label)}</button>`;
+  };
+  return `<div class="cf-city-chips" role="group" aria-label="지방 기반 팀 도시로 거르기"><span class="cf-city-lbl">도시</span>${btn('', '전체')}${regionCities.map(([c, n]) => btn(c, `${c} ${n}`)).join('')}</div>`;
+}
+
+export function renderCandResultsBarHtml({ appState, panelOpen = false, regionCities = [] }) {
   const activeChips = buildActiveFilterChips(appState);
   const removableCount = activeChips.filter(ch => ch.removable).length;
   const isHeat = appState.candView === 'heat';
@@ -259,7 +269,8 @@ export function renderCandResultsBarHtml({ appState, panelOpen = false }) {
         <button type="button" class="cf-view-btn${isHeat ? ' is-active' : ''}" data-cand-view="heat" aria-pressed="${isHeat ? 'true' : 'false'}" title="팀 × 신호 8개를 진하기(1~5단계)로 보기">색 지도</button>
       </div>
     </div>
-    ${chipsHtml ? `<div class="cf-chips dr-chips" aria-label="적용된 조건">${chipsHtml}${removableCount > 0 ? '<button type="button" class="cf-clear-btn" data-action="reset-filters">모두 지우기</button>' : ''}</div>` : ''}`;
+    ${chipsHtml ? `<div class="cf-chips dr-chips" aria-label="적용된 조건">${chipsHtml}${removableCount > 0 ? '<button type="button" class="cf-clear-btn" data-action="reset-filters">모두 지우기</button>' : ''}</div>` : ''}
+    ${regionCityChipsHtml(appState, regionCities)}`;
 }
 
 /**

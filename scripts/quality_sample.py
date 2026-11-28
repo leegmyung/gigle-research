@@ -24,7 +24,7 @@ import quality_tags as qt  # noqa: E402
 OUT = qt.LAB / "quality_sample.csv"
 SAMPLE_N = 30
 PRIORITY = "5"                                   # 검수 화면에서 '의심' 묶음(1~4) 뒤에
-ITEMS: Dict[str, str] = {"debut": "데뷔일", "genre": "장르", "link": "링크", "lineup": "공연 출연진", "outcome": "정답"}
+ITEMS: Dict[str, str] = {"debut": "데뷔일", "genre": "장르", "link": "링크", "lineup": "공연 출연진", "outcome": "수상·선정"}
 COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail",
            "evidence_url", "month", "item"]
 LINK_PLATFORMS = ("melon", "spotify", "youtube", "instagram")

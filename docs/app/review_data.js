@@ -277,3 +277,12 @@ export function verdictsCsv(rows, verdicts) {
   }
   return `${lines.join('\n')}\n`;
 }
+
+export const GROUP_ROWS_SHOWN = 10;
+
+/** 검수 이유 묶음에서 처음 보일 줄 — 기본 10줄, 펼치면(또는 이유·팀을 골랐으면) 전부 */
+export function visibleGroupRows(rows, { expanded = false, limit = GROUP_ROWS_SHOWN } = {}) {
+  const list = Array.isArray(rows) ? rows : [];
+  const shown = expanded ? list : list.slice(0, limit);
+  return { shown, hidden: list.length - shown.length };
+}

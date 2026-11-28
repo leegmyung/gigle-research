@@ -47,6 +47,7 @@ export async function connectChrome(chromePath, port, profileDir) {
   const pending = new Map();
   let seq = 0;
   let errors = [];
+  const listeners = new Map();   // CDP 이벤트 이름 → 함수 목록 (load_timing.mjs 가 Network.* 를 받음)
   ws.addEventListener('message', (msg) => {
     const m = JSON.parse(msg.data);
     if (m.id && pending.has(m.id)) {
@@ -54,13 +55,14 @@ export async function connectChrome(chromePath, port, profileDir) {
       pending.delete(m.id);
       return;
     }
+    for (const fn of listeners.get(m.method) || []) fn(m.params, m.sessionId);
     const line = errorLine(m);
     if (line) errors.push(line);
   });
-  const send = (method, params = {}) => new Promise((r) => {
+  const send = (method, params = {}, sessionId = undefined) => new Promise((r) => {   // sessionId: 붙은 워커 등 (flatten)
     const id = ++seq;
     pending.set(id, r);
-    ws.send(JSON.stringify({ id, method, params }));
+    ws.send(JSON.stringify(sessionId ? { id, method, params, sessionId } : { id, method, params }));
   });
   const ev = async expr => (await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true })).result?.result?.value;
   const takeErrors = () => { const out = errors; errors = []; return out; };
@@ -74,7 +76,8 @@ export async function connectChrome(chromePath, port, profileDir) {
   await send('Runtime.enable');
   await send('Log.enable');
   await send('Page.enable');
-  return { send, ev, takeErrors, close };
+  const on = (method, fn) => listeners.set(method, [...(listeners.get(method) || []), fn]);
+  return { send, ev, takeErrors, close, on };
 }
 
 function errorLine(m) {

@@ -1623,14 +1623,17 @@
   "스페이스홍": {
    "rank": 132,
    "events": 7,
-   "capacity": 100,
+   "capacity": 150,
    "tier": "S",
-   "checked": "2026-11-28",
+   "checked": "2026-11-29",
    "seats": 100,
-   "standing": null,
-   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002793",
-   "source_note": "공연예술통합전산망(KOPIS) 공연시설 '스페이스 홍(구.오아스페이스)' 등록 객석 100석 (2020년 개관, 동교로 144 B1) — 스탠딩 수는 공개 자료에 없어 좌석 기준",
-   "confidence": "mid"
+   "standing": 150,
+   "source": "https://www.instagram.com/space_hong0/",
+   "source_note": "공식 인스타 소개 '복층 구조 (좌석 100석·스탠딩 150석)'",
+   "confidence": "high",
+   "other_sources": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002793"
+   ]
   },
   "인천아트플랫폼": {
    "rank": 133,
@@ -2871,15 +2874,18 @@
    "added_by": "kopis"
   },
   "아트스페이스 흥학관": {
-   "capacity": 150,
+   "capacity": 135,
    "tier": "S",
    "checked": "2026-11-29",
-   "seats": 150,
+   "seats": 135,
    "standing": null,
-   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004273",
-   "source_note": "KOPIS 공연시설 정보 '아트스페이스 흥학관' 등록 객석 150석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "confidence": "mid",
-   "added_by": "kopis"
+   "source": "https://www.instagram.com/artspacehhg__/",
+   "source_note": "공식 인스타 소개 '135석의 소규모 클래식, 재즈 공연장'",
+   "confidence": "high",
+   "added_by": "kopis",
+   "other_sources": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004273"
+   ]
   },
   "안양아트센터 관악홀": {
    "capacity": 1126,

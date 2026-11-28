@@ -1,7 +1,7 @@
 /**
  * 5-2 이번 주 브리핑 '저장 필터에 새로 맞는 팀' 카드.
  * 필터마다 데이터 기준일에는 맞고 7일 전 기준일에는 안 맞던 팀(db_saved.js — 저장 때 미리보기와 같은 규칙).
- * 저장 필터가 없으면 카드 대신 '필터 저장하기' 안내.
+ * 저장 필터가 없으면 그리지 않음('처음 시작하기'의 '필터 저장' 카드가 같은 안내).
  */
 import { appState } from '../state.js';
 import { querySavedNewMatches } from '../db_saved.js';
@@ -12,16 +12,8 @@ const NAMES_SHOWN = 6;
 
 export function renderSavedCardShellHtml() {
   const list = listSavedFilters();
-  if (!list.length) {
-    return `
-      <section class="block today-saved-block is-empty" aria-label="저장 필터">
-        <div class="today-saved-empty">
-          <strong>필터 저장하기</strong>
-          <span class="small muted">발굴 화면에서 조건을 고른 뒤 '☆ 이 조건 담기'를 누르면, 매주 여기서 그 조건에 새로 맞는 팀을 알려 줍니다.</span>
-          <a class="btn btn-sm" href="#/discover">발굴에서 저장 →</a>
-        </div>
-      </section>`;
-  }
+  // 저장 필터가 없으면 그리지 않음 — 같은 안내가 '처음 시작하기'의 '필터 저장' 카드에 있음 (2026-11-29 겹침 정리)
+  if (!list.length) return '';
   return `
     <section class="block today-saved-block" id="todaySavedBlock" aria-label="저장 필터에 새로 맞는 팀">
       <div class="block-head">

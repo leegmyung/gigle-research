@@ -25,7 +25,9 @@
 - 형식: docs/csv_spec.md / scripts/csv_schema.py raw_artist_profile
 """
 import argparse
+import contextlib
 import csv
+import fcntl
 import glob
 import html
 import json
@@ -69,6 +71,7 @@ SAVE_EVERY = 20             # 프로필 이만큼 받을 때마다 저장·상�
 MAX_PROFILES_PER_RUN = 1000  # 프로필 페이지 읽기 상한 — 사용자 지시(2026-11-27)로 하루 100팀 한도를 없애고 밀린 것을 한 번에 받음
 REPL_TIMEOUT_SEC = 300
 PAGE_WAIT_MS = 2500
+PROFILE_PARALLEL = 3        # 프로필 페이지를 동시에 여는 탭 수 (2026-11-29: 프로필 페이지는 막히지 않음, 검색 페이지는 하나씩)
 
 TAG = re.compile(r"<[^>]+>")
 DL_LABELS = ["데뷔", "활동년대", "유형", "장르", "소속사명", "소속그룹", "국적", "SNS", "본명", "생일", "멤버",
@@ -182,16 +185,22 @@ def write_csv(rows, out_dir, day):
 def _js(ids):
     return f"""await (async () => {{
   const out = {{}};
-  for (const id of {json.dumps(ids)}) {{
+  let detailDown = false;   // 상세가 한 번 '없음'이면 이 묶음에선 채널부터 (한 쪽씩 버리지 않게)
+  const one = async (id) => {{
     try {{
       const readInfo = (tab) => tab.evaluate(() => ({{
         info: document.querySelector('.wrap_atist_info')?.outerHTML || '',
         fan: document.querySelector('#d_like_count')?.innerText || '',
         dl: [...document.querySelectorAll('dl')].map(d => d.innerText.replace(/\\s+/g, ' ')).slice(0, 12)
       }}));
-      let t = await openTab({json.dumps(ARTIST_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS});
-      let p = await readInfo(t);
-      await closeTab(t);
+      let t = null;
+      let p = {{info: ''}};
+      if (!detailDown) {{
+        t = await openTab({json.dumps(ARTIST_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS});
+        p = await readInfo(t);
+        await closeTab(t);
+        if (!p.info) detailDown = true;
+      }}
       if (!p.info) {{ t = await openTab({json.dumps(ARTIST_FALLBACK_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS}); p = await readInfo(t); await closeTab(t); }}
       t = await openTab({json.dumps(ALBUM_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS});
       p.albums = (await t.evaluate(() => (document.body.innerText.match(/앨범\\s*\\(\\s*\\d+\\s*\\)/) || [''])[0]));
@@ -207,7 +216,10 @@ def _js(ids):
       await closeTab(t);
       out[id] = p;
     }} catch (e) {{ out[id] = {{}}; }}
-  }}
+  }};
+  const ids = {json.dumps(ids)};
+  const PAR = {PROFILE_PARALLEL};   // 프로필 페이지는 막히지 않아 탭 여러 개를 동시에
+  for (let i = 0; i < ids.length; i += PAR) await Promise.all(ids.slice(i, i + PAR).map(one));
   console.log('RESULT ' + JSON.stringify(out));
 }})();"""
 
@@ -292,21 +304,72 @@ def _known_melon_ids() -> dict:
                            _blocked_ids())
 
 
-# 2026-11-28부터 아티스트 검색(search/artist/index.htm)이 멜론 쪽에서 '페이지를 찾을 수 없습니다'로 나와(멜론 자체 탭도 같음)
-# 통합검색의 아티스트 칸(.section_atist)을 읽는다. 첫 결과의 유사·관련 아티스트·멤버 목록(dd 안 링크)은 빼고 본다.
-SEARCH_URL = "https://www.melon.com/search/total/index.htm?q="
+# 검색 페이지 두 종류. 2026-11-28 밤: 검색을 몇백 번 하면 멜론이 그 종류의 검색 페이지만 '페이지를 찾을 수 없습니다'로
+# 막고(차트·프로필 페이지는 정상), 몇 시간 뒤 풀린다. 한 종류가 막히면 다른 종류로 넘어가고, 둘 다 막히면 검색을 멈춘다.
+# 통합검색은 아티스트 칸(.section_atist)만, 아티스트 검색은 페이지 전체. 첫 결과의 유사·관련 아티스트·멤버 목록(dd 안 링크)은 뺀다.
+SEARCH_URLS = {"total": "https://www.melon.com/search/total/index.htm?q=",
+               "artist": "https://www.melon.com/search/artist/index.htm?q="}
+SEARCH_ENDPOINTS = ("total", "artist")
+SEARCH_LOG = RAW_DIR / "state" / "melon_search_log.jsonl"   # 검색 묶음·막힘·확인 기록 (막히는 조건 재기용)
+LOCK_PATH = RAW_DIR / "state" / "melon.lock"                # 멜론 상태 파일을 쓰는 수집기는 한 번에 하나만
+EXIT_BLOCKED = 3                                            # 검색이 막혀 멈췄을 때 종료 코드 (회차 스크립트가 봄)
+PROBE_NAME = "장호일"                                        # 막힘 확인용 검색어 (멜론에 확실히 있는 이름)
+_search_status = {"blocked": False, "closed": set()}   # closed = 이번 실행에서 막힌 검색 페이지 종류
 
 
-def _search_js(names):
+class MelonBusy(RuntimeError):
+    """다른 멜론 수집기가 잠금을 쥐고 있음."""
+
+
+@contextlib.contextmanager
+def melon_lock(wait: bool = True):
+    """멜론 상태 파일(검색 짝·시도 날짜·받은 번호)을 쓰는 동안 잡는 잠금. 프로세스가 죽으면 저절로 풀린다(flock)."""
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    fh = open(LOCK_PATH, "a")
+    try:
+        try:
+            fcntl.flock(fh, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        except BlockingIOError as e:
+            raise MelonBusy("다른 멜론 수집기가 돌고 있음") from e
+        yield
+    finally:
+        fh.close()
+
+
+def log_search_event(event: str, **fields) -> None:
+    """검색 기록 한 줄 (jsonl). 기록 실패는 수집을 멈추지 않는다."""
+    row = {"t": datetime.now(KST).replace(microsecond=0).isoformat(), "event": event, **fields}
+    try:
+        SEARCH_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(SEARCH_LOG, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except OSError as e:
+        print(f"  ⚠️ 검색 기록 실패: {e}", file=sys.stderr)
+
+
+def reset_search_status() -> None:
+    """새 수집 실행의 시작 — 막힌 종류 기억을 지운다 (막힘은 몇 시간 뒤 풀리므로 실행마다 다시 첫 종류부터)."""
+    _search_status["blocked"] = False
+    _search_status["closed"] = set()
+
+
+def search_blocked() -> bool:
+    """마지막 search_artists 에서 검색 페이지 두 종류가 다 막혔나."""
+    return _search_status["blocked"]
+
+
+def _search_js(names, endpoint=None):
+    endpoint = endpoint or SEARCH_ENDPOINTS[0]
+    root = "document.querySelector('.section_atist')" if endpoint == "total" else "document"
     return f"""await (async () => {{
   const out = {{}};
   for (const n of {json.dumps(names, ensure_ascii=False)}) {{
     try {{
-      const t = await openTab({json.dumps(SEARCH_URL)} + encodeURIComponent(n)); await sleep({PAGE_WAIT_MS});
+      const t = await openTab({json.dumps(SEARCH_URLS[endpoint])} + encodeURIComponent(n)); await sleep({PAGE_WAIT_MS});
       out[n] = await t.evaluate(() => {{
         const seen = new Set(); const res = [];
         if ((document.body ? document.body.innerText : '').includes('페이지를 찾을 수 없습니다')) return null;   // 오류 페이지 = 검색 실패
-        const root = document.querySelector('.section_atist'); if (!root) return [];
+        const root = {root}; if (!root) return [];
         for (const a of root.querySelectorAll('a[href*="goArtistDetail"]')) {{
           if (a.closest('dd')) continue;
           const mm = (a.getAttribute('href') || '').match(/goArtistDetail\\(['"]?(\\d+)/); const id = mm && Number(mm[1]) >= {MIN_MELON_ID} ? mm[1] : ''; const name = a.innerText.trim();
@@ -327,23 +390,62 @@ def _run_batch(js):
     return parse_repl_output(proc.stdout)
 
 
+def _search_batch(batch, endpoints):
+    """묶음 하나를 열린 종류로 검색. 묶음 전체가 오류 페이지면 그 종류를 막힘으로 빼고 다음 종류로 다시.
+    → (결과 또는 None(모두 막힘), 남은 열린 종류)."""
+    while endpoints:
+        ep = endpoints[0]
+        got = _run_batch(_search_js(batch, ep))
+        errors = sum(1 for n in batch if n in got and got[n] is None)
+        log_search_event("batch", endpoint=ep, n=len(batch), errors=errors)
+        if batch and errors == len(batch):
+            log_search_event("blocked", endpoint=ep)
+            _search_status["closed"].add(ep)
+            print(f"  ⚠️ 멜론 검색 막힘: {ep} 검색 페이지가 '페이지를 찾을 수 없습니다'", file=sys.stderr)
+            endpoints = endpoints[1:]
+            continue
+        return got, endpoints
+    return None, endpoints
+
+
 def search_artists(names):
-    """→ (검색 결과, 실패한 이름). 묶음 하나가 실패해도(aside가 바쁠 때 등) 나머지는 계속한다."""
+    """→ (검색 결과, 실패한 이름). 묶음 하나가 실패해도(aside가 바쁠 때 등) 나머지는 계속한다.
+    검색 페이지 두 종류가 다 막히면 남은 이름은 실패로 두고 멈춘다(search_blocked() 가 True)."""
     out, failed = {}, []
+    endpoints = [e for e in SEARCH_ENDPOINTS if e not in _search_status["closed"]]   # 이번 실행에서 막힌 종류는 건너뜀
+    _search_status["blocked"] = not endpoints
+    if not endpoints:
+        return {}, list(names)
     for i in range(0, len(names), BATCH):
         batch = names[i:i + BATCH]
         try:
-            got = _run_batch(_search_js(batch))
+            got, endpoints = _search_batch(batch, endpoints)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
             failed.extend(batch)
             print(f"  ⚠️ 검색 묶음 실패 ({len(batch)}팀, 다음 실행 때 다시): {str(e)[:80]}", file=sys.stderr)
             continue
+        if got is None:
+            _search_status["blocked"] = True
+            failed.extend(names[i:])
+            print(f"  ⚠️ 검색 페이지가 모두 막혀 검색을 멈춤 (남은 {len(names) - i}팀은 다음에)", file=sys.stderr)
+            break
         error_pages = [n for n in batch if n in got and got[n] is None]   # 멜론 오류 페이지 → 결과 0건이 아니라 실패
         if error_pages:
             failed.extend(error_pages)
             print(f"  ⚠️ 멜론 '페이지를 찾을 수 없습니다' {len(error_pages)}팀 (다음 실행 때 다시)", file=sys.stderr)
         out.update({n: v for n, v in got.items() if v is not None})
     return out, failed
+
+
+def probe_search() -> list:
+    """검색 페이지 종류마다 한 번씩 검색해 열린 종류 목록을 돌려준다 (aside 자체 실패는 RuntimeError 그대로)."""
+    open_eps = []
+    for ep in SEARCH_ENDPOINTS:
+        got = _run_batch(_search_js([PROBE_NAME], ep))
+        if got.get(PROBE_NAME) is not None:
+            open_eps.append(ep)
+    log_search_event("probe", open=open_eps)
+    return open_eps
 
 
 def record_genre_seen(rows, path=None):
@@ -424,6 +526,8 @@ def _search_and_match(todo, matches: dict, attempts: dict, misses: dict, today: 
                 misses.pop(n, None)
     alias = {n: m.group(1) for n in todo if n in matches and not matches[n]
              and (m := re.search(r"[\(\[]([^\)\]]+)[\)\]]\s*$", n))}
+    if search_blocked():                         # 1차에서 다 막혔으면 별칭 검색은 다음에
+        return
     found2, failed2 = search_artists(sorted(set(alias.values()))) if alias else ({}, [])
     for n, a in alias.items():
         if a not in failed2:
@@ -452,6 +556,7 @@ def collect_from_outcomes(limit, names=None, today=None):
             with open(f, encoding="utf-8") as fh:
                 names.extend(r["artist_text"] for r in csv.DictReader(fh))
     today = today or f"{datetime.now(KST):%Y-%m-%d}"
+    reset_search_status()
     matches = _load_json(MATCH_STATE, {})
     attempts = _load_json(ATTEMPTS_STATE, {})
     misses = _load_json(MISSES_STATE, {})
@@ -467,6 +572,8 @@ def collect_from_outcomes(limit, names=None, today=None):
         _search_and_match(todo[k:k + SEARCH_SAVE_EVERY], matches, attempts, misses, today)
         _save_search_state(matches, attempts, misses)
         print(f"  검색 {min(k + SEARCH_SAVE_EVERY, len(todo))}/{len(todo)} ({datetime.now(KST):%H:%M:%S})", flush=True)
+        if search_blocked():                                  # 검색 페이지가 다 막힘 → 검색은 멈추고 아는 번호 프로필만 받음
+            break
     try:
         seen = set(json.loads(STATE.read_text(encoding="utf-8")))
     except (OSError, json.JSONDecodeError):
@@ -589,7 +696,26 @@ def main(argv):
     ap.add_argument("--from-outcomes", action="store_true", help="정답 명단 팀을 멜론에서 찾아 프로필 받기 (백테스트용)")
     ap.add_argument("--names-file", help="한 줄에 팀 이름 하나 — 멜론에서 찾아 프로필 받기 (후보 팀 유명도 판별용)")
     ap.add_argument("--ids-file", help="한 줄에 멜론 아티스트 번호 하나 — 그 프로필을 다시 받기 (예: 본인 음반 첫 발매일 재수집)")
+    ap.add_argument("--probe", action="store_true", help="검색 페이지가 막혔나 확인만 (열림 0 · 막힘 3 · aside 실패 1)")
     args = ap.parse_args(argv)
+    if args.probe:
+        try:
+            open_eps = probe_search()
+        except (RuntimeError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
+            print(f"⚠️ 멜론 검색 확인 실패(aside): {str(e)[:80]}")
+            return 1
+        print(f"멜론 검색 페이지 열림: {', '.join(open_eps) or '없음(막힘)'}")
+        return 0 if open_eps else EXIT_BLOCKED
+    try:
+        with melon_lock(wait=False):
+            return _run(args)
+    except MelonBusy:
+        print("  다른 멜론 수집기가 돌고 있어 끝나길 기다림 (상태 파일을 서로 덮어쓰지 않게)", flush=True)
+        with melon_lock():
+            return _run(args)
+
+
+def _run(args):
     if args.ids_file:
         ids = [x.strip() for x in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if x.strip().isdigit()]
         try:
@@ -618,6 +744,9 @@ def main(argv):
         print(f"⚠️ 아티스트 프로필 수집 실패: {e}")
         return 1
     print(f"✅ 아티스트 프로필: 대상 {n_ids}명 → {n_rows}행" + (f" → {path}" if path else ""))
+    if search_blocked():
+        print("⚠️ 멜론 검색 페이지가 막혀 검색을 중간에 멈춤 (받은 번호의 프로필은 받음) — 종료 코드 3")
+        return EXIT_BLOCKED
     return 0
 
 

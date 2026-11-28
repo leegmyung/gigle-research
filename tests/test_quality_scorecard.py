@@ -154,6 +154,49 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(len(history[1]["values"]["fill.debut"]), 1)     # 원본은 그대로
 
 
+class BaselineTest(unittest.TestCase):
+    def rows(self):
+        def r(rid, label, pct):
+            return {"group": "fill", "id": rid, "label": label, "better": "high", "values": {"top300": {"pct": pct, "n": 1, "d": 2, "sub": ""}}}
+        return [r("fill.debut", "데뷔일(첫 발매)", 48.0), r("fill.genre_confirmed", "장르 (확인)", 56.0), r("fill.photo", "사진", 19.7),
+                r("fill.player", "바로 듣기", 41.0), r("fill.link_instagram", "링크 · 인스타그램", 66.0)]
+
+    def test_summary_compares_named_items_with_a_fixed_morning(self):
+        baseline = {"label": "11-28 아침", "values": {"fill.debut": {"top300": 31.0}, "fill.genre_confirmed": {"top300": 30.0},
+                                                  "fill.photo": {"top300": 0.0}, "fill.link_instagram": {"top300": 66.0}}}
+        s = sc.baseline_summary(self.rows(), baseline)
+        self.assertEqual(s["label"], "11-28 아침")
+        self.assertEqual(s["items"][0], {"id": "fill.debut", "label": "데뷔일", "before": 31.0, "after": 48.0, "delta": 17.0})
+        self.assertEqual([i["label"] for i in s["items"]], ["데뷔일", "장르 확인", "사진", "바로 듣기", "인스타"])
+        self.assertIsNone(s["items"][3]["before"])                    # 그때는 표가 없던 항목
+        self.assertEqual(s["text"], "11-28 아침 대비 (상위 300): 데뷔일 31.0 → 48.0% (▲17.0) · 장르 확인 30.0 → 56.0% (▲26.0) · "
+                                    "사진 0.0 → 19.7% (▲19.7) · 바로 듣기 없음 → 41.0% · 인스타 66.0 → 66.0% (→)")
+
+    def test_baseline_from_an_old_commit_marks_missing_tables(self):
+        files = {"docs/lab/data/teams.csv": [{"team_key": "a", "first_release": "2021-01-01", "primary_genre": "록", "genre_confidence": "profile"},
+                                             {"team_key": "b", "first_release": "", "primary_genre": "", "genre_confidence": ""}],
+                 "docs/lab/data/links.csv": [{"team_key": "a", "platform": "instagram"}], "docs/lab/data/images.csv": [],
+                 "docs/lab/data/outcomes.csv": [], "docs/lab/data/snapshots/2026-11-28.csv": [{"team_key": "a", "rank": "1"}, {"team_key": "b", "rank": "2"}]}
+        old = (sc._git_csv, sc.subprocess.run)
+
+        class Done:
+            returncode, stdout = 0, "docs/lab/data/snapshots/2026-11-28.csv\ndocs/lab/data/snapshots/index.json\n"
+        sc._git_csv = lambda rev, path: files.get(path)
+        sc.subprocess.run = lambda *a, **k: Done()
+        try:
+            base = sc.make_baseline("abc1234", "11-28 아침")
+        finally:
+            sc._git_csv, sc.subprocess.run = old
+        self.assertEqual(base["values"]["fill.debut"]["top300"], 50.0)
+        self.assertEqual(base["values"]["fill.link_instagram"]["top50"], 50.0)
+        self.assertEqual(base["values"]["fill.photo"]["top300"], 0.0)        # 표는 있었고 비어 있었음
+        self.assertIsNone(base["values"]["fill.player"]["top300"])           # 그때는 표가 없었음
+        self.assertEqual(base["snapshot"], "2026-11-28")
+
+    def test_no_baseline_no_summary(self):
+        self.assertIsNone(sc.baseline_summary(self.rows(), {}))
+
+
 class RenderTest(unittest.TestCase):
     def test_markdown_shows_values_and_arrows(self):
         rows = [{"group": "fill", "id": "fill.debut", "label": "데뷔일", "better": "high",

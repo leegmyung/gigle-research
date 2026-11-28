@@ -10,6 +10,7 @@ import { loadCityProfiles } from '../db_venue.js';
 import { escapeHtml, fmtInt, fmtNum, naCell } from '../ui.js';
 import { aggregateBySido, aggregateVenuesBySido, sidoTableHtml } from '../components/region_map.js';
 import { kopisCreditHtml } from '../components/source_credit.js';
+import { collapseItems } from '../place_more.js';
 import {
   cityMonthBarsHtml, loadKrMap, LOW_COVERAGE_NIGHTS, mountCityRegionMap,
 } from './city_page.js';
@@ -70,6 +71,7 @@ export async function renderCitiesList(host) {
     <ul class="place-cards">${cities.map(([n, c]) => cardHtml(n, c, asOf, f)).join('')}</ul>
     <p class="small muted place-evidence">기록 많음/적음 = 공연 날짜 ${fmtInt(LOW_COVERAGE_NIGHTS)}일 기준 · 도시 = 우리가 정리한 공연장 목록의 도시 · 수집 상태는 <a href="#/verify/quality">검증 › 데이터 품질</a></p>
     ${kopisCreditHtml(cp.credits)}`;
+  collapseItems(host.querySelector('.place-cards'), ':scope > li');   // 도시 카드 110곳 → 처음 15곳 + 더 보기 (5,600px 안팎이던 화면)
   wireRegionMap(host, { geo, cp, vp, asOf });
   host.querySelector('.city-scope')?.addEventListener('click', e => {
     const b = e.target.closest('[data-map-scope]');

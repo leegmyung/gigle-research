@@ -5,7 +5,8 @@
  */
 import { appState } from '../state.js';
 import { isInstaAccountName, matchesVenueQuery, UNKNOWN_TYPE, venueTypeLabel, venueTypeOptions, venueStatusBadge } from '../components/venue_info.js';
-import { loadVenueProfiles } from '../db.js';
+import { groupUpcomingEvents, loadVenueProfiles, queryCandidates, queryUpcomingGigs } from '../db.js';
+import { isClosedVenue, regionChipsHtml, regionCounts, regionOfVenue, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
 import { entityCellHtml } from '../components/entity_cell.js';
 import { alignMatrix, boundaryPaths } from '../components/region_map.js';
 import { loadKrMap } from './city_page.js';
@@ -13,6 +14,7 @@ import {
   escapeHtml, fmtInt, fmtNum, INFO_TIPS, infoTip, naCell,
 } from '../ui.js';
 import { monthBarsHtml } from '../viz_bars.js';
+import { nextPage } from '../list_more.js';
 
 const TIERS = ['S', 'M', 'L', 'XL', '?'];
 const TIER_LABEL = { S: 'S', M: 'M', L: 'L', XL: 'XL', '?': '모름' };
@@ -25,7 +27,8 @@ const SORTS = {
   winners: { label: '나중에 상 받은 팀', fn: v => v.later_winners_total ?? 0 },
   name: { label: '이름', fn: v => v.name },
 };
-const st = { q: '', city: '', type: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
+const st = { q: '', city: '', region: '', type: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, showClosed: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
+const SOON_DAYS = 14;   // '앞으로 14일 우리 후보가 서는 무대'
 
 /** 보기 전환 [표 | 지도 | 씬] — 표·지도는 이 화면 안에서, 씬은 #/venues/network (정보 구조 v2 묶음 D) */
 export function setVenueListMode(mode) {
@@ -79,9 +82,16 @@ function matchesType(v) {
   return st.type === UNKNOWN_TYPE ? !v.type : v.type === st.type;
 }
 
-function filtered(all) {
-  return all.filter(v => (st.showAccounts || !isInstaAccountName(v.name))
+/** 숨김 조건(인스타 계정 표기·대형·폐업)만 — 지역 칩 수는 이것까지 거른 목록으로 센다 */
+function baseVisible(v) {
+  return (st.showAccounts || !isInstaAccountName(v.name))
     && (st.showBig || v.scene !== 'mainstream')   // 기본 = 인디 공연이 있었던 곳 (venue_profiles.scene)
+    && (st.showClosed || !isClosedVenue(v));       // 폐업·휴업 표시 공연장은 기본 숨김
+}
+
+function filtered(all) {
+  return all.filter(v => baseVisible(v)
+    && (!st.region || regionOfVenue(v) === st.region)
     && matchesVenueQuery(v, st.q)
     && matchesType(v)
     && (!st.city || v.city === st.city)
@@ -106,11 +116,14 @@ function tierBarsHtml(list) {
 function filtersHtml(all) {
   const accounts = all.filter(v => isInstaAccountName(v.name)).length;
   const big = all.filter(v => v.scene === 'mainstream').length;
+  const closed = all.filter(isClosedVenue).length;
   const venues = all.filter(v => st.showAccounts || !isInstaAccountName(v.name));
-  const cities = [...new Set(all.map(v => v.city).filter(Boolean))]
-    .map(c => [c, all.filter(v => v.city === c).length])
+  const scope = st.region ? all.filter(v => regionOfVenue(v) === st.region) : all;   // 지역 칩을 고르면 그 안의 도시만
+  const cities = [...new Set(scope.map(v => v.city).filter(Boolean))]
+    .map(c => [c, scope.filter(v => v.city === c).length])
     .sort((a, b) => b[1] - a[1]);
   return `
+    ${regionChipsHtml(regionCounts(all.filter(baseVisible)), st.region)}
     <div class="vl-filters">
       <input type="search" class="input vl-search" data-vl-q value="${escapeHtml(st.q)}" placeholder="이름·별칭(한/영) 검색" aria-label="공연장 이름·별칭 검색">
       <select class="select" data-vl-city aria-label="도시">
@@ -123,6 +136,7 @@ function filtersHtml(all) {
       </select>
       <label class="vl-check"><input type="checkbox" data-vl-upcoming${st.upcoming ? ' checked' : ''}> 예정 공연 있음</label>
       ${big ? `<label class="vl-check" title="후보·수상 팀 공연 없이 401명 넘는 큰 공연장이거나 대형·공공 공연장 — 기본으로 숨김"><input type="checkbox" data-vl-big${st.showBig ? ' checked' : ''}> 대형·대중 공연장 ${fmtInt(big)}곳 보기</label>` : ''}
+      ${closed ? `<label class="vl-check" title="공연장 목록에 폐업·휴업으로 표시된 곳 — 기본으로 숨김"><input type="checkbox" data-vl-closed${st.showClosed ? ' checked' : ''}> 폐업·휴업 ${fmtInt(closed)}곳 보기</label>` : ''}
       ${accounts ? `<label class="vl-check" title="공연장 이름 대신 인스타 기획·레이블 계정이 공연장 칸에 적힌 표기 — 공연장이 아니라 기본으로 숨김"><input type="checkbox" data-vl-accounts${st.showAccounts ? ' checked' : ''}> 인스타 계정 표기 ${fmtInt(accounts)}곳 보기</label>` : ''}
       <select class="select" data-vl-sort aria-label="정렬">
         ${Object.entries(SORTS).map(([k, s]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>정렬: ${s.label}</option>`).join('')}
@@ -224,6 +238,12 @@ function rowHtml(v, months) {
     </tr>`;
 }
 
+function moreRowHtml(shownN, total) {
+  return total > shownN
+    ? `<div class="more-row"><span>${fmtInt(shownN)} / ${fmtInt(total)}곳</span><button type="button" class="btn btn-sm" data-vl-more="1">${fmtInt(Math.min(CARDS_FIRST, total - shownN))}곳 더 보기</button></div>`
+    : '';
+}
+
 /** 공연장 목록 화면(#/venues · #/venues/list) — 제목·보기 전환 + 목록 */
 export async function renderVenueListPage(root) {
   root.innerHTML = '<div id="venueListHost"></div>';
@@ -240,6 +260,30 @@ export async function renderVenueListTab(host) {
   const all = Object.entries(vp.venues).map(([name, v]) => ({ name, ...v }));
   const months = lastMonths(vp.as_of || appState.dataEnd || '2026-11-28');
 
+  // 앞으로 14일 우리 후보가 서는 무대 — 목록을 먼저 그리고, 후보·예정 공연을 다 받으면 이 칸만 채운다
+  const asOf = vp.as_of || appState.dataEnd || '';
+  let soonInner = '<p class="small muted">불러오는 중…</p>';
+  const soonBlock = () => `
+      <section class="block vl-soon" id="vlSoonBlock">
+        <div class="block-head"><h2>앞으로 ${fmtInt(SOON_DAYS)}일, 우리 후보가 서는 무대</h2><span class="block-meta">후보 순위가 높은 무대 먼저 · 후보 = 지금 점수 상위 300 신인</span></div>
+        ${soonInner}
+      </section>`;
+  if (asOf) {
+    Promise.all([queryCandidates({ limit: 300 }), queryUpcomingGigs({ asOf, days: SOON_DAYS })]).then(([cands, gigs]) => {
+      const rankMap = new Map(cands.map((r, i) => [r.team_key, { rank: i + 1, score: r.score, display_name: r.display_name || r.team_key, primary_genre: r.primary_genre || '' }]));
+      const items = soonCandidateStages(groupUpcomingEvents(gigs, rankMap), asOf, SOON_DAYS);
+      soonInner = items.length ? soonStagesHtml(items, { profiles: vp.venues })
+        : naCell(`앞으로 ${SOON_DAYS}일 안에 지금 후보가 서는 예정 공연이 아직 없습니다`, { block: true });
+      const el = host.querySelector('#vlSoonBlock');
+      if (el) el.outerHTML = soonBlock();
+    }).catch(() => {
+      soonInner = naCell('예정 공연을 불러오지 못했습니다', { block: true });
+      const el = host.querySelector('#vlSoonBlock');
+      if (el) el.outerHTML = soonBlock();
+    });
+  }
+
+  let lastList = [];   // 마지막으로 그린 조건의 전체 목록 — '더 보기'는 이 뒤를 붙이기만 함
   const paint = () => {
     const list = filtered(all).sort((a, b) => {
       const fn = SORTS[st.sort]?.fn || SORTS.discovery.fn;
@@ -247,8 +291,9 @@ export async function renderVenueListTab(host) {
       const vb = fn(b);
       return st.sort === 'name' ? String(va).localeCompare(String(vb)) : (vb - va) || a.name.localeCompare(b.name);
     });
+    lastList = list;
     const shown = list.slice(0, st.limit);
-    const more = list.length > shown.length ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(list.length)}곳</span><button type="button" class="btn btn-sm" data-vl-more="1">24곳 더 보기</button></div>` : '';
+    const more = moreRowHtml(shown.length, list.length);
     const empty = '<p class="small muted">조건에 맞는 공연장이 없습니다.</p>';
     const tableHtml = shown.length ? `
       <div class="table-wrap">
@@ -265,6 +310,7 @@ export async function renderVenueListTab(host) {
         </div>
         ${renderVenueViewSwitch(st.mode)}
       </div>
+      ${asOf ? soonBlock() : ''}
       <section class="block vl-block">
         ${filtersHtml(all)}
         ${st.mode === 'map' ? `
@@ -275,8 +321,32 @@ export async function renderVenueListTab(host) {
       </section>`;
   };
 
+  // '더 보기': 이미 그린 줄은 두고 다음 24곳만 붙인다 (예전엔 전체를 다시 그려 1,000곳쯤에서 한 번에 1초 넘게 걸림)
+  const appendMore = () => {
+    const { from, to } = nextPage(lastList.length, st.limit, CARDS_FIRST);
+    const target = st.mode === 'map' ? host.querySelector('.vl-cards') : host.querySelector('.vl-table tbody');
+    if (!target || to <= from) { st.limit = to; paint(); return; }
+    target.insertAdjacentHTML('beforeend', lastList.slice(from, to).map(v => (st.mode === 'map' ? cardHtml(v, months) : rowHtml(v, months))).join(''));
+    st.limit = to;
+    const oldMore = host.querySelector('.more-row');
+    const html = moreRowHtml(to, lastList.length);
+    if (oldMore && html) oldMore.outerHTML = html; else oldMore?.remove();
+    const nextBtn = host.querySelector('[data-vl-more]');
+    if (nextBtn) nextBtn.focus();
+    else target.children[from]?.querySelector('a')?.focus();   // 마지막 묶음이면 새로 붙은 첫 줄로
+  };
+
   wireVenueViewSwitch(host, () => { st.limit = CARDS_FIRST; paint(); });
   host.addEventListener('click', (e) => {
+    const regionBtn = e.target.closest('[data-vl-region]');
+    if (regionBtn) {
+      st.region = regionBtn.dataset.vlRegion;
+      st.city = '';   // 도시 고르기는 지역 안에서 다시
+      st.limit = CARDS_FIRST;
+      paint();
+      host.querySelector(`[data-vl-region="${CSS.escape(st.region)}"]`)?.focus();
+      return;
+    }
     const tierBtn = e.target.closest('[data-vl-tier]');
     if (tierBtn) {
       const t = tierBtn.dataset.vlTier;
@@ -286,7 +356,7 @@ export async function renderVenueListTab(host) {
       host.querySelector(`[data-vl-tier="${t}"]`)?.focus();
       return;
     }
-    if (e.target.closest('[data-vl-more]')) { st.limit += CARDS_FIRST; paint(); }
+    if (e.target.closest('[data-vl-more]')) appendMore();
   });
   host.addEventListener('change', (e) => {
     const el = e.target;
@@ -294,6 +364,7 @@ export async function renderVenueListTab(host) {
     else if (el.matches('[data-vl-type]')) st.type = el.value;
     else if (el.matches('[data-vl-accounts]')) st.showAccounts = el.checked;
     else if (el.matches('[data-vl-big]')) st.showBig = el.checked;
+    else if (el.matches('[data-vl-closed]')) st.showClosed = el.checked;
     else if (el.matches('[data-vl-sort]')) st.sort = el.value;
     else if (el.matches('[data-vl-upcoming]')) st.upcoming = el.checked;
     else return;

@@ -132,11 +132,12 @@ export function aggregateBySido(cities, asOf) {
       unknown.push(name);
       continue;
     }
-    const cur = bySido[sido] || { venues: 0, nights: 0, teams: 0, cities: [] };
+    const cur = bySido[sido] || { venues: 0, nights: 0, teams: 0, base_cands: 0, cities: [] };
     bySido[sido] = {
       venues: cur.venues + (Number(c.venues_with_gigs) || 0),
       nights: cur.nights + sumRecentMonths(c.monthly, asOf, 12),
       teams: cur.teams + (Number(c.teams_1y) || 0),
+      base_cands: cur.base_cands + (Number(c.base_candidates) || 0),   // 이 지역 기반 후보 (표에만, 색에는 안 씀)
       cities: [...cur.cities, name],
     };
   }
@@ -161,7 +162,8 @@ export function aggregateVenuesBySido(venues, asOf, { scene = '', teamsBySido = 
       unknown.push(name);
       continue;
     }
-    const cur = bySido[sido] || { venues: 0, nights: 0, teams: Number(teamsBySido?.[sido]?.teams) || 0, cities: [] };
+    const cur = bySido[sido] || { venues: 0, nights: 0, teams: Number(teamsBySido?.[sido]?.teams) || 0,
+      base_cands: Number(teamsBySido?.[sido]?.base_cands) || 0, cities: [] };
     bySido[sido] = {
       ...cur,
       venues: cur.venues + 1,
@@ -302,8 +304,19 @@ function legendHtml(bySido, metric) {
   return `<span class="rm-legend-lbl">${esc(METRICS[metric].label)}</span>${item(0, '0')}${steps.join('')}`;
 }
 
-const ZOOM_LEGEND = '<span class="rm-legend-item"><span class="rm-legend-dot"></span>점 = 공연장(클수록 최근 12개월 공연 많음)</span>'
+const ZOOM_LEGEND = '<span class="rm-legend-item"><span class="rm-legend-dot"></span>점 = 인디 공연장(클수록 최근 12개월 공연 많음)</span>'
+  + '<span class="rm-legend-item"><span class="rm-legend-dot is-main"></span>회색 = 대형·공공 공연장(인디 공연 흔적 없음)</span>'
   + '<span class="rm-legend-item"><span class="rm-legend-heat"></span>번진 색 = 공연장이 몰린 곳</span>';
+
+/**
+ * 확대 지도 점 class — 크기는 최근 12개월 공연 밤(drawVenues), 색은 venue_profiles.scene:
+ * indie(인디 공연이 있었던 곳) = 주인공 색, mainstream(그런 흔적 없는 대형·공공) = 회색. scene 칸이 없으면 예전처럼.
+ * highlightCity(도시 페이지)는 그 도시 점 진하게(is-here), 나머지 흐리게(is-other).
+ */
+export function dotClass(v, highlightCity) {
+  const here = highlightCity ? (v.city === highlightCity ? ' is-here' : ' is-other') : '';
+  return `rm-dot${here}${v.scene === 'mainstream' ? ' is-main' : ''}`;
+}
 
 function metricButtons(metric) {
   return Object.entries(METRICS).map(([k, m]) => `<button type="button" class="rm-seg" data-map-metric="${k}" aria-pressed="${k === metric}" title="${esc(m.desc)}">${esc(m.label)}</button>`).join('');
@@ -339,6 +352,14 @@ export function regionMapHtml({ geo, bySido, metric = 'venues', uid = 'rm' }) {
   </div>`;
 }
 
+/** '이 지역 기반 후보' 칸 — 지방은 발굴 '지방 씬'(도시가 하나면 그 도시 칩까지)으로 가는 링크, 서울은 숫자만 */
+function baseCandsCell(sido, s) {
+  if (!s?.base_cands) return '<span class="muted">—</span>';
+  if (sido === '서울') return fmt(s.base_cands);
+  const city = s.cities?.length === 1 ? `&hcity=${encodeURIComponent(s.cities[0])}` : '';
+  return `<a href="#/discover?region=non_seoul${city}" class="rm-cand-link" title="발굴 '지방 씬'에서 보기">${fmt(s.base_cands)}</a>`;
+}
+
 /** 시·도 표 (지도 옆) — 고른 숫자 큰 순, 줄을 누르면 지도가 확대된다 */
 export function sidoTableHtml({ geo, bySido, metric = 'venues' }) {
   const rows = geo.regions
@@ -348,10 +369,10 @@ export function sidoTableHtml({ geo, bySido, metric = 'venues' }) {
   const cell = (s, k) => (s?.[k] ? fmt(s[k]) : '<span class="muted">—</span>');
   return `<table class="rm-table">
     <caption class="small muted">시·도별 · ${esc(METRICS[metric].label)} 큰 순 · 줄을 누르면 지도에서 확대</caption>
-    <thead><tr><th scope="col">시·도</th>${Object.entries(METRICS).map(([k, m]) => `<th scope="col" class="num${k === metric ? ' is-on' : ''}">${esc(m.label)}</th>`).join('')}</tr></thead>
+    <thead><tr><th scope="col">시·도</th>${Object.entries(METRICS).map(([k, m]) => `<th scope="col" class="num${k === metric ? ' is-on' : ''}">${esc(m.label)}</th>`).join('')}<th scope="col" class="num" title="지금 후보 300팀 중 이 지역에 활동 기반이 있는 팀(지방 = 지방 기반, 서울 = 서울 기반)">이 지역 기반 후보</th></tr></thead>
     <tbody>${rows.map(({ r, s }) => `<tr>
       <th scope="row"><button type="button" class="rm-row-btn" data-sido-row="${esc(r.name)}">${esc(r.name)}</button>${s?.cities?.length && s.cities.join() !== r.name ? `<span class="small muted rm-row-cities">${esc(s.cities.join('·'))}</span>` : ''}</th>
-      ${Object.keys(METRICS).map(k => `<td class="num mono${k === metric ? ' is-on' : ''}">${cell(s, k)}</td>`).join('')}</tr>`).join('')}</tbody>
+      ${Object.keys(METRICS).map(k => `<td class="num mono${k === metric ? ' is-on' : ''}">${cell(s, k)}</td>`).join('')}<td class="num mono">${baseCandsCell(r.name, s)}</td></tr>`).join('')}</tbody>
   </table>`;
 }
 
@@ -360,7 +381,8 @@ let mountSeq = 0;
 
 function venueTipHtml(v) {
   const n = Number(v.nights12) || 0;
-  return `<strong>${esc(v.name)}</strong><span>${esc(v.city || '도시 모름')}${v.tier ? ` · 체급 ${esc(v.tier)}` : ''}</span><span>최근 12개월 공연 ${fmt(n)}일</span><span class="muted">눌러서 공연장 페이지로</span>`;
+  const scene = v.scene === 'mainstream' ? ' · 대형·공공' : (v.scene === 'indie' ? ' · 인디' : '');
+  return `<strong>${esc(v.name)}</strong><span>${esc(v.city || '도시 모름')}${v.tier ? ` · 체급 ${esc(v.tier)}` : ''}${scene}</span><span>최근 12개월 공연 ${fmt(n)}일</span><span class="muted">눌러서 공연장 페이지로</span>`;
 }
 
 function regionTipHtml(region, bySido) {
@@ -416,7 +438,7 @@ export function mountRegionMap(host, opts) {
     const maxN = Math.max(1, ...list.map(v => Number(v.nights12) || 0));
     const sorted = [...list].sort((a, b) => (Number(a.nights12) || 0) - (Number(b.nights12) || 0));
     q('[data-map-blur]').setAttribute('stdDeviation', (BLUR_PX * upp).toFixed(3));
-    q('[data-map-heat]').innerHTML = sorted.map(v => {
+    q('[data-map-heat]').innerHTML = sorted.filter(v => v.scene !== 'mainstream').map(v => {   // 번진 색 = 인디 공연장이 몰린 곳
       const [x, y] = project(Number(v.lon), Number(v.lat));
       const w = Math.sqrt((Number(v.nights12) || 0) / maxN);
       return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(HEAT_PX * upp * (0.6 + 0.6 * w)).toFixed(3)}" fill-opacity="${(0.18 + 0.5 * w).toFixed(2)}"/>`;
@@ -425,8 +447,7 @@ export function mountRegionMap(host, opts) {
       const [x, y] = project(Number(v.lon), Number(v.lat));
       const w = Math.sqrt((Number(v.nights12) || 0) / maxN);
       const r = (DOT_PX[0] + (DOT_PX[1] - DOT_PX[0]) * w) * upp;
-      const here = highlightCity && v.city === highlightCity ? ' is-here' : (highlightCity ? ' is-other' : '');
-      return `<a href="#/venue/${encodeURIComponent(v.name)}" class="rm-dot-link" data-venue="${esc(v.name)}" aria-label="${esc(`${v.name} — 최근 12개월 공연 ${fmt(v.nights12)}일`)}"><circle class="rm-dot${here}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(3)}"/></a>`;
+      return `<a href="#/venue/${encodeURIComponent(v.name)}" class="rm-dot-link" data-venue="${esc(v.name)}" aria-label="${esc(`${v.name} — 최근 12개월 공연 ${fmt(v.nights12)}일${v.scene === 'mainstream' ? ' · 대형·공공' : ''}`)}"><circle class="${dotClass(v, highlightCity)}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(3)}"/></a>`;
     }).join('');
     return list;
   };

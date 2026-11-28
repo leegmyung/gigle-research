@@ -163,8 +163,23 @@ function latestWinnerText(winners) {
   return ` (최근: ${latest.name || latest.team_key} — ${latest.outcome || '수상·선정'}${latest.outcome_date ? ` ${String(latest.outcome_date).slice(0, 7)}` : ''})`;
 }
 
+/** '여기서 첫 무대를 연 신인이 그 뒤 어디까지' — venue_profiles.debut_path (기성 팀 뺌, 첫 발매 모르는 팀은 따로) */
+function debutPathText(d) {
+  if (!d || !(Number(d.newcomers) || Number(d.unknown))) return '';
+  const ex = (Array.isArray(d.examples) ? d.examples : []).slice(0, 2)
+    .map(x => `${x.name || x.team_key}(${x.big_venue || x.outcome || ''})`).join(' · ');
+  const known = Number(d.newcomers)
+    ? `여기서 첫 무대를 연 신인 ${d.newcomers}팀 중 큰 공연장 ${Number(d.newcomers_big) || 0}팀 · 수상·선정 ${Number(d.newcomers_won) || 0}팀${ex ? ` — ${ex}` : ''}`
+    : '';
+  const unknown = Number(d.unknown) ? `첫 발매 모르는 팀 ${d.unknown}팀은 따로(큰 공연장 ${Number(d.unknown_big) || 0}팀)` : '';
+  const est = Number(d.established) ? `기성 ${d.established}팀 뺌` : '';
+  return [known, unknown, est].filter(Boolean).join(' · ');
+}
+
 function wentAnswer(p, tierOf) {
   const parts = [];
+  const debut = debutPathText(p.debut_path);
+  if (debut) parts.push(debut);
   const winners = Number(p.later_winners_total) || 0;
   if (winners) parts.push(`나중에 수상·선정된 팀 ${winners}팀${latestWinnerText(p.later_winners)}`);
   const after = (Array.isArray(p.after) ? p.after : []).filter(a => Array.isArray(a) && a[0]);

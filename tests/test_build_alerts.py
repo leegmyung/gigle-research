@@ -74,6 +74,13 @@ class DetectTest(unittest.TestCase):
         self.assertFalse(got["b"]["late"])
         self.assertLess(got["a"]["importance"], got["b"]["importance"])
 
+    def test_applicant_is_not_a_new_selection(self):
+        # 헬로루키 응모(누구나 응모, 2026-11-29 수집)는 선정이 아니다 — 홈·알림에 '새 선정·지원'으로 뜨지 않게
+        new = [sig("a", "선정·지원", "2026-11-25", source="hello_rookie", program="hello_rookie_applicant"),
+               sig("b", "선정·지원", "2026-11-25", source="x", program="band_discovery", stage_rank=3)]
+        got = ba.detect_new_selection(new, TEAMS, {}, as_of=AS_OF)
+        self.assertEqual([x["team_key"] for x in got], ["b"])
+
     def test_rank_jump_only_for_active_teams(self):
         # 새 신호 없이 순위만 오른 것(계산 규칙·데이터 다시 적재)은 알림 아님
         got = ba.detect_rank_jump({"a": 10, "n": 5}, {"a": 90}, TEAMS, AS_OF, "2026-11-20", active={"a"})
@@ -144,6 +151,13 @@ class DetectTest(unittest.TestCase):
         got = ba.detect_blank_first_mention(new, {"n": 0, "a": 1}, TEAMS, {})
         self.assertEqual([x["team_key"] for x in got], ["n"])
         self.assertGreater(got[0]["importance"], ba.BASE["blank_first_mention"])   # 선정·지원이면 더 중요
+
+    def test_blank_first_mention_names_source_not_code(self):
+        # 'KOPIS 소극장(program=small)' 같은 코드가 알림 글에 그대로 나오지 않게 — 출처 이름으로 (2026-11-29)
+        new = [sig("n", "공연", "2026-11-26", source="kopis", program="small", venue="어떤 소극장")]
+        got = ba.detect_blank_first_mention(new, {"n": 0}, TEAMS, {})
+        self.assertIn("KOPIS", got[0]["text"])
+        self.assertNotIn(": small", got[0]["text"])
 
     def test_rank_jump(self):
         now = {"a": 10, "b": 40, "n": 5}

@@ -1,6 +1,7 @@
 /**
- * 도시 페이지 #/city/<이름> (정보 구조 v2 묶음 E) — 요약 숫자 5 · 이 도시에서 뜨는 후보 · 월별 공연 · 대표 공연장 ·
- * 최근 3개월 첫 무대 신인 · 다가오는 공연 · 지방 → 서울 흐름 · 나중에 상 받은 팀.
+ * 도시 페이지 #/city/<이름> (정보 구조 v2 묶음 E) — 요약 숫자 5 · 이 도시에서 뜨는 후보 · 월별 공연(+최근 12개월 추세) ·
+ * 이 도시 기반 신인 후보 · 서울 팀의 원정 공연 · 공연장 사다리(작은 곳→큰 곳) · 대표 공연장 ·
+ * 최근 3개월 첫 무대 신인 · 다가오는 공연 · 지방 → 서울 흐름 · 나중에 상 받은 팀. 계산은 city_trend.js.
  * 자료: city_profiles.json · team_cities.csv · venue_profiles.json(공연장 → 도시). 청취자(스트리밍 지역) 자료는 없다.
  */
 import { appState } from '../state.js';
@@ -17,6 +18,7 @@ import { cityQuestions } from '../insight_text.js';
 import { placeQaHtml } from '../components/place_qa.js';
 import { aggregateBySido, mountRegionMap, sidoOfCity, sumRecentMonths } from '../components/region_map.js';
 import { kopisCreditHtml } from '../components/source_credit.js';
+import { baseCandidates, cityTrend, venueLadder } from '../city_trend.js';
 
 const RECENT_DAYS = 90;
 const UPCOMING_DAYS = 30;
@@ -73,6 +75,7 @@ export function mapVenues(vp, asOf) {
     lon: v?.lon,
     tier: v?.tier || '',
     nights12: v?.discovery?.nights_12m ?? sumRecentMonths(v?.monthly, asOf, 12),
+    scene: v?.scene || '',   // indie·mainstream (지도 점 색 — region_map.dotClass)
   }));
 }
 
@@ -139,9 +142,10 @@ export async function renderCityPage(host, city) {
     .filter(([n, v]) => v?.city && !isInstaAccountName(n))
     .map(([n, v]) => [n, String(v.city)]));
   const low = (c.nights || 0) < LOW_COVERAGE_NIGHTS;
-  const homeCands = candRows
-    .map((r, i) => ({ ...r, rank: i + 1 }))
-    .filter(r => appState.teamCitiesByTeam.get(r.team_key)?.home_city === city);
+  const homeCands = baseCandidates(candRows, appState.teamCitiesByTeam, city);   // 지방 도시 = 지방 기반 팀만 (team_base.js)
+  const trend = cityTrend(c, asOf);
+  const ladder = venueLadder(vp?.venues || {}, city);
+  const visitors = c.seoul_visitors || null;
   const byGig = new Map();
   for (const g of upcomingRaw.filter(x => venueCity.get(x.venue) === city)) {
     const k = `${g.signal_date}|${g.venue}`;
@@ -184,14 +188,23 @@ export async function renderCityPage(host, city) {
     </section>
     <section class="block">
       <div class="block-head"><h2>월별 공연</h2><span class="block-meta">최근 ${MONTHS_SHOWN}개월 · 공연 날짜 수(같은 날·같은 공연장 = 1)</span></div>
+      <p class="city-trend"><strong>최근 12개월</strong> ${escapeHtml(trend.text)}</p>
       ${cityMonthBarsHtml(c.monthly, asOf, MONTHS_SHOWN, 8, { axis: true })}
     </section>
     <div class="city-grid">
       <section class="block"><div class="block-head"><h3>이 도시에서 뜨는 후보</h3><span class="block-meta">최근 3년 이 도시에서 공연한 팀 중 점수 상위</span></div>
         ${listOrEmpty(c.top_candidates || [], '기록이 없습니다.', r => `<li>${teamItem(r.team_key, r.name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점 · 마지막 ${escapeHtml(r.last_here || '')}</span></li>`)}
       </section>
-      <section class="block"><div class="block-head"><h3>이 도시가 활동 도시인 후보</h3><span class="block-meta">후보 상위 300 중 ${fmtInt(homeCands.length)}팀</span></div>
-        ${listOrEmpty(homeCands, appState.teamCitiesByTeam.size ? '이 도시를 활동 도시로 둔 후보가 없습니다.' : '팀별 활동 도시 자료(team_cities.csv)가 아직 없습니다.', r => `<li>${teamItem(r.team_key, r.display_name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점</span></li>`)}
+      <section class="block"><div class="block-head"><h3>이 도시 기반 신인 후보</h3><span class="block-meta">후보 상위 300 중 ${fmtInt(homeCands.length)}팀 · ${city === '서울' ? '서울 기반' : '지방 기반'}</span></div>
+        ${listOrEmpty(homeCands, appState.teamCitiesByTeam.size ? `${city === '서울' ? '서울' : '이 도시'}에 기반을 둔 후보가 없습니다.` : '팀별 활동 도시 자료(team_cities.csv)가 아직 없습니다.', r => `<li>${teamItem(r.team_key, r.display_name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점${r.cityInfo?.nights_2y ? ` · 최근 2년 ${fmtInt(r.cityInfo.nights_2y)}회 중 ${Math.round((r.cityInfo.home_share_2y || 0) * 100)}% 여기` : ''}</span></li>`)}
+        <p class="small muted" style="margin:6px 0 0;">기반 = 최근 2년 공연 도시 분포로 정함(그 도시 2번 이상 · 40% 이상, 또는 3번 이상 · 서울보다 많음). 어느 도시도 앞서지 않는 팀은 빠집니다.</p>
+      </section>
+      ${city === '서울' ? '' : `<section class="block"><div class="block-head"><h3>서울 팀의 원정 공연</h3><span class="block-meta">최근 1년 · 서울 기반 ${fmtInt(visitors?.teams || 0)}팀</span></div>
+        ${visitors ? listOrEmpty(visitors.list || [], '최근 1년 이 도시에서 공연한 서울 기반 팀이 없습니다.', v => `<li>${teamItem(v.team_key, v.name)} <span class="small muted">${fmtInt(v.nights)}일 · 마지막 ${escapeHtml(v.last || '')}</span></li>`) : naCell('원정 공연 자료가 아직 없습니다(city_profiles.json 다시 만들기 필요)', { block: true })}
+      </section>`}
+      <section class="block city-ladder"><div class="block-head"><h3>공연장 사다리 (작은 곳 → 큰 곳)</h3><span class="block-meta">최근 12개월 공연이 있는 ${fmtInt(ladder.reduce((n, s) => n + s.venues.length, 0))}곳</span></div>
+        ${ladder.length ? `<ol class="city-ladder-list">${ladder.map(s => `<li><span class="city-ladder-tier">${escapeHtml(s.label)}</span> <span class="small muted">${fmtInt(s.venues.length)}곳</span>
+          <div class="city-ladder-venues">${s.venues.slice(0, 5).map(v => `<a class="inline-venue-link${v.scene === 'mainstream' ? ' is-main' : ''}" href="#/venue/${encodeURIComponent(v.name)}">${escapeHtml(v.name)}</a> <span class="small muted">${fmtInt(v.nights12)}일</span>`).join(' · ')}${s.venues.length > 5 ? ` <span class="small muted">외 ${fmtInt(s.venues.length - 5)}곳</span>` : ''}</div></li>`).join('')}</ol>` : naCell('최근 12개월 공연이 있는 공연장이 없습니다', { block: true })}
       </section>
       <section class="block"><div class="block-head"><h3>최근 3개월 이 도시에서 첫 무대를 연 신인</h3><span class="block-meta" id="cityFirstMeta">계산 중…</span></div><div id="cityFirstBody"><p class="small muted">계산 중…</p></div></section>
       <section class="block"><div class="block-head"><h3>대표 공연장</h3><span class="block-meta">공연 날짜 많은 순</span></div>

@@ -68,6 +68,114 @@ class TeamCitiesTest(unittest.TestCase):
         self.assertEqual(header, list(cp.TEAM_CITY_FIELDS))
 
 
+CITY2 = {**CITY, "대전E": "대전", "광주F": "광주"}
+
+
+def _base_rows(gigs):
+    return {r["team_key"]: r for r in cp.team_cities(gigs, CITY2, AS_OF)}
+
+
+class TeamBaseTest(unittest.TestCase):
+    """주 활동 도시 = 최근 2년 공연 도시 분포 (없으면 전체), base = local·seoul·mixed·''(근거 부족)."""
+
+    def test_recent_two_years_decide_home(self):
+        old_busan = [("m", date(2022, m, 1), "부산C") for m in range(1, 7)]          # 옛날엔 부산 6번
+        recent_seoul = [("m", date(2026, 3, 1), "홍대A"), ("m", date(2026, 5, 1), "홍대B")]
+        r = _base_rows(old_busan + recent_seoul)["m"]
+        self.assertEqual((r["home_city"], r["base"], r["nights_2y"]), ("서울", "seoul", 2))
+        self.assertEqual(r["first_city"], "부산")                                      # 첫 무대 도시는 그대로
+
+    def test_local_base_needs_two_nights_and_share(self):
+        gigs = [("l", date(2025, 6, 1), "부산C"), ("l", date(2026, 2, 1), "부산C"), ("l", date(2026, 4, 1), "홍대A")]
+        r = _base_rows(gigs)["l"]
+        self.assertEqual((r["home_city"], r["base"], r["home_share_2y"], r["seoul_nights_2y"]), ("부산", "local", 0.67, 1))
+
+    def test_tie_is_mixed_and_home_is_latest_city(self):
+        gigs = [("t", date(2026, 9, 18), "부산C"), ("t", date(2026, 9, 19), "홍대A")]   # 해외 팀 투어 같은 모양
+        r = _base_rows(gigs)["t"]
+        self.assertEqual((r["home_city"], r["base"]), ("서울", "mixed"))
+
+    def test_spread_out_team_is_mixed(self):
+        gigs = [("w2", date(2026, 1, 1), "부산C"), ("w2", date(2026, 2, 1), "부산C"), ("w2", date(2026, 3, 1), "홍대A"),
+                ("w2", date(2026, 4, 1), "대구D"), ("w2", date(2026, 5, 1), "대전E"), ("w2", date(2026, 6, 1), "광주F")]
+        r = _base_rows(gigs)["w2"]
+        self.assertEqual((r["home_city"], r["base"], r["away_cities_2y"]), ("부산", "mixed", 4))
+
+    def test_touring_local_band_with_clear_top_city_is_local(self):
+        # 비제로 같은 모양: 부산이 가장 많고(3번 이상·서울보다 많음) 동점 없음 — 투어가 많아 비율이 40% 밑이어도 지방 기반
+        gigs = [("tour", date(2026, m, 1), "부산C") for m in (1, 2, 3)] + \
+               [("tour", date(2026, m, 1), "대구D") for m in (4, 5)] + \
+               [("tour", date(2026, m, 1), "홍대A") for m in (6, 7)] + \
+               [("tour", date(2026, 8, 1), "대전E"), ("tour", date(2026, 9, 1), "광주F")]
+        r = _base_rows(gigs)["tour"]
+        self.assertEqual((r["home_city"], r["base"], r["home_share_2y"]), ("부산", "local", 0.33))
+
+    def test_foreign_team_is_not_local(self):
+        # 내한 공연을 한 지방 도시에서 2번 — 예전엔 '지방 기반'으로 잡혔다 (config/foreign_teams.json)
+        gigs = [("f", date(2025, 6, 25), "부산C"), ("f", date(2026, 4, 5), "부산C")]
+        rows = {r["team_key"]: r for r in cp.team_cities(gigs, CITY2, AS_OF, foreign={"f"})}
+        self.assertEqual((rows["f"]["home_city"], rows["f"]["base"]), ("부산", "foreign"))
+
+    def test_single_night_is_not_enough(self):
+        r = _base_rows([("one", date(2026, 8, 8), "부산C")])["one"]
+        self.assertEqual((r["home_city"], r["base"]), ("부산", ""))
+
+    def test_old_columns_stay_first(self):
+        self.assertEqual(cp.TEAM_CITY_FIELDS[:8], ("team_key", "home_city", "cities", "first_city", "first_date",
+                                                   "seoul_first_date", "months_to_seoul", "nights"))
+        for col in ("nights_2y", "home_share_2y", "seoul_nights_2y", "away_cities_2y", "base"):
+            self.assertIn(col, cp.TEAM_CITY_FIELDS)
+
+
+try:
+    import duckdb  # noqa: E402
+except ImportError:  # 시스템 python 에는 없을 수 있다 (.venv/bin/python 으로 돌림)
+    duckdb = None
+
+
+@unittest.skipUnless(duckdb, "duckdb 가 없음")
+class TeamCitiesSqlTableTest(unittest.TestCase):
+    def test_wider_csv_still_loads_first_eight_columns(self):
+        import lab_sql
+        rows = cp.team_cities(_gigs(), CITY, AS_OF)
+        with tempfile.TemporaryDirectory() as d:
+            cp.write_team_cities(rows, Path(d) / "team_cities.csv")
+            con = duckdb.connect()
+            lab_sql.load_extras(con, Path(d), capacity_path=None)
+            got = con.execute("SELECT home_city, nights FROM team_cities WHERE team_key = 'p'").fetchone()
+        self.assertEqual(got, ("부산", 3))
+
+
+class CityTrendVisitorsTest(unittest.TestCase):
+    def setUp(self):
+        gigs = [
+            ("s1", date(2026, 3, 1), "홍대A"), ("s1", date(2026, 4, 1), "홍대B"), ("s1", date(2026, 6, 1), "부산C"),  # 서울 팀 원정
+            ("s1", date(2026, 7, 1), "홍대A"),
+            ("b1", date(2026, 2, 1), "부산C"), ("b1", date(2026, 5, 1), "부산C"),                                      # 부산 팀
+            ("old", date(2025, 3, 1), "부산C"),                                                                         # 지난해 1년
+        ]
+        rows = cp.team_cities(gigs, CITY2, AS_OF)
+        self.p = cp.build_city_profiles(gigs, {"s1": "서울원정팀", "b1": "부산팀"}, [], {}, CITY2, MASTER, AS_OF,
+                                        team_rows=rows)
+
+    def test_seoul_teams_visiting_this_city(self):
+        v = self.p["부산"]["seoul_visitors"]
+        self.assertEqual(v["teams"], 1)
+        self.assertEqual(v["list"], [{"team_key": "s1", "name": "서울원정팀", "nights": 1, "last": "2026-06-01"}])
+        self.assertNotIn("seoul_visitors", self.p["서울"])                             # 서울 자신은 없음
+
+    def test_base_candidates_count_per_city(self):
+        gigs = [("b1", date(2026, 2, 1), "부산C"), ("b1", date(2026, 5, 1), "부산C"),     # 부산 기반 후보
+                ("b2", date(2026, 2, 1), "부산C"), ("b2", date(2026, 5, 1), "부산C"),     # 부산 기반이지만 후보 아님
+                ("s1", date(2026, 3, 1), "홍대A"), ("s1", date(2026, 4, 1), "홍대B")]     # 서울 기반 후보
+        rows = cp.team_cities(gigs, CITY2, AS_OF)
+        p = cp.build_city_profiles(gigs, {}, [], {"b1": (3, 5.0), "s1": (1, 7.0)}, CITY2, MASTER, AS_OF, team_rows=rows)
+        self.assertEqual((p["부산"]["base_candidates"], p["서울"]["base_candidates"]), (1, 1))
+
+    def test_teams_previous_year_for_trend(self):
+        self.assertEqual((self.p["부산"]["teams_1y"], self.p["부산"]["teams_prev_1y"]), (2, 1))
+
+
 class CityProfilesTest(unittest.TestCase):
     def setUp(self):
         self.p = cp.build_city_profiles(_gigs(), TEAMS, OUTCOMES, SNAP, CITY, MASTER, AS_OF)
@@ -128,10 +236,19 @@ class FeaturesTest(unittest.TestCase):
         self.assertEqual(f["w"]["recent_seoul_arrival"], 1.0)         # 서울 첫 공연 2023-09 (기준일 전 1년 안)
         self.assertNotIn("s", f)
 
+    def test_local_base_feature_uses_new_rule_before_cutoff(self):
+        # 새 정의(최근 2년 · 동점·근거 부족·해외 팀은 아님) — 점수 실험용 특징 (점수는 안 바꿈, 제안만)
+        f = cp.city_features(_gigs(), CITY, date(2024, 3, 1), lookback_years=3)
+        self.assertEqual(f["p"]["local_base_2y"], 1.0)                # 기준일 전 부산 2번 (2024-01·02)
+        self.assertEqual(f["w"]["local_base_2y"], 0.0)                # 부산 1·서울 1 동점 → mixed
+        g = cp.city_features(_gigs(), CITY, date(2024, 3, 1), lookback_years=3, foreign={"p"})
+        self.assertEqual(g["p"]["local_base_2y"], 0.0)                # 해외 팀이면 지방 기반 아님
+        self.assertIn("local_base_2y", cp.NAMES)
+
     def test_seoul_start_is_not_arrival(self):
         f = cp.city_features(_gigs(), CITY, AS_OF, lookback_years=3)
         self.assertEqual(f["s"], {"came_to_seoul": 0.0, "non_seoul_base": 0.0, "city_count": 0.0,
-                                  "recent_seoul_arrival": 0.0})
+                                  "recent_seoul_arrival": 0.0, "local_base_2y": 0.0})
 
 
 if __name__ == "__main__":

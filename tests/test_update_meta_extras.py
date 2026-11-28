@@ -158,3 +158,34 @@ class NewExtrasTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AppSlimTest(unittest.TestCase):
+    """앱 날씬한 파일(scripts/app_slim_data.py → app/slim_meta.json)을 meta.json 의 app_slim 으로 옮김 — 앱이 따로 안 받게."""
+    SLIM = {"source_generated_at": META["generated_at"], "data_end": "2026-11-27",
+            "rows": {"signals_core": 6, "signals_rest": 4}}
+
+    def test_fresh_slim_copied(self):
+        with tempfile.TemporaryDirectory() as d:
+            meta_path = _setup(Path(d))
+            (Path(d) / "app").mkdir()
+            (Path(d) / "app" / "slim_meta.json").write_text(json.dumps(self.SLIM), encoding="utf-8")
+            self.assertEqual(um.main(["--data-dir", d]), 0)
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        self.assertEqual(meta["app_slim"], self.SLIM)
+
+    def test_stale_slim_dropped(self):
+        """랩 데이터를 다시 만든 뒤 날씬한 파일을 못 만들었으면(옛 것) 빼서 앱이 전체 파일을 읽게."""
+        with tempfile.TemporaryDirectory() as d:
+            meta_path = _setup(Path(d))
+            um.update(meta_path, {}, now="t1", app_slim=self.SLIM)
+            stale = {**self.SLIM, "source_generated_at": "옛날"}
+            um.update(meta_path, {}, now="t2", app_slim=stale)
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        self.assertNotIn("app_slim", meta)
+
+    def test_no_slim_file_ok(self):
+        with tempfile.TemporaryDirectory() as d:
+            meta_path = _setup(Path(d))
+            self.assertEqual(um.main(["--data-dir", d]), 0)
+            self.assertNotIn("app_slim", json.loads(meta_path.read_text(encoding="utf-8")))

@@ -734,3 +734,18 @@ class ExportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProgramLabelTest(unittest.TestCase):
+    """programs.csv 이름표: 코드가 그대로 나가지 않게 (2026-11-29 헬로루키 응모 수집 추가)"""
+
+    def test_hello_rookie_applicant_label_is_readable(self):
+        sigs = [{"branch": "선정·지원", "program": "hello_rookie_applicant"}]
+        rows = ex.program_rows(sigs, [])
+        self.assertEqual(rows, [{"program": "hello_rookie_applicant", "label": "헬로루키 응모", "kind": "signal"}])
+
+    def test_every_selection_program_in_source_roles_has_a_readable_label(self):
+        roles = json.loads((Path(__file__).resolve().parent.parent / "config" / "source_roles.json").read_text(encoding="utf-8"))
+        applicants = [k.split(":", 1)[1] for k in roles.get("signals", {}) if k.endswith("_applicant")]
+        for p in applicants:
+            self.assertNotEqual(ex.PROGRAM_NAMES.get(p, p), p, p)

@@ -113,3 +113,24 @@ test('현황 브리핑 \'처음 큰 무대\' 줄: 큰 공연장 첫 출연과 �
   assert.match(stage.text, /에프/);
   assert.doesNotMatch(stage.text, /옛팀/);
 });
+
+test('현황 브리핑 새 수상·선정 줄: 늦게 확인된 옛 기록은 \'이번 주\' 수에서 빼고 따로 한마디', () => {
+  const alerts = { alerts: [
+    { type: 'new_selection', team_key: 'a', name: '에이', text: '밴드 디스커버리 선정', date: '2026-11-26' },
+    { type: 'new_selection', team_key: 'o', name: '옛팀', text: '부산록페 루키즈 선정 (늦게 확인)', date: '2026-08-13', late: true },
+  ] };
+  const out = briefItems({ alerts, health: { ok: true, issues: [] } }).find(i => i.kind === 'outcome');
+  assert.match(out.text, /이번 주 새 수상·선정 1건/);
+  assert.match(out.text, /늦게 확인 1건/);
+  assert.doesNotMatch(out.text, /옛팀/);
+  const onlyLate = briefItems({ alerts: { alerts: [alerts.alerts[1]] }, health: { ok: true, issues: [] } });
+  assert.equal(onlyLate.some(i => i.kind === 'outcome'), false);   // 늦게 확인만 있으면 줄을 만들지 않음(알림 화면에서 봄)
+});
+
+test('검수 묶음 줄 수: 기본 10줄 + 나머지 수, 펼치면 전부 (화면 47,999px → 짧게, 2026-11-29)', async () => {
+  const { visibleGroupRows } = await import('../../docs/app/review_data.js');
+  const rows = Array.from({ length: 25 }, (_, i) => ({ team_key: `t${i}` }));
+  assert.deepEqual([visibleGroupRows(rows).shown.length, visibleGroupRows(rows).hidden], [10, 15]);
+  assert.deepEqual([visibleGroupRows(rows, { expanded: true }).shown.length, visibleGroupRows(rows, { expanded: true }).hidden], [25, 0]);
+  assert.deepEqual([visibleGroupRows(rows.slice(0, 4)).shown.length, visibleGroupRows(rows.slice(0, 4)).hidden], [4, 0]);
+});
