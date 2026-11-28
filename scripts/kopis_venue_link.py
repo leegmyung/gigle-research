@@ -40,7 +40,8 @@ import venues_kr as vk
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "venues_kr.json"
 CAPACITY = ROOT / "config" / "venue_capacity.json"
-ALIASES = ROOT / "config" / "venue_aliases.json"   # 같은 곳 다른 표기(사람 확인) — 이름이 달라도 짝
+ALIASES = ROOT / "config" / "venue_aliases.json"
+REVIEW_OUT = ROOT / "data" / "raw" / "state" / "kopis_venue_review.json"   # 사람 확인할 짝 → review_queue 이유 venue   # 같은 곳 다른 표기(사람 확인) — 이름이 달라도 짝
 KST = timezone(timedelta(hours=9))
 NEAR_KM = 0.3              # 이름이 같을 때 같은 곳으로 보는 거리
 DISTRICT_KM = 10.0         # 이름·구가 같을 때 좌표가 이보다 멀면 다른 곳 (좌표 오류는 구 안쪽으로 봄)
@@ -303,6 +304,19 @@ def _region(s: Site) -> Dict[str, str]:
     return {"province": prov, "city": prov if prov in vk.METRO else "", "district": ""}
 
 
+LIVE_WORDS = re.compile(r"클럽|club|라이브|live|펍|pub|재즈|jazz|바$|\bbar\b", re.I)
+PUBLIC_HALL = ("공공(문예회관)", "국립")
+
+
+def venue_type(name: str, chartr: str) -> str:
+    """이름 규칙(venues_kr.guess_type)은 아무 낱말도 안 맞으면 'live_club'으로 떨어지므로, 이름에 근거가 있을 때만 쓴다.
+    근거가 없으면 KOPIS 시설 특성이 문예회관·국립이면 hall, 아니면 빈칸(유형 미정 — 대강당·체육관·도서관 등)."""
+    guess = vk.guess_type(name)
+    if guess != "live_club" or LIVE_WORDS.search(name):
+        return guess
+    return "hall" if chartr.startswith(PUBLIC_HALL) else ""
+
+
 def new_entry(s: Site, today: str) -> Optional[dict]:
     """KOPIS 시설 → 새 목록 항목. 시·도를 모르면(해외 공연장 등) None."""
     region = _region(s)
@@ -313,7 +327,7 @@ def new_entry(s: Site, today: str) -> Optional[dict]:
     recent = bool(last) and (date.fromisoformat(today) - date.fromisoformat(last[:10])).days <= OPEN_DAYS
     e = {"name": s["name"], "aliases": [], "our_names": [], "province": region["province"],
          "city": region["city"] or region["province"], "district": region["district"],
-         "address": _address(str(s["adres"])), "type": vk.guess_type(str(s["name"])),
+         "address": _address(str(s["adres"])), "type": venue_type(str(s["name"]), str(s.get("fcltychartr") or "")),
          "type_basis": f"자동: 이름 규칙 · KOPIS 시설 특성 '{s.get('fcltychartr') or '?'}'",
          "capacity": seats, "status": "open" if recent else "unknown",
          "status_note": f"KOPIS 대중음악 공연 {s.get('nights', 0)}일, 마지막 {last or '?'} ({today} 확인)",
@@ -404,6 +418,24 @@ def apply(sites: Iterable[Site], cfg: dict, cap: dict, today: str,
     return cfg, cap, names, report
 
 
+def review_items(sites: Iterable[Site], master: Sequence[dict], alias_rules: Iterable[dict] = (),
+                 linked: Iterable[str] = ()) -> List[dict]:
+    """짝도 새 공연장도 아닌 것(주소만 같음·후보 여러 곳) → 사람 확인 목록 (scripts/review_queue.py 이유 venue)."""
+    done, rules, out = set(linked), list(alias_rules), []
+    for s in sorted(sites, key=lambda x: (-int(x.get("nights") or 0), str(x["id"]))):
+        if str(s["id"]) in done:
+            continue
+        i, why = link(s, master, rules)
+        if i is not None or why == NO_MATCH:
+            continue
+        road = vx.address_key(str(s["adres"]))
+        cands = [e["name"] for e in master if road and vx.address_key(e.get("address", "")) == road]
+        out.append({"id": str(s["id"]), "kopis_name": str(s["name"]), "address": _address(str(s["adres"])),
+                    "nights": int(s.get("nights") or 0), "why": why, "candidates": cands,
+                    "url": ka.facility_url(str(s["mt10id"]))})
+    return out
+
+
 def strip_kopis(cfg: dict, cap: dict) -> Tuple[dict, dict]:
     """이 스크립트가 넣은 것만 뺀 새 사본 (규칙을 바꾼 뒤 --redo): added_by kopis 항목·kopis_ids·KOPIS 체급 항목.
     빈 칸에 채운 객석·좌표는 그대로 둔다 (다시 돌려도 같은 값)."""
@@ -450,6 +482,11 @@ def main(argv: Sequence[str]) -> int:
         cfg0, cap0 = strip_kopis(cfg0, cap0)
     cfg, cap, names, report = apply(sites, cfg0, cap0, today, rules)
     problems = vk.validate(cfg)
+    linked = {k for e in cfg.get("venues", []) for k in e.get("kopis_ids", [])}
+    items = review_items(sites, [e for e in cfg.get("venues", []) if e.get("added_by") != "kopis"], rules, linked)
+    REVIEW_OUT.parent.mkdir(parents=True, exist_ok=True)
+    REVIEW_OUT.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  사람 확인 {len(items)}곳 → {REVIEW_OUT.relative_to(ROOT)} (review_queue 이유 venue)")
     print(f"KOPIS 공연장 {len(sites)}곳 → 우리 목록과 짝 {report['linked']} · 새로 추가 {report['added']} · "
           f"체급 새로 {report['capacity_added']} (근거별 {report['reasons']})")
     if problems:

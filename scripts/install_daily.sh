@@ -33,4 +33,23 @@ cat >"$PLIST" <<EOF
 EOF
 launchctl unload "$PLIST" 2>/dev/null || true
 launchctl load "$PLIST"
+# 보조 예약: 저녁 실행이 '인터넷 없음'으로 끝났을 때만(records/daily_run.offline 표시 파일) 다음 날 07:30에 다시 돌린다.
+RETRY="$HOME/Library/LaunchAgents/com.crate-digger.daily-retry.plist"
+cat >"$RETRY" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.crate-digger.daily-retry</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/bash</string><string>-c</string><string>[ -f "$ROOT/records/daily_run.offline" ] &amp;&amp; bash "$ROOT/scripts/daily_run.sh"</string></array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>$ROOT/records/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>$ROOT/records/launchd.err.log</string>
+</dict>
+</plist>
+EOF
+launchctl unload "$RETRY" 2>/dev/null || true
+launchctl load "$RETRY"
 echo "✅ 매일 $(printf '%02d:%02d' "$HOUR" "$MINUTE")에 실행되도록 예약했어요: $PLIST"

@@ -802,15 +802,19 @@
    "aliases": [],
    "province": "서울",
    "city": "서울",
-   "district": "구로구",
-   "address": "서울특별시 구로구 경인로 430",
+   "district": "송파구",
+   "address": "서울특별시 송파구 올림픽로 424 올림픽공원",
    "type": "hall",
-   "capacity": null,
+   "capacity": 15000,
    "status": "open",
    "sources": [
     {
      "url": "https://www.indiego.co.kr/venues/121-kspo-dome",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
+     "note": "KOPIS 공연시설 정보 — 올림픽공원 · KSPO DOME(체조경기장): 주소·좌표"
     }
    ],
    "indiego_url": "https://www.indiego.co.kr/venues/121-kspo-dome",
@@ -821,11 +825,16 @@
    "mainstream": true,
    "status_note": "인디고 최근 공연 2026-09-26 (2026-11-27 확인)",
    "type_basis": "이름 'KSPO DOME'에 'DOME' → 홀·공연장",
-   "geo_checked": "2026-11-27",
-   "lat": 37.498194,
-   "lon": 126.867073,
+   "geo_checked": "2026-11-29",
+   "lat": 37.52112,
+   "lon": 127.128364,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "kopis",
+   "geo_note": "2026-11-29 바로잡음 — 고척스카이돔 주소(서울 구로구 경인로 430)·좌표가 잘못 들어가 있었음. KOPIS 공연시설 FC001247 올림픽공원(KSPO DOME(체조경기장) 홀 FC001247-01) 주소·좌표로",
+   "capacity_note": "KOPIS 등록 객석 수 15000석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
+   "kopis_ids": [
+    "FC001247-01"
+   ]
   },
   {
    "name": "KT&G 상상마당 대치 아트홀",
@@ -1068,6 +1077,7 @@
    "geo_method": "address",
    "capacity_note": "KOPIS 등록 객석 수 424석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
+    "FC000847",
     "FC000847-01"
    ]
   },
@@ -2657,6 +2667,7 @@
    ],
    "capacity_note": "KOPIS 등록 객석 수 1004석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
+    "FC000788",
     "FC000788-01"
    ]
   },
@@ -3026,10 +3037,10 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
+   "capacity_note": "KOPIS 등록 객석 수 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC001247-02"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+   ]
   },
   {
    "name": "바이너리 스튜디오",
@@ -6327,6 +6338,7 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "kopis_ids": [
+    "FC001826",
     "FC001826-01"
    ]
   },
@@ -6480,14 +6492,14 @@
    "in_our_data": true,
    "type_basis": "이름 'KT&G 상상마당 춘천 사운드홀 로비'에 '홀 ' → 홀·공연장",
    "geo_checked": "2026-11-29",
-   "kopis_ids": [
-    "FC001409-01",
-    "FC001409-06"
-   ],
    "lat": 37.881315,
    "lon": 127.729971,
    "geo_confidence": "high",
-   "geo_method": "kopis"
+   "geo_method": "kopis",
+   "kopis_ids": [
+    "FC001409-01",
+    "FC001409-06"
+   ]
   },
   {
    "name": "KT&G 상상마당 춘천 사운드홀",
@@ -9112,7 +9124,10 @@
    "lon": 127.267278,
    "geo_confidence": "high",
    "geo_method": "address",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-28",
+   "kopis_ids": [
+    "FC002877"
+   ]
   },
   {
    "name": "세종중앙공원 도시축제마당",
@@ -10680,10 +10695,10 @@
    "geo_method": "address",
    "geo_checked": "2026-11-28",
    "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 366석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC000819-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 366석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+   ]
   },
   {
    "name": "고인물",
@@ -12557,10 +12572,10 @@
    "geo_method": "address",
    "geo_checked": "2026-11-28",
    "added_by": "scripts/add_missing_venues.py",
+   "capacity_note": "KOPIS 등록 객석 수 499석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC001328-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 499석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+   ]
   },
   {
    "name": "카페 몰입",
@@ -13987,7 +14002,7 @@
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1373,
    "status": "open",
-   "status_note": "KOPIS 대중음악 공연 59일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 58일, 마지막 2026-11-20 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000031",
@@ -14014,11 +14029,11 @@
    "city": "부산",
    "district": "해운대구",
    "address": "부산광역시 해운대구 APEC로 55",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 4002,
    "status": "open",
-   "status_note": "KOPIS 대중음악 공연 45일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 44일, 마지막 2026-11-14 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001345",
@@ -14046,7 +14061,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 연세로 50",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1641,
    "status": "open",
@@ -14077,7 +14092,7 @@
    "city": "고양",
    "district": "일산서구",
    "address": "경기도 고양시 일산서구 킨텍스로 217-60",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "open",
@@ -14137,7 +14152,7 @@
    "city": "대전",
    "district": "유성구",
    "address": "대전광역시 유성구 온천북로13번길 21",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "open",
@@ -14161,38 +14176,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "올림픽공원 KSPO DOME(체조경기장)",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "송파구",
-   "address": "서울특별시 송파구 올림픽로 424 올림픽공원",
-   "type": "festival",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": 15000,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 32일, 마지막 2026-11-27 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
-     "note": "KOPIS 공연시설 정보 — 올림픽공원 · KSPO DOME(체조경기장): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001247-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 15000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.52112,
-   "lon": 127.128364,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29",
-   "mainstream": true
-  },
-  {
    "name": "경희대학교 평화의전당",
    "aliases": [],
    "our_names": [],
@@ -14200,7 +14183,7 @@
    "city": "서울",
    "district": "동대문구",
    "address": "서울특별시 동대문구 경희대로 26",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 4500,
    "status": "open",
@@ -14223,68 +14206,6 @@
    "geo_method": "kopis",
    "geo_checked": "2026-11-29",
    "mainstream": true
-  },
-  {
-   "name": "성남아트센터 오페라하우스",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "성남",
-   "district": "분당구",
-   "address": "경기도 성남시 분당구 성남대로 808",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1804,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 29일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000016",
-     "note": "KOPIS 공연시설 정보 — 성남아트센터 · 오페라하우스: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000016-02"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1804석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.402731,
-   "lon": 127.131243,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "고양아람누리 아람극장",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "고양",
-   "district": "일산동구",
-   "address": "경기도 고양시 일산동구 중앙로 1286 (마두동) 고양아람누리",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1887,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 28일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000127",
-     "note": "KOPIS 공연시설 정보 — 고양아람누리 · 아람극장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000127-03"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1887석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.661407,
-   "lon": 126.774338,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
   },
   {
    "name": "우송예술회관",
@@ -14318,37 +14239,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "천마아트센터 그랜드홀",
-   "aliases": [],
-   "our_names": [],
-   "province": "경북",
-   "city": "경산",
-   "district": "",
-   "address": "경상북도 경산시 대학로 280",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 1889,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 28일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001337",
-     "note": "KOPIS 공연시설 정보 — 천마아트센터 · 그랜드홀: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001337-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1889석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.836732,
-   "lon": 128.754368,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "카페와안",
    "aliases": [],
    "our_names": [],
@@ -14374,6 +14264,99 @@
    ],
    "lat": 37.385681,
    "lon": 126.643248,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "성남아트센터 오페라하우스",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "성남",
+   "district": "분당구",
+   "address": "경기도 성남시 분당구 성남대로 808",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1804,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 27일, 마지막 2026-09-05 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000016",
+     "note": "KOPIS 공연시설 정보 — 성남아트센터 · 오페라하우스: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000016-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1804석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.402731,
+   "lon": 127.131243,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "고양아람누리 아람극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "고양",
+   "district": "일산동구",
+   "address": "경기도 고양시 일산동구 중앙로 1286 (마두동) 고양아람누리",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1887,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 27일, 마지막 2026-10-31 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000127",
+     "note": "KOPIS 공연시설 정보 — 고양아람누리 · 아람극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000127-03"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1887석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.661407,
+   "lon": 126.774338,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "천마아트센터 그랜드홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "경북",
+   "city": "경산",
+   "district": "",
+   "address": "경상북도 경산시 대학로 280",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 1889,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 27일, 마지막 2026-10-18 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001337",
+     "note": "KOPIS 공연시설 정보 — 천마아트센터 · 그랜드홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001337-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1889석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.836732,
+   "lon": 128.754368,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -14449,7 +14432,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 동호로 241",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 4507,
    "status": "open",
@@ -14512,7 +14495,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 청계천로 40",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 190,
    "status": "open",
@@ -14604,7 +14587,7 @@
    "city": "인천",
    "district": "중구",
    "address": "인천광역시 중구 공항문화로 127",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 14483,
    "status": "open",
@@ -14668,7 +14651,7 @@
    "city": "서울",
    "district": "송파구",
    "address": "서울특별시 송파구 올림픽로 25",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 11032,
    "status": "open",
@@ -14694,32 +14677,31 @@
    "mainstream": true
   },
   {
-   "name": "전남광주통합특별시 예술의전당 (구. 광주예술의전당) 대극장",
+   "name": "벡스코 (BEXCO)",
    "aliases": [],
    "our_names": [],
-   "province": "광주",
-   "city": "광주",
-   "district": "북구",
-   "address": "전남광주통합특별시 북구 북문대로 60",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1517,
+   "province": "부산",
+   "city": "부산",
+   "district": "해운대구",
+   "address": "부산광역시 해운대구 APEC로 55",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": null,
    "status": "open",
-   "status_note": "KOPIS 대중음악 공연 20일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 20일, 마지막 2026-11-28 (2026-11-29 확인)",
    "sources": [
     {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000233",
-     "note": "KOPIS 공연시설 정보 — 전남광주통합특별시 예술의전당 (구. 광주예술의전당) · 대극장: 주소·좌표·객석"
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001345",
+     "note": "KOPIS 공연시설 정보 — 벡스코 (BEXCO): 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC000233-01"
+    "FC001345"
    ],
-   "capacity_note": "KOPIS 등록 객석 수 1517석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.177712,
-   "lon": 126.881702,
+   "lat": 35.167923,
+   "lon": 129.135697,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -14818,31 +14800,32 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "벡스코 (BEXCO)",
+   "name": "전남광주통합특별시 예술의전당 (구. 광주예술의전당) 대극장",
    "aliases": [],
    "our_names": [],
-   "province": "부산",
-   "city": "부산",
-   "district": "해운대구",
-   "address": "부산광역시 해운대구 APEC로 55",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": null,
+   "province": "광주",
+   "city": "광주",
+   "district": "북구",
+   "address": "전남광주통합특별시 북구 북문대로 60",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1517,
    "status": "open",
-   "status_note": "KOPIS 대중음악 공연 19일, 마지막 2026-08-29 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 19일, 마지막 2026-07-19 (2026-11-29 확인)",
    "sources": [
     {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001345",
-     "note": "KOPIS 공연시설 정보 — 벡스코 (BEXCO): 주소·좌표·객석"
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000233",
+     "note": "KOPIS 공연시설 정보 — 전남광주통합특별시 예술의전당 (구. 광주예술의전당) · 대극장: 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC001345"
+    "FC000233-01"
    ],
-   "lat": 35.167923,
-   "lon": 129.135697,
+   "capacity_note": "KOPIS 등록 객석 수 1517석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.177712,
+   "lon": 126.881702,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -14886,7 +14869,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 연세로 50",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 829,
    "status": "open",
@@ -14972,68 +14955,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "엑스코(exco) 오디토리움",
-   "aliases": [],
-   "our_names": [],
-   "province": "대구",
-   "city": "대구",
-   "district": "북구",
-   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 1304,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 17일, 마지막 2026-11-22 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
-     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 오디토리움: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001366-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1304석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.907821,
-   "lon": 128.612776,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "성신여자대학교 운정그린캠퍼스 대강당",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "강북구",
-   "address": "서울특별시 강북구 도봉로76가길 55",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 800,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 17일, 마지막 2026-11-22 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001390",
-     "note": "KOPIS 공연시설 정보 — 성신여자대학교 운정그린캠퍼스 · 대강당: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001390-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 800석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.591671,
-   "lon": 127.021242,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "스카이아트홀",
    "aliases": [],
    "our_names": [],
@@ -15072,7 +14993,7 @@
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 대학로 80",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 1837,
    "status": "open",
@@ -15096,6 +15017,68 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "엑스코(exco) 오디토리움",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "북구",
+   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 1304,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 16일, 마지막 2026-11-14 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
+     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 오디토리움: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001366-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1304석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.907821,
+   "lon": 128.612776,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "성신여자대학교 운정그린캠퍼스 대강당",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강북구",
+   "address": "서울특별시 강북구 도봉로76가길 55",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 800,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 16일, 마지막 2026-11-21 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001390",
+     "note": "KOPIS 공연시설 정보 — 성신여자대학교 운정그린캠퍼스 · 대강당: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001390-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 800석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.591671,
+   "lon": 127.021242,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "문래레코드",
    "aliases": [],
    "our_names": [],
@@ -15103,7 +15086,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 도림로 481",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -15250,67 +15233,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "대전컨벤션센터 (DCC) 제2전시장",
-   "aliases": [],
-   "our_names": [],
-   "province": "대전",
-   "city": "대전",
-   "district": "유성구",
-   "address": "대전광역시 유성구 엑스포로 107",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": null,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 14일, 마지막 2026-11-22 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000174",
-     "note": "KOPIS 공연시설 정보 — 대전컨벤션센터 (DCC) · 제2전시장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000174-03"
-   ],
-   "lat": 36.374901,
-   "lon": 127.391683,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "전북대학교 삼성문화회관 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "전북",
-   "city": "전주",
-   "district": "덕진구",
-   "address": "전북특별자치도 전주시 덕진구 권삼득로 290",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": 1493,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 14일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000469",
-     "note": "KOPIS 공연시설 정보 — 전북대학교 삼성문화회관 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000469-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1493석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.84321,
-   "lon": 127.130056,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "한국소리문화의전당 모악당",
    "aliases": [],
    "our_names": [],
@@ -15318,7 +15240,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전라북도 전주시 덕진구 소리로 31 (덕진동1가) 소리문화전당",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 2037,
    "status": "open",
@@ -15468,37 +15390,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "하남문화예술회관 검단홀(대극장)",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "하남",
-   "district": "",
-   "address": "경기도 하남시 신평로 125",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 911,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 13일, 마지막 2026-11-25 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000095",
-     "note": "KOPIS 공연시설 정보 — 하남문화예술회관 · 검단홀(대극장): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000095-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 911석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.544736,
-   "lon": 127.206837,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "티켓링크 1975 씨어터(구.무지개극장)",
    "aliases": [],
    "our_names": [],
@@ -15525,6 +15416,67 @@
    "capacity_note": "KOPIS 등록 객석 수 1010석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.5465,
    "lon": 127.078806,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "대전컨벤션센터 (DCC) 제2전시장",
+   "aliases": [],
+   "our_names": [],
+   "province": "대전",
+   "city": "대전",
+   "district": "유성구",
+   "address": "대전광역시 유성구 엑스포로 107",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 13일, 마지막 2026-08-01 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000174",
+     "note": "KOPIS 공연시설 정보 — 대전컨벤션센터 (DCC) · 제2전시장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000174-03"
+   ],
+   "lat": 36.374901,
+   "lon": 127.391683,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "전북대학교 삼성문화회관 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "전주",
+   "district": "덕진구",
+   "address": "전북특별자치도 전주시 덕진구 권삼득로 290",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 1493,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 13일, 마지막 2026-11-14 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000469",
+     "note": "KOPIS 공연시설 정보 — 전북대학교 삼성문화회관 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000469-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1493석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.84321,
+   "lon": 127.130056,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -15561,37 +15513,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "이천아트홀 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "이천",
-   "district": "",
-   "address": "경기도 이천시 부악로 40",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1200,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 13일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000824",
-     "note": "KOPIS 공연시설 정보 — 이천아트홀 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000824-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.271192,
-   "lon": 127.434349,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "고려대학교 화정체육관",
    "aliases": [],
    "our_names": [],
@@ -15599,7 +15520,7 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울특별시 성북구 안암로 145",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 8057,
    "status": "open",
@@ -15622,36 +15543,6 @@
    "geo_method": "kopis",
    "geo_checked": "2026-11-29",
    "mainstream": true
-  },
-  {
-   "name": "서울 서보아트스페이스(서보미술문화공간) 보이드 홀",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "마포구",
-   "address": "서울특별시 마포구 월드컵북로12안길 3",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
-   "capacity": null,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 13일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004146",
-     "note": "KOPIS 공연시설 정보 — 서보아트스페이스(서보미술문화공간)[서울] · 보이드 홀: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC004146-01"
-   ],
-   "lat": 37.562078,
-   "lon": 126.915274,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
   },
   {
    "name": "인천문화예술회관 복합문화공간",
@@ -15679,6 +15570,37 @@
    ],
    "lat": 37.447767,
    "lon": 126.700083,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "하남문화예술회관 검단홀(대극장)",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "하남",
+   "district": "",
+   "address": "경기도 하남시 신평로 125",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 911,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 12일, 마지막 2026-10-17 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000095",
+     "note": "KOPIS 공연시설 정보 — 하남문화예술회관 · 검단홀(대극장): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000095-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 911석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.544736,
+   "lon": 127.206837,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -15772,6 +15694,37 @@
    "capacity_note": "KOPIS 등록 객석 수 1290석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.649853,
    "lon": 126.834985,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "이천아트홀 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "이천",
+   "district": "",
+   "address": "경기도 이천시 부악로 40",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1200,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 12일, 마지막 2026-08-26 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000824",
+     "note": "KOPIS 공연시설 정보 — 이천아트홀 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000824-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.271192,
+   "lon": 127.434349,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -15878,7 +15831,7 @@
    "city": "인천",
    "district": "연수구",
    "address": "인천광역시 연수구 센트럴로 123",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 5000,
    "status": "open",
@@ -15903,6 +15856,36 @@
    "geo_method": "kopis",
    "geo_checked": "2026-11-29",
    "mainstream": true
+  },
+  {
+   "name": "서울 서보아트스페이스(서보미술문화공간) 보이드 홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 월드컵북로12안길 3",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 12일, 마지막 2026-11-21 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004146",
+     "note": "KOPIS 공연시설 정보 — 서보아트스페이스(서보미술문화공간)[서울] · 보이드 홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004146-01"
+   ],
+   "lat": 37.562078,
+   "lon": 126.915274,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
   },
   {
    "name": "플렉스홀 3호점",
@@ -16027,37 +16010,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "수성아트피아 소극장 (소공연장)",
-   "aliases": [],
-   "our_names": [],
-   "province": "대구",
-   "city": "대구",
-   "district": "수성구",
-   "address": "대구광역시 수성구 무학로 180",
-   "type": "theater",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 301,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 11일, 마지막 2026-12-30 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000204",
-     "note": "KOPIS 공연시설 정보 — 수성아트피아 · 소극장 (소공연장): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000204-02"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 301석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.829543,
-   "lon": 128.628415,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "구미시문화예술회관 대공연장",
    "aliases": [],
    "our_names": [],
@@ -16127,7 +16079,7 @@
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 12000,
    "status": "open",
@@ -16178,6 +16130,37 @@
    "capacity_note": "KOPIS 등록 객석 수 495석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.475773,
    "lon": 126.647542,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "수성아트피아 소극장 (소공연장)",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "수성구",
+   "address": "대구광역시 수성구 무학로 180",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 301,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 10일, 마지막 2026-08-15 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000204",
+     "note": "KOPIS 공연시설 정보 — 수성아트피아 · 소극장 (소공연장): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000204-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 301석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.829543,
+   "lon": 128.628415,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -16246,99 +16229,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "성산아트홀 소극장",
-   "aliases": [],
-   "our_names": [],
-   "province": "경남",
-   "city": "창원",
-   "district": "성산구",
-   "address": "경상남도 창원시 성산구 중앙대로 181",
-   "type": "theater",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 510,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 10일, 마지막 2026-12-08 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000885",
-     "note": "KOPIS 공연시설 정보 — 성산아트홀 · 소극장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000885-03"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 510석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.229387,
-   "lon": 128.683119,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "HD아트센터(구 현대예술관) 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "울산",
-   "city": "울산",
-   "district": "동구",
-   "address": "울산광역시 동구 명덕로 10",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 962,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 10일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001166",
-     "note": "KOPIS 공연시설 정보 — HD아트센터(구 현대예술관) · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001166-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 962석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.522951,
-   "lon": 129.430973,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "익산예술의전당 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "전북",
-   "city": "익산",
-   "district": "",
-   "address": "전라북도 익산시 동서로 490",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1202,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 10일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001356",
-     "note": "KOPIS 공연시설 정보 — 익산예술의전당 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001356-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1202석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.951553,
-   "lon": 126.986906,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "K-POP STAGE (구. 윤형빈소극장 [홍대] )",
    "aliases": [],
    "our_names": [],
@@ -16377,7 +16267,7 @@
    "city": "인천",
    "district": "남동구",
    "address": "인천광역시 남동구 소래로 500",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 8828,
    "status": "open",
@@ -16428,37 +16318,6 @@
    "capacity_note": "KOPIS 등록 객석 수 405석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.49886,
    "lon": 126.990517,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "LG아트센터 서울 LG SIGNATURE 홀",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "강서구",
-   "address": "서울특별시 강서구 마곡중앙로 136",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 1335,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 10일, 마지막 2026-11-21 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003045",
-     "note": "KOPIS 공연시설 정보 — LG아트센터 서울 · LG SIGNATURE 홀: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC003045-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1335석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.565363,
-   "lon": 126.829389,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -16534,7 +16393,7 @@
    "city": "서울",
    "district": "구로구",
    "address": "서울특별시 구로구 가마산로25길 9-24",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 1124,
    "status": "open",
@@ -16553,6 +16412,98 @@
    "capacity_note": "KOPIS 등록 객석 수 1124석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.49654,
    "lon": 126.888968,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "성산아트홀 소극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경남",
+   "city": "창원",
+   "district": "성산구",
+   "address": "경상남도 창원시 성산구 중앙대로 181",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 510,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2026-11-17 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000885",
+     "note": "KOPIS 공연시설 정보 — 성산아트홀 · 소극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000885-03"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 510석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.229387,
+   "lon": 128.683119,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "HD아트센터(구 현대예술관) 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "울산",
+   "city": "울산",
+   "district": "동구",
+   "address": "울산광역시 동구 명덕로 10",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 962,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2026-11-20 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001166",
+     "note": "KOPIS 공연시설 정보 — HD아트센터(구 현대예술관) · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001166-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 962석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.522951,
+   "lon": 129.430973,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "올림픽공원",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "송파구",
+   "address": "서울특별시 송파구 올림픽로 424 올림픽공원",
+   "type": "festival",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2026-11-27 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
+     "note": "KOPIS 공연시설 정보 — 올림픽공원: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001247"
+   ],
+   "lat": 37.52112,
+   "lon": 127.128364,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -16584,6 +16535,37 @@
    "capacity_note": "KOPIS 등록 객석 수 1286석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.619969,
    "lon": 127.467917,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "익산예술의전당 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "익산",
+   "district": "",
+   "address": "전라북도 익산시 동서로 490",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1202,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2026-11-07 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001356",
+     "note": "KOPIS 공연시설 정보 — 익산예술의전당 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001356-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1202석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.951553,
+   "lon": 126.986906,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -16627,7 +16609,7 @@
    "city": "광주",
    "district": "광산구",
    "address": "전남광주통합특별시 광산구 광주여대길 45",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 8337,
    "status": "open",
@@ -16652,6 +16634,69 @@
    "mainstream": true
   },
   {
+   "name": "고척스카이돔",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "구로구",
+   "address": "서울특별시 구로구 경인로 430",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 16744,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2027-01-09 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001901",
+     "note": "KOPIS 공연시설 정보 — 고척스카이돔: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001901"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 16744석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.498415,
+   "lon": 126.867219,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true
+  },
+  {
+   "name": "LG아트센터 서울 LG SIGNATURE 홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강서구",
+   "address": "서울특별시 강서구 마곡중앙로 136",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 1335,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 9일, 마지막 2026-11-19 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003045",
+     "note": "KOPIS 공연시설 정보 — LG아트센터 서울 · LG SIGNATURE 홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003045-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1335석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.565363,
+   "lon": 126.829389,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "아트스페이스 흥학관",
    "aliases": [],
    "our_names": [],
@@ -16659,7 +16704,7 @@
    "city": "광주",
    "district": "동구",
    "address": "전남광주통합특별시 동구 문화전당로35번길 16-4",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 150,
    "status": "open",
@@ -16814,7 +16859,7 @@
    "city": "여주",
    "district": "",
    "address": "경기도 여주시 영릉로 125",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 388,
    "status": "open",
@@ -16864,37 +16909,6 @@
    "capacity_note": "KOPIS 등록 객석 수 458석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.171168,
    "lon": 129.174016,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "경북고령대가야문화누리 (구. 대가야국악당) 대공연장 (우륵홀)",
-   "aliases": [],
-   "our_names": [],
-   "province": "경북",
-   "city": "고령군",
-   "district": "",
-   "address": "경상북도 고령군 대가야읍 왕릉로 30",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 638,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 8일, 마지막 2026-11-25 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000863",
-     "note": "KOPIS 공연시설 정보 — 경북고령대가야문화누리 (구. 대가야국악당) · 대공연장 (우륵홀): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000863-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 638석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.726585,
-   "lon": 128.263613,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -17032,7 +17046,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 창의문로 129",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 20,
    "status": "open",
@@ -17242,6 +17256,37 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "경북고령대가야문화누리 (구. 대가야국악당) 대공연장 (우륵홀)",
+   "aliases": [],
+   "our_names": [],
+   "province": "경북",
+   "city": "고령군",
+   "district": "",
+   "address": "경상북도 고령군 대가야읍 왕릉로 30",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 638,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 7일, 마지막 2026-11-15 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000863",
+     "note": "KOPIS 공연시설 정보 — 경북고령대가야문화누리 (구. 대가야국악당) · 대공연장 (우륵홀): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000863-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 638석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.726585,
+   "lon": 128.263613,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "거제문화예술회관 대극장",
    "aliases": [],
    "our_names": [],
@@ -17366,66 +17411,34 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "올림픽공원",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "송파구",
-   "address": "서울특별시 송파구 올림픽로 424 올림픽공원",
-   "type": "festival",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 7일, 마지막 2024-12-27 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
-     "note": "KOPIS 공연시설 정보 — 올림픽공원: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001247"
-   ],
-   "lat": 37.52112,
-   "lon": 127.128364,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "엑스코(exco) 제1전시장(서관)",
+   "name": "엑스코(exco)",
    "aliases": [],
    "our_names": [],
    "province": "대구",
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 9000,
+   "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 7일, 마지막 2026-11-28 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
-     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 제1전시장(서관): 주소·좌표·객석"
+     "note": "KOPIS 공연시설 정보 — 엑스코(exco): 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC001366-10"
+    "FC001366"
    ],
-   "capacity_note": "KOPIS 등록 객석 수 9000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.907821,
    "lon": 128.612776,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29",
-   "mainstream": true
+   "geo_checked": "2026-11-29"
   },
   {
    "name": "밀양아리랑아트센터 대공연장",
@@ -17466,7 +17479,7 @@
    "city": "광주",
    "district": "동구",
    "address": "전남광주통합특별시 동구 조선대길 146",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1000,
    "status": "open",
@@ -17497,7 +17510,7 @@
    "city": "청주",
    "district": "청원구",
    "address": "충청북도 청주시 청원구 대성로 298",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -17527,7 +17540,7 @@
    "city": "용인",
    "district": "수지구",
    "address": "경기도 용인시 수지구 신수로 767",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 40,
    "status": "open",
@@ -17551,37 +17564,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "세종예술의전당 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "세종",
-   "city": "세종",
-   "district": "",
-   "address": "세종특별자치시 국립박물관로 21",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": 1071,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 7일, 마지막 2026-11-26 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002877",
-     "note": "KOPIS 공연시설 정보 — 세종예술의전당 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC002877-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1071석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 36.486671,
-   "lon": 127.267368,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "히든 사운드",
    "aliases": [],
    "our_names": [],
@@ -17589,7 +17571,7 @@
    "city": "화성",
    "district": "",
    "address": "경기도 화성시 지산1길 22-4",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -17651,7 +17633,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 영동대로 511",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1004,
    "status": "open",
@@ -17701,37 +17683,6 @@
    "capacity_note": "KOPIS 등록 객석 수 1318석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.039462,
    "lon": 127.033968,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "애월뮤직팩토리",
-   "aliases": [],
-   "our_names": [],
-   "province": "제주",
-   "city": "제주",
-   "district": "",
-   "address": "제주특별자치도 제주시 애월읍 엄수로 63",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 100,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 7일, 마지막 2026-11-27 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004757",
-     "note": "KOPIS 공연시설 정보 — 애월뮤직팩토리 · 애월뮤직팩토리: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC004757-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 33.47029,
-   "lon": 126.381111,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -17794,37 +17745,6 @@
    "capacity_note": "KOPIS 등록 객석 수 502석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.26189,
    "lon": 127.037432,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "양천문화회관 대극장",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "양천구",
-   "address": "서울특별시 양천구 목동서로 367",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 684,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 6일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000091",
-     "note": "KOPIS 공연시설 정보 — 양천문화회관 · 대극장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000091-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 684석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.516455,
-   "lon": 126.863232,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -17899,7 +17819,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 어울마당로 65",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -17960,7 +17880,7 @@
    "city": "당진",
    "district": "",
    "address": "충청남도 당진시 무수동2길 25-21",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 1001,
    "status": "open",
@@ -17979,37 +17899,6 @@
    "capacity_note": "KOPIS 등록 객석 수 1001석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.890144,
    "lon": 126.637866,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "군산예술의전당 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "전북",
-   "city": "군산",
-   "district": "",
-   "address": "전라북도 군산시 백토로 203",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1200,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 6일, 마지막 2026-11-22 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000447",
-     "note": "KOPIS 공연시설 정보 — 군산예술의전당 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000447-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.960808,
-   "lon": 126.70684,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -18273,7 +18162,7 @@
    "city": "수원",
    "district": "장안구",
    "address": "경기도 수원시 장안구 경수대로 893",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 5145,
    "status": "open",
@@ -18305,7 +18194,7 @@
    "city": "파주",
    "district": "",
    "address": "경기도 파주시 문산읍 임진각로 148-40",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 30000,
    "status": "open",
@@ -18337,7 +18226,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 소월로 322",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 615,
    "status": "open",
@@ -18423,6 +18312,37 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "세종예술의전당 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "세종",
+   "city": "세종",
+   "district": "",
+   "address": "세종특별자치시 국립박물관로 21",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 1071,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 6일, 마지막 2026-06-27 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002877",
+     "note": "KOPIS 공연시설 정보 — 세종예술의전당 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC002877-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1071석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 36.486671,
+   "lon": 127.267368,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "부천아트센터 소공연장",
    "aliases": [],
    "our_names": [],
@@ -18461,7 +18381,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 장충단로 180",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 477,
    "status": "open",
@@ -18523,7 +18443,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 연세로7안길 26",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -18553,7 +18473,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 연무장길 28-12",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 41,
    "status": "open",
@@ -18572,6 +18492,38 @@
    "capacity_note": "KOPIS 등록 객석 수 41석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.543069,
    "lon": 127.052284,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "애월뮤직팩토리",
+   "aliases": [],
+   "our_names": [],
+   "province": "제주",
+   "city": "제주",
+   "district": "",
+   "address": "제주특별자치도 제주시 애월읍 엄수로 63",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 100,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 6일, 마지막 2026-10-16 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004757",
+     "note": "KOPIS 공연시설 정보 — 애월뮤직팩토리 · 애월뮤직팩토리: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004757",
+    "FC004757-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 33.47029,
+   "lon": 126.381111,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -18602,6 +18554,37 @@
    ],
    "lat": 37.576167,
    "lon": 126.889217,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "양천문화회관 대극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "양천구",
+   "address": "서울특별시 양천구 목동서로 367",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 684,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 5일, 마지막 2026-08-29 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000091",
+     "note": "KOPIS 공연시설 정보 — 양천문화회관 · 대극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000091-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 684석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.516455,
+   "lon": 126.863232,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -18819,6 +18802,37 @@
    "capacity_note": "KOPIS 등록 객석 수 642석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.456278,
    "lon": 126.800489,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "군산예술의전당 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "군산",
+   "district": "",
+   "address": "전라북도 군산시 백토로 203",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1200,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 5일, 마지막 2026-10-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000447",
+     "note": "KOPIS 공연시설 정보 — 군산예술의전당 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000447-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.960808,
+   "lon": 126.70684,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -19103,6 +19117,38 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "엑스코(exco) 제1전시장(서관)",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "북구",
+   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 9000,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 5일, 마지막 2026-01-31 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
+     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 제1전시장(서관): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001366-10"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 9000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.907821,
+   "lon": 128.612776,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true
+  },
+  {
    "name": "GB성암아트홀",
    "aliases": [],
    "our_names": [],
@@ -19172,7 +19218,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 한강대로23길 55",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 220,
    "status": "open",
@@ -19203,7 +19249,7 @@
    "city": "부천",
    "district": "",
    "address": "경기도 부천시 석천로 293",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 5403,
    "status": "open",
@@ -19329,7 +19375,7 @@
    "city": "안동",
    "district": "",
    "address": "경상북도 안동시 풍천면 도청대로 455",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 873,
    "status": "open",
@@ -19360,7 +19406,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 잔다리로 59",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 100,
    "status": "open",
@@ -19515,7 +19561,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 와우산로18길 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -19545,7 +19591,7 @@
    "city": "광주",
    "district": "남구",
    "address": "전남광주통합특별시 남구 천변좌로338번길 7",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 100,
    "status": "open",
@@ -19607,7 +19653,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 응암로 118",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 80,
    "status": "open",
@@ -19638,7 +19684,7 @@
    "city": "서울",
    "district": "서초구",
    "address": "서울특별시 서초구 언남길 15-13",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -19668,7 +19714,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 동교로 178",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -19686,6 +19732,36 @@
    ],
    "lat": 37.556283,
    "lon": 126.921757,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "성남아트센터",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "성남",
+   "district": "분당구",
+   "address": "경기도 성남시 분당구 성남대로 808",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 4일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000016",
+     "note": "KOPIS 공연시설 정보 — 성남아트센터: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000016"
+   ],
+   "lat": 37.402731,
+   "lon": 127.131243,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -19729,7 +19805,7 @@
    "city": "광주",
    "district": "남구",
    "address": "전남광주통합특별시 남구 천변좌로338번길 7",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 715,
    "status": "open",
@@ -19904,37 +19980,6 @@
    "capacity_note": "KOPIS 등록 객석 수 687석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.754064,
    "lon": 126.312249,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "목포시민문화체육센터 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "전남",
-   "city": "목포",
-   "district": "",
-   "address": "전남광주통합특별시 목포시 부주로 312",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 1207,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 4일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000491",
-     "note": "KOPIS 공연시설 정보 — 목포시민문화체육센터 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000491-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 1207석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 34.812275,
-   "lon": 126.436793,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -20224,7 +20269,7 @@
    "city": "대전",
    "district": "중구",
    "address": "대전광역시 중구 중앙로 32",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 140,
    "status": "open",
@@ -20255,7 +20300,7 @@
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 대학로 80",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -20273,36 +20318,6 @@
    ],
    "lat": 35.889842,
    "lon": 128.612695,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "엑스코(exco)",
-   "aliases": [],
-   "our_names": [],
-   "province": "대구",
-   "city": "대구",
-   "district": "북구",
-   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 4일, 마지막 2024-12-21 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
-     "note": "KOPIS 공연시설 정보 — 엑스코(exco): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001366"
-   ],
-   "lat": 35.907821,
-   "lon": 128.612776,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -20501,7 +20516,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 효자로23",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 100,
    "status": "open",
@@ -20624,7 +20639,7 @@
    "city": "용인",
    "district": "기흥구",
    "address": "경기도 용인시 기흥구 덕영대로 1732",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 1834,
    "status": "open",
@@ -20717,7 +20732,7 @@
    "city": "강릉",
    "district": "",
    "address": "강원도 강릉시 범일로579번길 24",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 6017,
    "status": "open",
@@ -20749,7 +20764,7 @@
    "city": "서울",
    "district": "동작구",
    "address": "서울특별시 동작구 현충로 104",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -20779,7 +20794,7 @@
    "city": "고양",
    "district": "일산서구",
    "address": "경기도 고양시 일산서구 중앙로 1601",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 43000,
    "status": "open",
@@ -20841,7 +20856,7 @@
    "city": "서울",
    "district": "동작구",
    "address": "서울특별시 동작구 동작대로11길 87",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -21328,6 +21343,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
+   "aliases": [],
+   "our_names": [],
+   "province": "광주",
+   "city": "광주",
+   "district": "북구",
+   "address": "전남광주통합특별시 북구 북문대로 60",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 3일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000233",
+     "note": "KOPIS 공연시설 정보 — 전남광주통합특별시 예술의전당 (구. 광주예술의전당): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000233"
+   ],
+   "lat": 35.177712,
+   "lon": 126.881702,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "진해문화센터 (진해구민회관)",
    "aliases": [],
    "our_names": [],
@@ -21519,7 +21564,7 @@
    "city": "금산군",
    "district": "",
    "address": "충청남도 금산군 금산읍 금산로 1559",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 704,
    "status": "open",
@@ -21538,37 +21583,6 @@
    "capacity_note": "KOPIS 등록 객석 수 704석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.112776,
    "lon": 127.49221,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "서산시문화회관 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "충남",
-   "city": "서산",
-   "district": "",
-   "address": "충청남도 서산시 문화로 54",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 601,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 3일, 마지막 2026-11-27 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000429",
-     "note": "KOPIS 공연시설 정보 — 서산시문화회관 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000429-01"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 601석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 36.786124,
-   "lon": 126.44837,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -21634,6 +21648,68 @@
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "전북대학교 삼성문화회관",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "전주",
+   "district": "덕진구",
+   "address": "전북특별자치도 전주시 덕진구 권삼득로 290",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 3일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000469",
+     "note": "KOPIS 공연시설 정보 — 전북대학교 삼성문화회관: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000469"
+   ],
+   "lat": 35.84321,
+   "lon": 127.130056,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "목포시민문화체육센터",
+   "aliases": [],
+   "our_names": [],
+   "province": "전남",
+   "city": "목포",
+   "district": "",
+   "address": "전남광주통합특별시 목포시 부주로 312",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 1207,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 3일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000491",
+     "note": "KOPIS 공연시설 정보 — 목포시민문화체육센터: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000491",
+    "FC000491-01"
+   ],
+   "lat": 34.812275,
+   "lon": 126.436793,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 1207석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "순천문화예술회관 대극장",
@@ -21921,7 +21997,7 @@
    "city": "서울",
    "district": "광진구",
    "address": "서울특별시 광진구 능동로 120 (화양동) 건국대학교",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 805,
    "status": "unknown",
@@ -21974,38 +22050,6 @@
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "엑스코(exco) 전시6홀",
-   "aliases": [],
-   "our_names": [],
-   "province": "대구",
-   "city": "대구",
-   "district": "북구",
-   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 4000,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 3일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
-     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 전시6홀: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001366-14"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 4000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 35.907821,
-   "lon": 128.612776,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29",
-   "mainstream": true
   },
   {
    "name": "꿈꾸는씨어터",
@@ -22108,7 +22152,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 언주로 564 (역삼동) 라움아트센터",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 828,
    "status": "open",
@@ -22139,7 +22183,7 @@
    "city": "인천",
    "district": "부평구",
    "address": "인천광역시 부평구 주부토로 173",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 126,
    "status": "open",
@@ -22232,7 +22276,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 연무장 15길 11",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 350,
    "status": "open",
@@ -22263,7 +22307,7 @@
    "city": "안양",
    "district": "동안구",
    "address": "경기도 안양시 동안구 평촌대로 389",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 6690,
    "status": "open",
@@ -22389,7 +22433,7 @@
    "city": "인천",
    "district": "미추홀구",
    "address": "인천광역시 미추홀구 매소홀로 618",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 49195,
    "status": "open",
@@ -22421,7 +22465,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 증산로 87",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 10000,
    "status": "open",
@@ -22578,7 +22622,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 동숭길 3",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '국립'",
    "capacity": null,
    "status": "unknown",
@@ -22669,7 +22713,7 @@
    "city": "서울",
    "district": "강서구",
    "address": "서울특별시 강서구 가로공원로 195",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 215,
    "status": "open",
@@ -22732,7 +22776,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 와우산로29길 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 50,
    "status": "unknown",
@@ -22763,7 +22807,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 신촌로2안길 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 85,
    "status": "unknown",
@@ -22794,7 +22838,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 돈화문로5가길 1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -22825,7 +22869,7 @@
    "city": "과천",
    "district": "",
    "address": "경기도 과천시 중앙로 487",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -22855,7 +22899,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 창경궁로35길 21",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로)'",
    "capacity": null,
    "status": "open",
@@ -22916,7 +22960,7 @@
    "city": "화성",
    "district": "",
    "address": "경기도 화성시 봉담읍 삼천병마로 1182",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -22946,7 +22990,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 세종대로 169",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -22976,7 +23020,7 @@
    "city": "안산",
    "district": "상록구",
    "address": "경기도 안산시 상록구 안산대학로 155",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1000,
    "status": "open",
@@ -23007,7 +23051,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 연무장15길 11",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -23037,7 +23081,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 월드컵북로 120",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -23067,7 +23111,7 @@
    "city": "공주",
    "district": "",
    "address": "충청남도 공주시 봉산길 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -23116,36 +23160,6 @@
    "capacity_note": "KOPIS 등록 객석 수 1052석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.550556,
    "lon": 127.088262,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "성남아트센터",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "성남",
-   "district": "분당구",
-   "address": "경기도 성남시 분당구 성남대로 808",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2024-12-27 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000016",
-     "note": "KOPIS 공연시설 정보 — 성남아트센터: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000016"
-   ],
-   "lat": 37.402731,
-   "lon": 127.131243,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -23207,37 +23221,6 @@
    "capacity_note": "KOPIS 등록 객석 수 250석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.551262,
    "lon": 127.157619,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "나루아트센터 대공연장",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "광진구",
-   "address": "서울특별시 광진구 능동로 76",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": 618,
-   "status": "open",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000039",
-     "note": "KOPIS 공연시설 정보 — 나루아트센터 · 대공연장: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000039-02"
-   ],
-   "capacity_note": "KOPIS 등록 객석 수 618석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
-   "lat": 37.537353,
-   "lon": 127.070525,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -23305,6 +23288,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "고양아람누리",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "고양",
+   "district": "일산동구",
+   "address": "경기도 고양시 일산동구 중앙로 1286 (마두동) 고양아람누리",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000127",
+     "note": "KOPIS 공연시설 정보 — 고양아람누리: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000127"
+   ],
+   "lat": 37.661407,
+   "lon": 126.774338,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "고양아람누리 아람음악당",
    "aliases": [],
    "our_names": [],
@@ -23312,7 +23325,7 @@
    "city": "고양",
    "district": "일산동구",
    "address": "경기도 고양시 일산동구 중앙로 1286 (마두동) 고양아람누리",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 1449,
    "status": "open",
@@ -23405,7 +23418,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 영동대로 513",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1080,
    "status": "unknown",
@@ -23518,36 +23531,6 @@
    "capacity_note": "KOPIS 등록 객석 수 212석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.843378,
    "lon": 128.522844,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
-   "aliases": [],
-   "our_names": [],
-   "province": "광주",
-   "city": "광주",
-   "district": "북구",
-   "address": "전남광주통합특별시 북구 북문대로 60",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2024-12-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000233",
-     "note": "KOPIS 공연시설 정보 — 전남광주통합특별시 예술의전당 (구. 광주예술의전당): 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000233"
-   ],
-   "lat": 35.177712,
-   "lon": 126.881702,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -23684,7 +23667,7 @@
    "city": "금산군",
    "district": "",
    "address": "충청남도 금산군 금산읍 금산로 1559",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 250,
    "status": "open",
@@ -23703,6 +23686,37 @@
    "capacity_note": "KOPIS 등록 객석 수 250석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 36.112776,
    "lon": 127.49221,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "서산시문화회관 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "충남",
+   "city": "서산",
+   "district": "",
+   "address": "충청남도 서산시 문화로 54",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 601,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2025-12-05 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000429",
+     "note": "KOPIS 공연시설 정보 — 서산시문화회관 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000429-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 601석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 36.786124,
+   "lon": 126.44837,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -23770,6 +23784,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "군산예술의전당",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "군산",
+   "district": "",
+   "address": "전라북도 군산시 백토로 203",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000447",
+     "note": "KOPIS 공연시설 정보 — 군산예술의전당: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000447"
+   ],
+   "lat": 35.960808,
+   "lon": 126.70684,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "부안예술회관",
    "aliases": [],
    "our_names": [],
@@ -23827,66 +23871,6 @@
    "capacity_note": "KOPIS 등록 객석 수 556석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.939343,
    "lon": 126.968681,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "전북대학교 삼성문화회관",
-   "aliases": [],
-   "our_names": [],
-   "province": "전북",
-   "city": "전주",
-   "district": "덕진구",
-   "address": "전북특별자치도 전주시 덕진구 권삼득로 290",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2024-12-28 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000469",
-     "note": "KOPIS 공연시설 정보 — 전북대학교 삼성문화회관: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000469"
-   ],
-   "lat": 35.84321,
-   "lon": 127.130056,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "목포시민문화체육센터",
-   "aliases": [],
-   "our_names": [],
-   "province": "전남",
-   "city": "목포",
-   "district": "",
-   "address": "전남광주통합특별시 목포시 부주로 312",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2024-12-15 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000491",
-     "note": "KOPIS 공연시설 정보 — 목포시민문화체육센터: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000491"
-   ],
-   "lat": 34.812275,
-   "lon": 126.436793,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -24201,6 +24185,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "이천아트홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "이천",
+   "district": "",
+   "address": "경기도 이천시 부악로 40",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000824",
+     "note": "KOPIS 공연시설 정보 — 이천아트홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000824"
+   ],
+   "lat": 37.271192,
+   "lon": 127.434349,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "영도문화예술회관 소공연장(절영홀)",
    "aliases": [],
    "our_names": [],
@@ -24332,7 +24346,7 @@
    "city": "김해",
    "district": "",
    "address": "경상남도 김해시 김해대로 2060",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "unknown",
@@ -24479,7 +24493,7 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "천마아트센터 챔버홀",
+   "name": "천마아트센터",
    "aliases": [],
    "our_names": [],
    "province": "경북",
@@ -24489,25 +24503,26 @@
    "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 510,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2025-11-01 (2026-11-29 확인)",
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001337",
-     "note": "KOPIS 공연시설 정보 — 천마아트센터 · 챔버홀: 주소·좌표·객석"
+     "note": "KOPIS 공연시설 정보 — 천마아트센터: 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
+    "FC001337",
     "FC001337-02"
    ],
-   "capacity_note": "KOPIS 등록 객석 수 510석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.836732,
    "lon": 128.754368,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 510석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "강릉원주대학교 해람문화관",
@@ -24517,7 +24532,7 @@
    "city": "강릉",
    "district": "",
    "address": "강원도 강릉시 죽헌길 7",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 1076,
    "status": "open",
@@ -24572,6 +24587,68 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "엑스코(exco) 전시6홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "북구",
+   "address": "대구광역시 북구 엑스코로 10 (산격동) 대구전시컨벤션센터",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 4000,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-10-10 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001366",
+     "note": "KOPIS 공연시설 정보 — 엑스코(exco) · 전시6홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001366-14"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 4000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.907821,
+   "lon": 128.612776,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true
+  },
+  {
+   "name": "성신여자대학교 운정그린캠퍼스",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강북구",
+   "address": "서울특별시 강북구 도봉로76가길 55",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001390",
+     "note": "KOPIS 공연시설 정보 — 성신여자대학교 운정그린캠퍼스: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001390"
+   ],
+   "lat": 37.591671,
+   "lon": 127.021242,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "부산학생예술문화회관 대극장",
    "aliases": [],
    "our_names": [],
@@ -24610,7 +24687,7 @@
    "city": "대전",
    "district": "서구",
    "address": "대전광역시 서구 둔산대로 181",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 750,
    "status": "open",
@@ -24641,7 +24718,7 @@
    "city": "대구",
    "district": "수성구",
    "address": "대구광역시 수성구 팔현길 212 - 0 호텔인터불고",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 1500,
    "status": "open",
@@ -24825,7 +24902,7 @@
    "city": "파주",
    "district": "",
    "address": "경기도 파주시 회동길 342",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 400,
    "status": "unknown",
@@ -24887,7 +24964,7 @@
    "city": "광주",
    "district": "광산구",
    "address": "전남광주통합특별시 광산구 광주여대길 45",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -24917,7 +24994,7 @@
    "city": "진주",
    "district": "",
    "address": "경상남도 진주시 남강로 1655",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 5184,
    "status": "open",
@@ -24979,7 +25056,7 @@
    "city": "인천",
    "district": "연수구",
    "address": "인천광역시 연수구 송도문화로 119",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 389,
    "status": "open",
@@ -25136,7 +25213,7 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울특별시 성북구 화랑로13길 60",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 660,
    "status": "open",
@@ -25167,7 +25244,7 @@
    "city": "안동",
    "district": "",
    "address": "경상북도 안동시 육사로 205",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 6209,
    "status": "unknown",
@@ -25199,7 +25276,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 증산로 87",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 300,
    "status": "open",
@@ -25262,7 +25339,7 @@
    "city": "부산",
    "district": "금정구",
    "address": "부산광역시 금정구 금강로 280",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -25292,7 +25369,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 테헤란로 521",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 1160,
    "status": "open",
@@ -25323,7 +25400,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 퇴계로6가길 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -25353,7 +25430,7 @@
    "city": "청주",
    "district": "청원구",
    "address": "충청북도 청주시 청원구 대성로 298",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -25414,7 +25491,7 @@
    "city": "포항",
    "district": "북구",
    "address": "경상북도 포항시 북구 흥해읍 해안로 1374",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -25444,7 +25521,7 @@
    "city": "진주",
    "district": "",
    "address": "경상남도 진주시 충의로 19",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -25474,7 +25551,7 @@
    "city": "청주",
    "district": "청원구",
    "address": "충청북도 청주시 청원구 상당로 314",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 300,
    "status": "open",
@@ -25596,7 +25673,7 @@
    "city": "부산",
    "district": "사상구",
    "address": "부산광역시 사상구 강변대로532번길 94",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -25657,7 +25734,7 @@
    "city": "서울",
    "district": "강동구",
    "address": "서울특별시 강동구 진황도로27길 23",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -25717,7 +25794,7 @@
    "city": "김해",
    "district": "",
    "address": "경상남도 김해시 강동로 81",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -25747,7 +25824,7 @@
    "city": "부산",
    "district": "부산진구",
    "address": "부산광역시 부산진구 서전로46번길 10-7",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -25777,7 +25854,7 @@
    "city": "강진군",
    "district": "",
    "address": "전남광주통합특별시 강진군 군동면 종합운동장길 60",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 2000,
    "status": "open",
@@ -25840,7 +25917,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 양화로16길 26",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 80,
    "status": "unknown",
@@ -25901,7 +25978,7 @@
    "city": "춘천",
    "district": "",
    "address": "강원특별자치도 춘천시 동내면 학곡동2길 25",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -25931,7 +26008,7 @@
    "city": "고양",
    "district": "일산동구",
    "address": "경기도 고양시 일산동구 성현로135번길 103",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -25961,7 +26038,7 @@
    "city": "서울",
    "district": "송파구",
    "address": "서울특별시 송파구 송파대로37길 50",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -25984,6 +26061,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "서울 서보아트스페이스(서보미술문화공간)",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 월드컵북로12안길 3",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004146",
+     "note": "KOPIS 공연시설 정보 — 서보아트스페이스(서보미술문화공간)[서울]: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004146"
+   ],
+   "lat": 37.562078,
+   "lon": 126.915274,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "스튜디오 모음",
    "aliases": [],
    "our_names": [],
@@ -25991,7 +26098,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 녹사평대로 222",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -26021,7 +26128,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 토정로 15",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 75,
    "status": "unknown",
@@ -26052,7 +26159,7 @@
    "city": "목포",
    "district": "",
    "address": "전남광주통합특별시 목포시 대양산단로 23",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -26082,7 +26189,7 @@
    "city": "아산",
    "district": "",
    "address": "충청남도 아산시 도고면 도고산로 810",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 1000,
    "status": "open",
@@ -26113,7 +26220,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 와우산로29길 54",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -26173,7 +26280,7 @@
    "city": "서울",
    "district": "서초구",
    "address": "서울특별시 서초구 서초대로53길 20-17",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -26235,7 +26342,7 @@
    "city": "홍천군",
    "district": "",
    "address": "강원특별자치도 홍천군 홍천읍 태학여내길 22",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 1360,
    "status": "open",
@@ -26359,7 +26466,7 @@
    "city": "나주",
    "district": "",
    "address": "전남광주통합특별시 나주시 전력로 55",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 1000,
    "status": "open",
@@ -26420,7 +26527,7 @@
    "city": "창원",
    "district": "마산회원구",
    "address": "경상남도 창원시 마산회원구 내서읍 함마대로 2640",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 415,
    "status": "open",
@@ -26451,7 +26558,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 양화로6길 27",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -26782,6 +26889,38 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "나루아트센터",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "광진구",
+   "address": "서울특별시 광진구 능동로 76",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 618,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000039",
+     "note": "KOPIS 공연시설 정보 — 나루아트센터: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000039",
+    "FC000039-02"
+   ],
+   "lat": 37.537353,
+   "lon": 127.070525,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 618석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+  },
+  {
    "name": "광명오픈아트홀",
    "aliases": [],
    "our_names": [],
@@ -26937,6 +27076,66 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "양천문화회관",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "양천구",
+   "address": "서울특별시 양천구 목동서로 367",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000091",
+     "note": "KOPIS 공연시설 정보 — 양천문화회관: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000091"
+   ],
+   "lat": 37.516455,
+   "lon": 126.863232,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "하남문화예술회관",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "하남",
+   "district": "",
+   "address": "경기도 하남시 신평로 125",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-25 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000095",
+     "note": "KOPIS 공연시설 정보 — 하남문화예술회관: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000095"
+   ],
+   "lat": 37.544736,
+   "lon": 127.206837,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "극장 온 (ON) (구.CJ아지트)",
    "aliases": [],
    "our_names": [],
@@ -26993,36 +27192,6 @@
    ],
    "lat": 37.488633,
    "lon": 126.770658,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
-   "name": "고양아람누리",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "고양",
-   "district": "일산동구",
-   "address": "경기도 고양시 일산동구 중앙로 1286 (마두동) 고양아람누리",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-12-07 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000127",
-     "note": "KOPIS 공연시설 정보 — 고양아람누리: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000127"
-   ],
-   "lat": 37.661407,
-   "lon": 126.774338,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -27189,7 +27358,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 영동대로 513",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -27237,6 +27406,66 @@
    ],
    "lat": 37.511683,
    "lon": 127.059108,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "대전컨벤션센터 (DCC)",
+   "aliases": [],
+   "our_names": [],
+   "province": "대전",
+   "city": "대전",
+   "district": "유성구",
+   "address": "대전광역시 유성구 엑스포로 107",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000174",
+     "note": "KOPIS 공연시설 정보 — 대전컨벤션센터 (DCC): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000174"
+   ],
+   "lat": 36.374901,
+   "lon": 127.391683,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "수성아트피아",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "수성구",
+   "address": "대구광역시 수성구 무학로 180",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-30 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000204",
+     "note": "KOPIS 공연시설 정보 — 수성아트피아: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000204"
+   ],
+   "lat": 35.829543,
+   "lon": 128.628415,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -27371,7 +27600,7 @@
    "city": "과천",
    "district": "",
    "address": "경기도 과천시 상하벌로 110",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -27518,6 +27747,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "마포 KT&G 상상마당 라이브홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 어울마당로 65",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000328",
+     "note": "KOPIS 공연시설 정보 — KT&G 상상마당 라이브홀 [마포]: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000328"
+   ],
+   "lat": 37.550925,
+   "lon": 126.921142,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "평택시북부문예회관 대공연장",
    "aliases": [],
    "our_names": [],
@@ -27587,7 +27846,7 @@
    "city": "원주",
    "district": "",
    "address": "강원도 원주시 서원대로 331",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 600,
    "status": "unknown",
@@ -27710,7 +27969,7 @@
    "city": "당진",
    "district": "",
    "address": "충청남도 당진시 무수동2길 25-21",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 300,
    "status": "open",
@@ -27734,31 +27993,31 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "군산예술의전당",
+   "name": "서산시문화회관",
    "aliases": [],
    "our_names": [],
-   "province": "전북",
-   "city": "군산",
+   "province": "충남",
+   "city": "서산",
    "district": "",
-   "address": "전라북도 군산시 백토로 203",
+   "address": "충청남도 서산시 문화로 54",
    "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-12-08 (2026-11-29 확인)",
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-27 (2026-11-29 확인)",
    "sources": [
     {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000447",
-     "note": "KOPIS 공연시설 정보 — 군산예술의전당: 주소·좌표·객석"
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000429",
+     "note": "KOPIS 공연시설 정보 — 서산시문화회관: 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC000447"
+    "FC000429"
    ],
-   "lat": 35.960808,
-   "lon": 126.70684,
+   "lat": 36.786124,
+   "lon": 126.44837,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -27802,7 +28061,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전라북도 전주시 덕진구 소리로 31 (덕진동1가) 소리문화전당",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "unknown",
@@ -28048,7 +28307,7 @@
    "city": "인천",
    "district": "중구",
    "address": "인천광역시 중구 제물량로 238",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 200,
    "status": "open",
@@ -28234,7 +28493,7 @@
    "city": "원주",
    "district": "",
    "address": "강원도 원주시 단구로 170",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 4291,
    "status": "open",
@@ -28420,7 +28679,7 @@
    "city": "고양",
    "district": "덕양구",
    "address": "경기도 고양시 덕양구 어울림로 33",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "unknown",
@@ -28443,36 +28702,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "이천아트홀",
-   "aliases": [],
-   "our_names": [],
-   "province": "경기",
-   "city": "이천",
-   "district": "",
-   "address": "경기도 이천시 부악로 40",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-12-14 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000824",
-     "note": "KOPIS 공연시설 정보 — 이천아트홀: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC000824"
-   ],
-   "lat": 37.271192,
-   "lon": 127.434349,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "GS칼텍스 예울마루",
    "aliases": [],
    "our_names": [],
@@ -28480,7 +28709,7 @@
    "city": "여수",
    "district": "",
    "address": "전남광주통합특별시 여수시 예울마루로 100",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "unknown",
@@ -28559,6 +28788,36 @@
    "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.515673,
    "lon": 126.679871,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "경북고령대가야문화누리 (구. 대가야국악당)",
+   "aliases": [],
+   "our_names": [],
+   "province": "경북",
+   "city": "고령군",
+   "district": "",
+   "address": "경상북도 고령군 대가야읍 왕릉로 30",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-25 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000863",
+     "note": "KOPIS 공연시설 정보 — 경북고령대가야문화누리 (구. 대가야국악당): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000863"
+   ],
+   "lat": 35.726585,
+   "lon": 128.263613,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -28687,6 +28946,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "성산아트홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "경남",
+   "city": "창원",
+   "district": "성산구",
+   "address": "경상남도 창원시 성산구 중앙대로 181",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-08 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000885",
+     "note": "KOPIS 공연시설 정보 — 성산아트홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000885"
+   ],
+   "lat": 35.229387,
+   "lon": 128.683119,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "아산시 평생학습관(아산아트홀) 아산아트홀(아산시평생학습관)",
    "aliases": [],
    "our_names": [],
@@ -28756,7 +29045,7 @@
    "city": "고창군",
    "district": "",
    "address": "전라북도 고창군 고창읍 모양성로 11",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 625,
    "status": "open",
@@ -28873,7 +29162,7 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "HD아트센터(구 현대예술관) 소공연장",
+   "name": "HD아트센터(구 현대예술관)",
    "aliases": [],
    "our_names": [],
    "province": "울산",
@@ -28884,24 +29173,25 @@
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 218,
    "status": "open",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2025-12-20 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-28 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001166",
-     "note": "KOPIS 공연시설 정보 — HD아트센터(구 현대예술관) · 소공연장: 주소·좌표·객석"
+     "note": "KOPIS 공연시설 정보 — HD아트센터(구 현대예술관): 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
+    "FC001166",
     "FC001166-02"
    ],
-   "capacity_note": "KOPIS 등록 객석 수 218석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 35.522951,
    "lon": 129.430973,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 218석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "군포문화예술회관 철쭉홀",
@@ -29158,7 +29448,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전북특별자치도 전주시 덕진구 전주천동로 376",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 162,
    "status": "unknown",
@@ -29189,7 +29479,7 @@
    "city": "광주",
    "district": "동구",
    "address": "전남광주통합특별시 동구 문화전당로 38",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '국립'",
    "capacity": null,
    "status": "unknown",
@@ -29311,7 +29601,7 @@
    "city": "안산",
    "district": "단원구",
    "address": "경기도 안산시 단원구 적금로 202",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 420,
    "status": "open",
@@ -29342,7 +29632,7 @@
    "city": "울산",
    "district": "중구",
    "address": "울산광역시 중구 종가로 405",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "unknown",
@@ -29395,36 +29685,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "천마아트센터",
-   "aliases": [],
-   "our_names": [],
-   "province": "경북",
-   "city": "경산",
-   "district": "",
-   "address": "경상북도 경산시 대학로 280",
-   "type": "hall",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-11-30 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001337",
-     "note": "KOPIS 공연시설 정보 — 천마아트센터: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001337"
-   ],
-   "lat": 35.836732,
-   "lon": 128.754368,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "한림대학교 일송아트홀",
    "aliases": [],
    "our_names": [],
@@ -29451,6 +29711,36 @@
    "capacity_note": "KOPIS 등록 객석 수 780석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.886871,
    "lon": 127.736969,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "익산예술의전당",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "익산",
+   "district": "",
+   "address": "전라북도 익산시 동서로 490",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-28 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001356",
+     "note": "KOPIS 공연시설 정보 — 익산예술의전당: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001356"
+   ],
+   "lat": 35.951553,
+   "lon": 126.986906,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -29548,36 +29838,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "성신여자대학교 운정그린캠퍼스",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "강북구",
-   "address": "서울특별시 강북구 도봉로76가길 55",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-12-21 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001390",
-     "note": "KOPIS 공연시설 정보 — 성신여자대학교 운정그린캠퍼스: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC001390"
-   ],
-   "lat": 37.591671,
-   "lon": 127.021242,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "영등포 아트스퀘어(B2)",
    "aliases": [],
    "our_names": [],
@@ -29585,7 +29845,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 영중로 15",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 150,
    "status": "unknown",
@@ -29647,7 +29907,7 @@
    "city": "수원",
    "district": "장안구",
    "address": "경기도 수원시 장안구 이목로 24-25",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": 300,
    "status": "unknown",
@@ -30141,7 +30401,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 수표로 33",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 400,
    "status": "open",
@@ -30172,7 +30432,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 연무장 15길 11",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -30233,7 +30493,7 @@
    "city": "이천",
    "district": "",
    "address": "경기도 이천시 마장면 지산로 267",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 72,
    "status": "open",
@@ -30264,7 +30524,7 @@
    "city": "서울",
    "district": "서초구",
    "address": "서울특별시 서초구 바우뫼로 12길 70",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 2000,
    "status": "unknown",
@@ -30328,7 +30588,7 @@
    "city": "광주",
    "district": "동구",
    "address": "전남광주통합특별시 동구 조선대길 146",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -30358,7 +30618,7 @@
    "city": "가평군",
    "district": "",
    "address": "경기도 가평군 가평읍 석봉로 100",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 254,
    "status": "unknown",
@@ -30483,7 +30743,7 @@
    "city": "서울",
    "district": "노원구",
    "address": "서울특별시 노원구 광운로 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -30513,7 +30773,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 양녕로 445",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 616,
    "status": "open",
@@ -30604,7 +30864,7 @@
    "city": "포항",
    "district": "남구",
    "address": "경상북도 포항시 남구 희망대로 810",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 2500,
    "status": "unknown",
@@ -30667,7 +30927,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 증가로 43-1 (연희동) 101호",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "unknown",
@@ -30698,7 +30958,7 @@
    "city": "익산",
    "district": "",
    "address": "전라북도 익산시 익산대로 460",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 5000,
    "status": "open",
@@ -30730,7 +30990,7 @@
    "city": "천안",
    "district": "서북구",
    "address": "충청남도 천안시 서북구 성환읍 성산샘길 45 청음사",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 5500,
    "status": "open",
@@ -30792,7 +31052,7 @@
    "city": "울산",
    "district": "중구",
    "address": "울산광역시 중구 염포로 85",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 5831,
    "status": "unknown",
@@ -30854,7 +31114,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 이화여대길 52",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 2900,
    "status": "open",
@@ -30886,7 +31146,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 삼일대로17길 23",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 70,
    "status": "unknown",
@@ -30917,7 +31177,7 @@
    "city": "아산",
    "district": "",
    "address": "충청남도 아산시 탕정면 탕정면로8번길 47-1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 30,
    "status": "unknown",
@@ -30948,7 +31208,7 @@
    "city": "대구",
    "district": "수성구",
    "address": "대구광역시 수성구 용학로 106-7",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 3000,
    "status": "unknown",
@@ -30980,7 +31240,7 @@
    "city": "부산",
    "district": "남구",
    "address": "부산광역시 남구 문현금융로 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -31010,7 +31270,7 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울특별시 성북구 서경로 124",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 439,
    "status": "unknown",
@@ -31103,7 +31363,7 @@
    "city": "서울",
    "district": "관악구",
    "address": "서울특별시 관악구 관악로 1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -31133,7 +31393,7 @@
    "city": "부산",
    "district": "동래구",
    "address": "부산광역시 동래구 사직로 55-32",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 14099,
    "status": "unknown",
@@ -31165,7 +31425,7 @@
    "city": "경주",
    "district": "",
    "address": "경상북도 경주시 황성공원로 29",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -31195,7 +31455,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 칠패로 5",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -31256,7 +31516,7 @@
    "city": "전주",
    "district": "완산구",
    "address": "전라북도 전주시 완산구 전주객사3길 67",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 943,
    "status": "unknown",
@@ -31287,7 +31547,7 @@
    "city": "전주",
    "district": "완산구",
    "address": "전라북도 전주시 완산구 천잠로 303",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -31348,7 +31608,7 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울특별시 성북구 동소문로10길 34-16",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로)'",
    "capacity": null,
    "status": "unknown",
@@ -31378,7 +31638,7 @@
    "city": "안산",
    "district": "상록구",
    "address": "경기도 안산시 상록구 본오로 182",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 151,
    "status": "open",
@@ -31397,6 +31657,36 @@
    "capacity_note": "KOPIS 등록 객석 수 151석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.301279,
    "lon": 126.867322,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "부산 KT&G 상상마당 라이브홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "부산",
+   "city": "부산",
+   "district": "부산진구",
+   "address": "부산광역시 부산진구 서면로 39",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-06 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002785",
+     "note": "KOPIS 공연시설 정보 — KT&G 상상마당 라이브홀 [부산]: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC002785"
+   ],
+   "lat": 35.154272,
+   "lon": 129.057303,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
@@ -31440,7 +31730,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 양화로7길 28",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -31470,7 +31760,7 @@
    "city": "부산",
    "district": "연제구",
    "address": "부산광역시 연제구 월드컵대로 344",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 53769,
    "status": "open",
@@ -31502,7 +31792,7 @@
    "city": "서울",
    "district": "서초구",
    "address": "서울특별시 서초구 강남대로49길 10",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -31593,7 +31883,7 @@
    "city": "전주",
    "district": "완산구",
    "address": "전라북도 전주시 완산구 용머리로 36",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 130,
    "status": "open",
@@ -31624,7 +31914,7 @@
    "city": "철원군",
    "district": "",
    "address": "강원도 철원군 철원읍 금강산로 265",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 250,
    "status": "open",
@@ -31809,7 +32099,7 @@
    "city": "인천",
    "district": "중구",
    "address": "인천광역시 중구 공항동로 136",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -31832,6 +32122,36 @@
    "geo_checked": "2026-11-29"
   },
   {
+   "name": "LG아트센터 서울",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강서구",
+   "address": "서울특별시 강서구 마곡중앙로 136",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-21 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003045",
+     "note": "KOPIS 공연시설 정보 — LG아트센터 서울: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003045"
+   ],
+   "lat": 37.565363,
+   "lon": 126.829389,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
    "name": "제주종합경기장",
    "aliases": [],
    "our_names": [],
@@ -31839,7 +32159,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 서광로2길 24",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -31869,7 +32189,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 성산로 533",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 76,
    "status": "open",
@@ -31900,7 +32220,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 신산로 82",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 151,
    "status": "open",
@@ -31931,7 +32251,7 @@
    "city": "구미",
    "district": "",
    "address": "경상북도 구미시 박정희로 375-19",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 6273,
    "status": "unknown",
@@ -31963,7 +32283,7 @@
    "city": "목포",
    "district": "",
    "address": "전남광주통합특별시 목포시 대양로 286",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 3366,
    "status": "unknown",
@@ -31995,7 +32315,7 @@
    "city": "강릉",
    "district": "",
    "address": "강원도 강릉시 수리골길 100",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 8000,
    "status": "open",
@@ -32027,7 +32347,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 성미산로29길 33",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -32057,7 +32377,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 매봉산로 31",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 800,
    "status": "open",
@@ -32088,7 +32408,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 테헤란로 409",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 100,
    "status": "unknown",
@@ -32150,7 +32470,7 @@
    "city": "서울",
    "district": "서초구",
    "address": "서울특별시 서초구 올림픽대로 2085-14",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 550,
    "status": "unknown",
@@ -32181,7 +32501,7 @@
    "city": "부산",
    "district": "부산진구",
    "address": "부산광역시 부산진구 동천로 4",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -32211,7 +32531,7 @@
    "city": "부산",
    "district": "해운대구",
    "address": "부산광역시 해운대구 해운대로570번길 8",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -32333,7 +32653,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 애월읍 광령서길 2",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -32363,7 +32683,7 @@
    "city": "김천",
    "district": "",
    "address": "경상북도 김천시 용전1로1길 17",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 464,
    "status": "unknown",
@@ -32394,7 +32714,7 @@
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 침산로 93",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 241,
    "status": "unknown",
@@ -32425,7 +32745,7 @@
    "city": "울산",
    "district": "남구",
    "address": "울산광역시 남구 화합로 185",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -32486,7 +32806,7 @@
    "city": "계룡",
    "district": "",
    "address": "충청남도 계룡시 엄사면 문화1로 51",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 718,
    "status": "unknown",
@@ -32518,7 +32838,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 강남대로 480",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 100,
    "status": "open",
@@ -32579,7 +32899,7 @@
    "city": "고양",
    "district": "일산서구",
    "address": "경기도 고양시 일산서구 중앙로 1601",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -32609,7 +32929,7 @@
    "city": "서울",
    "district": "광진구",
    "address": "서울특별시 광진구 워커힐로 177",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -32639,7 +32959,7 @@
    "city": "서울",
    "district": "중랑구",
    "address": "서울특별시 중랑구 동일로 711",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 70,
    "status": "unknown",
@@ -32670,7 +32990,7 @@
    "city": "강릉",
    "district": "",
    "address": "강원특별자치도 강릉시 죽헌길 7",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 130,
    "status": "unknown",
@@ -32732,7 +33052,7 @@
    "city": "수원",
    "district": "팔달구",
    "address": "경기도 수원시 팔달구 정조로 817",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 258,
    "status": "unknown",
@@ -32855,7 +33175,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 성덕정길 151",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -32885,7 +33205,7 @@
    "city": "경산",
    "district": "",
    "address": "경상북도 경산시 경안로39길 31",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -32908,7 +33228,7 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "로데아트센터 콘서트홀",
+   "name": "로데아트센터",
    "aliases": [],
    "our_names": [],
    "province": "서울",
@@ -32917,21 +33237,20 @@
    "address": "서울특별시 서초구 남부순환로317길 79",
    "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
-   "capacity": 209,
+   "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-22 (2026-11-29 확인)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003861",
-     "note": "KOPIS 공연시설 정보 — 로데아트센터 · 콘서트홀: 주소·좌표·객석"
+     "note": "KOPIS 공연시설 정보 — 로데아트센터: 주소·좌표·객석"
     }
    ],
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC003861-01"
+    "FC003861"
    ],
-   "capacity_note": "KOPIS 등록 객석 수 209석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "lat": 37.483134,
    "lon": 127.010301,
    "geo_confidence": "high",
@@ -33007,7 +33326,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 홍익로6길 74",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33097,7 +33416,7 @@
    "city": "담양군",
    "district": "",
    "address": "전남광주통합특별시 담양군 담양읍 관방제림길 69",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -33127,7 +33446,7 @@
    "city": "서울",
    "district": "도봉구",
    "address": "서울특별시 도봉구 마들로11길 77",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -33157,7 +33476,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 창경궁로22길 23",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 250,
    "status": "unknown",
@@ -33181,36 +33500,6 @@
    "geo_checked": "2026-11-29"
   },
   {
-   "name": "서울 서보아트스페이스(서보미술문화공간)",
-   "aliases": [],
-   "our_names": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "마포구",
-   "address": "서울특별시 마포구 월드컵북로12안길 3",
-   "type": "live_club",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
-   "capacity": null,
-   "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-11-30 (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004146",
-     "note": "KOPIS 공연시설 정보 — 서보아트스페이스(서보미술문화공간)[서울]: 주소·좌표·객석"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC004146"
-   ],
-   "lat": 37.562078,
-   "lon": 126.915274,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
-  },
-  {
    "name": "단밤스튜디오",
    "aliases": [],
    "our_names": [],
@@ -33218,7 +33507,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 월드컵북로5가길 30 (서교동) 1층",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33248,7 +33537,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 수표로 96",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33278,7 +33567,7 @@
    "city": "구미",
    "district": "",
    "address": "경상북도 구미시 금오산로 198-14",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -33308,7 +33597,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 선유로 165",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 225,
    "status": "unknown",
@@ -33339,7 +33628,7 @@
    "city": "부산",
    "district": "영도구",
    "address": "부산광역시 영도구 대교로46번길 46",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33429,7 +33718,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 성지1길 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 150,
    "status": "unknown",
@@ -33490,7 +33779,7 @@
    "city": "부산",
    "district": "수영구",
    "address": "부산광역시 수영구 광남로 14 (남천동) 301호",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -33520,7 +33809,7 @@
    "city": "전주",
    "district": "완산구",
    "address": "전북특별자치도 전주시 완산구 동문길 45",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 10,
    "status": "unknown",
@@ -33581,7 +33870,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 한림읍 금능5길 21",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33611,7 +33900,7 @@
    "city": "창원",
    "district": "진해구",
    "address": "경상남도 창원시 진해구 충무로 43",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 15000,
    "status": "unknown",
@@ -33643,7 +33932,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 율곡로 1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "unknown",
@@ -33705,7 +33994,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 당산로18길 5",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 20,
    "status": "unknown",
@@ -33736,7 +34025,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 어울마당로 77-1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33797,7 +34086,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 퇴계로 176",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33858,7 +34147,7 @@
    "city": "증평군",
    "district": "",
    "address": "충청북도 증평군 도안면 벨포레길 346",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 100,
    "status": "open",
@@ -33889,7 +34178,7 @@
    "city": "서울",
    "district": "강남구",
    "address": "서울특별시 강남구 논현로 34",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 30,
    "status": "unknown",
@@ -33920,7 +34209,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전북특별자치도 전주시 덕진구 백제대로 567",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -33950,7 +34239,7 @@
    "city": "광주",
    "district": "서구",
    "address": "전남광주통합특별시 서구 무진대로 904",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -33980,7 +34269,7 @@
    "city": "대전",
    "district": "동구",
    "address": "대전광역시 동구 동서대로 1689",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 230,
    "status": "unknown",
@@ -34011,7 +34300,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 왕십리광장로 17",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 214,
    "status": "unknown",
@@ -34042,7 +34331,7 @@
    "city": "인천",
    "district": "남동구",
    "address": "인천광역시 남동구 예술로 198",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 169,
    "status": "unknown",
@@ -34073,7 +34362,7 @@
    "city": "철원군",
    "district": "",
    "address": "강원특별자치도 철원군 철원읍 금강산로 319",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34103,7 +34392,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 통일로32길 3",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34133,7 +34422,7 @@
    "city": "성남",
    "district": "분당구",
    "address": "경기도 성남시 분당구 황새울로311번길 36",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -34163,7 +34452,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 뚝섬로17길 35",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -34254,7 +34543,7 @@
    "city": "제천",
    "district": "",
    "address": "충청북도 제천시 의림대로42길 22",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34284,7 +34573,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 월드컵북로 94",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -34344,7 +34633,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전북특별자치도 전주시 덕진구 명륜3길 17-2",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34374,7 +34663,7 @@
    "city": "서울",
    "district": "성북구",
    "address": "서울특별시 성북구 삼선교로14길 48",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34404,7 +34693,7 @@
    "city": "광주",
    "district": "",
    "address": "경기도 광주시 삼지곡길 95",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34434,7 +34723,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 애월읍 하소로 735",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "unknown",
@@ -34496,7 +34785,7 @@
    "city": "전주",
    "district": "완산구",
    "address": "전북특별자치도 전주시 완산구 홍산남로 59-17",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -34586,7 +34875,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 인사동5길 25",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 100,
    "status": "unknown",
@@ -34617,7 +34906,7 @@
    "city": "부산",
    "district": "영도구",
    "address": "부산광역시 영도구 태종로 727",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34647,7 +34936,7 @@
    "city": "전주",
    "district": "덕진구",
    "address": "전북특별자치도 전주시 덕진구 기린대로 1055",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "unknown",
@@ -34677,7 +34966,7 @@
    "city": "이천",
    "district": "",
    "address": "경기도 이천시 신둔면 도자예술로62번길 123",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34707,7 +34996,7 @@
    "city": "경산",
    "district": "",
    "address": "경상북도 경산시 하양읍 하양로 13-13",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 2160,
    "status": "unknown",
@@ -34739,7 +35028,7 @@
    "city": "화성",
    "district": "",
    "address": "경기도 화성시 효행로707번길 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 50,
    "status": "unknown",
@@ -34770,7 +35059,7 @@
    "city": "경주",
    "district": "",
    "address": "경상북도 경주시 황성공원로 30",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 12119,
    "status": "unknown",
@@ -34832,7 +35121,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 이태원로54길 5",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "unknown",
@@ -34862,7 +35151,7 @@
    "city": "진주",
    "district": "",
    "address": "경상남도 진주시 남강로659번길 10-1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 30,
    "status": "open",
@@ -34893,7 +35182,7 @@
    "city": "원주",
    "district": "",
    "address": "강원특별자치도 원주시 지정면 신평로 132",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -34923,7 +35212,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 장충단로13길 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 20,
    "status": "unknown",
@@ -34954,7 +35243,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 장충단로13길 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 20,
    "status": "unknown",
@@ -35047,7 +35336,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 연희로 199",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -35107,7 +35396,7 @@
    "city": "진주",
    "district": "",
    "address": "경상남도 진주시 에나로175번길 11",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35260,7 +35549,7 @@
    "city": "공주",
    "district": "",
    "address": "충청남도 공주시 고마나루길 73",
-   "type": "live_club",
+   "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
    "capacity": null,
    "status": "open",
@@ -35383,7 +35672,7 @@
    "city": "안산",
    "district": "단원구",
    "address": "경기도 안산시 단원구 적금로 120",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": 200,
    "status": "open",
@@ -35444,7 +35733,7 @@
    "city": "안산",
    "district": "상록구",
    "address": "경기도 안산시 상록구 충장로 427",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 372,
    "status": "open",
@@ -35475,7 +35764,7 @@
    "city": "하남",
    "district": "",
    "address": "경기도 하남시 아리수로 600",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": 12057,
    "status": "open",
@@ -35507,7 +35796,7 @@
    "city": "서울",
    "district": "중구",
    "address": "서울특별시 중구 창경궁로8길 11",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -35537,7 +35826,7 @@
    "city": "제주",
    "district": "",
    "address": "제주특별자치도 제주시 연동7길 41",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35567,7 +35856,7 @@
    "city": "구례군",
    "district": "",
    "address": "전남광주통합특별시 구례군 광의면 노고단로 209",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35628,7 +35917,7 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 경인로74길 6",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35688,7 +35977,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 충정로 20",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35718,7 +36007,7 @@
    "city": "춘천",
    "district": "",
    "address": "강원특별자치도 춘천시 남산면 남이섬길 1",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 150,
    "status": "open",
@@ -35749,7 +36038,7 @@
    "city": "서울",
    "district": "서대문구",
    "address": "서울특별시 서대문구 연희로11나길 7-7",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35779,7 +36068,7 @@
    "city": "서울",
    "district": "성동구",
    "address": "서울특별시 성동구 뚝섬로17길 33",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35809,7 +36098,7 @@
    "city": "부산",
    "district": "수영구",
    "address": "부산광역시 수영구 광안해변로370번길 9-8",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -35870,7 +36159,7 @@
    "city": "대구",
    "district": "북구",
    "address": "대구광역시 북구 대천로18길 4-24",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -35900,7 +36189,7 @@
    "city": "대전",
    "district": "중구",
    "address": "대전광역시 중구 대흥로121번길 30-5",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 20,
    "status": "open",
@@ -35961,7 +36250,7 @@
    "city": "성남",
    "district": "수정구",
    "address": "경기도 성남시 수정구 청계산로4길 63",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "open",
@@ -35992,7 +36281,7 @@
    "city": "광주",
    "district": "남구",
    "address": "전남광주통합특별시 남구 제중로47번길 10",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36052,7 +36341,7 @@
    "city": "서울",
    "district": "용산구",
    "address": "서울특별시 용산구 우사단로 40",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "open",
@@ -36083,7 +36372,7 @@
    "city": "울산",
    "district": "남구",
    "address": "울산광역시 남구 대학로94번길 5-22",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -36113,7 +36402,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 월드컵북로1길 74",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36143,7 +36432,7 @@
    "city": "광주",
    "district": "남구",
    "address": "전남광주통합특별시 남구 천변좌로 420",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36173,7 +36462,7 @@
    "city": "대구",
    "district": "중구",
    "address": "대구광역시 중구 북성로 96",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -36203,7 +36492,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 와우산로 76",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -36295,7 +36584,7 @@
    "city": "서울",
    "district": "중랑구",
    "address": "서울특별시 중랑구 망우로70길 118",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36325,7 +36614,7 @@
    "city": "서울",
    "district": "종로구",
    "address": "서울특별시 종로구 수표로 134",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 50,
    "status": "open",
@@ -36356,7 +36645,7 @@
    "city": "부산",
    "district": "남구",
    "address": "부산광역시 남구 용소로 45",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
    "capacity": null,
    "status": "open",
@@ -36386,7 +36675,7 @@
    "city": "시흥",
    "district": "",
    "address": "경기도 시흥시 수인로3413번길 6",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": null,
    "status": "open",
@@ -36416,7 +36705,7 @@
    "city": "안동",
    "district": "",
    "address": "경상북도 안동시 경동로 684",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
    "capacity": 300,
    "status": "open",
@@ -36447,7 +36736,7 @@
    "city": "영덕군",
    "district": "",
    "address": "경상북도 영덕군 병곡면 고래불로 68",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36477,7 +36766,7 @@
    "city": "광주",
    "district": "남구",
    "address": "전남광주통합특별시 남구 서서평길 21-2",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",
@@ -36507,7 +36796,7 @@
    "city": "서울",
    "district": "동대문구",
    "address": "서울특별시 동대문구 고미술로 99",
-   "type": "live_club",
+   "type": "",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
    "capacity": null,
    "status": "open",

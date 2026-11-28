@@ -56,6 +56,9 @@ RULES: Dict[Tuple[str, str], Tuple[str, str, Tuple[str, ...]]] = {
     ("sample_genre", "wrong"): ("config/genre_overrides.json", "표본에서 장르가 틀림 — 맞는 갈래 적기", ("genre", "evidence")),
     ("sample_lineup", "wrong"): ("data/raw 공연 원본·수집 규칙", "출연 기록이 틀림 — 원본 줄과 수집기 규칙 확인", ("원인",)),
     ("sample_outcome", "wrong"): ("data/raw 정답 원본", "정답 기록이 틀림 — 원본 줄(프로그램·결과·발표일) 확인", ("원인",)),
+    ("venue", "right"): ("config/venue_aliases.json", "같은 공연장 — 다른 표기로 묶기 (넣은 뒤 kopis_venue_link --redo --apply, "
+                         "collect_kopis --rebuild)", ()),
+    ("venue", "wrong"): ("config/venues_kr.json (kopis_venue_link)", "다른 공연장 — KOPIS 시설을 새 공연장으로 넣게 표시", ()),
 }
 
 
@@ -127,6 +130,10 @@ def _draft(base: str, r: Mapping) -> dict:
         draft["other_key"] = m.group(1) if m else ""
     elif base in ("genre", "sample_genre"):
         draft["genre_hint"] = r["memo"]
+    elif base == "venue":
+        kopis, _, ours = (r.get("display_name") or "").partition(" ↔ ")
+        draft.update({"venue": ours.strip(), "variants": [kopis.strip()] if kopis.strip() else [],
+                      "reason": f"KOPIS 공연시설 '{kopis.strip()}'와 주소 같음 — 사람 확인 {r['checked_at']}"})
     return draft
 
 

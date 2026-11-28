@@ -14,6 +14,12 @@ mkdir -p records
 LOG="$ROOT/records/daily_run.log"
 exec >>"$LOG" 2>&1
 echo "===== $DAY $(TZ=Asia/Seoul date +%H:%M:%S) 시작"
+if ! bash "$ROOT/scripts/wait_online.sh"; then   # 인터넷이 없으면 헛돌지 않고 끝냄 (최대 1시간 기다림) → 아침 07:30 보조 예약이 다시 돌림
+  echo "$DAY" > "$ROOT/records/daily_run.offline"
+  echo "===== 끝 (인터넷 없음) $(TZ=Asia/Seoul date +%H:%M:%S)"
+  exit 0
+fi
+rm -f "$ROOT/records/daily_run.offline"
 
 "$PY" scripts/collect_poclanos.py --days 3 || echo "⚠️ 포크라노스 수집 실패"
 "$PY" scripts/collect_selection.py --site all || echo "⚠️ 선정 명단(부산 루키즈·세종·경북) 수집 실패"

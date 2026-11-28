@@ -313,3 +313,22 @@ class StripTest(unittest.TestCase):
         self.assertEqual([e["name"] for e in c2["venues"]], ["롤링홀", "사람이 넣은 곳"])
         self.assertNotIn("kopis_ids", c2["venues"][0])
         self.assertEqual(list(k2["venues"]), ["롤링홀"])
+
+
+class NewEntryTypeTest(unittest.TestCase):
+    """새 KOPIS 공연장 종류: 이름에 근거가 없으면 '라이브클럽'으로 짐작하지 않음 (대강당·체육관·도서관이 라이브클럽이 되던 문제)."""
+
+    def site_of(self, name, chartr=""):
+        return {**kl.site(fac(mt10id="FC5", fcltynm=name, fcltychartr=chartr, adres="경상북도 김천시 율곡동 1"), ""),
+                "nights": 1, "last": "2026-11-01"}
+
+    def test_no_evidence_means_unknown_type(self):
+        self.assertEqual(kl.new_entry(self.site_of("김천시립율곡도서관", "공공(기타)"), "2026-11-29")["type"], "")
+        self.assertEqual(kl.new_entry(self.site_of("계룡시민체육관", "기타(비공연장)"), "2026-11-29")["type"], "")
+
+    def test_public_arts_center_is_hall(self):
+        self.assertEqual(kl.new_entry(self.site_of("영천시민회관 대공연장", "공공(문예회관)"), "2026-11-29")["type"], "hall")
+        self.assertEqual(kl.new_entry(self.site_of("어떤곳", "공공(문예회관)"), "2026-11-29")["type"], "hall")
+
+    def test_live_words_keep_live_club(self):
+        self.assertEqual(kl.new_entry(self.site_of("클럽 리얼라이즈", "민간(대학로 외)"), "2026-11-29")["type"], "live_club")
