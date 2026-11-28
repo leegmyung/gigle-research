@@ -79,3 +79,19 @@ class RenderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NotesTest(unittest.TestCase):
+    """사람 해석은 docs/score_options_notes.md 에 따로 두고, 자동 문서는 그 내용을 붙이기만 한다(덮어쓰지 않음)."""
+
+    def test_notes_section_embeds_file_text(self):
+        sec = so.notes_section("## 4. 사람이 읽은 해석\n\n한 줄: 테스트")
+        self.assertIn("한 줄: 테스트", sec)
+        self.assertIn("score_options_notes.md", sec)
+
+    def test_missing_notes(self):
+        self.assertIn("아직 없음", so.notes_section(""))
+
+    def test_notes_path_separate_from_doc(self):
+        self.assertNotEqual(so.NOTES, so.DOC)
+        self.assertEqual(so.PROMO_SUMMARY.name, "pending_promotion.json")

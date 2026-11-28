@@ -40,6 +40,7 @@ import lab_sql  # noqa: E402
 ROOT = lab_sql.ROOT
 DOC = ROOT / "docs" / "score_options_2026-11-29.md"
 SUMMARY = ROOT / "docs" / "data" / "score_options.json"
+NOTES = ROOT / "docs" / "score_options_notes.md"   # 사람 해석 — 자동 문서가 붙이기만 하고 덮어쓰지 않는다
 SCORE_REVIEW = ROOT / "docs" / "data" / "score_review.json"
 RAW_DIR = ROOT / "data" / "raw"
 GRID = (-0.3, 0.1, 0.3, 0.5, 1.0)
@@ -346,12 +347,21 @@ def render(out: dict) -> str:
                 m = r[b][s]
                 lines.append(f"| {r['label']} | {bl} | {sl} | {m['v2_auc']:.3f} | {m['new_auc']:.3f} | "
                              f"{m['v2_pos']}→{m['new_pos']} | {m['v2_hits']}→{m['new_hits']} |")
-    return "\n".join(lines) + "\n"
+    notes = NOTES.read_text(encoding="utf-8") if NOTES.exists() else ""
+    return "\n".join(lines) + "\n\n" + notes_section(notes)
+
+
+def notes_section(notes: str) -> str:
+    """사람 해석(docs/score_options_notes.md)을 그대로 붙인다 — 스크립트를 다시 돌려도 해석은 지워지지 않는다."""
+    head = "> 아래 4절은 사람이 쓴 해석이다. 원본은 [score_options_notes.md](score_options_notes.md) — 숫자가 바뀌면 그 파일만 고친다.\n\n"
+    body = notes.strip()
+    return head + (body if body else "## 4. 사람이 읽은 해석\n\n아직 없음.") + "\n"
 
 
 # ---------- 검증 대기 출처 승격 시험 (--promotion, 2026-11-29) ----------
 
 PROMO_DOC = ROOT / "docs" / "pending_promotion_2026-11-29.md"
+PROMO_SUMMARY = ROOT / "docs" / "data" / "pending_promotion.json"   # remeasure 가 판정 유지 여부를 비교
 PROMOTIONS = {   # 키 → (이름, 발굴로 바꿀 신호 조건) — docs/pending_sources_2026-11-29.md 의 승격 후보 + KOPIS 소형 공연
     "r": ("공연:regional = 발굴", "source = 'regional'"),
     "t": ("큐레이션:trackzero = 발굴", "source = 'trackzero'"),
@@ -441,7 +451,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"{table_row(k, r)} {VERDICT_TEXT[r['verdict']]}")
         if not args.no_write:
             PROMO_DOC.write_text(render_promotion(out), encoding="utf-8")
-            print(f"✅ → {PROMO_DOC.relative_to(ROOT)}")
+            PROMO_SUMMARY.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
+            print(f"✅ → {PROMO_DOC.relative_to(ROOT)} · {PROMO_SUMMARY.relative_to(ROOT)}")
         return 0
     out = run(args.reps)
     for k, r in out["results"].items():

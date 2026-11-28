@@ -1,0 +1,642 @@
+{
+ "data_end": "2026-11-29",
+ "reps": 1000,
+ "cutoffs": [
+  "2021-01-01",
+  "2021-07-01",
+  "2022-01-01",
+  "2022-07-01",
+  "2023-01-01",
+  "2023-07-01",
+  "2024-01-01",
+  "2024-07-01",
+  "2025-01-01",
+  "2025-07-01"
+ ],
+ "results": {
+  "r": {
+   "label": "공연:regional = 발굴",
+   "risk": "지역 음악창작소·지역 페스티벌 라인업 — 2018~ 기록이라 과거 기준일에도 신호가 있음",
+   "weights": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.8131,
+     "new_auc": 0.813,
+     "v2_hits": 28,
+     "new_hits": 25,
+     "v2_pos": 126,
+     "new_pos": 126,
+     "auc_diff": -0.0001,
+     "auc_diff_ci": [
+      -0.0028,
+      0.0026
+     ],
+     "hits_diff": -3,
+     "hits_diff_ci": [
+      -7.0,
+      2.0
+     ],
+     "share_a_better": 0.462
+    },
+    "all_10": {
+     "v2_auc": 0.8297,
+     "new_auc": 0.8293,
+     "v2_hits": 61,
+     "new_hits": 58,
+     "v2_pos": 281,
+     "new_pos": 281,
+     "auc_diff": -0.0004,
+     "auc_diff_ci": [
+      -0.0016,
+      0.0008
+     ],
+     "hits_diff": -3,
+     "hits_diff_ci": [
+      -7.0,
+      3.0
+     ],
+     "share_a_better": 0.234
+    },
+    "original_6": {
+     "v2_auc": 0.8409,
+     "new_auc": 0.8402,
+     "v2_hits": 33,
+     "new_hits": 33,
+     "v2_pos": 155,
+     "new_pos": 155,
+     "auc_diff": -0.0006,
+     "auc_diff_ci": [
+      -0.0013,
+      0.0
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      -2.025,
+      1.0
+     ],
+     "share_a_better": 0.027
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.7517,
+     "new_auc": 0.7623,
+     "v2_hits": 13,
+     "new_hits": 15,
+     "v2_pos": 51,
+     "new_pos": 52,
+     "auc_diff": 0.0106,
+     "auc_diff_ci": [
+      0.0013,
+      0.0238
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      0.0,
+      4.025
+     ],
+     "share_a_better": 0.997
+    },
+    "all_10": {
+     "v2_auc": 0.8143,
+     "new_auc": 0.8181,
+     "v2_hits": 39,
+     "new_hits": 40,
+     "v2_pos": 164,
+     "new_pos": 165,
+     "auc_diff": 0.0037,
+     "auc_diff_ci": [
+      0.0,
+      0.0091
+     ],
+     "hits_diff": 1,
+     "hits_diff_ci": [
+      -4.0,
+      4.0
+     ],
+     "share_a_better": 0.975
+    },
+    "original_6": {
+     "v2_auc": 0.8561,
+     "new_auc": 0.8553,
+     "v2_hits": 26,
+     "new_hits": 25,
+     "v2_pos": 113,
+     "new_pos": 113,
+     "auc_diff": -0.0008,
+     "auc_diff_ci": [
+      -0.0015,
+      -0.0002
+     ],
+     "hits_diff": -1,
+     "hits_diff_ci": [
+      -5.0,
+      1.0
+     ],
+     "share_a_better": 0.002
+    }
+   },
+   "verdict": "drop"
+  },
+  "t": {
+   "label": "큐레이션:trackzero = 발굴",
+   "risk": "많은 팀을 실어 후보군이 커짐(11-27 시험에선 구분력이 흐려짐)",
+   "weights": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.8131,
+     "new_auc": 0.8194,
+     "v2_hits": 28,
+     "new_hits": 30,
+     "v2_pos": 126,
+     "new_pos": 127,
+     "auc_diff": 0.0064,
+     "auc_diff_ci": [
+      -0.0005,
+      0.0149
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      0.0,
+      6.0
+     ],
+     "share_a_better": 0.966
+    },
+    "all_10": {
+     "v2_auc": 0.8297,
+     "new_auc": 0.8346,
+     "v2_hits": 61,
+     "new_hits": 68,
+     "v2_pos": 281,
+     "new_pos": 299,
+     "auc_diff": 0.0048,
+     "auc_diff_ci": [
+      -0.01,
+      0.0191
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      1.0,
+      17.0
+     ],
+     "share_a_better": 0.744
+    },
+    "original_6": {
+     "v2_auc": 0.8409,
+     "new_auc": 0.8447,
+     "v2_hits": 33,
+     "new_hits": 38,
+     "v2_pos": 155,
+     "new_pos": 172,
+     "auc_diff": 0.0038,
+     "auc_diff_ci": [
+      -0.018,
+      0.0267
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -1.0,
+      14.0
+     ],
+     "share_a_better": 0.63
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.7517,
+     "new_auc": 0.7596,
+     "v2_hits": 13,
+     "new_hits": 15,
+     "v2_pos": 51,
+     "new_pos": 51,
+     "auc_diff": 0.0079,
+     "auc_diff_ci": [
+      0.0013,
+      0.0161
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      0.0,
+      5.025
+     ],
+     "share_a_better": 0.995
+    },
+    "all_10": {
+     "v2_auc": 0.8143,
+     "new_auc": 0.8268,
+     "v2_hits": 39,
+     "new_hits": 47,
+     "v2_pos": 164,
+     "new_pos": 171,
+     "auc_diff": 0.0125,
+     "auc_diff_ci": [
+      -0.0017,
+      0.0269
+     ],
+     "hits_diff": 8,
+     "hits_diff_ci": [
+      3.0,
+      18.0
+     ],
+     "share_a_better": 0.955
+    },
+    "original_6": {
+     "v2_auc": 0.8561,
+     "new_auc": 0.8717,
+     "v2_hits": 26,
+     "new_hits": 32,
+     "v2_pos": 113,
+     "new_pos": 120,
+     "auc_diff": 0.0156,
+     "auc_diff_ci": [
+      -0.006,
+      0.0381
+     ],
+     "hits_diff": 6,
+     "hits_diff_ci": [
+      2.0,
+      15.0
+     ],
+     "share_a_better": 0.919
+    }
+   },
+   "verdict": "later"
+  },
+  "k": {
+   "label": "공연:kopis 소형 = 발굴",
+   "risk": "KOPIS 2024-11~ 되짚기라 기준일 10개 중 대부분(2021~2025-07)엔 신호가 거의 없음",
+   "weights": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.8131,
+     "new_auc": 0.8131,
+     "v2_hits": 28,
+     "new_hits": 28,
+     "v2_pos": 126,
+     "new_pos": 126,
+     "auc_diff": 0.0,
+     "auc_diff_ci": [
+      0.0,
+      0.0
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      0.0,
+      0.0
+     ],
+     "share_a_better": 0.0
+    },
+    "all_10": {
+     "v2_auc": 0.8297,
+     "new_auc": 0.8295,
+     "v2_hits": 61,
+     "new_hits": 61,
+     "v2_pos": 281,
+     "new_pos": 281,
+     "auc_diff": -0.0002,
+     "auc_diff_ci": [
+      -0.0006,
+      0.0002
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      -2.0,
+      0.0
+     ],
+     "share_a_better": 0.167
+    },
+    "original_6": {
+     "v2_auc": 0.8409,
+     "new_auc": 0.8405,
+     "v2_hits": 33,
+     "new_hits": 33,
+     "v2_pos": 155,
+     "new_pos": 155,
+     "auc_diff": -0.0003,
+     "auc_diff_ci": [
+      -0.001,
+      0.0004
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      -2.0,
+      0.0
+     ],
+     "share_a_better": 0.167
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.7517,
+     "new_auc": 0.7517,
+     "v2_hits": 13,
+     "new_hits": 13,
+     "v2_pos": 51,
+     "new_pos": 51,
+     "auc_diff": 0.0,
+     "auc_diff_ci": [
+      0.0,
+      0.0
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      0.0,
+      0.0
+     ],
+     "share_a_better": 0.0
+    },
+    "all_10": {
+     "v2_auc": 0.8143,
+     "new_auc": 0.8144,
+     "v2_hits": 39,
+     "new_hits": 41,
+     "v2_pos": 164,
+     "new_pos": 164,
+     "auc_diff": 0.0001,
+     "auc_diff_ci": [
+      -0.0006,
+      0.0009
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      -1.0,
+      4.025
+     ],
+     "share_a_better": 0.602
+    },
+    "original_6": {
+     "v2_auc": 0.8561,
+     "new_auc": 0.8562,
+     "v2_hits": 26,
+     "new_hits": 28,
+     "v2_pos": 113,
+     "new_pos": 113,
+     "auc_diff": 0.0001,
+     "auc_diff_ci": [
+      -0.001,
+      0.0015
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      -1.0,
+      4.025
+     ],
+     "share_a_better": 0.602
+    }
+   },
+   "verdict": "drop"
+  },
+  "r+t": {
+   "label": "공연:regional = 발굴 + 큐레이션:trackzero = 발굴",
+   "risk": "두 출처 위험을 모두 가짐",
+   "weights": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.8131,
+     "new_auc": 0.8194,
+     "v2_hits": 28,
+     "new_hits": 28,
+     "v2_pos": 126,
+     "new_pos": 127,
+     "auc_diff": 0.0063,
+     "auc_diff_ci": [
+      -0.001,
+      0.0154
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      -4.0,
+      6.0
+     ],
+     "share_a_better": 0.958
+    },
+    "all_10": {
+     "v2_auc": 0.8297,
+     "new_auc": 0.8343,
+     "v2_hits": 61,
+     "new_hits": 66,
+     "v2_pos": 281,
+     "new_pos": 299,
+     "auc_diff": 0.0046,
+     "auc_diff_ci": [
+      -0.0089,
+      0.0197
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -3.0,
+      15.0
+     ],
+     "share_a_better": 0.738
+    },
+    "original_6": {
+     "v2_auc": 0.8409,
+     "new_auc": 0.8443,
+     "v2_hits": 33,
+     "new_hits": 38,
+     "v2_pos": 155,
+     "new_pos": 172,
+     "auc_diff": 0.0034,
+     "auc_diff_ci": [
+      -0.018,
+      0.0266
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -2.0,
+      12.0
+     ],
+     "share_a_better": 0.633
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.7517,
+     "new_auc": 0.77,
+     "v2_hits": 13,
+     "new_hits": 17,
+     "v2_pos": 51,
+     "new_pos": 52,
+     "auc_diff": 0.0183,
+     "auc_diff_ci": [
+      0.006,
+      0.034
+     ],
+     "hits_diff": 4,
+     "hits_diff_ci": [
+      0.0,
+      7.0
+     ],
+     "share_a_better": 1.0
+    },
+    "all_10": {
+     "v2_auc": 0.8143,
+     "new_auc": 0.8306,
+     "v2_hits": 39,
+     "new_hits": 48,
+     "v2_pos": 164,
+     "new_pos": 172,
+     "auc_diff": 0.0163,
+     "auc_diff_ci": [
+      0.0013,
+      0.0329
+     ],
+     "hits_diff": 9,
+     "hits_diff_ci": [
+      2.0,
+      17.0
+     ],
+     "share_a_better": 0.985
+    },
+    "original_6": {
+     "v2_auc": 0.8561,
+     "new_auc": 0.871,
+     "v2_hits": 26,
+     "new_hits": 31,
+     "v2_pos": 113,
+     "new_pos": 120,
+     "auc_diff": 0.0149,
+     "auc_diff_ci": [
+      -0.0057,
+      0.038
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      0.0,
+      13.0
+     ],
+     "share_a_better": 0.921
+    }
+   },
+   "verdict": "later"
+  },
+  "r+t+k": {
+   "label": "공연:regional = 발굴 + 큐레이션:trackzero = 발굴 + 공연:kopis 소형 = 발굴",
+   "risk": "세 출처 위험을 모두 가짐",
+   "weights": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.8131,
+     "new_auc": 0.8194,
+     "v2_hits": 28,
+     "new_hits": 28,
+     "v2_pos": 126,
+     "new_pos": 127,
+     "auc_diff": 0.0063,
+     "auc_diff_ci": [
+      -0.0006,
+      0.0148
+     ],
+     "hits_diff": 0,
+     "hits_diff_ci": [
+      -4.0,
+      6.0
+     ],
+     "share_a_better": 0.959
+    },
+    "all_10": {
+     "v2_auc": 0.8297,
+     "new_auc": 0.8341,
+     "v2_hits": 61,
+     "new_hits": 65,
+     "v2_pos": 281,
+     "new_pos": 299,
+     "auc_diff": 0.0043,
+     "auc_diff_ci": [
+      -0.009,
+      0.0182
+     ],
+     "hits_diff": 4,
+     "hits_diff_ci": [
+      -4.0,
+      15.025
+     ],
+     "share_a_better": 0.728
+    },
+    "original_6": {
+     "v2_auc": 0.8409,
+     "new_auc": 0.8439,
+     "v2_hits": 33,
+     "new_hits": 37,
+     "v2_pos": 155,
+     "new_pos": 172,
+     "auc_diff": 0.003,
+     "auc_diff_ci": [
+      -0.0174,
+      0.0247
+     ],
+     "hits_diff": 4,
+     "hits_diff_ci": [
+      -3.0,
+      13.0
+     ],
+     "share_a_better": 0.609
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.7517,
+     "new_auc": 0.77,
+     "v2_hits": 13,
+     "new_hits": 17,
+     "v2_pos": 51,
+     "new_pos": 52,
+     "auc_diff": 0.0183,
+     "auc_diff_ci": [
+      0.006,
+      0.0331
+     ],
+     "hits_diff": 4,
+     "hits_diff_ci": [
+      0.0,
+      7.0
+     ],
+     "share_a_better": 1.0
+    },
+    "all_10": {
+     "v2_auc": 0.8143,
+     "new_auc": 0.8307,
+     "v2_hits": 39,
+     "new_hits": 48,
+     "v2_pos": 164,
+     "new_pos": 172,
+     "auc_diff": 0.0163,
+     "auc_diff_ci": [
+      0.0024,
+      0.033
+     ],
+     "hits_diff": 9,
+     "hits_diff_ci": [
+      2.0,
+      18.0
+     ],
+     "share_a_better": 0.991
+    },
+    "original_6": {
+     "v2_auc": 0.8561,
+     "new_auc": 0.8711,
+     "v2_hits": 26,
+     "new_hits": 31,
+     "v2_pos": 113,
+     "new_pos": 120,
+     "auc_diff": 0.015,
+     "auc_diff_ci": [
+      -0.0064,
+      0.0397
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -0.025,
+      13.0
+     ],
+     "share_a_better": 0.911
+    }
+   },
+   "verdict": "later"
+  }
+ },
+ "positives": {
+  "award": 281,
+  "festival": 164
+ }
+}
