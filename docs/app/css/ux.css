@@ -341,6 +341,10 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .team-title-row .review-badge { margin-left: var(--space-1); }
 
 /* #/review */
+/* 주간 품질 점수판 표 (quality_scorecard.js) — 묶음 머리줄은 왼쪽, 옅은 바탕 */
+.qs-table tr.qs-group th { text-align: left; background: var(--surface-2, transparent); }
+.qs-table td.num .small { font-weight: 400; }
+
 .rv-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
 .rv-export { display: inline-flex; gap: var(--space-2); margin-left: auto; }
 .rv-chips { margin-bottom: var(--space-4); }

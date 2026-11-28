@@ -1,0 +1,236 @@
+"""검수 결과 반영 — 앱 #/review '검수 결과 내보내기' CSV 를 읽어 다음 단계로 넘긴다 (2026-11-29).
+
+    python3 scripts/apply_review.py ~/Downloads/review_results_2026-11-29.csv
+    python3 scripts/apply_review.py 파일.csv --dry-run      # 아무것도 쓰지 않고 요약만
+
+하는 일 (설정 파일은 자동으로 고치지 않는다 — 사람이 고친 값은 근거와 함께 사람이 넣는다):
+  (a) 누적      records/review_results/results.csv — 팀·이유마다 가장 최근 판정 (커밋 안 되는 폴더, 메모 포함)
+  (b) 적용 제안  records/review_results/apply_suggestions.json · .md — 고칠 것이 생긴 판정을 설정 파일별로
+        신인 미확인 '틀림' · 기성 의심 '맞음'  → config/debut_overrides.json
+        연결 애매 '틀림' · 표본 링크 '틀림'    → config/link_blocklist.json
+        중복 의심 '맞음' → config/artist_aliases.json aliases / '틀림'(다른 팀) → distinct
+        동명 위험 '맞음'                      → config/artist_aliases.json platform_ids
+        장르 '틀림' · 표본 장르 '틀림'         → config/genre_overrides.json
+      제안마다 draft(읽어 낸 값)와 needs(사람이 채울 것 — 근거 링크 등)를 적는다. 확인 후 직접 설정에 옮긴다.
+  (c) 확인 완료  config/review_confirmed.json — '맞음' 판정(팀|이유 → 확인 날짜, 메모는 넣지 않음).
+                scripts/review_queue.py 가 읽어 다음 검수 목록에서 뺀다(근거 문장이 바뀌면 다시 뜬다).
+  (d) 표본 정확도 config/quality_sample_results.json — 달·항목별 맞음/틀림/모름 수 → scripts/quality_scorecard.py 정확도.
+같은 파일을 여러 번 넣어도 결과가 같다(누적본에서 매번 다시 계산).
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quality_tags as qt  # noqa: E402
+import review_queue as rq  # noqa: E402
+
+COLUMNS = ["team_key", "display_name", "reason", "reason_label", "verdict", "verdict_label", "memo", "detail", "checked_at"]
+VERDICTS = {"right": "맞음", "wrong": "틀림", "unsure": "모름"}
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MEMO_DATE = re.compile(r"((?:19|20)\d{2})(?:[-./년]\s?(\d{1,2}))?(?:[-./월]\s?(\d{1,2}))?")
+DETAIL_DATE = re.compile(r"가장 이른 기록 (\d{4}-\d{2}-\d{2})")
+HANDLE = re.compile(r"@([A-Za-z0-9_.]+)")
+URL = re.compile(r"https?://\S+")
+OTHER_KEY = re.compile(r"'[^']*'\(([^)]+)\)와 같은 팀")
+PLATFORM_HOSTS = (("melon.com", "melon"), ("spotify.com", "spotify"), ("youtube.com", "youtube"), ("instagram.com", "instagram"))
+
+# (이유, 판정) → (설정 파일, 할 일, 사람이 채울 것)
+RULES: Dict[Tuple[str, str], Tuple[str, str, Tuple[str, ...]]] = {
+    ("newcomer_unverified", "wrong"): ("config/debut_overrides.json", "확인한 데뷔일 적기", ("debut", "evidence")),
+    ("established", "right"): ("config/debut_overrides.json", "기성 팀 — 확인한 데뷔일 적기", ("evidence",)),
+    ("sample_debut", "wrong"): ("config/debut_overrides.json", "표본에서 데뷔일이 틀림 — 맞는 날짜 적기", ("debut", "evidence")),
+    ("link_mid", "wrong"): ("config/link_blocklist.json", "틀린 연결 막기", ("reason",)),
+    ("sample_link", "wrong"): ("config/link_blocklist.json", "표본에서 연결이 틀림 — 막기", ("reason",)),
+    ("duplicate", "right"): ("config/artist_aliases.json#aliases", "같은 팀으로 묶기", ("main", "evidence")),
+    ("duplicate", "wrong"): ("config/artist_aliases.json#distinct", "다른 팀으로 표시(다시 안 뜨게)", ("evidence",)),
+    ("namesake", "right"): ("config/artist_aliases.json#platform_ids", "동명이인 — 맞는 플랫폼 번호 고정", ("id", "evidence")),
+    ("display_name", "right"): ("config/artist_aliases.json#aliases", "화면 이름을 공식 표기로(display)", ("main", "evidence")),
+    ("genre", "wrong"): ("config/genre_overrides.json", "확인한 장르 갈래 적기", ("genre", "evidence")),
+    ("sample_genre", "wrong"): ("config/genre_overrides.json", "표본에서 장르가 틀림 — 맞는 갈래 적기", ("genre", "evidence")),
+    ("sample_lineup", "wrong"): ("data/raw 공연 원본·수집 규칙", "출연 기록이 틀림 — 원본 줄과 수집기 규칙 확인", ("원인",)),
+    ("sample_outcome", "wrong"): ("data/raw 정답 원본", "정답 기록이 틀림 — 원본 줄(프로그램·결과·발표일) 확인", ("원인",)),
+}
+
+
+@dataclass(frozen=True)
+class Paths:
+    store: Path = qt.ROOT / "records" / "review_results"
+    confirmed: Path = rq.CONFIRMED
+    sample: Path = qt.CONFIG / "quality_sample_results.json"
+
+
+# ---------- 순수 함수 (tests/test_apply_review.py) ----------
+def parse_reason(reason: str) -> Tuple[str, str, str]:
+    """'sample_debut@2026-11' → ('sample', 'debut', '2026-11') · 'genre' → ('queue', 'genre', '')."""
+    m = re.fullmatch(r"sample_([a-z_]+)@(\d{4}-\d{2})", reason or "")
+    return ("sample", m.group(1), m.group(2)) if m else ("queue", reason or "", "")
+
+
+def clean_rows(rows: Iterable[Mapping], today: str) -> Tuple[List[dict], int]:
+    """쓸 수 있는 줄만 — 팀·이유가 있고 판정이 맞음/틀림/모름. 날짜 꼴이 아니면 오늘로. (줄들, 버린 수)"""
+    out, dropped = [], 0
+    for r in rows:
+        if not (r.get("team_key") or "").strip() or not (r.get("reason") or "").strip() or r.get("verdict") not in VERDICTS:
+            dropped += 1
+            continue
+        at = r.get("checked_at") or ""
+        out.append({**{c: str(r.get(c) or "") for c in COLUMNS}, "verdict_label": VERDICTS[r["verdict"]],
+                    "checked_at": at if DATE.fullmatch(at) else today})
+    return out, dropped
+
+
+def merge_results(old: Iterable[Mapping], new: Iterable[Mapping]) -> List[dict]:
+    """팀·이유마다 한 줄 — 확인 날짜가 더 늦은 쪽(같으면 새로 넣은 쪽)."""
+    by: Dict[Tuple[str, str], dict] = {}
+    for r in old:
+        by[(r["team_key"], r["reason"])] = dict(r)
+    for r in new:
+        k = (r["team_key"], r["reason"])
+        if k not in by or r["checked_at"] >= by[k]["checked_at"]:
+            by[k] = dict(r)
+    return sorted(by.values(), key=lambda r: (r["team_key"], r["reason"]))
+
+
+def _memo_date(memo: str) -> str:
+    m = MEMO_DATE.search(memo or "")
+    return f"{m.group(1)}-{int(m.group(2) or 1):02d}-{int(m.group(3) or 1):02d}" if m else ""
+
+
+def _link_ref(detail: str) -> Tuple[str, str]:
+    """근거 문장에서 (플랫폼, 계정·주소) 읽기 — 못 읽으면 ('', '')."""
+    url = URL.search(detail or "")
+    if url:
+        ref = url.group(0).rstrip(").,")
+        return next((p for host, p in PLATFORM_HOSTS if host in ref), ""), ref
+    h = HANDLE.search(detail or "")
+    return ("instagram", h.group(1)) if h else ("", "")
+
+
+def _draft(base: str, r: Mapping) -> dict:
+    draft: dict = {"team_key": r["team_key"], "checked": r["checked_at"]}
+    if base in ("newcomer_unverified", "sample_debut"):
+        draft["debut"] = _memo_date(r["memo"])
+    elif base == "established":
+        m = DETAIL_DATE.search(r["detail"])
+        draft["debut"] = _memo_date(r["memo"]) or (m.group(1) if m else "")
+    elif base in ("link_mid", "sample_link"):
+        draft["platform"], draft["ref"] = _link_ref(r["detail"])
+    elif base == "duplicate":
+        m = OTHER_KEY.search(r["detail"])
+        draft["other_key"] = m.group(1) if m else ""
+    elif base in ("genre", "sample_genre"):
+        draft["genre_hint"] = r["memo"]
+    return draft
+
+
+def suggestions(rows: Iterable[Mapping]) -> List[dict]:
+    """고칠 것이 생긴 판정 → 설정 파일별 적용 제안. 읽어 낸 값은 draft 에, 사람이 채울 것은 needs 에."""
+    out = []
+    for r in rows:
+        kind, item, _month = parse_reason(r["reason"])
+        base = f"sample_{item}" if kind == "sample" else item
+        rule = RULES.get((base, r["verdict"]))
+        if not rule:
+            continue
+        target, todo, needs = rule
+        draft = _draft(base, r)
+        missing = [n for n in needs if not draft.get(n)]
+        out.append({"target": target, "todo": todo, "team_key": r["team_key"], "display_name": r["display_name"],
+                    "reason": r["reason"], "reason_label": r["reason_label"], "verdict": r["verdict"], "memo": r["memo"],
+                    "detail": r["detail"], "checked_at": r["checked_at"], "draft": draft, "needs": missing})
+    return out
+
+
+def confirmed_entries(rows: Iterable[Mapping]) -> Dict[str, dict]:
+    """'맞음'으로 확인된 검수 목록 줄 → {팀|이유: {checked, detail_hash}} (표본 줄·메모는 넣지 않음)."""
+    return {f"{r['team_key']}|{r['reason']}": {"checked": r["checked_at"], "detail_hash": rq.detail_hash(r["detail"])}
+            for r in rows if r["verdict"] == "right" and parse_reason(r["reason"])[0] == "queue"}
+
+
+def sample_summary(rows: Iterable[Mapping]) -> Dict[str, Dict[str, Dict[str, int]]]:
+    """표본 검사 줄 → {달: {항목: {right, wrong, unsure}}}."""
+    out: Dict[str, Dict[str, Dict[str, int]]] = {}
+    for r in rows:
+        kind, item, month = parse_reason(r["reason"])
+        if kind == "sample":
+            out.setdefault(month, {}).setdefault(item, {"right": 0, "wrong": 0, "unsure": 0})[r["verdict"]] += 1
+    return out
+
+
+def render_md(items: Sequence[Mapping], today: str) -> str:
+    lines = [f"# 검수 결과 적용 제안 ({today})", "",
+             "> scripts/apply_review.py 가 만든 목록입니다. 설정 파일은 자동으로 바뀌지 않습니다 — 근거를 확인한 뒤 직접 옮깁니다.", ""]
+    if not items:
+        lines.append("적용할 것이 없습니다.")
+    for target in sorted({s["target"] for s in items}):
+        group = [s for s in items if s["target"] == target]
+        lines += [f"## {target} ({len(group)}건)", "", "| 팀 | 이유 · 판정 | 할 일 | 읽어 낸 값 | 채울 것 | 메모 |", "|---|---|---|---|---|---|"]
+        for s in group:
+            draft = ", ".join(f"{k}={v}" for k, v in s["draft"].items() if v and k not in ("team_key", "checked"))
+            cells = [f"{s['display_name']} (`{s['team_key']}`)", f"{s['reason_label']} · {VERDICTS[s['verdict']]}", s["todo"],
+                     draft or "—", ", ".join(s["needs"]) or "—", s["memo"] or "—"]
+            lines.append("| " + " | ".join(c.replace("|", "\\|").replace("\n", " ") for c in cells) + " |")
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+# ---------- 실행 ----------
+def apply(src: Path, paths: Paths, today: str, dry_run: bool = False) -> dict:
+    new, dropped = clean_rows(qt.read_csv(src), today)
+    results = merge_results(qt.read_csv(paths.store / "results.csv"), new)
+    items = suggestions(results)
+    old_conf = qt.read_json(paths.confirmed, {})
+    # 누적본(records/)은 내 컴퓨터에만 있다 — 없어져도 예전 확인·표본 결과가 지워지지 않게 옛 값 위에 덮는다
+    undone = {f"{r['team_key']}|{r['reason']}" for r in results if r["verdict"] != "right"}
+    confirmed = {k: v for k, v in {**old_conf.get("confirmed", {}), **confirmed_entries(results)}.items() if k not in undone}
+    months = {**qt.read_json(paths.sample, {}).get("months", {}), **sample_summary(results)}
+    summary = {"rows": len(new), "dropped": dropped, "total": len(results), "suggestions": len(items),
+               "confirmed": len(confirmed), "sample": months}
+    if dry_run:
+        return summary
+    qt.write_csv(results, paths.store / "results.csv", COLUMNS)
+    qt.write_json({"generated": today, "suggestions": items}, paths.store / "apply_suggestions.json")
+    (paths.store / "apply_suggestions.md").write_text(render_md(items, today), encoding="utf-8")
+    qt.write_json({"_설명": old_conf.get("_설명") or CONFIRMED_NOTE, "updated": today,
+                   "confirmed": dict(sorted(confirmed.items()))}, paths.confirmed)
+    qt.write_json({"_설명": SAMPLE_NOTE, "updated": today, "months": summary["sample"]}, paths.sample)
+    return summary
+
+
+CONFIRMED_NOTE = ("사람이 #/review 에서 '맞음'으로 확인한 검수 줄 (scripts/apply_review.py 가 씀, scripts/review_queue.py 가 읽어 "
+                  "다음 검수 목록에서 뺌). 키 = 팀 키|이유 코드, checked = 확인 날짜, detail_hash = 확인 당시 근거 문장 지문 — "
+                  "근거 문장이 바뀌면 다시 검수 목록에 뜬다. 메모는 넣지 않는다(공개 저장소).")
+SAMPLE_NOTE = ("정확도 표본 검사 결과 (scripts/apply_review.py 가 누적본에서 매번 다시 계산, scripts/quality_scorecard.py 가 읽음). "
+               "months = 달 → 항목(debut·genre·link·lineup·outcome) → 맞음(right)·틀림(wrong)·모름(unsure) 수. "
+               "정확도 = right / (right + wrong).")
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="#/review 검수 결과 CSV 반영")
+    ap.add_argument("csv", type=Path, help="앱에서 내려받은 검수 결과 CSV")
+    ap.add_argument("--dry-run", action="store_true", help="쓰지 않고 요약만")
+    args = ap.parse_args(argv)
+    if not args.csv.exists():
+        print(f"❌ 파일이 없어요: {args.csv.name}", file=sys.stderr)
+        return 1
+    paths = Paths()
+    s = apply(args.csv, paths, date.today().isoformat(), dry_run=args.dry_run)
+    if not s["rows"]:
+        print("❌ 읽을 수 있는 검수 줄이 없어요 (칸 이름: " + ", ".join(COLUMNS) + ")", file=sys.stderr)
+        return 1
+    print(f"{'(미리 보기) ' if args.dry_run else '✅ '}검수 {s['rows']}줄 반영 (버린 줄 {s['dropped']}) · 누적 {s['total']}줄 · "
+          f"적용 제안 {s['suggestions']}건 · 확인 완료 {s['confirmed']}건")
+    if not args.dry_run and s["suggestions"]:
+        print(f"   → 적용 제안: {(paths.store / 'apply_suggestions.md').relative_to(qt.ROOT)} (확인 후 설정 파일에 직접 옮기기)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

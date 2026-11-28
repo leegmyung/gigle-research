@@ -55,6 +55,17 @@ class RunTest(unittest.TestCase):
         self.assertEqual(cache["b"]["url"], "https://i.scdn.co/image/mid")
         self.assertEqual(calls, ["/artists/" + "B" * 22])
 
+    def test_new_entries_carry_checked_date_when_given(self):
+        # 확인 날짜 꼬리표(scripts/quality_tags.py) — 선택 칸: 날짜를 안 주면 옛 모양 그대로, 옛 항목은 건드리지 않음
+        old = {"z": {"url": "u", "source": "spotify", "spotify_id": "Z" * 22}}
+        cache = ci.fetch_images([("a", "A" * 22), ("b", "B" * 22)], lambda p, q: {"images": IMAGES}, cache=old, budget=5,
+                                known={"A" * 22: "https://i.scdn.co/image/known"}, today="2026-11-29")
+        self.assertEqual(cache["a"]["checked"], "2026-11-29")
+        self.assertEqual(cache["b"]["checked"], "2026-11-29")
+        self.assertNotIn("checked", cache["z"])
+        plain = ci.fetch_images([("a", "A" * 22)], lambda p, q: {"images": IMAGES}, cache={}, budget=5)
+        self.assertNotIn("checked", plain["a"])
+
     def test_missing_image_is_cached_as_none_so_not_retried(self):
         cache = ci.fetch_images([("a", "A" * 22)], lambda p, q: {"images": []}, cache={}, budget=5)
         self.assertIsNone(cache["a"]["url"])

@@ -30,6 +30,7 @@ known AS (                                      -- 기준일에 알려진 신인
            t.first_release, t.profile_status
     FROM teams t, params p
     WHERE COALESCE(t.first_release, t.first_seen) >= p.d - to_years(CAST({{newcomer_years}} AS INTEGER))
+      AND COALESCE(t.newcomer_check, '') <> 'kopis_only'   -- KOPIS(검증 대기)에만 나오는 팀은 신인 후보 아님 (2026-11-29)
       AND (t.first_release <= p.d
            OR EXISTS (SELECT 1 FROM signals s WHERE s.team_key = t.team_key AND s.signal_date < p.d
                                                  AND COALESCE(s.role, '') <> 'excluded'))

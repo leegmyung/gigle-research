@@ -5,7 +5,7 @@
 import { appState } from '../state.js';
 import { escapeHtml, fmtInt } from '../ui.js';
 import {
-  VERDICTS, groupByReason, loadReviewQueue, readVerdicts, saveVerdict, verdictKey, verdictsCsv,
+  VERDICTS, groupByReason, loadReviewQueue, loadReviewSample, readVerdicts, saveVerdict, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
 const ui = { reason: '', todoOnly: false };
@@ -32,7 +32,9 @@ function rowHtml(r, v) {
 
 /** @param {HTMLElement} root */
 export async function renderReviewView(root) {
-  const all = await loadReviewQueue();
+  // 검수 목록(의심스러운 것) + 이달 표본 검사(무작위 — 정확도 재기, scripts/quality_sample.py)
+  const [queue, sample] = await Promise.all([loadReviewQueue(), loadReviewSample()]);
+  const all = withSampleRows(queue, sample);
   const team = appState.reviewTeam || '';
   let verdicts = readVerdicts();
   // 화면 하나짜리 상자에 그리고 듣기도 여기에 단다(공용 viewRoot 에 달면 다른 화면으로 새어 나감)
@@ -60,7 +62,7 @@ export async function renderReviewView(root) {
     page.innerHTML = `
       <div class="discover-head">
         <h1 class="discover-title">사람 검수</h1>
-        <p class="small muted">상위 300 후보·수상·선정 팀 중 자동으로 판단하기 어려운 것 — 맞음/틀림/모름과 메모를 남기면 이 브라우저에 저장되고, '검수 결과 내보내기'로 그대로 넘길 수 있어요.</p>
+        <p class="small muted">상위 300 후보·수상·선정 팀 중 자동으로 판단하기 어려운 것 — 맞음/틀림/모름과 메모를 남기면 이 브라우저에 저장되고, '검수 결과 내보내기'로 그대로 넘길 수 있어요. '표본 · …' 묶음은 매달 무작위로 뽑은 30개씩 — 값이 실제로 맞는지 재는 용도예요.</p>
       </div>
       <div class="rv-toolbar">
         <span class="rv-progress"><strong>${fmtInt(done)}</strong> / ${fmtInt(scoped.length)}건 검수${team ? ` · 팀 <strong>${escapeHtml(scoped[0]?.display_name || team)}</strong> 만 <a href="#/review">모두 보기</a>` : ''}</span>
@@ -72,7 +74,7 @@ export async function renderReviewView(root) {
       </div>
       <div class="alerts-type-chips rv-chips" role="group" aria-label="이유">${chips}</div>
       ${all.length ? body : '<section class="block"><p class="muted">검수 목록(review_queue.csv)이 아직 없습니다 — scripts/review_queue.py 를 돌리면 생깁니다.</p></section>'}
-      <p class="small muted place-evidence">근거: 검수 목록 = scripts/review_queue.py (기성 의심 · 동명 위험 · 중복 의심 · 연결 애매 · 신인 미확인 · 표시 이름 이상 · 장르 추정·빈칸) · 결과는 이 브라우저에만 저장돼요</p>`;
+      <p class="small muted place-evidence">근거: 검수 목록 = scripts/review_queue.py (기성 의심 · 동명 위험 · 중복 의심 · 연결 애매 · 신인 미확인 · 표시 이름 이상 · 장르 추정·빈칸) · 표본 = scripts/quality_sample.py (달마다 항목별 30개, 고정 씨앗) · 결과는 이 브라우저에만 저장돼요</p>`;
   };
 
   paint();

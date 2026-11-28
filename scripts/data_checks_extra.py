@@ -24,7 +24,7 @@ UNKNOWN_VENUES = {"공연장 미정"}   # 공연장을 모르는 자리표시 �
 EXTRAS = ("city_profiles.json", "event_stars.csv", "festival_profiles.json", "lineup_roles.csv",
           "team_cities.csv", "venue_ladder.json", "venue_profiles.json", "venue_tiers.csv")   # 앱 보조 데이터 8개 (meta.extras)
 ALERT_FUTURE_OK = {"new_gig", "new_selection", "big_venue_first", "peer_winner", "blank_first_mention", "stage_up"}
-NEWCOMER_CHECKS = {"verified", "unverified", "first_seen"}
+NEWCOMER_CHECKS = {"verified", "unverified", "first_seen", "kopis_only"}   # kopis_only = KOPIS 에만 나오는 팀(신인 후보 아님)
 GENRE_CONFIDENCES = {"", "profile", "press", "inferred", "inferred_low"}
 
 

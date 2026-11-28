@@ -12,11 +12,13 @@
   장르 추정·빈칸(4)   대표 장르 빈칸 또는 같은 무대 팀으로 짐작한 장르
 
 앱 #/review 가 이 파일을 읽어 이유별 목록·'맞음/틀림/모름+메모'(브라우저 저장)·검수 결과 내보내기를 보여 준다.
+사람이 '맞음'으로 확인한 줄(config/review_confirmed.json — scripts/apply_review.py)은 근거 문장이 그대로인 동안 다시 넣지 않는다.
 연결표 원본(data/raw/state/)이 없으면 그 이유들은 건너뛴다(공개 저장소엔 결과 CSV만 올라감).
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -45,7 +47,26 @@ WEAK_DUP_KINDS = {"한 글자 차이", "짧은 이름 표기 흔들림"}   # 목
 MELON_ARTIST = "https://www.melon.com/artist/detail.htm?artistId={}"
 
 
+CONFIRMED = ROOT / "config" / "review_confirmed.json"   # 사람이 '맞음'으로 확인한 줄 (scripts/apply_review.py 가 씀)
+
+
 # ---------- 순수 함수 (tests/test_review_queue.py) ----------
+def detail_hash(detail: str) -> str:
+    """근거 문장 지문 — 확인한 뒤 근거가 바뀌었는지 보는 데 쓴다."""
+    return hashlib.sha1(str(detail or "").encode("utf-8")).hexdigest()[:8]
+
+
+def drop_confirmed(rows: Iterable[Mapping], confirmed: Mapping[str, Mapping]) -> List[dict]:
+    """사람이 이미 '맞음'으로 확인한 줄(팀|이유)을 뺀다 — 확인 뒤 근거 문장이 바뀐 줄은 다시 보여 준다."""
+    out = []
+    for r in rows:
+        c = confirmed.get(f"{r.get('team_key')}|{r.get('reason')}")
+        if c and c.get("detail_hash") in (None, "", detail_hash(r.get("detail", ""))):
+            continue
+        out.append(dict(r))
+    return out
+
+
 def display_name_issue(name: str) -> str:
     """화면 이름이 공식 표기로 안 보이는 이유('' = 괜찮음). 멜론도 그렇게 쓰는 소문자·숫자 이름(D82·neverandno)은 그대로."""
     n = str(name or "").strip()
@@ -230,12 +251,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ranked = [k for k, r in scope.items() if r is not None and r <= TOP_N]
     old = old_flags(ranked, as_of or "2026-01-01", key_of) if (STATE / "itunes.json").exists() else {}
     rows = build_queue(scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
+    found = len(rows)
+    rows = drop_confirmed(rows, _json(CONFIRMED, {}).get("confirmed", {}))
     write_csv(rows)
     counts: Dict[str, int] = {}
     for r in rows:
         counts[r["reason_label"]] = counts.get(r["reason_label"], 0) + 1
     print(f"✅ 검수 목록 {len(rows)}줄 · 팀 {len({r['team_key'] for r in rows})} / 대상 {len(scope)} "
-          f"({', '.join(f'{k} {v}' for k, v in counts.items())}) → {OUT.relative_to(ROOT)}")
+          f"({', '.join(f'{k} {v}' for k, v in counts.items())})"
+          f"{f' · 사람이 확인해 뺀 줄 {found - len(rows)}' if found != len(rows) else ''} → {OUT.relative_to(ROOT)}")
     return 0
 
 

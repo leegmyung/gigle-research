@@ -11,6 +11,7 @@ import csv
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -39,18 +40,20 @@ def targets(links: List[dict], cache: Dict[str, dict], order: Sequence[str] = ()
 
 
 def fetch_images(todo: List[Tuple[str, str]], get: Callable[[str, dict], dict], cache: Dict[str, dict],
-                 budget: int = BUDGET, known: Optional[Dict[str, str]] = None) -> Dict[str, dict]:
-    """팀마다 사진 주소. known(스포티파이 번호 → 검색 때 받은 사진)에 있으면 요청 없이, 없으면 /artists/{id} 1번 (budget 까지)."""
+                 budget: int = BUDGET, known: Optional[Dict[str, str]] = None, today: str = "") -> Dict[str, dict]:
+    """팀마다 사진 주소. known(스포티파이 번호 → 검색 때 받은 사진)에 있으면 요청 없이, 없으면 /artists/{id} 1번 (budget 까지).
+    today 를 주면 새로 받은 항목에 checked(확인 날짜, 선택 칸 — scripts/quality_tags.py 가 읽음)를 적는다."""
     out, used, known = dict(cache), 0, known or {}
+    stamp = {"checked": today} if today else {}
     for team_key, sid in todo:
         if sid in known:
-            out[team_key] = {"url": known[sid], "source": "spotify", "spotify_id": sid}
+            out[team_key] = {"url": known[sid], "source": "spotify", "spotify_id": sid, **stamp}
             continue
         if used >= budget:
             continue
         data = get(f"/artists/{sid}", {})
         used += 1
-        out[team_key] = {"url": pick_image(data.get("images") or []), "source": "spotify", "spotify_id": sid}
+        out[team_key] = {"url": pick_image(data.get("images") or []), "source": "spotify", "spotify_id": sid, **stamp}
     return out
 
 
@@ -81,7 +84,7 @@ def main() -> int:
         return 0
     client = cs.SpotifyClient(env["SPOTIFY_CLIENT_ID"], env["SPOTIFY_CLIENT_SECRET"], http=sb.BudgetedHttp(cs.urllib_http))
     try:
-        cache = fetch_images(todo, client.get, cache, known=known_images())
+        cache = fetch_images(todo, client.get, cache, known=known_images(), today=date.today().isoformat())
     except (cs.RateLimited, cs.SpotifyError) as e:
         print(f"⚠️ 중간에 멈춤 (받은 것까지 저장): {e}", file=sys.stderr)
     CACHE.parent.mkdir(parents=True, exist_ok=True)

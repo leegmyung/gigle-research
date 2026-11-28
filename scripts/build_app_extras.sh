@@ -26,6 +26,8 @@ STEPS=(   # signals_parquet(scripts/export_signals_parquet.py)는 보류 — 브
        "event_stars|scripts/event_stars.py"
        "build_alerts|scripts/build_alerts.py"
        "review_queue|scripts/review_queue.py"   # 사람 검수 목록 (앱 #/review·검수 배지)
+       "quality_tags|scripts/quality_tags.py"       # 값마다 출처·확인 날짜·확신도 (점수판 최신성이 읽음)
+       "quality_sample|scripts/quality_sample.py"   # 이달 정확도 표본 (같은 달이면 그대로 둠)
        "meta_extras|scripts/update_meta_extras.py")   # 맨 끝: meta.json 에 있는 보조 파일 목록(앱이 404 없이 확인)
 if [ "${1:-}" = "--with-export" ]; then
   STEPS=("export_lab_data|scripts/export_lab_data.py" "${STEPS[@]}")

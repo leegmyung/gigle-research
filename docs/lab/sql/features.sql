@@ -114,7 +114,7 @@ after_cut AS (                                  -- 기준일 뒤 정답 + 가장
 ),
 pool AS (
     SELECT f.*, t.display_name, t.first_seen, t.primary_genre, t.profile_status,
-           t.newcomer_check,                                                              -- 신인 판정 확인 상태(표시용, 점수·필터엔 안 씀)
+           t.newcomer_check,                                                              -- 신인 판정 확인 상태(표시용 — kopis_only 만 아래에서 뺌)
            CASE WHEN pe.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS peer_selected,
            CASE WHEN pw.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS peer_winner,
            CASE WHEN ac.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS is_hit,
@@ -128,6 +128,7 @@ pool AS (
     LEFT JOIN before_cut bc USING (team_key)
     WHERE COALESCE(t.first_release, t.first_seen) >= cutoff - to_years(CAST(newcomer_years AS INTEGER))   -- 신인: 프로필 첫 발매일 우선, 없으면 우리 데이터 첫 등장
       AND (NOT exclude_famous OR cutoff < fame_known_from() OR t.profile_status <> 'famous')   -- 과거 기준일엔 지금 팬 수로 안 뺌
+      AND COALESCE(t.newcomer_check, '') <> 'kopis_only'   -- KOPIS(검증 대기)에만 나오는 팀은 신인 후보 아님 (2026-11-29)
       AND (genre = '' OR t.primary_genre = genre)
 )
 SELECT *,

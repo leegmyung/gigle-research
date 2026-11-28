@@ -1,0 +1,1019 @@
+{
+ "generated": "2026-11-29T02:04+09:00",
+ "as_of": "2026-11-28",
+ "week": "2026-W48",
+ "prev_week": "",
+ "scopes": [
+  {
+   "id": "top50",
+   "label": "상위 50",
+   "teams": 50
+  },
+  {
+   "id": "top300",
+   "label": "상위 300",
+   "teams": 300
+  },
+  {
+   "id": "outcome",
+   "label": "정답 팀",
+   "teams": 246
+  }
+ ],
+ "groups": [
+  {
+   "id": "fill",
+   "label": "채움률",
+   "note": "값이 있는 비율 — 높을수록 좋음"
+  },
+  {
+   "id": "agree",
+   "label": "일치율",
+   "note": "두 출처가 다 있는 값 중 같은 비율 — 높을수록 좋음"
+  },
+  {
+   "id": "fresh",
+   "label": "최신성",
+   "note": "30일 넘게 다시 확인 안 한 비율 — 낮을수록 좋음"
+  },
+  {
+   "id": "acc",
+   "label": "정확도",
+   "note": "표본을 사람이 확인한 결과, 맞음 ÷ (맞음+틀림) — 높을수록 좋음"
+  }
+ ],
+ "rows": [
+  {
+   "group": "fill",
+   "id": "fill.debut",
+   "label": "데뷔일(첫 발매)",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 82.0,
+     "n": 41,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 44.0,
+     "n": 132,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 77.2,
+     "n": 190,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.genre",
+   "label": "장르 (짐작 포함)",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 98.0,
+     "n": 49,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 84.7,
+     "n": 254,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 91.5,
+     "n": 225,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.genre_confirmed",
+   "label": "장르 (프로필·기사로 확인)",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 84.0,
+     "n": 42,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 43.7,
+     "n": 131,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 73.2,
+     "n": 180,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.link_melon",
+   "label": "링크 · 멜론",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 82.0,
+     "n": 41,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 44.3,
+     "n": 133,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 77.6,
+     "n": 191,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.link_spotify",
+   "label": "링크 · 스포티파이",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 14.0,
+     "n": 7,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 8.7,
+     "n": 26,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 41.9,
+     "n": 103,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.link_youtube",
+   "label": "링크 · 유튜브",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 10.0,
+     "n": 5,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 8.0,
+     "n": 24,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 35.8,
+     "n": 88,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.link_instagram",
+   "label": "링크 · 인스타그램",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 80.0,
+     "n": 40,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 65.3,
+     "n": 196,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 63.0,
+     "n": 155,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.photo",
+   "label": "사진",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 56.0,
+     "n": 28,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 19.3,
+     "n": 58,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 48.8,
+     "n": 120,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.player",
+   "label": "바로 듣기",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 98.0,
+     "n": 49,
+     "d": 50,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 39.7,
+     "n": 119,
+     "d": 300,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 81.3,
+     "n": 200,
+     "d": 246,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.venue_coords",
+   "label": "공연장 좌표",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 84.9,
+     "n": 62,
+     "d": 73,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 84.4,
+     "n": 92,
+     "d": 109,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 79.4,
+     "n": 143,
+     "d": 180,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fill",
+   "id": "fill.venue_size",
+   "label": "공연장 크기",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 65.8,
+     "n": 48,
+     "d": 73,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 55.0,
+     "n": 60,
+     "d": 109,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 49.4,
+     "n": 89,
+     "d": 180,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.debut_melon_spotify",
+   "label": "데뷔 연도 · 멜론 ↔ 스포티파이",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 100.0,
+     "n": 1,
+     "d": 1,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 83.1,
+     "n": 54,
+     "d": 65,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.debut_melon_itunes",
+   "label": "데뷔 연도 · 멜론 ↔ iTunes",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 83.3,
+     "n": 10,
+     "d": 12,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 81.8,
+     "n": 45,
+     "d": 55,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 75.0,
+     "n": 18,
+     "d": 24,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.debut_melon_musicbrainz",
+   "label": "데뷔 연도 · 멜론 ↔ MusicBrainz",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": ""
+    },
+    "top300": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 2,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.debut_all",
+   "label": "데뷔 연도 · 출처 2곳 이상이 모두 같은 해",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 83.3,
+     "n": 10,
+     "d": 12,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 82.1,
+     "n": 46,
+     "d": 56,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 79.8,
+     "n": 71,
+     "d": 89,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.ig_sites",
+   "label": "인스타 계정 · 인디고 ↔ 인디스트릿",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 100.0,
+     "n": 2,
+     "d": 2,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 100.0,
+     "n": 9,
+     "d": 9,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 93.1,
+     "n": 27,
+     "d": 29,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.ig_musicbrainz",
+   "label": "인스타 계정 · 우리 링크 ↔ MusicBrainz",
+   "better": "high",
+   "values": {
+    "top50": {
+     "pct": 100.0,
+     "n": 3,
+     "d": 3,
+     "sub": ""
+    },
+    "top300": {
+     "pct": 88.9,
+     "n": 8,
+     "d": 9,
+     "sub": ""
+    },
+    "outcome": {
+     "pct": 100.0,
+     "n": 57,
+     "d": 57,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "agree",
+   "id": "agree.festival_dates",
+   "label": "페스티벌 날짜 · 라인업 표 ↔ 페스티벌라이프",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": 88.6,
+     "n": 39,
+     "d": 44,
+     "sub": ""
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.debut",
+   "label": "데뷔일",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 32,
+     "sub": "중앙값 1일 · 날짜 없음 22.0%",
+     "median_days": 1,
+     "undated_pct": 22.0
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 121,
+     "sub": "중앙값 1일 · 날짜 없음 8.3%",
+     "median_days": 1,
+     "undated_pct": 8.3
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 163,
+     "sub": "중앙값 2일 · 날짜 없음 14.2%",
+     "median_days": 2,
+     "undated_pct": 14.2
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.genre",
+   "label": "장르",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 38,
+     "sub": "중앙값 2일 · 날짜 없음 22.4%",
+     "median_days": 2,
+     "undated_pct": 22.4
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 230,
+     "sub": "중앙값 1일 · 날짜 없음 9.4%",
+     "median_days": 1,
+     "undated_pct": 9.4
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 175,
+     "sub": "중앙값 2일 · 날짜 없음 22.2%",
+     "median_days": 2,
+     "undated_pct": 22.2
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.link",
+   "label": "링크",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 74,
+     "sub": "중앙값 1일 · 날짜 없음 20.4%",
+     "median_days": 1,
+     "undated_pct": 20.4
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 319,
+     "sub": "중앙값 1일 · 날짜 없음 16.1%",
+     "median_days": 1,
+     "undated_pct": 16.1
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 401,
+     "sub": "중앙값 1일 · 날짜 없음 24.3%",
+     "median_days": 1,
+     "undated_pct": 24.3
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.photo",
+   "label": "사진",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 28,
+     "sub": "중앙값 1일",
+     "median_days": 1,
+     "undated_pct": 0.0
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 58,
+     "sub": "중앙값 1일",
+     "median_days": 1,
+     "undated_pct": 0.0
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 117,
+     "sub": "중앙값 1일",
+     "median_days": 1,
+     "undated_pct": 0.0
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.player",
+   "label": "바로 듣기",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 22,
+     "sub": "중앙값 1일 · 날짜 없음 55.1%",
+     "median_days": 1,
+     "undated_pct": 55.1
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 58,
+     "sub": "중앙값 1일 · 날짜 없음 51.3%",
+     "median_days": 1,
+     "undated_pct": 51.3
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 93,
+     "sub": "중앙값 1일 · 날짜 없음 52.8%",
+     "median_days": 1,
+     "undated_pct": 52.8
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.venue_coords",
+   "label": "공연장 좌표",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 62,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 92,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 143,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.venue_size",
+   "label": "공연장 크기",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 41,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 53,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 82,
+     "sub": "중앙값 2일",
+     "median_days": 2,
+     "undated_pct": 0.0
+    }
+   }
+  },
+  {
+   "group": "fresh",
+   "id": "fresh.outcome",
+   "label": "정답",
+   "better": "low",
+   "values": {
+    "top50": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "",
+     "median_days": null,
+     "undated_pct": null
+    },
+    "top300": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 1,
+     "sub": "중앙값 3일",
+     "median_days": 3,
+     "undated_pct": 0.0
+    },
+    "outcome": {
+     "pct": 0.0,
+     "n": 0,
+     "d": 530,
+     "sub": "중앙값 2일 · 날짜 없음 1.7%",
+     "median_days": 2,
+     "undated_pct": 1.7
+    }
+   }
+  },
+  {
+   "group": "acc",
+   "id": "acc.debut",
+   "label": "데뷔일",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "검수 전 · 표본 30 · 2026-11"
+    }
+   }
+  },
+  {
+   "group": "acc",
+   "id": "acc.genre",
+   "label": "장르",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "검수 전 · 표본 30 · 2026-11"
+    }
+   }
+  },
+  {
+   "group": "acc",
+   "id": "acc.link",
+   "label": "링크",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "검수 전 · 표본 30 · 2026-11"
+    }
+   }
+  },
+  {
+   "group": "acc",
+   "id": "acc.lineup",
+   "label": "공연 출연진",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "검수 전 · 표본 30 · 2026-11"
+    }
+   }
+  },
+  {
+   "group": "acc",
+   "id": "acc.outcome",
+   "label": "정답",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": null,
+     "n": 0,
+     "d": 0,
+     "sub": "검수 전 · 표본 30 · 2026-11"
+    }
+   }
+  }
+ ],
+ "tag_coverage": [
+  {
+   "field": "debut",
+   "total": 322,
+   "sourced": 284,
+   "dated": 284,
+   "with_confidence": 322
+  },
+  {
+   "field": "genre",
+   "total": 479,
+   "sourced": 405,
+   "dated": 405,
+   "with_confidence": 479
+  },
+  {
+   "field": "link",
+   "total": 910,
+   "sourced": 720,
+   "dated": 720,
+   "with_confidence": 33
+  },
+  {
+   "field": "photo",
+   "total": 175,
+   "sourced": 175,
+   "dated": 175,
+   "with_confidence": 0
+  },
+  {
+   "field": "player",
+   "total": 316,
+   "sourced": 316,
+   "dated": 151,
+   "with_confidence": 0
+  },
+  {
+   "field": "venue_coords",
+   "total": 158,
+   "sourced": 158,
+   "dated": 158,
+   "with_confidence": 158
+  },
+  {
+   "field": "venue_size",
+   "total": 85,
+   "sourced": 85,
+   "dated": 85,
+   "with_confidence": 76
+  },
+  {
+   "field": "outcome",
+   "total": 540,
+   "sourced": 531,
+   "dated": 531,
+   "with_confidence": 540
+  }
+ ],
+ "history": [
+  {
+   "week": "2026-W48",
+   "date": "2026-11-29",
+   "values": {
+    "fill.debut": {
+     "top50": 82.0,
+     "top300": 44.0,
+     "outcome": 77.2
+    },
+    "fill.genre": {
+     "top50": 98.0,
+     "top300": 84.7,
+     "outcome": 91.5
+    },
+    "fill.genre_confirmed": {
+     "top50": 84.0,
+     "top300": 43.7,
+     "outcome": 73.2
+    },
+    "fill.link_melon": {
+     "top50": 82.0,
+     "top300": 44.3,
+     "outcome": 77.6
+    },
+    "fill.link_spotify": {
+     "top50": 14.0,
+     "top300": 8.7,
+     "outcome": 41.9
+    },
+    "fill.link_youtube": {
+     "top50": 10.0,
+     "top300": 8.0,
+     "outcome": 35.8
+    },
+    "fill.link_instagram": {
+     "top50": 80.0,
+     "top300": 65.3,
+     "outcome": 63.0
+    },
+    "fill.photo": {
+     "top50": 56.0,
+     "top300": 19.3,
+     "outcome": 48.8
+    },
+    "fill.player": {
+     "top50": 98.0,
+     "top300": 39.7,
+     "outcome": 81.3
+    },
+    "fill.venue_coords": {
+     "top50": 84.9,
+     "top300": 84.4,
+     "outcome": 79.4
+    },
+    "fill.venue_size": {
+     "top50": 65.8,
+     "top300": 55.0,
+     "outcome": 49.4
+    },
+    "agree.debut_melon_spotify": {
+     "top300": 100.0,
+     "outcome": 83.1
+    },
+    "agree.debut_melon_itunes": {
+     "top50": 83.3,
+     "top300": 81.8,
+     "outcome": 75.0
+    },
+    "agree.debut_melon_musicbrainz": {
+     "outcome": 0.0
+    },
+    "agree.debut_all": {
+     "top50": 83.3,
+     "top300": 82.1,
+     "outcome": 79.8
+    },
+    "agree.ig_sites": {
+     "top50": 100.0,
+     "top300": 100.0,
+     "outcome": 93.1
+    },
+    "agree.ig_musicbrainz": {
+     "top50": 100.0,
+     "top300": 88.9,
+     "outcome": 100.0
+    },
+    "agree.festival_dates": {
+     "all": 88.6
+    },
+    "fresh.debut": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.genre": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.link": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.photo": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.player": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.venue_coords": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.venue_size": {
+     "top50": 0.0,
+     "top300": 0.0,
+     "outcome": 0.0
+    },
+    "fresh.outcome": {
+     "top300": 0.0,
+     "outcome": 0.0
+    }
+   }
+  }
+ ]
+}

@@ -40,6 +40,7 @@ def fixture(fame_from="2024-06-01"):
           ('dmz','디엠지','2024-06-01',NULL,NULL,NULL,'unknown',''),              -- 제외 출처·DMZ 단계는 안 셈 → 1
           ('old','옛팀','2015-01-01',NULL,NULL,NULL,'unknown',''),                -- 신인 기준 밖 → 없음
           ('future','미래','2025-06-01',NULL,NULL,NULL,'unknown','');             -- 기준일에 아직 모름 → 없음
+        ALTER TABLE teams ADD COLUMN IF NOT EXISTS newcomer_check VARCHAR;   -- lab_sql.py·앱 db.js 와 같게 (kopis_only 거르기)
         CREATE TABLE signals(team_key VARCHAR, branch VARCHAR, source VARCHAR, program VARCHAR,
                              stage_rank INTEGER, signal_date DATE, venue VARCHAR, role VARCHAR);
         INSERT INTO signals VALUES

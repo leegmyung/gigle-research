@@ -1,5 +1,6 @@
 import { appState, registerChart, setExportContext } from '../state.js';
-import { COLLECT_TABLE_LABELS, DROP_CHECK_TABLES, isRunDropped, loadDashboardJson } from '../db.js';
+import { COLLECT_TABLE_LABELS, DROP_CHECK_TABLES, fetchJson, isRunDropped, loadDashboardJson } from '../db.js';
+import { SCORECARD_JSON, scorecardBlockHtml } from '../quality_scorecard.js';
 import {
   ensureChartJs, escapeHtml, fmtInt,
   renderActionBanner, renderTableCsvBtn, SOURCE_LABELS, triggerTableCsvExport,
@@ -18,9 +19,10 @@ function formatDeltaText(cur, prev) {
 }
 
 export async function renderQualityView(root) {
-  await Promise.all([
+  const [, , scorecard] = await Promise.all([
     loadDashboardJson().catch(() => null),
     ensureChartJs().catch(() => null),
+    fetchJson(SCORECARD_JSON, true).catch(() => null),   // 주간 품질 점수판 (없으면 블록 생략)
   ]);
   const meta = appState.meta || {};
   const rowsMeta = meta.rows || {};
@@ -90,6 +92,8 @@ export async function renderQualityView(root) {
         <div class="stat-sub">집계 대상 ${fmtInt(appState.outcomeRange.counted)}건 (${escapeHtml(appState.outcomeRange.min || '-')}~)</div>
       </div>
     </div>
+
+    ${scorecardBlockHtml(scorecard)}
 
     ${collectRuns.length ? `
       <section class="block">

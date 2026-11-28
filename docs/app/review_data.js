@@ -6,6 +6,7 @@
 import { escapeHtml } from './ui.js';
 
 export const REVIEW_CSV = 'lab/data/review_queue.csv';
+export const SAMPLE_CSV = 'lab/data/quality_sample.csv';   // 정확도 표본 검사 (scripts/quality_sample.py) — 배지에는 안 씀
 const STORE_KEY = 'gr_review_v1';
 export const VERDICTS = Object.freeze([
   { id: 'right', label: '맞음' },
@@ -63,6 +64,7 @@ export function resetReviewMemory() {
   rowsCache = null;
   byTeam = new Map();
   loading = null;
+  sampleLoading = null;
   memory = {};
 }
 
@@ -76,6 +78,29 @@ export function loadReviewQueue() {
       .then((text) => { setReviewRows(parseReviewCsv(text)); return rowsCache; });
   }
   return loading;
+}
+
+let sampleLoading = null;
+
+/** 표본 검사 줄인가 — 이유 코드가 'sample_<항목>@<달>' */
+export function isSampleRow(row) {
+  return /^sample_[a-z_]+@\d{4}-\d{2}$/.test(String(row?.reason || ''));
+}
+
+/** 검수 화면에 보일 줄 = 검수 목록 + 표본 줄(뒤에). 표본은 '검수 필요' 배지를 만들지 않게 따로 둔다 */
+export function withSampleRows(queueRows, sampleRows) {
+  return [...(queueRows || []), ...(sampleRows || []).filter(isSampleRow)];
+}
+
+/** 표본 검사 목록 한 번만 받기 — 파일이 없거나 실패하면 빈 목록 */
+export function loadReviewSample() {
+  if (!sampleLoading) {
+    sampleLoading = fetch(SAMPLE_CSV, { cache: 'no-cache' })
+      .then(r => (r.ok ? r.text() : ''))
+      .catch(() => '')
+      .then(text => parseReviewCsv(text).filter(isSampleRow));
+  }
+  return sampleLoading;
 }
 
 export function reviewRowsFor(teamKey) {

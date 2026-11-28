@@ -17,7 +17,8 @@ import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
-from typing import Callable, Dict, List
+from collections import defaultdict
+from typing import Callable, Dict, Iterable, List
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -79,6 +80,8 @@ OUTCOME_FIELDS = ["team_key", "program", "program_label", "tier", "result", "ann
                   "same_house_sources", "same_house_scored"]
 SCORED_ROLES = ("discovery", "context")   # 점수에 들어가는 출처 역할
 ROLES_FILE = ROOT / "config" / "source_roles.json"
+NOT_NEWCOMER_ALONE = frozenset({"kopis"})   # 이 출처에만 나오는 팀은 신인 후보 아님 · first_seen 도 안 당김 (2026-11-29 결정)
+KOPIS_ONLY = "kopis_only"                   # teams.newcomer_check 값 — 후보 풀·떠오르는 팀·발굴 단계·갓 데뷔에서 뺀다 (랩 SQL)
 BIG_SHOW = "big"           # 공연 신호의 program 칸 = raw_kr_gig.gig_scale (core.v_signal_base 가 넘겨줄 때)
 DEBUT_OVERRIDES_FILE = ROOT / "config" / "debut_overrides.json"   # 사람이 확인한 데뷔일 (근거 필수)
 GENRE_OVERRIDES_FILE = ROOT / "config" / "genre_overrides.json"   # 사람이 확인한 장르 갈래 (근거 필수)
@@ -262,11 +265,41 @@ def team_rows(rows: List[dict], roles: dict | None = None, debut_overrides: Dict
     return out
 
 
+def _day(value) -> str:
+    return str(value or "")[:10]
+
+
+def kopis_only_teams(signals: Iterable[dict]) -> set:
+    """신호가 KOPIS(NOT_NEWCOMER_ALONE 출처)에서만 나온 팀 — 공연장·도시 화면엔 보이되 신인 후보로는 안 친다."""
+    sources: Dict[str, set] = defaultdict(set)
+    for r in signals:
+        if r.get("team_key"):
+            sources[r["team_key"]].add(r.get("source") or "")
+    return {k for k, s in sources.items() if s and s <= NOT_NEWCOMER_ALONE}
+
+
+def first_seen_without_pending(teams: List[dict], signals: Iterable[dict], today: str) -> List[dict]:
+    """first_seen 을 KOPIS 신호 없이 다시 센 새 목록 (입력은 바꾸지 않음): 다른 출처의 오늘까지 가장 이른 날,
+    KOPIS 만 있으면 빈칸. 신호가 없는 팀은 그대로."""
+    earliest: Dict[str, str] = {}
+    seen = set()
+    for r in signals:
+        key, day = r.get("team_key") or "", _day(r.get("signal_date"))
+        if not key:
+            continue
+        seen.add(key)
+        if (r.get("source") or "") in NOT_NEWCOMER_ALONE or not day or day > today:
+            continue
+        earliest[key] = min(earliest.get(key, day), day)
+    return [{**t, "first_seen": earliest.get(t.get("team_key"), "")} if t.get("team_key") in seen else t for t in teams]
+
+
 def with_newcomer_check(teams: List[dict], signals: List[dict], window_days: int = NEWCOMER_CHECK_DAYS) -> List[dict]:
     """팀마다 newcomer_check 를 붙인 새 목록 (입력은 바꾸지 않음):
     verified = 첫 발매일 있음(사람이 확인한 데뷔일 포함) · unverified = 첫 발매일 없고, 그 팀을 처음 본 출처의 수집 시작일
     (signals 에서 출처별 가장 이른 날) + window_days 안에 처음 봄 — 우리가 모으기 전부터 활동했을 수 있어 신인인지 확실치 않음 ·
-    first_seen = 첫 발매일 없고 그 뒤에 처음 봄 (우리 데이터 첫 등장으로 신인 판정)."""
+    first_seen = 첫 발매일 없고 그 뒤에 처음 봄 (우리 데이터 첫 등장으로 신인 판정). ·
+    kopis_only = 신호가 KOPIS(검증 대기)에서만 나온 팀 — 신인 후보 아님(후보 풀·떠오르는 팀·발굴 단계·갓 데뷔에서 뺌, 2026-11-29)."""
     start: Dict[str, str] = {}
     first: Dict[str, tuple] = {}            # 팀 → (첫 날짜, 그날 본 출처들)
     for r in signals:
@@ -281,7 +314,11 @@ def with_newcomer_check(teams: List[dict], signals: List[dict], window_days: int
         elif d == day:
             first[key] = (day, srcs | {src})
 
+    kopis_only = kopis_only_teams(signals)
+
     def check(t: dict) -> str:
+        if t.get("team_key") in kopis_only:
+            return KOPIS_ONLY
         if t.get("first_release"):
             return "verified"
         day, srcs = first.get(t.get("team_key"), ("", set()))
@@ -775,6 +812,7 @@ def export(out_dir: Path = OUT_DIR, run: Run = psql_csv, today: str | None = Non
     teams = team_rows(team_raw, roles,
                       debut_overrides=load_team_overrides(DEBUT_OVERRIDES_FILE, "debut"),
                       genre_overrides=load_team_overrides(GENRE_OVERRIDES_FILE, "genre"))
+    teams = first_seen_without_pending(teams, signals, today or date.today().isoformat())
     teams = with_newcomer_check(teams, signals)
     # 장르 빈칸 추정(같은 무대 다수결 → 공연장 성향 → 약한 출처 힌트, 확신도 inferred) — 정답 정보 안 씀 (docs/genre_fill.md)
     # 매체 리뷰 장르는 review(추정과 inferred_low 사이, 비교·분석 제외 — 2026-11-28 결정, docs/genre_fill.md)

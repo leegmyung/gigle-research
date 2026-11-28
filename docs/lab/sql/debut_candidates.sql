@@ -17,6 +17,7 @@ WITH blank AS (
       AND t.first_release >= DATE {{as_of}} - to_months(12)
       AND t.first_release <= DATE {{as_of}}
       AND NOT ({{exclude_famous}} AND COALESCE(t.profile_status, '') = 'famous')
+      AND COALESCE(t.newcomer_check, '') <> 'kopis_only'   -- KOPIS(검증 대기)에만 나오는 팀은 신인 후보 아님 (2026-11-29)
       AND ({{genre}} = '' OR t.primary_genre = {{genre}})
       AND NOT EXISTS (SELECT 1 FROM signals s WHERE s.team_key = t.team_key AND s.signal_date < t.first_release
                                                 AND s.branch <> '발매')
