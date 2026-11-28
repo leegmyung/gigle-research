@@ -261,6 +261,17 @@ class BuildXrefTest(unittest.TestCase):
         artists, review = ax.build_xref(self._names(), [], posts, [])
         self.assertFalse(any(i["handle"] == "gmail.com" for a in artists for i in a["instagram"]))
 
+    def test_confirmed_real_handle_that_looks_like_an_address_is_kept(self):
+        """주소처럼 생겼지만 사람이 확인한 실제 팀 계정(Riff Fool @https.jester.co.kr)은 버리지 않는다."""
+        self.assertTrue(ax.not_a_handle("gmail.com"))
+        self.assertTrue(ax.not_a_handle("abc@gmail.com"))
+        self.assertFalse(ax.not_a_handle("https.jester.co.kr"))
+        self.assertFalse(ax.not_a_handle("@HTTPS.jester.co.kr"))
+        names = [{"table": "gig", "name": "Riff Fool", "count": 3}]
+        profiles = [{"handle": "https.jester.co.kr", "name": "Riff fool", "source": "ig_artist_links"}]
+        artists, _ = ax.build_xref(names, profiles, [], [])
+        self.assertTrue(any(i["handle"] == "https.jester.co.kr" for a in artists for i in a["instagram"]))
+
     def test_platform_ids_attached(self):
         ids = [{"name": "피치트럭하이재커스", "platform": "melon", "id": "123", "confidence": "high"},
                {"name": "Peach Truck Hijackers", "platform": "spotify", "id": "abc", "confidence": "mid"}]

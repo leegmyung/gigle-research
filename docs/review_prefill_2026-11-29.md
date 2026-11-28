@@ -56,6 +56,23 @@
 
 못 찾았거나 넣지 않은 것: Phase Shifter(검색에 나온 계정은 미국 필라델피아 팀), 손다연·eosa·성현(동명 계정이 여럿), 복밴드·차이니스 풋볼·JAEGHANG·NO BULL(맞는 계정 없음). 159위 아래 약 100팀은 검색이 막혀(약 45번 뒤 빈 결과) 못 봄.
 
+### 이어서 찾은 7개 (159~300위, Yahoo 검색 → 계정 소개 확인)
+
+| 순위 | 팀 | 계정 | 근거(계정 소개) |
+|---|---|---|---|
+| 163 | CHUNKY AND THE PINK NOISE | @chunkyandthepinknoise | 프로필 이름이 팀 이름과 같음, 사운드클라우드 링크 |
+| 166 | FIRR | @firr_official_ | 'FIRR 피어 · Face is Red, Right?' — 따로 있던 팀 '피어'와 같은 팀이라 별칭으로 묶음 |
+| 179 | 기도라 | @gghidora | 프로필 이름 '기도라', 스포티파이 앨범 링크 (수집한 게시물 글에도 같은 태그) |
+| 191 | 소란하는 밤 | @soranbam | 프로필 이름 '소란하는 밤 SORAN BAM', 팔로워 3.3천 |
+| 213 | PR1SM | @band.pr1sm | 프로필 이름 'PR1SM 프리즘' |
+| 216 | 박레안 | @re.an_musician | '싱어송라이터 박레안 · 유재하 음악경연대회' |
+| 298 | THE VV | @band_thevv | 프로필 이름 'THE VV', 멤버 4명 계정 |
+
+- **Riff Fool이 안 붙던 원인**: 계정 이름 `https.jester.co.kr`가 `.kr`로 끝나 '이메일·주소 조각' 규칙(`scripts/artist_xref.py` `NOT_A_HANDLE`)에 걸렸다. 확인된 실제 계정 예외(`REAL_HANDLES`)를 두어 시험 연결에서 Riff Fool에 붙는 것을 확인.
+- **해외 팀으로 보이는 것(후보 제외는 사용자 결정)**: Oh! Dirty Fingers(@ohdirtyfingers 'A Chinese-Brazilian Rock Band · Shanghai'), IRIS MONDO(@irismondogram 일본어 공지·시부야 단독 공연).
+- **넣지 않은 것**: 김현정밴드(@khj.band '#김현정밴드' — 프로필 이름이 '김현정'뿐이라 동명 가수와 섞일 수 있음), 더 픽처스(@picturestheband '더픽쳐스' 표기 다름), The Doorbell(@thedoorbell.band)·828(@band_828)·Viridian(소개에 한국 팀 근거 없음), 안덕근 & 99 Problems(@deokgeunan은 프런트맨 개인 계정).
+- 인디고·인디스트릿 아티스트 페이지 연결 정보와 수집한 인스타 게시물 글(654개)에서는 기도라 1건만 나왔다.
+
 ## 공연장
 
 - 종류 20줄: `config/venues_kr.json`의 `type_basis`('수동: …')에 근거. 고인물은 공개 근거를 못 찾아 빈칸 그대로.

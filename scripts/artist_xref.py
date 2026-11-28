@@ -64,6 +64,13 @@ NAME_MAX_LEN = 40
 MIN_HANDLE_CORE = 3
 MIN_LATIN_ALIAS = 2
 NOT_A_HANDLE = re.compile(r"\.(?:com|net|co|kr|org)$|@", re.I)   # 이메일 주소 조각 등
+REAL_HANDLES = frozenset({"https.jester.co.kr"})   # 주소처럼 생겼지만 계정 소개로 확인한 실제 팀 계정 (Riff Fool, 2026-11-29)
+
+
+def not_a_handle(handle: str) -> bool:
+    """이메일·주소 조각이면 True. 사람이 확인한 실제 계정(REAL_HANDLES)은 주소처럼 생겨도 False."""
+    h = handle.lstrip("@")
+    return h.lower() not in REAL_HANDLES and bool(NOT_A_HANDLE.search(h))
 CONF_RANK = {"high": 3, "mid": 2, "low": 1}
 SIGNAL_TABLES = {"gig", "selection", "release", "press"}
 
@@ -341,8 +348,8 @@ def _drop_conflicts(edges: list[tuple], review: list[dict]) -> list[tuple]:
 def _ig_candidates(ig_profiles: list[dict], ig_posts: list[dict]) -> dict[str, list[dict]]:
     """계정 → [{text, evidence, kind}] (프로필 이름 덩어리 + 캡션 이름)."""
     cands: dict[str, list[dict]] = defaultdict(list)
-    ig_profiles = [p for p in ig_profiles if not NOT_A_HANDLE.search(p["handle"].lstrip("@"))]
-    ig_posts = [p for p in ig_posts if not NOT_A_HANDLE.search(p["handle"].lstrip("@"))]
+    ig_profiles = [p for p in ig_profiles if not not_a_handle(p["handle"])]
+    ig_posts = [p for p in ig_posts if not not_a_handle(p["handle"])]
     for p in ig_profiles:
         h = p["handle"].lstrip("@").lower()
         for block in split_script_blocks(p.get("name", "")):
@@ -1061,7 +1068,7 @@ def main() -> None:
     DEFAULT_XREF.write_text(json.dumps(artists, ensure_ascii=False, indent=1), encoding="utf-8")
     REVIEW_PATH.write_text(json.dumps(review, ensure_ascii=False, indent=1), encoding="utf-8")
     handles = {h for h in ({p["handle"].lstrip("@").lower() for p in ig_profiles} | {p["handle"].lower() for p in ig_posts})
-               if not NOT_A_HANDLE.search(h)}
+               if not not_a_handle(h)}
     SUMMARY_MD.write_text(summarize(artists, review, names, handles, manual, cur), encoding="utf-8")
     n_auto = sum(r["kind"] in AUTO_KINDS for r in review)
     print(f"대표 팀 {len(artists):,} · 확인 필요 {len(review) - n_auto:,} (자동 해결 {n_auto}) → {DEFAULT_XREF.relative_to(ROOT)}, {SUMMARY_MD.relative_to(ROOT)}")
