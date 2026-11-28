@@ -17,6 +17,9 @@
 | 포크·싱어송라이터 (`folk`) | 어쿠스틱 중심 포크·블루스·싱어송라이터 | 멜론 `포크/블루스`, 벅스 `포크/어쿠스틱`, FLO `인디포크`·`포크`, 포크라노스 `Folk` | korean indie folk, korean singer-songwriter |
 | 메탈·하드코어 (`metal`) | 헤비메탈·메탈코어·뉴메탈·둠·하드코어 (2026-11-27 추가) | `메탈`·`metalcore`·`하드코어` 같은 단독 태그 (플랫폼의 합친 태그 `록/메탈`은 록으로 둠). 실제로는 사람이 확인한 장르(`config/genre_overrides.json`)로 주로 채워짐 | korean metal, korean hardcore |
 | 록·밴드 (`rock`) | 밴드 사운드 전반. 인디록·모던록·펑크·슈게이즈·포스트록 | 멜론 `록/메탈`, 벅스 `락/메탈`, FLO `록`·`인디록`·`모던록`, 포크라노스 `Rock` | korean indie rock, korean rock, korean shoegaze, korean punk, korean post-rock |
+| 트로트·성인가요 (`trot`) | 트로트, 성인가요 (2026-11-29 추가 — 인디 판과 다른 판을 알아보려고) | 멜론 `성인가요/트로트` | trot |
+| CCM·가스펠 (`ccm`) | 교회 음악, 가스펠, 워십 (2026-11-29 추가) | 멜론 `CCM`·`국내CCM` | korean worship |
+| J-POP (`jpop`) | 일본 대중음악 표시. 다른 갈래 태그가 같이 있으면 그 갈래가 대표 (2026-11-29 '판 표시'에서 옮김) | 멜론 `J-POP` | j-pop |
 | 인디팝·발라드 (`pop`) | 멜로디 중심 팝. 발라드·인디팝·드림팝·시티팝·댄스팝 | 멜론·벅스·FLO `발라드`, FLO `인디팝`·`드림팝`, 벅스 `댄스/팝`, 포크라노스 `Pop`·`Dance` | k-indie, korean dream pop, korean city pop, korean pop |
 | 실험·기타 (`other`) | 실험·노이즈, 국악·크로스오버, 뉴에이지, 클래식 | FLO `뉴에이지`, 포크라노스 `Korean Traditional` | korean experimental |
 

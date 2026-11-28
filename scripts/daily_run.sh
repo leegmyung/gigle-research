@@ -67,6 +67,7 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/yt_channel_search.py --max-searches 30 || echo "⚠️ 유튜브 채널 검색 일부 실패"
 "$PY" scripts/collect_yt_channels.py --budget 400 || echo "⚠️ 유튜브 공식 채널 일부 실패"
 "$PY" scripts/build_site_data.py || echo "⚠️ 진행판 데이터 갱신 실패"
+"$PY" scripts/collect_bugs_genre.py --max 120 || echo "⚠️ 벅스 앨범 장르 받기 실패"   # aside, 장당 약 4초 (장르 짐작·빈칸 팀의 벅스 앨범)
 "$PY" scripts/load_pg.py || echo "⚠️ PostgreSQL 적재 실패 (brew services start postgresql@17 확인)"
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"
 "$PY" scripts/venue_xref.py --load-pg || echo "⚠️ 공연장 연결표 갱신 실패"

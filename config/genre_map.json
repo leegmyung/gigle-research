@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "note": "플랫폼 장르 태그 → 큰 갈래(bucket). 정확히 같은 태그(tags)를 먼저 보고, 없으면 글자 포함(keywords)으로 찾는다. 여러 갈래가 나오면 priority 앞쪽이 대표 갈래. everynoise 는 Every Noise at Once(2023 동결본) 장르 이름을 참고로만 적은 것.",
-  "scene_tags": ["인디음악", "인디", "indie", "가요", "국내드라마", "국내영화", "애니메이션/웹툰", "ost", "국외드라마", "국외영화", "k-pop", "kpop", "j-pop"],
-  "priority": ["hiphop", "rnb", "electronic", "jazz", "folk", "metal", "rock", "pop", "other"],
+  "scene_tags": ["인디음악", "인디", "indie", "가요", "국내드라마", "국내영화", "애니메이션/웹툰", "ost", "국외드라마", "국외영화", "k-pop", "kpop"],
+  "priority": ["hiphop", "rnb", "electronic", "jazz", "folk", "metal", "rock", "trot", "ccm", "jpop", "pop", "other"],
   "buckets": {
     "hiphop": {
       "label": "힙합",
@@ -52,6 +52,27 @@
       "tags": ["록/메탈", "락/메탈", "록", "락", "인디록", "모던록", "rock", "펑크", "슈게이즈", "포스트록"],
       "keywords": ["록", "락", "rock", "펑크", "punk", "슈게이즈", "shoegaze", "그런지", "grunge"],
       "everynoise": ["korean indie rock", "korean rock", "korean shoegaze", "korean punk", "korean post-rock"]
+    },
+    "trot": {
+      "label": "트로트·성인가요",
+      "meaning": "트로트, 성인가요. 인디 판과 다른 판이라 따로 둠 (2026-11-29 추가 — 멜론 장르가 이것뿐인 팀이 빈칸으로 남아 사람 검수로 넘어갔음)",
+      "tags": ["성인가요/트로트", "성인가요", "트로트", "trot"],
+      "keywords": ["트로트", "성인가요", "trot"],
+      "everynoise": ["trot"]
+    },
+    "ccm": {
+      "label": "CCM·가스펠",
+      "meaning": "교회 음악, 가스펠, 워십 (2026-11-29 추가)",
+      "tags": ["ccm", "국내ccm", "국외ccm", "해외ccm", "가스펠", "gospel", "워십"],
+      "keywords": ["ccm", "가스펠", "gospel", "워십", "worship"],
+      "everynoise": ["korean worship"]
+    },
+    "jpop": {
+      "label": "J-POP",
+      "meaning": "일본 대중음악 표시. 다른 갈래 태그가 같이 있으면 그 갈래가 대표(예: 'J-POP|록/메탈' → 록). 2026-11-29 '판 표시'에서 갈래로 옮김 — 이 태그뿐인 팀(주로 일본 팀)을 알아보려고",
+      "tags": ["j-pop", "jpop", "제이팝"],
+      "keywords": ["j-pop", "jpop"],
+      "everynoise": ["j-pop"]
     },
     "pop": {
       "label": "인디팝·발라드",

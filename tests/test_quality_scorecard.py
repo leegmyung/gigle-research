@@ -49,6 +49,14 @@ class FillTest(unittest.TestCase):
         self.assertEqual(rows["fill.venue_coords"]["values"]["top50"], {"pct": 100.0, "n": 2, "d": 2, "sub": ""})
         self.assertEqual(rows["fill.venue_size"]["values"]["top50"]["pct"], 50.0)        # 분모 = 그 팀들이 선 공연장 수
 
+    def test_debut_with_hints_is_a_separate_row(self):
+        scopes = {"top50": ["a", "b", "c"], "top300": ["a", "b", "c"], "outcome": []}
+        teams = {"a": {"first_release": "2021-01-01"}, "b": {"first_release": ""}, "c": {"first_release": ""}}
+        rows = by_id(sc.fill_rows(scopes, teams, [], [], [], {}, {}, debut_hints={"a", "b"}))
+        self.assertEqual(rows["fill.debut"]["values"]["top50"]["n"], 1)               # 프로필 첫 발매만
+        self.assertEqual(rows["fill.debut_hint"]["values"]["top50"]["n"], 2)          # 첫 발매 또는 힌트
+        self.assertIn("힌트", rows["fill.debut_hint"]["label"])
+
     def test_empty_scope_has_no_percentage(self):
         rows = by_id(sc.fill_rows({"top50": [], "top300": [], "outcome": []}, {}, [], [], [], {}, {}))
         self.assertIsNone(rows["fill.debut"]["values"]["top50"]["pct"])

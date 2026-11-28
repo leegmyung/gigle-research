@@ -71,8 +71,10 @@ def scope_sets(ranks: Mapping[str, int], outcomes: Iterable[Mapping]) -> Dict[st
 
 def fill_rows(scopes: Scopes, teams: Mapping[str, Mapping], links: Iterable[Mapping], images: Iterable[Mapping],
               players: Iterable[Mapping], team_venues: Mapping[str, Sequence[str]],
-              venue_ok: Mapping[str, Mapping[str, bool]]) -> List[dict]:
-    """채움률 — 팀 값은 대상 팀이 분모, 공연장 좌표·크기는 그 팀들이 선 공연장이 분모."""
+              venue_ok: Mapping[str, Mapping[str, bool]], debut_hints: Iterable[str] = ()) -> List[dict]:
+    """채움률 — 팀 값은 대상 팀이 분모, 공연장 좌표·크기는 그 팀들이 선 공연장이 분모.
+    debut_hints = 데뷔 힌트가 있는 팀(scripts/debut_hints.py) — 프로필 첫 발매와 따로 '힌트 포함' 줄로 센다."""
+    hinted = set(debut_hints)
     linked: Dict[str, set] = {}
     for r in links:
         linked.setdefault(r.get("platform", ""), set()).add(r.get("team_key"))
@@ -84,6 +86,8 @@ def fill_rows(scopes: Scopes, teams: Mapping[str, Mapping], links: Iterable[Mapp
 
     checks: List[Tuple[str, str, Callable[[str], bool]]] = [
         ("fill.debut", "데뷔일(첫 발매)", lambda k: bool((team(k).get("first_release") or "").strip())),
+        ("fill.debut_hint", "데뷔일 (힌트 포함: 발매 기록·iTunes·MusicBrainz)",
+         lambda k: bool((team(k).get("first_release") or "").strip()) or k in hinted),
         ("fill.genre", "장르 (짐작 포함)", lambda k: bool((team(k).get("primary_genre") or "").strip())),
         ("fill.genre_confirmed", "장르 (프로필·기사로 확인)",
          lambda k: bool((team(k).get("primary_genre") or "").strip()) and team(k).get("genre_confidence") in CONFIRMED_GENRE),
@@ -325,7 +329,8 @@ def build_card(today: date) -> dict:
     sample = qt.read_csv(SAMPLE_CSV)
     sizes = {item: sum(1 for r in sample if r.get("item") == item) for item, _ in ACC_ITEMS}
     rows = fill_rows(scopes, teams, links, qt.read_csv(qt.LAB / "images.csv"), qt.read_csv(qt.LAB / "players.csv"),
-                     team_venues, _venue_ok(v for vs in team_venues.values() for v in vs))
+                     team_venues, _venue_ok(v for vs in team_venues.values() for v in vs),
+                     debut_hints={r["team_key"] for r in qt.read_csv(qt.LAB / "debut_hints.csv")})
     rows += _agreement(scopes, links)
     rows += freshness_rows(scopes, tags, team_venues, today)
     rows += accuracy_rows(qt.read_json(SAMPLE_RESULTS, {}), sizes, (sample[0].get("month") if sample else today.strftime("%Y-%m")))

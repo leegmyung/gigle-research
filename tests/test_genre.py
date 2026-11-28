@@ -62,6 +62,21 @@ class BucketOfTest(unittest.TestCase):
         self.assertEqual(genre.bucket_of("펑크"), "rock")
         self.assertEqual(genre.load_config()["buckets"]["metal"]["label"], "메탈·하드코어")
 
+    def test_trot_ccm_jpop_have_own_buckets(self):
+        # 2026-11-29: 멜론 장르가 이 셋뿐인 팀이 '빈칸'으로 남아 사람 검수로 넘어갔음 — 인디 후보가 아닌 판을 알아볼 수 있게 칸을 둠
+        self.assertEqual(genre.bucket_of("성인가요/트로트"), "trot")
+        self.assertEqual(genre.bucket_of("CCM|국내CCM"), "ccm")
+        self.assertEqual(genre.bucket_of("J-POP"), "jpop")
+        self.assertEqual(genre.bucket_of("가스펠"), "ccm")
+        self.assertEqual(genre.bucket_of("세미트로트"), "trot")          # 못 본 표기는 낱말로
+
+    def test_trot_ccm_jpop_do_not_override_a_real_genre(self):
+        self.assertEqual(genre.bucket_of("J-POP|록/메탈"), "rock")       # 일본에서 낸 음반 표시가 붙은 밴드는 그대로 록
+        self.assertEqual(genre.bucket_of("CCM|랩/힙합"), "hiphop")
+        self.assertEqual(genre.bucket_of("성인가요/트로트|발라드"), "trot")   # 발라드(팝)는 다른 갈래가 없을 때만 대표
+        self.assertEqual(genre.bucket_of("J-POP|발라드"), "jpop")
+        self.assertEqual(genre.bucket_of("댄스/팝"), "pop")              # '팝' 낱말이 J-POP 으로 새지 않음
+
     def test_spacing_and_case_ignored(self):
         self.assertEqual(genre.bucket_of(" r&b/soul | INDIE "), "rnb")
 
@@ -79,7 +94,7 @@ class BucketsOfTest(unittest.TestCase):
 class ConfigTest(unittest.TestCase):
     def test_config_is_consistent(self):
         cfg = genre.load_config()
-        self.assertTrue(6 <= len(cfg["buckets"]) <= 10)
+        self.assertTrue(6 <= len(cfg["buckets"]) <= 12)   # 2026-11-29: 트로트·CCM·J-POP 칸 추가(9 → 12)
         self.assertEqual(sorted(cfg["priority"]), sorted(cfg["buckets"]))
         for key, b in cfg["buckets"].items():
             self.assertTrue(b["label"], key)
