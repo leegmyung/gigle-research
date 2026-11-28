@@ -81,6 +81,22 @@ FESTIVALS: Tuple[Festival, ...] = (
     Festival("siot", "KT&G 페스티벌 시옷", "lineup", "", lineup="siot"),
     Festival("dongducheon_rock", "동두천 락 페스티벌", "lineup", "", lineup="dongducheon_rock"),
     Festival("simf", "서울인디뮤직페스타", "lineup", "", lineup="simf"),   # 주최 측 기사로 채움
+    # '날짜·장소만' 목록 2025~2026 회차 포스터 + 다가오는 페스티벌(90일 안) (2026-11-29)
+    Festival("countdown", "카운트다운 판타지", "lineup", "", lineup="countdown"),
+    Festival("herorock_incheon", "히어로 락 페스티벌 인천", "lineup", "", lineup="herorock_incheon"),
+    Festival("loudbridge", "라우드 브릿지 페스티벌", "lineup", "", lineup="loudbridge"),
+    Festival("sejong_bohemian", "세종 보헤미안 뮤직 페스티벌", "lineup", "", lineup="sejong_bohemian"),
+    Festival("musicflow", "뮤직 플로우 페스티벌", "lineup", "", lineup="musicflow"),
+    Festival("peak", "피크 페스티벌", "lineup", "", lineup="peak"),
+    Festival("gratefulcamp", "더 그레이트풀 캠프", "lineup", "", lineup="gratefulcamp"),
+    Festival("younghee", "영희 페스티벌", "lineup", "", lineup="younghee"),
+    Festival("sejong_stage", "세종 보헤미안 스테이지", "lineup", "", lineup="sejong_stage"),
+    Festival("lovechips", "러브칩스 페스티벌", "lineup", "", lineup="lovechips"),
+    Festival("openportsound", "오픈 포트 사운드", "lineup", "", lineup="openportsound"),
+    Festival("kma_fest", "한대음 페스티벌", "lineup", "", lineup="kma_fest"),
+    Festival("sangsang", "KT&G 상상실현 페스티벌", "lineup", "", lineup="sangsang"),
+    Festival("sangsang_busan", "KT&G 상상실현 페스티벌 부산", "lineup", "", lineup="sangsang_busan"),
+    Festival("soundberry", "사운드베리 페스타", "lineup", "", lineup="soundberry"),
 )
 LINEUPS = lab_sql.ROOT / "config" / "festival_lineups.json"
 XREF = lab_sql.ROOT / "data" / "raw" / "state" / "artist_xref.json"
@@ -144,6 +160,68 @@ def collect_appearances(signals: Iterable[dict], outcomes: Iterable[dict],
     return sorted(Appearance(k[0], k[1], k[2], role) for k, role in seen.items())
 
 
+# '큰 페스티벌'(두 번째 검증 지표·사건 별점의 7곳 + 이미 정답인 부산록페 본무대) — '여기 선 신인이 어디까지 갔나'의 도착점
+BIG_FESTIVAL_KEYS = ("penta_main", "burock_main", "gmf", "bml", "letsrock", "soundplanet", "jumf", "herorock")
+PATH_EXAMPLES = 5
+
+
+CAREER_YEARS = 5   # 첫 발매가 이보다 오래된 팀은 '신인'이 아님 (정답의 5년 규칙과 같음)
+
+
+def newcomer_paths(apps: Sequence[Appearance], as_of: date, names: Optional[Dict[str, str]] = None,
+                   debut: Optional[Dict[str, date]] = None) -> Dict[str, dict]:
+    """페스티벌마다: 우리 기록에서 첫 페스티벌 무대를 여기서 연 팀(first_here) 중, 그 뒤(기준일까지) 다른 큰 페스티벌에 선 팀.
+    첫 발매가 그 첫 무대보다 CAREER_YEARS 년 넘게 앞선 기성 팀은 뺀다(첫 발매 모르면 남김 — 우리 기록에서 '첫'일 뿐인 기성 팀이
+    섞일 수 있음). 큰 페스티벌 자신은 세지 않는다(거기서 첫 무대를 연 팀은 이미 큰 무대에 선 것). 예시는 큰 페스티벌에 선 날 이른 순."""
+    names, debut = names or {}, debut or {}
+    first: Dict[str, Tuple[date, str]] = {}
+    for a in sorted(apps, key=lambda x: (x.day, x.festival)):
+        if a.day <= as_of and a.team not in first:
+            first[a.team] = (a.day, a.festival)
+    big_after: Dict[str, Tuple[date, str]] = {}
+    for a in sorted(apps, key=lambda x: x.day):
+        f0 = first.get(a.team)
+        if (f0 and a.festival in BIG_FESTIVAL_KEYS and a.festival != f0[1] and f0[0] < a.day <= as_of
+                and a.team not in big_after):
+            big_after[a.team] = (a.day, a.festival)
+    out: Dict[str, dict] = {}
+    def newcomer(t: str) -> bool:
+        d = debut.get(t)
+        return not d or (first[t][0] - d).days / 365.25 <= CAREER_YEARS
+    for fest in sorted({f for _, f in first.values()} - set(BIG_FESTIVAL_KEYS)):
+        here = [t for t, (_, f) in first.items() if f == fest and newcomer(t)]
+        went = sorted((big_after[t][0], t) for t in here if t in big_after)
+        out[fest] = {"first_here": len(here), "later_big": len(went),
+                     "examples": [{"team_key": t, "name": names.get(t, t), "festival": big_after[t][1], "date": d.isoformat()}
+                                  for d, t in went[:PATH_EXAMPLES]]}
+    return out
+
+
+def lineup_names(lineups: Optional[dict], key_of: Callable[[str], str]) -> Dict[str, str]:
+    """라인업 표의 국내 팀 이름 → {팀 키: 처음 본 이름} — 팀 표(teams.csv)에 아직 없는 팀의 화면 이름으로 쓴다."""
+    out: Dict[str, str] = {}
+    for lf in (lineups or {}).get("festivals", {}).values():
+        for e in lf.get("editions", {}).values():
+            for a in e.get("acts", []):
+                if a.get("korean") and not a.get("unlinked"):
+                    out.setdefault(key_of(a.get("name", "")), a.get("name", ""))
+    return out
+
+
+def edition_meta(lineups: Optional[dict], festivals: Sequence[Festival] = FESTIVALS) -> Dict[Tuple[str, str], dict]:
+    """(페스티벌 키, 연도) → 회차표에 보일 날짜·장소·근거 글 (라인업 표 config/festival_lineups.json).
+    장소는 회차 장소(venue_text)가 있으면 그것, 없으면 페스티벌 장소."""
+    by_line = {f.lineup: f.key for f in festivals if f.lineup}
+    out = {}
+    for lk, lf in (lineups or {}).get("festivals", {}).items():
+        if lk not in by_line:
+            continue
+        for y, e in lf.get("editions", {}).items():
+            out[(by_line[lk], y)] = {"days": list(e.get("days") or []), "venue": e.get("venue_text") or lf.get("venue_text") or "",
+                                     "source_url": e.get("source_url") or ""}
+    return out
+
+
 def official_totals(lineups: Optional[dict], festivals: Sequence[Festival] = FESTIVALS) -> Dict[Tuple[str, str], int]:
     """(페스티벌 키, 연도) → 공식 라인업 전체 팀 수(해외 팀 포함, 라인업 표 기준)."""
     by_line = {f.lineup: f.key for f in festivals if f.lineup}
@@ -155,8 +233,15 @@ def official_totals(lineups: Optional[dict], festivals: Sequence[Festival] = FES
     return out
 
 
-# 페스티벌라이프 목록 이름 → 라인업 페스티벌 키 (이름에 이 낱말이 들어 있으면 같은 페스티벌)
-CATALOG_MATCH = (("펜타포트", "penta_main"), ("부산국제록", "burock_main"), ("부산국제락", "burock_main"),
+# 페스티벌라이프 목록 이름 → 라인업 페스티벌 키 (이름에 이 낱말이 들어 있으면 같은 페스티벌 — 앞에서부터 첫 번째,
+# 그래서 더 구체적인 이름(히어로락페스티벌인천·세종보헤미안스테이지·KT&G 상상실현)을 앞에 둔다)
+CATALOG_MATCH = (("히어로락페스티벌인천", "herorock_incheon"), ("세종보헤미안스테이지", "sejong_stage"),
+                 ("세종보헤미안뮤직", "sejong_bohemian"), ("ktg상상실현", "sangsang"), ("kt＆g상상실현", "sangsang"),
+                 ("ktg상상페스티벌", "sangsang"), ("상상실현", "sangsang_busan"), ("카운트다운판타지", "countdown"),
+                 ("라우드브릿지", "loudbridge"), ("뮤직플로우", "musicflow"), ("피크페스티벌", "peak"),
+                 ("그레이트풀캠프", "gratefulcamp"), ("영희페스티벌", "younghee"), ("러브칩스", "lovechips"),
+                 ("openportsound", "openportsound"), ("한대음페스티벌", "kma_fest"), ("사운드베리", "soundberry"),
+                 ("펜타포트", "penta_main"), ("부산국제록", "burock_main"), ("부산국제락", "burock_main"),
                  ("그랜드민트", "gmf"), ("뷰티풀민트", "bml"), ("피스트레인", "dmz"), ("라이브클럽데이", "liveclubday"),
                  ("렛츠락", "letsrock"), ("사운드플래닛", "soundplanet"), ("경기인디", "gyeonggi_indie"), ("잔다리", "zandari"),
                  ("더브릿지", "thebridge"), ("더서브", "thesub"), ("공평사운즈", "gongpyeong"), ("전주얼티밋", "jumf"),
@@ -452,11 +537,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = ap.parse_args(argv)
     signals, outcomes, teams, snap, as_of = load(args.data_dir)
     lineups = json.loads(LINEUPS.read_text(encoding="utf-8")) if LINEUPS.exists() else None
-    apps = collect_appearances(signals, outcomes, lineups=lineups, key_of=make_key_of())
+    key_of = make_key_of()
+    apps = collect_appearances(signals, outcomes, lineups=lineups, key_of=key_of)
+    teams = {**lineup_names(lineups, key_of), **teams}          # 팀 표에 없는 라인업 팀은 라인업에 적힌 이름으로
     prof = build_profiles(apps, signals, outcomes, teams, snap, as_of)
+    debut = {r["team_key"]: d for r in vp._read_csv(args.data_dir / "teams.csv") if (d := _day(r.get("first_release")))}
+    for fk, path in newcomer_paths(apps, as_of, teams, debut).items():   # '여기 선 신인이 어디까지 갔나'
+        if fk in prof:
+            prof[fk]["newcomer_path"] = path
     for (fk, y), n in official_totals(lineups).items():          # 회차마다 공식 라인업 전체 수(해외 포함)
         if y in prof.get(fk, {}).get("editions", {}):
             prof[fk]["editions"][y]["official_lineup"] = n
+    for (fk, y), m in edition_meta(lineups).items():              # 회차표의 날짜·장소·근거 글
+        if y in prof.get(fk, {}).get("editions", {}):
+            prof[fk]["editions"][y].update(m)
     data = payload(prof, festival_flows(apps), as_of)
     catalog = json.loads(CATALOG.read_text(encoding="utf-8")) if CATALOG.exists() else None
     data["catalog"] = catalog_entries(catalog)                     # 날짜·장소만 있는 페스티벌·회차 (페스티벌라이프)

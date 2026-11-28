@@ -64,3 +64,19 @@ test('질문 상자: 3칸, 가운데(어디까지 갔나)가 💡 강조, 글자
   assert.match(html, /aria-label="요약 질문"/);
   assert.equal(placeQaHtml([]), '');
 });
+
+test('페스티벌 질문: 어디까지 갔나에 \'첫 페스티벌 신인 → 큰 페스티벌\', 지금 볼 팀은 다가오는 회차·지금 후보 기준', () => {
+  const fest = {
+    newcomer_path: { first_here: 12, later_big: 3, examples: [{ team_key: 'a', name: '에이', festival: 'penta_main', date: '2024-08-02' }] },
+    editions: {
+      2025: { date: '2025-10-01', upcoming: false, lineup: 20, first_festival: 5, later_winners_total: 0, later_winners: [] },
+      2026: { date: '2026-12-31', upcoming: true, lineup: 3, teams: [{ team_key: 'x', name: '엑스' }, { team_key: 'y', name: '와이' }, { team_key: 'z', name: '제트' }] },
+    },
+  };
+  const cand = new Map([['y', { rank: 7 }], ['x', { rank: 40 }]]);
+  const qs = festivalQuestions(fest, { flowsOut: [], candByKey: cand, labels: { penta_main: '펜타포트' } });
+  assert.match(qs[1].a, /첫 페스티벌을 연 신인 12팀\(기성 팀 뺌\) 중 3팀이 그 뒤 큰 페스티벌/);
+  assert.match(qs[1].a, /에이\(펜타포트\)/);
+  assert.match(qs[2].a, /다가오는 2026년 라인업 중 지금 후보 2팀/);
+  assert.ok(qs[2].a.indexOf('와이') < qs[2].a.indexOf('엑스'));
+});

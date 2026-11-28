@@ -105,7 +105,7 @@ export async function renderFestivalPage(host, name) {
 
   // 공연장·도시와 같은 블록 순서: 머리 → 질문 3개 → 숫자 줄 → 회차 → 라인업 → 나머지 (docs/ux_simplify_2026-11-28.md ⑩)
   const flowsOut = (fp.flows || []).filter(fl => fl.from === key).map(fl => ({ toLabel: labels[fl.to] || fl.to, teams: Number(fl.teams) || 0 }));
-  const qaHtml = placeQaHtml(festivalQuestions(f, { flowsOut }), `${f.label || key} 요약 질문`);
+  const qaHtml = placeQaHtml(festivalQuestions(f, { flowsOut, candByKey: ctx.candByKey, labels }), `${f.label || key} 요약 질문`);
   const done = eds.filter(([, e]) => !e.upcoming);
   const [lastYear, last] = done[0] || ['', null];
   const winnersTotal = done.reduce((n, [, e]) => n + (Number(e.later_winners_total) || 0), 0);
@@ -123,7 +123,7 @@ export async function renderFestivalPage(host, name) {
       <div class="block-head"><h2>회차</h2><span class="block-meta">새 팀 = 앞선 회차에 없던 팀 · 첫 페스티벌 = 우리 데이터의 첫 페스티벌 출연</span></div>
       <div class="table-wrap">
         <table class="data-table stack-table fest-table">
-          <thead><tr><th>회차</th><th class="num">라인업</th><th class="num">새 팀${infoTip('새 팀', INFO_TIPS.festival_new_teams, { compact: true })}</th><th class="num">첫 페스티벌${infoTip('첫 페스티벌', INFO_TIPS.festival_first_fest, { compact: true })}</th><th>그 뒤 수상·선정${infoTip('그 뒤 수상·선정', INFO_TIPS.festival_after_outcome, { compact: true })}</th></tr></thead>
+          <thead><tr><th class="col-fit">회차</th><th>날짜·장소 (근거)</th><th class="num">라인업</th><th class="num">새 팀${infoTip('새 팀', INFO_TIPS.festival_new_teams, { compact: true })}</th><th class="num">첫 페스티벌${infoTip('첫 페스티벌', INFO_TIPS.festival_first_fest, { compact: true })}</th><th>그 뒤 수상·선정${infoTip('그 뒤 수상·선정', INFO_TIPS.festival_after_outcome, { compact: true })}</th></tr></thead>
           <tbody>${eds.map(([y, e]) => editionRowHtml(y, e)).join('')}</tbody>
         </table>
       </div>

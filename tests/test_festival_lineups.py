@@ -222,3 +222,81 @@ class RemainingEditionsTest(unittest.TestCase):
         for y in ("2021", "2022", "2023", "2024"):
             self.assertIn("첫 회", CFG["festivals"]["soundplanet"]["no_edition"][y])
             self.assertNotIn(y, CFG["festivals"]["soundplanet"]["editions"])
+
+
+class IndieFestivalPosters3Test(unittest.TestCase):
+    """2026-11-29 '날짜·장소만' 목록 2025~2026 회차 포스터 15곳 + 다가오는 페스티벌(90일 안: 카운트다운 판타지·히어로 락 인천)."""
+
+    NEW = {"countdown": "2026", "herorock_incheon": "2026", "loudbridge": "2026", "sejong_bohemian": "2026",
+           "musicflow": "2026", "peak": "2026", "gratefulcamp": "2026", "younghee": "2026", "sejong_stage": "2026",
+           "lovechips": "2025", "openportsound": "2025", "kma_fest": "2025", "sangsang": "2025", "sangsang_busan": "2025",
+           "soundberry": "2026"}
+
+    def test_editions(self):
+        for fest, year in self.NEW.items():
+            with self.subTest(festival=fest):
+                e = CFG["festivals"][fest]["editions"][year]
+                self.assertIn("festivallife.kr", e["source_url"])
+                self.assertGreaterEqual(sum(a["korean"] for a in e["acts"]), 4)
+
+    def test_registered_and_catalog_linked(self):
+        lineup_keys = {f.lineup for f in fp.FESTIVALS if f.lineup}
+        cat = json.loads((ROOT / "config" / "festival_catalog.json").read_text(encoding="utf-8"))
+        linked = {r["festival"] for r in fp.catalog_entries(cat)}
+        for k in self.NEW:
+            self.assertIn(k, lineup_keys)
+            self.assertIn(k, linked)
+
+    def test_catalog_match_specific_first(self):
+        rows = {r["name"]: r["festival"] for r in fp.catalog_entries(json.loads(
+            (ROOT / "config" / "festival_catalog.json").read_text(encoding="utf-8")))}
+        self.assertEqual(rows["히어로 락 페스티벌 인천"], "herorock_incheon")
+        self.assertEqual(rows["히어로 락 페스티벌"], "herorock")
+        self.assertEqual(rows["세종 보헤미안 스테이지"], "sejong_stage")
+        self.assertEqual(rows["세종보헤미안뮤직페스티벌"], "sejong_bohemian")
+        self.assertEqual(rows["KT&G 상상실현 페스티벌"], "sangsang")
+        self.assertEqual(rows["상상실현 페스티벌"], "sangsang_busan")
+
+    def test_band_name_with_space_kept(self):
+        """'단편선 순간들'은 한 팀 — 공평사운즈 2026 에서 두 팀으로 잘못 나눈 것을 고침."""
+        names = [a["name"] for a in CFG["festivals"]["gongpyeong"]["editions"]["2026"]["acts"]]
+        self.assertIn("단편선 순간들", names)
+        self.assertNotIn("순간들", names)
+
+
+class EditionMetaTest(unittest.TestCase):
+    """페스티벌 페이지 회차표의 날짜·장소·근거 글 — 라인업 표의 회차마다."""
+
+    def test_meta(self):
+        meta = fp.edition_meta(MINI)
+        self.assertEqual(meta[("gmf", "2024")], {"days": ["2024-10-26", "2024-10-27"], "venue": "올림픽공원 (서울특별시 송파구 올림픽로 424)",
+                                                 "source_url": "https://namu.wiki/w/x#2024년"})
+
+
+class NewcomerPathTest(unittest.TestCase):
+    """페스티벌 질문 '여기 선 신인이 어디까지 갔나' — 여기서 첫 페스티벌을 연 팀 중 그 뒤 큰 페스티벌에 선 팀."""
+
+    def test_paths(self):
+        A = fp.Appearance
+        apps = [A("zandari", "a", date(2023, 10, 5), "lineup"), A("penta_main", "a", date(2024, 8, 2), "lineup"),
+                A("zandari", "b", date(2023, 10, 5), "lineup"),
+                A("gmf", "c", date(2022, 10, 22), "lineup"), A("zandari", "c", date(2023, 10, 5), "lineup"),
+                A("zandari", "d", date(2026, 9, 4), "lineup"), A("gmf", "d", date(2027, 10, 1), "lineup")]
+        apps.append(A("zandari", "old", date(2023, 10, 5), "lineup"))
+        apps.append(A("penta_main", "old", date(2024, 8, 2), "lineup"))
+        got = fp.newcomer_paths(apps, as_of=date(2026, 11, 29), names={"a": "에이"},
+                                debut={"old": date(2005, 1, 1), "a": date(2022, 1, 1)})
+        z = got["zandari"]
+        self.assertEqual(z["first_here"], 3)            # a·b·d (c 는 그민페가 먼저, old 는 첫 발매 5년 넘은 기성 팀)
+        self.assertEqual(z["later_big"], 1)             # a → 펜타 (d 의 그민페는 기준일 뒤)
+        self.assertEqual(z["examples"], [{"team_key": "a", "name": "에이", "festival": "penta_main", "date": "2024-08-02"}])
+        self.assertNotIn("penta_main", got)              # 큰 페스티벌 자신은 '큰 페스티벌로 간 수'를 세지 않음
+
+
+class LineupNameFallbackTest(unittest.TestCase):
+    """팀 표에 없는(라인업에만 있는) 팀은 화면에 팀 키(소문자) 대신 라인업에 적힌 이름."""
+
+    def test_names_from_lineups(self):
+        names = fp.lineup_names(MINI, key_of=lambda n: {"에이": "a", "비": "b"}.get(n, n))
+        self.assertEqual(names["a"], "에이")
+        self.assertNotIn("foreignact", names)            # 해외 팀은 안 씀

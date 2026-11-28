@@ -668,3 +668,73 @@
   stroke-width: 0.8;
   vector-effect: non-scaling-stroke;
 }
+
+/* 확대 지도: 대형·공공 공연장(venue_profiles.scene = mainstream)은 회색 점 — 인디 공연장이 눈에 띄게 */
+.rm-dot.is-main {
+  fill: var(--ink-subtle);
+  fill-opacity: 0.55;
+}
+
+.rm-dot.is-main.is-here {
+  fill-opacity: 0.85;
+}
+
+.rm-legend-dot.is-main {
+  background: var(--ink-subtle);
+  box-shadow: 0 0 0 1px var(--ink-subtle);
+}
+
+/* 팀 화면 지역 분포: '지방 기반 · 부산' 같은 활동 기반 표시 (team_base.js) */
+.gig-base-chip {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.gig-base-chip.is-local {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 도시 페이지: 최근 12개월 추세 줄 · 공연장 사다리 */
+.city-trend {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.city-trend strong {
+  color: var(--ink);
+}
+
+.city-ladder-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.city-ladder-tier {
+  font-weight: 700;
+}
+
+.city-ladder-venues {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.city-ladder-venues .is-main {
+  color: var(--ink-muted);
+}
+
+/* 페스티벌 목록 회차 표·다가오는 페스티벌 (2026-11-29) — 이름은 한 줄, 연도 칸은 좁게 */
+.fest-matrix-table td.col-name { white-space: nowrap; }
+.fest-matrix-table td.num, .fest-matrix-table th.num { padding-left: 6px; padding-right: 6px; }
+.fest-matrix-table td.num .small { font-size: 11px; }
+.fest-upcoming-table td.col-name { white-space: nowrap; }

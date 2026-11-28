@@ -26,6 +26,7 @@ rm -f "$ROOT/records/daily_run.offline"
 "$PY" scripts/collect_superrookie.py || echo "⚠️ 슈퍼루키챌린지 수집 실패"
 "$PY" scripts/collect_regional_gigs.py || echo "⚠️ 지역 공연(세종 누리락 등) 수집 일부 실패"   # 공개 페이지(aside 안 씀)
 "$PY" scripts/collect_kopis.py || echo "⚠️ KOPIS 공연 수집 실패"   # 공개 API(KOPIS_API_KEY), 지난 7일~앞으로 60일
+[ "$(TZ=Asia/Seoul date +%u)" = 1 ] && { "$PY" scripts/collect_festivallife.py --pages 3 || echo "⚠️ 페스티벌라이프 목록 실패"; }   # 월요일: 국내 페스티벌 날짜·장소 목록 (공개 페이지)
 "$PY" scripts/collect_trackzero.py || echo "⚠️ 멜론 트랙제로 수집 실패"   # 새 글만, 공개 페이지(aside 안 씀)
 "$PY" scripts/collect_webzines.py || echo "⚠️ 웹 매거진(음악취향Y·IZM·VISLA 등) 수집 실패"   # 새 글만(마지막 실행 14일 전부터), 공개 API·목록(aside 안 씀)
 "$PY" scripts/collect_ssm_shows.py || echo "⚠️ 상상마당 공연 수집 실패"   # 끝난 공연은 상태 파일로 건너뜀, 공개 JSON(aside 안 씀)

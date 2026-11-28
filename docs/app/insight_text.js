@@ -228,7 +228,7 @@ export function cityQuestions(c, { seoulFlow = null } = {}) {
  * @param {object|null} f festival_profiles.json 한 페스티벌
  * @param {{ flowsOut?: {toLabel:string, teams:number}[] }} [opts] 이 페스티벌 → 다른 페스티벌 이동(팀 많은 순)
  */
-export function festivalQuestions(f, { flowsOut = [] } = {}) {
+export function festivalQuestions(f, { flowsOut = [], candByKey = null, labels = {} } = {}) {
   if (!f || typeof f !== 'object') return [];
   const done = Object.entries(f.editions || {}).filter(([, e]) => e && !e.upcoming).sort((a, b) => b[0].localeCompare(a[0]));
   const [year, last] = done[0] || ['', null];
@@ -239,14 +239,27 @@ export function festivalQuestions(f, { flowsOut = [] } = {}) {
     early = `${shareVerdict(share)} — ${year}년 라인업 ${last.lineup}팀 중 ${firsts}팀(${pct(share)})이 첫 페스티벌`;
   }
   const went = [];
+  const path = f.newcomer_path;
+  if (path && Number(path.first_here) > 0) {
+    const ex = (Array.isArray(path.examples) ? path.examples : []).slice(0, 3)
+      .map(x => `${x.name || x.team_key}(${labels[x.festival] || x.festival})`).join(' · ');
+    went.push(`여기서 첫 페스티벌을 연 신인 ${path.first_here}팀(기성 팀 뺌) 중 ${Number(path.later_big) || 0}팀이 그 뒤 큰 페스티벌${ex ? ` — ${ex}` : ''}`);
+  }
   const total = done.reduce((n, [, e]) => n + (Number(e.later_winners_total) || 0), 0);
   if (total) went.push(`그 뒤 수상·선정된 팀 ${total}팀${latestWinnerText(done.flatMap(([, e]) => e.later_winners || []))}`);
   const flows = (flowsOut || []).filter(x => x && Number(x.teams) > 0).sort((a, b) => b.teams - a.teams).slice(0, AFTER_SHOWN);
   if (flows.length) went.push(`다음으로 많이 간 페스티벌 ${flows.map(x => `${x.toLabel}(${x.teams}팀)`).join(' · ')}`);
-  const cands = Array.isArray(last?.top_candidates) ? last.top_candidates : [];
+  // 지금 볼 팀: 다가오는 회차까지 포함한 가장 새 회차 — 지금 후보 목록(candByKey, 표와 같은 것)이 있으면 그것으로
+  const hasTeams = e => e && ((Array.isArray(e.teams) && e.teams.length) || (Array.isArray(e.top_candidates) && e.top_candidates.length));
+  const [nowYear, nowEd] = Object.entries(f.editions || {}).filter(([, e]) => hasTeams(e)).sort((a, b) => b[0].localeCompare(a[0]))[0] || ['', null];
+  let cands = Array.isArray(nowEd?.top_candidates) ? nowEd.top_candidates : [];
+  if (candByKey && Array.isArray(nowEd?.teams)) {
+    cands = nowEd.teams.map(t => ({ ...t, rank: candByKey.get(t.team_key)?.rank })).filter(t => t.rank).sort((a, b) => a.rank - b.rank);
+  }
+  const when = nowEd?.upcoming ? `다가오는 ${nowYear}년` : `${nowYear}년`;
   const now = cands.length
-    ? `${year}년 라인업 중 지금 후보 ${cands.length}팀 — ${cands.slice(0, 3).map(c => `${c.name || c.team_key}${c.rank ? `(후보 ${c.rank}위)` : ''}`).join(' · ')}`
-    : '가장 최근 회차 라인업에 지금 후보 순위권 팀은 없어요';
+    ? `${when} 라인업 중 지금 후보 ${cands.length}팀 — ${cands.slice(0, 3).map(c => `${c.name || c.team_key}${c.rank ? `(후보 ${c.rank}위)` : ''}`).join(' · ')}`
+    : '가장 새 회차 라인업에 지금 후보 순위권 팀은 없어요';
   return [
     { id: 'early', q: '신인을 일찍 세우는 페스티벌인가?', a: early },
     { id: 'went', q: '여기 선 신인이 어디까지 갔나?', a: went.length ? went.join(' · ') : WENT_EMPTY },
