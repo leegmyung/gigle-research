@@ -104,6 +104,16 @@ class VenueOutcomeTagsTest(unittest.TestCase):
         self.assertEqual(find(tags, "클럽A", "venue_size")["checked_at"], "2026-11-26")
         self.assertIsNone(find(tags, "클럽B", "venue_size"))
 
+    def test_venue_type_tag(self):
+        """공연장 종류도 출처·확인 날짜·확신도 (2026-11-29, venue_profiles.type_tags 와 같은 규칙)."""
+        master = [{"name": "클럽A", "type": "live_club", "type_checked": "2026-11-29", "type_confidence": "high",
+                   "type_basis": "수동: 공식 인스타 소개 'X LIVEHOUSE' (https://www.instagram.com/x/, 2026-11-29 확인)"},
+                  {"name": "클럽C", "type": "", "type_basis": ""}]
+        tags = qt.venue_tags(["클럽A", "클럽C"], {"클럽A": 0, "클럽C": 1}, master, {})
+        t = find(tags, "클럽A", "venue_type")
+        self.assertEqual((t["source"], t["checked_at"], t["confidence"]), ("manual", "2026-11-29", "high"))
+        self.assertIsNone(find(tags, "클럽C", "venue_type"))    # 종류 미정이면 꼬리표 없음
+
     def test_outcome_tags_match_raw_rows_by_team_and_date(self):
         outcomes = [{"team_key": "가", "program": "cj_tuneup", "announced_date": "2025-06-26", "grade": "A"},
                     {"team_key": "나", "program": "gmf", "announced_date": "2025-10-18", "grade": "B"}]

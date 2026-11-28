@@ -49,6 +49,7 @@ YEAR_GROUP = {"melon_debut": "melon", "melon_first": "melon", "spotify": "spotif
 YEAR_PAIRS = (("spotify", "스포티파이"), ("itunes", "iTunes"), ("musicbrainz", "MusicBrainz"))
 FRESH_FIELDS = (("debut", "데뷔일", "team"), ("genre", "장르", "team"), ("link", "링크", "team"), ("photo", "사진", "team"),
                 ("player", "바로 듣기", "team"), ("venue_coords", "공연장 좌표", "venue"), ("venue_size", "공연장 크기", "venue"),
+                ("venue_type", "공연장 종류", "venue"),
                 ("outcome", "정답", "outcome"))
 ACC_ITEMS = (("debut", "데뷔일"), ("genre", "장르"), ("link", "링크"), ("lineup", "공연 출연진"), ("outcome", "정답"))
 BASELINE = qt.CONFIG / "quality_baseline.json"      # 고정 비교 시점(예: 11-28 아침)의 채움률 — 아침 보고용 한 줄 요약

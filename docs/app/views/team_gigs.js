@@ -1,6 +1,7 @@
 /**
  * 팀 상세 3-6 '공연' 블록 — 최근 12개월 공연 수 · 공연장 체급 분포 · 자주 선 공연장 3 · 지역 분포 ·
- * 라인업 역할(단독/헤드라이너/서포트) · 다가오는 공연. 보조 파일이 없으면 그 칸만 '자료 없음'.
+ * 라인업 역할(단독/헤드라이너/서포트) · 다가오는 공연 · 어디서 공연했나(최근 2년 도시 + 작은 지도).
+ * 보조 파일이 없으면 그 칸만 '자료 없음'.
  */
 import { gigSummary, lineupSplit } from '../components/team_metrics.js';
 import {
@@ -8,6 +9,8 @@ import {
 } from '../ui.js';
 import { recentGigRows, recentGigsHtml } from '../team_story.js';
 import { baseLabel, isLocalBase } from '../team_base.js';
+import { spreadLine, teamCitySpread, teamMapVenues, teamSidoCounts } from '../team_map.js';
+import { mountRegionMap } from '../components/region_map.js';
 
 const UPCOMING_MAX = 5;
 const TIER_ORDER = [['S', 'S'], ['M', 'M'], ['L', 'L'], ['XL', 'XL'], ['unknown', '모름']];
@@ -66,6 +69,40 @@ function cityCell(s, teamCity) {
   }
   if (!lines.length) return cellHtml('지역 분포', naCell('팀별 활동 지역 자료(team_cities.csv)가 아직 없습니다', { block: true }));
   return cellHtml('지역 분포', lines.join(''));
+}
+
+const MAP_COMPACT = { label: '공연 수 (최근 2년)', unit: '회' };
+
+/** '어디서 공연했나' — 한 줄 요약 + (서울 밖 공연이 있을 때만) 작은 지도 자리. 서울뿐이면 지도 없이 한 줄만 */
+function whereCell(ctx) {
+  const cities = ctx.venueMeta?.cities || null;
+  if (!cities) return '';
+  const spread = teamCitySpread(ctx.gigActs, ctx.asOf, cities);
+  const line = `<p class="gig-where-line">${escapeHtml(spreadLine(spread, ctx.teamCity))}${spread.unknown ? ` <span class="small muted">· 도시 모름 ${fmtInt(spread.unknown)}</span>` : ''}</p>`;
+  const map = spread.total && !spread.seoulOnly ? '<div class="gig-where-map" data-team-gig-map></div>' : '';
+  return `<div class="gig-cell gig-where"><div class="gig-cell-title">어디서 공연했나</div>${line}${map}</div>`;   // 표 전체 폭
+}
+
+/**
+ * 공연 탭 작은 지도 붙이기 (team.js 가 화면을 그린 뒤 부름). 지도 자리가 없으면(서울뿐·자료 없음) 아무것도 안 함.
+ * @param {HTMLElement} host
+ * @param {object} ctx renderGigBlockHtml 과 같은 ctx
+ * @param {() => Promise<object|null>} loadGeo 시·도 경계 (views/city_page.js loadKrMap)
+ */
+export async function mountTeamGigMap(host, ctx, loadGeo) {
+  const el = host?.querySelector('[data-team-gig-map]');
+  if (!el) return;
+  const geo = await loadGeo().catch(() => null);
+  if (!geo || !el.isConnected) {
+    el.remove();
+    return;
+  }
+  const cities = ctx.venueMeta?.cities || null;
+  const spread = teamCitySpread(ctx.gigActs, ctx.asOf, cities);
+  mountRegionMap(el, {
+    geo, bySido: teamSidoCounts(spread), metric: 'nights', compact: MAP_COMPACT,
+    venues: teamMapVenues(ctx.gigActs, ctx.asOf, cities, ctx.venueMeta?.coords || null),
+  });
 }
 
 function lineupCell(lineupMap, teamKey) {
@@ -131,5 +168,6 @@ export function renderGigBlockHtml(ctx) {
       ${lineupCell(ctx.lineupMap, ctx.teamKey)}
       ${upcomingCell(ctx.upcomingList)}
       ${recentCell(ctx)}
+      ${whereCell(ctx)}
     </div>`;
 }

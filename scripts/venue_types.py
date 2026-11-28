@@ -19,6 +19,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -165,7 +166,7 @@ def fill_undecided(cfg: dict, capacity_cfg: Optional[dict] = None, intros: Optio
             kind, basis = _kopis_evidence(e, facilities)
         if kind:
             changes.append((str(e.get("name")), "", kind, basis))
-            venues.append({**e, "type": kind, "type_basis": basis})
+            venues.append({**e, "type": kind, "type_basis": basis, "type_checked": date.today().isoformat(), "type_confidence": "mid"})
         else:
             venues.append(e)
     return {**cfg, "venues": venues}, changes

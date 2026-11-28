@@ -134,3 +134,14 @@ test("두 길 이름: 임시 단추 '개발 중 의견' · 화면 아래 신고 
   assert.match(PANEL_HTML, /<strong id="devFbTitle">개발 중 의견<\/strong>/);
   assert.match(PANEL_HTML, /데이터 오류 신고/);   // 팀·공연장 정보가 틀리면 그쪽으로
 });
+
+// 넓은 화면에서는 오른쪽 아래에 떠서 표 오른쪽 끝 단추(담기·▶)를 가리던 것 → 위쪽 띠 '내보내기' 옆에 붙임 (2026-11-29)
+test('단추 자리: 961px 이상은 위쪽 띠, 좁은 화면은 오른쪽 아래 그대로', async () => {
+  const { dockPlace, DOCK_MIN_WIDTH } = await import('../../docs/app/dev_feedback.js');
+  assert.equal(DOCK_MIN_WIDTH, 961);
+  assert.equal(dockPlace(1280), 'top');
+  assert.equal(dockPlace(961), 'top');
+  assert.equal(dockPlace(960), 'float');
+  assert.equal(dockPlace(375), 'float');
+  assert.equal(dockPlace(undefined), 'float');
+});

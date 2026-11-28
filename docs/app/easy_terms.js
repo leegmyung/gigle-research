@@ -58,3 +58,12 @@ export function easyNotes(notes) {
   if (!notes || typeof notes !== 'object') return {};
   return Object.fromEntries(Object.entries(notes).map(([k, v]) => [k, easyText(v)]));
 }
+
+/**
+ * 사건 기록(event_stars.csv) 글 → 쉬운 말 + 글 속 출처 코드(instagram·overtone 등)를 출처 이름으로 (2026-11-29).
+ * @param {unknown} text
+ * @param {Record<string,string>} [sourceLabels] ui.js SOURCE_LABELS
+ */
+export function easyEventText(text, sourceLabels = {}) {
+  return easyText(text).replace(/\b[a-z][a-z_]+\b/g, w => sourceLabels[w] || w);
+}

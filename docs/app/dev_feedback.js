@@ -5,6 +5,13 @@
 export const KINDS = ['디자인', '데이터 틀림', '기능', '기타'];
 /** 단추·창 이름 — 화면 아래 '데이터 오류 신고'(ui.js DATA_REPORT_LABEL)와 헷갈리지 않게 (2026-11-29) */
 export const DEV_FEEDBACK_LABEL = '개발 중 의견';
+/** 이 폭부터는 위쪽 띠('내보내기' 옆)에 붙인다 — 오른쪽 아래에 뜨면 표 오른쪽 끝 단추(담기·▶)를 가림 (2026-11-29) */
+export const DOCK_MIN_WIDTH = 961;
+
+/** @param {number} width 화면 폭 @returns {'top'|'float'} */
+export function dockPlace(width) {
+  return Number(width) >= DOCK_MIN_WIDTH ? 'top' : 'float';
+}
 export const ISSUE_BASE = 'https://github.com/leegmyung/gigle-research/issues/new';
 export const MAX_URL = 7000;          // GitHub·브라우저 주소 길이 한도(약 8KB)보다 여유 있게
 const TITLE_MAX = 80;
@@ -250,7 +257,15 @@ function mount() {
   btn.setAttribute('aria-controls', 'devFbPanel');
   const panel = Object.assign(document.createElement('section'), { id: 'devFbPanel', className: 'dev-fb-panel', hidden: true, innerHTML: PANEL_HTML });
   panel.setAttribute('aria-labelledby', 'devFbTitle');
-  document.body.append(btn, panel);
+  const topSlot = dockPlace(window.innerWidth) === 'top' ? document.getElementById('exportMenuWrap') : null;
+  if (topSlot) {
+    btn.classList.add('is-docked');
+    panel.classList.add('is-docked');
+    topSlot.before(btn);
+    document.body.append(panel);
+  } else {
+    document.body.append(btn, panel);
+  }
 
   const $ = sel => panel.querySelector(sel);
   const textBox = $('#devFbText');

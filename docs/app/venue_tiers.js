@@ -31,11 +31,14 @@ export function venueMetaFromIndex(json) {
   if (!venues || typeof venues !== 'object' || Array.isArray(venues)) return null;
   const tiers = new Map();
   const cities = new Map();
+  const coords = new Map();   // 좌표 [위도, 경도] — 팀 공연 탭 '어디서 공연했나' 지도 점 (2026-11-29, scripts/venue_index.py ll)
   for (const [name, info] of Object.entries(venues)) {
     const tier = String(info?.tier || '').trim().toUpperCase();
     const city = String(info?.city || '').trim();
     if (VALID.has(tier)) tiers.set(name, tier);
     if (city) cities.set(name, city);
+    const ll = info?.ll;
+    if (Array.isArray(ll) && ll.length === 2 && ll.every(x => Number.isFinite(Number(x)))) coords.set(name, [Number(ll[0]), Number(ll[1])]);
   }
-  return { tiers, cities };
+  return { tiers, cities, coords };
 }

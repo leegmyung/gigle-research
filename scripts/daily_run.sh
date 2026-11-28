@@ -68,6 +68,7 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/collect_yt_channels.py --budget 400 || echo "⚠️ 유튜브 공식 채널 일부 실패"
 "$PY" scripts/build_site_data.py || echo "⚠️ 진행판 데이터 갱신 실패"
 case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookies.py || echo "⚠️ 연말 결산(음악취향Y·IZM 올해의 신인) 수집 실패" ;; esac   # 12월·1월만 (정답)
+"$PY" scripts/collect_bugs_artists.py --max 150 || echo "⚠️ 벅스 아티스트(장르·데뷔) 받기 실패"   # aside, 장르 빈칸·짐작 팀 검색
 "$PY" scripts/collect_bugs_genre.py --max 120 || echo "⚠️ 벅스 앨범 장르 받기 실패"   # aside, 장당 약 4초 (장르 짐작·빈칸 팀의 벅스 앨범)
 "$PY" scripts/load_pg.py || echo "⚠️ PostgreSQL 적재 실패 (brew services start postgresql@17 확인)"
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"

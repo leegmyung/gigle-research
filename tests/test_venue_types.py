@@ -146,6 +146,9 @@ class FillUndecidedTest(unittest.TestCase):
         self.assertIn("KOPIS", basis["어느 시설"])
         self.assertEqual(sorted(c[0] for c in changes), ["네스트나다", "어느 곳", "어느 극장", "어느 시설"])
         self.assertEqual(new["venues"][5], cfg["venues"][5])   # 이미 종류 있는 곳은 그대로
+        filled = {e["name"]: e for e in new["venues"]}["네스트나다"]
+        self.assertEqual(filled["type_confidence"], "mid")      # 품질 기준 꼬리표: 확인 날짜·확신도
+        self.assertRegex(filled["type_checked"], r"^\d{4}-\d{2}-\d{2}$")
 
 
 class ManualCheck20261129Test(unittest.TestCase):

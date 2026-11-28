@@ -51,3 +51,13 @@ test('자료 파일 notes(설명 글) 묶음도 쉬운 말로 — 공연장·도
   assert.equal(out.nights, '공연 날짜 수');
   assert.deepEqual(easyNotes(null), {});
 });
+
+test('사건 기록 글: 정답 → 수상·선정, 글 속 출처 코드(instagram·overtone) → 출처 이름 (2026-11-29)', async () => {
+  const { easyEventText } = await import('../../docs/app/easy_terms.js');
+  const labels = { instagram: '인스타그램', overtone: '오버톤', visla: 'VISLA' };
+  assert.equal(easyEventText('정답', labels), '수상·선정');
+  assert.equal(easyEventText('instagram 첫 소개', labels), '인스타그램 첫 소개');
+  assert.equal(easyEventText('overtone·visla 첫 소개', labels), '오버톤·VISLA 첫 소개');
+  assert.equal(easyEventText('Club FF small', labels), 'Club FF small');   // 모르는 말은 그대로
+  assert.equal(easyEventText(null, labels), '');
+});

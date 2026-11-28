@@ -17,7 +17,7 @@ export const TEAM_TAB_DEFS = {
   },
   events: {
     label: '사건',
-    evidence: [['신호 원본', '#/verify/signals'], ['정답·근거', '#/verify/evidence']],
+    evidence: [['신호 원본', '#/verify/signals'], ['수상·선정 근거', '#/verify/evidence']],
     note: '별점은 그때 작은 팀일수록 높음(점수 미반영)',
   },
   gigs: {

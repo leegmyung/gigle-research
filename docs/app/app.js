@@ -20,6 +20,7 @@ import { initChartPng } from './chart_png.js';
 import { applyChartDefaults } from './chart_theme.js';
 import { skeletonAllowed } from './render_guard.js';
 import { needsFullData } from './boot_files.js';
+import { isFirstPaintShown, verifyFirstPaint } from './first_paint.js';
 import './dev_feedback.js'; // 개발 중 임시 피드백 단추 — 지울 때 이 줄·dev_feedback.js·css/dev_feedback.css
 
 const ADVANCED_ROUTES = new Set(['verify', 'backtest', 'signals', 'evidence', 'scorecard', 'quality', 'sql']);
@@ -450,7 +451,7 @@ async function renderCurrentView() {
   const startNode = root.firstElementChild;
   const skelTimer = setTimeout(() => {
     // 화면이 이미 자기 틀을 그렸으면 덮지 않는다 (덮으면 느린 망에서 화면이 영영 뼈대로 남음 — render_guard.js)
-    if (root && skeletonAllowed({
+    if (root && !isFirstPaintShown() && skeletonAllowed({   // 미리 만든 첫 화면(first_paint.js)은 뼈대로 덮지 않음
       pending: root.dataset.skelPending, seq, current: renderSeq, startNode, firstNode: root.firstElementChild,
     })) {
       root.innerHTML = renderViewSkeleton();
@@ -656,6 +657,7 @@ async function boot() {
     }
 
     await renderCurrentView();
+    verifyFirstPaint(document.getElementById('viewRoot'));   // 미리 만든 첫 화면과 숫자가 다르면 콘솔 경고 (화면은 엔진 값)
     scheduleFullDataLoad();   // 첫 화면을 그린 뒤 한가할 때 나머지 데이터(rest)
   } catch (err) {
     console.error(err);

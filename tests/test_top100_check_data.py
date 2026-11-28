@@ -64,6 +64,15 @@ class Top100CheckDataTest(unittest.TestCase):
             self.assertRegex(v["checked"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertRegex(v["detail_hash"], r"^[0-9a-f]{8}$")
 
+    def test_confirmations_match_current_queue_text(self):
+        """확인 지문이 지금 검수 목록 근거 문장과 맞아야 실제로 목록에서 빠진다 (근거 문장이 바뀌면 다시 확인)."""
+        import csv
+        conf = load("review_confirmed.json")["confirmed"]
+        queue = ROOT / "docs" / "lab" / "data" / "review_queue.csv"
+        rows = {f"{r['team_key']}|{r['reason']}": r["detail"] for r in csv.DictReader(open(queue, encoding="utf-8"))}
+        stale = [k for k, v in conf.items() if k in rows and v["detail_hash"] != rq.detail_hash(rows[k])]
+        self.assertEqual(stale, [], f"근거 문장이 바뀐 확인 {len(stale)}줄")
+
     def test_top100_confirmations_use_data_is_right_reasons(self):
         conf = load("review_confirmed.json")["confirmed"]
         mine = [k for k, v in conf.items() if v["checked"] == "2026-11-29"]

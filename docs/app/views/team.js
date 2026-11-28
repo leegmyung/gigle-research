@@ -32,7 +32,8 @@ import {
 } from './team_pulse.js';
 import { renderScoreBodyHtml, wireScoreBlock } from './team_score.js';
 import { renderEventLogHtml } from './team_events.js';
-import { renderGigBlockHtml } from './team_gigs.js';
+import { mountTeamGigMap, renderGigBlockHtml } from './team_gigs.js';
+import { loadKrMap } from './city_page.js';
 import { isFreshSourceRow, signalTagHtml, storyHtml, storyPoints } from '../team_story.js';
 import { queryPeerCompare } from '../db_peer.js';
 import {
@@ -865,9 +866,20 @@ export async function renderTeamView(root, teamKey) {
     paintSimilar();
   });
 
+  // 공연 탭 '어디서 공연했나' 작은 지도 — 관계망처럼 탭이 처음 보일 때 한 번 (숨은 칸에서 그리면 크기가 0)
+  let gigMapDone = false;
+  const ensureGigMap = () => {
+    if (gigMapDone) return;
+    gigMapDone = true;
+    mountTeamGigMap(root.querySelector('#teamGigsBlock'), {
+      teamKey, asOf, gigActs, venueMeta, teamCity: appState.teamCitiesByTeam.get(teamKey) || null,
+    }, loadKrMap);
+  };
+
   // 관계망 그림은 '관계' 탭이 처음 보일 때 그린다 (숨은 칸에서 그리면 크기가 0이 됨)
   const tabs = wireTeamTabs(root, (tab) => {
     if (tab === 'events') ensureEventStars();
+    if (tab === 'gigs') ensureGigMap();
     if (tab !== 'network') return;
     const graphHost = root.querySelector('#teamGraphHost');
     if (graphHost) {

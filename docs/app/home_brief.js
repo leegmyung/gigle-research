@@ -23,10 +23,12 @@ function evidenceText(a) {
 
 /**
  * @param {{ alerts?: {alerts: object[]}, health?: object, review?: {teams:number, rows:number, byReason:[string, number][]}|null,
- *           releases?: {team_key:string, name?:string, date:string, rank?:number}[] }} d  releases = 이번 주 새로 발매한 상위 후보
+ *           releases?: {team_key:string, name?:string, date:string, rank?:number}[],
+ *           calendar?: {lines?: string[], overdue?: object[]}|null, predictions?: {lists?: object[]}|null }} d
+ *   releases = 이번 주 새로 발매한 상위 후보 · calendar = docs/data/outcome_calendar.json · predictions = docs/predictions/index.json
  * @returns {{kind:string, tone:string, text:string, evidence:{href:string,label:string}, go:{href:string,label:string}}[]}
  */
-export function briefItems({ alerts = null, health = null, review = null, releases = [] } = {}) {
+export function briefItems({ alerts = null, health = null, review = null, releases = [], calendar = null, predictions = null } = {}) {
   const list = Array.isArray(alerts?.alerts) ? alerts.alerts : [];
   const items = [];
 
@@ -68,6 +70,8 @@ export function briefItems({ alerts = null, health = null, review = null, releas
       evidence: { href: '#/discover', label: '후보 목록' },
       go: { href: `#/team/${encodeURIComponent(rel[0].team_key)}/events`, label: '맨 위 팀 보기' } });
   }
+
+  items.push(...calendarItems(calendar), ...forwardItems(predictions));
 
   const issues = Array.isArray(health?.issues) ? health.issues : [];
   if (issues.length) {
@@ -115,6 +119,46 @@ export function weekReleases(rows, candRankMap) {
     .filter(r => candRankMap?.has(r.team_key))
     .map(r => ({ team_key: r.team_key, date: String(r.date || ''), rank: candRankMap.get(r.team_key).rank, name: candRankMap.get(r.team_key).display_name || r.team_key }))
     .sort((a, b) => a.rank - b.rank);
+}
+
+const CALENDAR_SHOWN = 2;
+
+/** 곧 발표(앞 2줄) · 늦어진 발표(⚠️ 한 줄) — scripts 가 만든 outcome_calendar.json */
+function calendarItems(calendar) {
+  const out = [];
+  const lines = Array.isArray(calendar?.lines) ? calendar.lines.filter(Boolean) : [];
+  if (lines.length) {
+    const more = lines.length > CALENDAR_SHOWN ? ` 외 ${lines.length - CALENDAR_SHOWN}` : '';
+    out.push({ kind: 'calendar', tone: 'ok',
+      text: `곧 발표: ${lines.slice(0, CALENDAR_SHOWN).map(l => String(l).replace(/^곧 발표:\s*/, '')).join(' · ')}${more}`,   // '곧 발표:'는 한 번만
+      evidence: { href: '#/verify/grades', label: '수상·선정 규칙' },
+      go: { href: '#/verify/grades', label: '발표 일정' } });
+  }
+  const overdue = Array.isArray(calendar?.overdue) ? calendar.overdue : [];
+  if (overdue.length) {
+    const first = overdue[0];
+    const name = first.label || first.line || first.program || '';
+    const end = Array.isArray(first.window) ? first.window[1] : '';
+    out.push({ kind: 'overdue', tone: 'warn',
+      text: `⚠️ 발표 예정이 지났는데 결과가 아직 없어요: ${name}${end ? ` (예상 ${end}까지)` : ''}${overdue.length > 1 ? ` 외 ${overdue.length - 1}` : ''}`,
+      evidence: { href: '#/verify/quality', label: '수집 상태' },
+      go: { href: '#/verify/grades', label: '발표 일정' } });
+  }
+  return out;
+}
+
+/** 예측 명단(미리 고정해 둔 상위 명단) — 가장 최근 명단의 고정 일수·적중 수 */
+function forwardItems(predictions) {
+  const lists = Array.isArray(predictions?.lists) ? predictions.lists : [];
+  if (!lists.length) return [];
+  const latest = lists.reduce((a, b) => (String(b.date) > String(a.date) ? b : a));
+  const answers = Object.values(latest.answers || {});
+  const widest = answers.reduce((a, b) => (Number(b.k) > Number(a?.k || 0) ? b : a), null);
+  const hits = Array.isArray(widest?.hits) ? widest.hits.length : 0;
+  return [{ kind: 'forward', tone: 'ok',
+    text: `예측 명단 고정 ${Number(latest.days) || 0}일째 · 적중 ${hits}${widest?.k ? ` (상위 ${widest.k} 중)` : ''}`,
+    evidence: { href: '#/verify/forward', label: '고정 명단' },
+    go: { href: '#/verify/forward', label: '앞으로 검증' } }];
 }
 
 /** '지금 확인할 것' 블록 — 홈 맨 위(화면 제목 h1) */

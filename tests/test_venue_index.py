@@ -31,6 +31,13 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("모르는곳", got["venues"], "도시·크기 둘 다 없으면 빼기")
         self.assertNotIn("이상한", got["venues"])
 
+    def test_coordinates_when_both_present(self):
+        # 팀 공연 탭 '어디서 공연했나' 지도의 공연장 점 — 좌표(소수 4자리, 약 10m)를 짧은 칸 ll 로
+        got = vi.build({"venues": {"홍대": {"city": "서울", "lat": 37.5547612, "lon": 126.9293621},
+                                   "반쪽": {"city": "서울", "lat": 37.5}}})
+        self.assertEqual(got["venues"]["홍대"], {"city": "서울", "ll": [37.5548, 126.9294]})
+        self.assertNotIn("ll", got["venues"]["반쪽"])
+
     def test_much_smaller_than_profiles(self):
         big = {"as_of": "x", "venues": {f"v{i}": {**PROFILES["venues"]["Club FF"], "before": [["a", 1]] * 20}
                                         for i in range(50)}}

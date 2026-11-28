@@ -134,3 +134,34 @@ test('검수 묶음 줄 수: 기본 10줄 + 나머지 수, 펼치면 전부 (화
   assert.deepEqual([visibleGroupRows(rows, { expanded: true }).shown.length, visibleGroupRows(rows, { expanded: true }).hidden], [25, 0]);
   assert.deepEqual([visibleGroupRows(rows.slice(0, 4)).shown.length, visibleGroupRows(rows.slice(0, 4)).hidden], [4, 0]);
 });
+
+// 곧 발표(docs/data/outcome_calendar.json) · 예측 명단(docs/predictions/index.json) 줄 (2026-11-29)
+const CAL = { as_of: '2026-11-29', lines: ['곧 발표: 음악취향Y 올해의 신인 (예상 12~1월)', '곧 발표: IZM 올해의 신인 (예상 12월)', '곧 발표: 한대음 장르 부문 후보·수상 (예상 1~3월)'], overdue: [] };
+const PRED = { lists: [
+  { date: '2026-11-22', days: 7, answers: { 100: { k: 100, hits: ['a'] } } },
+  { date: '2026-11-29', days: 0, answers: { 50: { k: 50, hits: [] }, 100: { k: 100, hits: [] } } },
+] };
+
+test("곧 발표 줄: 달력 앞 2줄만, 늦어진 발표가 있으면 ⚠️ 한 줄 따로", () => {
+  const items = briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] }, calendar: CAL });
+  const cal = items.find(i => i.kind === 'calendar');
+  assert.match(cal.text, /음악취향Y 올해의 신인 \(예상 12~1월\)/);
+  assert.match(cal.text, /IZM/);
+  assert.doesNotMatch(cal.text, /한대음/);
+  assert.equal((cal.text.match(/곧 발표/g) || []).length, 1);   // 머리말은 한 번만
+  assert.equal(items.some(i => i.kind === 'overdue'), false);
+  const late = briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] },
+    calendar: { ...CAL, overdue: [{ label: 'CJ 튠업', window: ['2026-09-01', '2026-10-31'] }] } });
+  const od = late.find(i => i.kind === 'overdue');
+  assert.match(od.text, /^⚠️/);
+  assert.match(od.text, /CJ 튠업/);
+  assert.equal(od.tone, 'warn');
+  assert.equal(briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] }, calendar: null }).some(i => i.kind === 'calendar'), false);
+});
+
+test("예측 명단 줄: 가장 최근 명단의 '고정 N일째 · 적중 M', 앞으로 검증으로", () => {
+  const f = briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] }, predictions: PRED }).find(i => i.kind === 'forward');
+  assert.match(f.text, /예측 명단 고정 0일째 · 적중 0/);
+  assert.equal(f.go.href, '#/verify/forward');
+  assert.equal(briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [] }, predictions: { lists: [] } }).some(i => i.kind === 'forward'), false);
+});

@@ -185,6 +185,8 @@
   </div>
 
   <div id="appToast" class="app-toast" role="status" aria-live="polite" hidden></div>
+  <!-- 첫 화면 먼저: 미리 만든 홈·발굴(lab/data/first_paint.json)을 DB 엔진 전에 — app.js 와 따로 바로 실행 (2026-11-29) -->
+  <script type="module" src="app/first_paint.js"></script>
   <script type="module" src="app/app.js"></script>
 </body>
 </html>

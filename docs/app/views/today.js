@@ -17,7 +17,7 @@ import {
 import {
   buildNextGigByTeam, getSnapshotDiff, groupUpcomingEvents,
   loadAlertsJson, loadScoreTuningSummary, queryCandidates, queryDebutCandidates, queryRisingPreset,
-  queryUpcomingGigs, queryWeeklyDigestExtras, runRawSql,
+  fetchJson, queryUpcomingGigs, queryWeeklyDigestExtras, runRawSql,
 } from '../db.js';
 import { loadEventStars } from '../db_team_extras.js';
 import { listVenueSubs } from '../venue_subs.js';
@@ -211,6 +211,11 @@ export async function renderTodayView(root) {
   const releaseSql = releaseWeekSql(asOf);
   const weekReleaseRows = releaseSql ? await runRawSql(releaseSql).then(res => res.rows).catch(() => []) : [];
   const releaseList = weekReleases(weekReleaseRows, candRankMap);
+  // 곧 발표 달력 · 예측 명단 — 없으면 그 줄만 빠짐
+  const [outcomeCalendar, predictionIndex] = await Promise.all([
+    fetchJson('data/outcome_calendar.json', true).catch(() => null),
+    fetchJson('predictions/index.json', true).catch(() => null),
+  ]);
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
     const subVenues = new Set(listVenueSubs());
@@ -372,7 +377,7 @@ export async function renderTodayView(root) {
     root.innerHTML = `
       <div class="home-page" id="homePageRoot">
         ${homeLayoutHtml({
-          brief: briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList }), { asOf }),
+          brief: briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList, calendar: outcomeCalendar, predictions: predictionIndex }), { asOf }),
           picks: weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf)),
           onboarding: renderOnboardingStripHtml(),
           charts: chartsPreviewHtml,

@@ -94,3 +94,14 @@
 @media print {
   .dev-fb-btn, .dev-fb-panel { display: none !important; }
 }
+
+/* 넓은 화면: 위쪽 띠 '내보내기' 옆에 붙은 단추(떠 있지 않음) · 창은 단추 아래 오른쪽 위에서 열림 (2026-11-29) */
+.dev-fb-btn.is-docked {
+  position: static;
+  min-width: 0;
+  min-height: 36px;
+  border-radius: var(--radius);   /* 옆 '내보내기' 단추와 같은 모양 */
+  box-shadow: none;
+  opacity: 1;
+}
+.dev-fb-panel.is-docked { top: 64px; bottom: auto; max-height: calc(100vh - 80px); }

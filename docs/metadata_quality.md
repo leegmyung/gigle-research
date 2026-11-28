@@ -80,6 +80,7 @@
 | 바로 듣기 | 있음 | **절반(48%)** | 없음 | iTunes 확인 날 · 스포티파이 프로필 · 공식 채널 확인 날 | 무대·검색 영상은 영상별 확인 날짜를 안 남김 |
 | 공연장 좌표 | 있음(방법) | 있음 | 있음 | `config/venues_kr.json` geo_checked · geo_confidence | 100% (마스터 1,142곳 기준 좌표 96%, KOPIS 홀 짝짓기 포함 — [kopis_venues.md](kopis_venues.md)) |
 | 공연장 크기 | 있음 | 있음 | 대부분(89%) | `config/venue_capacity.json` checked · confidence | 100% (마스터 1,142곳 기준 크기 82%; 점수판 첫 주 표는 KOPIS 홀 짝짓기 직전 02:16 스냅샷 기준이라 다음 주간 갱신에서 반영) |
+| 공연장 종류 | 있음(type_basis) | 있음 | 있음 | `config/venues_kr.json` type_basis · type_checked · type_confidence — 없으면 근거 글로(공식 소개를 사람이 확인 = 높음, 인디고·KOPIS·이름·수용 인원 규칙 = 보통, 이전 조사 = 낮음, `scripts/venue_profiles.py` type_tags) | 2026-11-29 추가 — 공연장 페이지 '근거' 접기·종류 꼬리표에 확인 날짜·확신도 표시, 운영 상태(폐업)는 status_checked |
 | 정답 | 있음 | 있음 | 있음(등급) | 정답 원본 수집 시각(팀·발표일로 짝지음) | 날짜 98% |
 
 남은 빈틈(다음에 채울 것): ① 링크 확신도(멜론·스포티파이·유튜브 연결에 high/mid 표시가 없음) ② 무대·검색 영상의 확인 날짜 ③ 데뷔일·장르 중 출처를 못 이은 10~15%.

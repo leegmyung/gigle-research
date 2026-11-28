@@ -40,7 +40,8 @@ class BuildAppExtrasTest(unittest.TestCase):
                                  "scripts/event_stars.py", "scripts/build_alerts.py",
                                  "scripts/debut_hints.py",
                                  "scripts/review_queue.py", "scripts/quality_tags.py", "scripts/quality_sample.py",
-                                 "scripts/update_meta_extras.py"])
+                                 "scripts/update_meta_extras.py",
+                                 "scripts/first_paint.py"])   # 맨 끝: 다 만든 데이터로 앱 첫 화면을 떠 둠
         self.assertIn("✅ venue_ladder", proc.stdout)
         self.assertIn("✅ venue_tiers", proc.stdout)
         self.assertRegex(proc.stdout, r"✅ build_alerts\s+\d+초")
@@ -48,11 +49,11 @@ class BuildAppExtrasTest(unittest.TestCase):
     def test_with_export_runs_export_first(self):
         _, calls = _run(["--with-export"])
         self.assertEqual(calls[0], "scripts/export_lab_data.py")
-        self.assertEqual(len(calls), 15)   # 14단계 + export
+        self.assertEqual(len(calls), 16)   # 15단계 + export
 
     def test_failure_continues_and_exit_code_nonzero(self):
         proc, calls = _run(fail_on="venue_profiles")
-        self.assertEqual(len(calls), 14)                      # 실패한 뒤에도 끝까지
+        self.assertEqual(len(calls), 15)                      # 실패한 뒤에도 끝까지
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("⚠️ venue_profiles 실패", proc.stdout)
         self.assertIn("실패: venue_profiles", proc.stdout)

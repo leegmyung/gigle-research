@@ -1,9 +1,10 @@
-"""작은 공연장 색인 → docs/lab/data/venue_index.json (이름 → 도시·크기만).
+"""작은 공연장 색인 → docs/lab/data/venue_index.json (이름 → 도시·크기 + 좌표 ll).
 
     .venv/bin/python scripts/venue_index.py [--data-dir 폴더]   (scripts/build_app_extras.sh — venue_profiles 다음)
 
 앱 팀 '공연' 탭(docs/app/db_team_extras.js loadVenueMeta)은 공연장마다 도시·크기만 쓰는데, 예전엔 venue_profiles.json
 (약 600KB, 월별 공연·전후 흐름·좌표까지)을 통째로 받았다. 같은 두 칸만 뽑아 약 18KB 로 줄인다 (첫 진입 속도 점검 2026-11-28).
+2026-11-29: 좌표(ll = [위도, 경도], 소수 4자리)도 넣는다 — 팀 공연 탭 '어디서 공연했나' 작은 지도의 점(약 +20KB).
 venue_profiles.json 이 없으면 아무것도 쓰지 않고 1 을 돌려준다(앱은 예전처럼 프로필을 읽음).
 """
 from __future__ import annotations
@@ -22,6 +23,15 @@ import lab_sql  # noqa: E402
 VALID_TIERS = {"S", "M", "L", "XL"}
 
 
+def _coords(info: dict) -> Optional[list]:
+    """lat·lon 둘 다 숫자면 [lat, lon] (소수 4자리 ≈ 10m), 아니면 None."""
+    try:
+        lat, lon = float(info["lat"]), float(info["lon"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return [round(lat, 4), round(lon, 4)]
+
+
 def build(profiles: dict) -> dict:
     """venue_profiles.json 내용 → {as_of, venues: {이름: {city?, tier?}}}. 도시·크기 둘 다 없으면 뺀다."""
     venues = profiles.get("venues") if isinstance(profiles, dict) else None
@@ -37,6 +47,9 @@ def build(profiles: dict) -> dict:
                 entry["city"] = city
             if tier in VALID_TIERS:
                 entry["tier"] = tier
+            ll = _coords(info)
+            if ll:
+                entry["ll"] = ll          # 팀 공연 탭 '어디서 공연했나' 지도 점 (2026-11-29)
             if entry:
                 out[str(name)] = entry
     as_of = profiles.get("as_of", "") if isinstance(profiles, dict) else ""

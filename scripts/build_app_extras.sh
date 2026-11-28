@@ -10,7 +10,8 @@
 #   docs/lab/data/venue_tiers.csv (공연장 체급 — 앱이 config/ 를 못 읽어서)  · docs/data/alerts.json (오늘 새로 생긴 일)
 #   docs/lab/data/signals.parquet (signals.csv 의 Parquet 판, CSV 는 그대로) · docs/lab/data/venue_index.json (공연장 → 도시·크기)
 #   docs/lab/data/app/ (앱 첫 진입용 signals·teams·links core + 나중에 받는 rest, scripts/app_slim_data.py — 전체 파일은 그대로)
-#   마지막에 docs/lab/data/meta.json 의 extras·extras_rows·app_slim 을 갱신 (generated_at 은 그대로)
+#   docs/lab/data/meta.json 의 extras·extras_rows 를 갱신 (generated_at 은 그대로)
+#   맨 끝에 docs/lab/data/first_paint.json (홈·발굴 첫 화면 미리 그린 것 — 앱이 DB 엔진 전에 보여 줌, scripts/first_paint.py)
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -31,7 +32,8 @@ STEPS=(   # signals_parquet(scripts/export_signals_parquet.py)는 보류 — 브
        "quality_tags|scripts/quality_tags.py"       # 값마다 출처·확인 날짜·확신도 (점수판 최신성이 읽음)
        "quality_sample|scripts/quality_sample.py"   # 이달 정확도 표본 (같은 달이면 그대로 둠)
        # app_slim(scripts/app_slim_data.py)은 보류 — 첫 진입 시간 이득이 작고(약 0.1초) 같은 데이터가 두 벌 저장됨, 2026-11-29 (docs/load_speed_2026-11-29.md)
-       "meta_extras|scripts/update_meta_extras.py")   # 맨 끝: meta.json 에 있는 보조 파일 목록(앱이 404 없이 확인)
+       "meta_extras|scripts/update_meta_extras.py"   # meta.json 에 있는 보조 파일 목록(앱이 404 없이 확인)
+       "first_paint|scripts/first_paint.py")         # 맨 끝: 다 만든 데이터로 앱을 헤드리스 크롬으로 열어 홈·발굴 첫 화면을 떠 둠(lab/data/first_paint.json)
 if [ "${1:-}" = "--with-export" ]; then
   STEPS=("export_lab_data|scripts/export_lab_data.py" "${STEPS[@]}")
 fi

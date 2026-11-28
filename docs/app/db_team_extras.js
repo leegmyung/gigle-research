@@ -10,6 +10,8 @@ import {
   fetchJson, fetchText, fillTemplate, getSqlTemplate, labExtraListed, loadVenueProfiles, parseCsvObjects, runRawSql,
   sqlStringLiteral,
 } from './db.js';
+import { easyEventText } from './easy_terms.js';
+import { SOURCE_LABELS } from './ui.js';
 import { venueMetaFromIndex } from './venue_tiers.js';
 import { toNumOrNull as num } from './util.js';
 
@@ -40,10 +42,11 @@ export function loadEventStars() {
       const ev = {
         date,
         kind: r.kind || '',
-        kind_label: r.kind_label || r.kind || '',
+        // 자료 글의 안쪽 말(정답)·출처 코드(instagram)를 화면 말로 — 2026-11-29
+        kind_label: easyEventText(r.kind_label || r.kind || '', SOURCE_LABELS),
         stars: Math.max(1, Math.min(5, num(r.stars) || 1)),
-        reason: r.reason || '',
-        detail: r.detail || '',
+        reason: easyEventText(r.reason || '', SOURCE_LABELS),
+        detail: easyEventText(r.detail || '', SOURCE_LABELS),
         stage_at: num(r.stage_at),
         gigs_before: num(r.gigs_before_28),
         gigs_after: num(r.gigs_after_28),
@@ -91,12 +94,13 @@ export function loadVenueMeta() {
         .filter(([v, t]) => v && VALID_TIERS.has(t)));
     }
     let cities = null;
+    let coords = null;   // 공연장 좌표 — 팀 공연 탭 '어디서 공연했나' 지도 점
     // 작은 venue_index.json(약 18KB, 이름 → 도시·크기)이 있으면 그걸로 — 예전엔 도시만 쓰려고 venue_profiles.json(약 600KB)을 받음
     if (labExtraListed('venue_index')) {
       const idx = venueMetaFromIndex(await fetchJson('lab/data/venue_index.json', true));
       if (idx) {
         if (!tiers && idx.tiers.size) tiers = idx.tiers;
-        return { tiers, cities: idx.cities.size ? idx.cities : null };
+        return { tiers, cities: idx.cities.size ? idx.cities : null, coords: idx.coords?.size ? idx.coords : null };
       }
     }
     if (labExtraListed('venue_profiles')) {
@@ -104,16 +108,20 @@ export function loadVenueMeta() {
       const venues = vp?.venues && typeof vp.venues === 'object' ? vp.venues : null;
       if (venues) {
         cities = new Map();
+        coords = new Map();
         const fromProfiles = new Map();
         for (const [name, info] of Object.entries(venues)) {
           if (info?.city) cities.set(name, String(info.city));
+          if (Number.isFinite(Number(info?.lat)) && Number.isFinite(Number(info?.lon)) && info.lat !== null && info.lon !== null) {
+            coords.set(name, [Number(info.lat), Number(info.lon)]);
+          }
           const t = String(info?.tier || '').toUpperCase();
           if (VALID_TIERS.has(t)) fromProfiles.set(name, t);
         }
         if (!tiers && fromProfiles.size) tiers = fromProfiles;
       }
     }
-    return { tiers, cities };
+    return { tiers, cities, coords: coords?.size ? coords : null };
   });
 }
 

@@ -4,7 +4,7 @@
 
 대상: 오늘 상위 300 후보 + 정답 팀, 그 팀들이 선 공연장, 그 팀들의 정답 기록.
 칸: entity(team·venue·outcome) · key · field · source(출처) · checked_at(마지막 확인 날짜) · confidence(확신도)
-field: debut(데뷔일) · genre(장르) · link:<플랫폼> · photo(사진) · player(바로 듣기) · venue_coords(좌표) · venue_size(크기) · outcome(정답)
+field: debut(데뷔일) · genre(장르) · link:<플랫폼> · photo(사진) · player(바로 듣기) · venue_coords(좌표) · venue_size(크기) · venue_type(종류) · outcome(정답)
 
 꼬리표는 이미 있는 기록을 다시 쓴다(새로 묻지 않음):
   사람이 고친 값      config/debut_overrides.json · genre_overrides.json 의 checked
@@ -13,6 +13,7 @@ field: debut(데뷔일) · genre(장르) · link:<플랫폼> · photo(사진) ·
   인스타 계정         프로필 원본이 없으면 인디스트릿·인디고 팀 페이지 확인 날(data/raw/state/*_sns.json 의 checked)
   사진               data/raw/state/artist_images.json 의 checked (선택 칸 — 2026-11-29부터 수집기가 적음)
   공연장 좌표·크기    config/venues_kr.json geo_checked·geo_confidence · config/venue_capacity.json checked·confidence
+  공연장 종류        config/venues_kr.json type_basis·type_checked·type_confidence (없으면 근거 글로 — venue_profiles.type_tags)
   정답               data/raw/raw_outcome_*.csv 의 collected_at
 원칙: 틀린 값보다 빈칸 — 어디서 확인했는지 모르면 날짜를 지어내지 않고 비워 둔다(점수판이 '날짜 없음'으로 센다).
 원본(data/raw/)이 없는 곳(공개 저장소)에서는 아무것도 덮지 않고 끝낸다.
@@ -191,6 +192,13 @@ def venue_tags(venues: Iterable[str], match: Mapping[str, int], master: Sequence
         if m.get("lat") is not None and m.get("lon") is not None:
             out.append(_tag("venue", v, "venue_coords", str(m.get("geo_method") or ""), str(m.get("geo_checked") or ""),
                             str(m.get("geo_confidence") or "")))
+        if m.get("type"):                                   # 종류 — 출처 = 근거 종류, 확인 날짜·확신도 = venue_profiles.type_tags
+            import venue_profiles as vp
+            tags = vp.type_tags(m)
+            basis = str(m.get("type_basis") or "")
+            src = ("manual" if basis.startswith("수동:") else "indiego" if "인디고" in basis else "kopis" if "KOPIS" in basis
+                   else "rule" if basis and not basis.startswith("이전 조사") else "earlier")
+            out.append(_tag("venue", v, "venue_type", src, str(tags["type_checked"] or ""), str(tags["type_confidence"] or "")))
         cap = capacity.get(v) or {}
         if cap.get("capacity"):
             out.append(_tag("venue", v, "venue_size", "venue_capacity", str(cap.get("checked") or ""), str(cap.get("confidence") or "")))

@@ -163,3 +163,13 @@ test('시·도 표: 이 지역 기반 후보 수 칸 (도시 프로필 base_cand
   assert.match(html, /href="#\/discover\?region=non_seoul&hcity=%EB%B6%80%EC%82%B0"[^>]*>18</);   // 부산(도시 하나) → 그 도시 칩
   assert.match(html, /href="#\/discover\?region=non_seoul"[^>]*>1</);                              // 경남(거제·창원) → 지방 씬 전체
 });
+
+test('작은 지도(팀 공연 탭): 단추 없음, 공연 있는 시·도만 숫자, 범례·말풍선은 팀 공연 수', () => {
+  const by = { 서울: { venues: 0, nights: 12, teams: 0, base_cands: 0, cities: ['서울'] } };
+  const html = regionMapHtml({ geo, bySido: by, metric: 'nights', compact: { label: '공연 수 (최근 2년)', unit: '회' } });
+  assert.equal((html.match(/data-map-metric=/g) || []).length, 0);
+  assert.equal((html.match(/class="rm-label[ "]/g) || []).length, 1);          // 서울만 (경기·제주는 0이라 숫자 없음)
+  assert.match(html, /rm-legend-lbl">공연 수 \(최근 2년\)/);
+  assert.match(html, /aria-label="서울특별시 공연 수 \(최근 2년\) 12회/);
+  assert.match(html, /data-region-map data-compact/);
+});
