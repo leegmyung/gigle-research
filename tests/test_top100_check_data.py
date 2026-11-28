@@ -11,7 +11,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import review_queue as rq  # noqa: E402
 
 CONFIG = ROOT / "config"
-EXCLUDED_FOREIGN = ("haklo", "allica")          # 일본 밴드 — 내한 공연만 잡힘
+EXCLUDED_FOREIGN = ("haklo", "allica",          # 일본 밴드 — 내한 공연만 잡힘
+                    # 101~300위 점검: 소개·공연 제목으로 확인한 해외 팀
+                    "coatl", "hardons", "davidgrubbs", "akuruyosheep", "tamuraryo", "badnasty", "상심욕절",
+                    "thedododos", "wanmini", "morbidmonke", "monchmonch")
+EXCLUDED_NOT_TEAM = ("도심과약과", "란비", "유자기")   # 공연 목록에 섞인 가게·판매자 (Asian Summerise)
+DEBUT_FIXED = {"신주협": "2020-08-22", "김의엽": "2017-02-15", "제임스키스": "2019-04-05", "cherryboy17": "2021-01-01"}
 BLOCKED = [("bandits", "melon", "3752676")]     # 다른 'Bandits'(Eurosong 2014 옴니버스)
 CONFIRMED_REASONS = {"newcomer_unverified", "link_mid", "genre"}   # '맞음' = 지금 데이터가 맞다는 뜻인 이유만
 
@@ -28,6 +33,20 @@ class Top100CheckDataTest(unittest.TestCase):
             self.assertIn("해외 팀", excluded[key])
             self.assertRegex(excluded[key], r"https?://")
 
+    def test_not_teams_excluded(self):
+        excluded = load("source_roles.json")["candidate_rules"]["excluded_teams"]
+        for key in EXCLUDED_NOT_TEAM:
+            self.assertIn(key, excluded)
+            self.assertIn("팀 아님", excluded[key])
+
+    def test_established_debut_overrides(self):
+        teams = load("debut_overrides.json")["teams"]
+        for key, debut in DEBUT_FIXED.items():
+            self.assertIn(key, teams)
+            e = teams[key]
+            self.assertEqual(e["debut"], debut)
+            self.assertTrue(e["reason"] and e["evidence"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e["checked"]))
+
     def test_wrong_melon_id_blocked(self):
         blocked = load("link_blocklist.json")["blocked"]
         for team, platform, ref in BLOCKED:
@@ -37,7 +56,7 @@ class Top100CheckDataTest(unittest.TestCase):
 
     def test_confirmed_entries_are_well_formed(self):
         conf = load("review_confirmed.json")["confirmed"]
-        self.assertGreaterEqual(len(conf), 20)
+        self.assertGreaterEqual(len(conf), 80)
         for key, v in conf.items():
             team, _, reason = key.rpartition("|")
             self.assertTrue(team, key)
