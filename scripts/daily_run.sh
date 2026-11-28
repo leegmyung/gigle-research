@@ -67,6 +67,7 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/yt_channel_search.py --max-searches 30 || echo "⚠️ 유튜브 채널 검색 일부 실패"
 "$PY" scripts/collect_yt_channels.py --budget 400 || echo "⚠️ 유튜브 공식 채널 일부 실패"
 "$PY" scripts/build_site_data.py || echo "⚠️ 진행판 데이터 갱신 실패"
+case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookies.py || echo "⚠️ 연말 결산(음악취향Y·IZM 올해의 신인) 수집 실패" ;; esac   # 12월·1월만 (정답)
 "$PY" scripts/collect_bugs_genre.py --max 120 || echo "⚠️ 벅스 앨범 장르 받기 실패"   # aside, 장당 약 4초 (장르 짐작·빈칸 팀의 벅스 앨범)
 "$PY" scripts/load_pg.py || echo "⚠️ PostgreSQL 적재 실패 (brew services start postgresql@17 확인)"
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"
@@ -92,12 +93,13 @@ bash scripts/build_app_extras.sh || echo "⚠️ 앱 보조 데이터(공연장�
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then "$PY" scripts/quality_scorecard.py || echo "⚠️ 품질 점수판 실패"; fi   # 월요일만: 채움률·일치율·최신성·정확도 주간 기록
 "$PY" scripts/build_scene_map.py || echo "⚠️ 사운드 지도 실패"
 "$PY" scripts/daily_note.py "$DAY" || echo "⚠️ 일일 기록 실패"
+"$PY" scripts/outcome_calendar.py || echo "⚠️ 정답 발표 일정표 갱신 실패"   # 다음 발표 예상·늦음 표시 (홈 '곧 발표' 줄)
 "$PY" scripts/data_checks.py || echo "⚠️ 데이터 검사에서 실패 항목 발견 (docs/data_checks.md)"
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then bash scripts/e2e_check.sh > records/e2e_check.log 2>&1 || echo "⚠️ 앱 화면 점검 실패 (records/e2e_check.log)"; fi   # 월요일만 (약 5분, 크롬 필요)
 "$PY" scripts/prediction_log.py $( [ "$(TZ=Asia/Seoul date +%u)" = 1 ] && echo --freeze ) || echo "⚠️ 예측 명단 채점 실패"   # 매일 채점, 월요일만 새 명단 고정 (docs/predictions/)
 "$PY" scripts/build_status_report.py || echo "⚠️ 진행 점검표 실패"   # 일일 기록까지 끝난 뒤 (최근 기록 링크 포함)
 
-git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions
+git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions docs/outcome_calendar.md docs/data/outcome_calendar.json
 if git diff --cached --quiet; then
   echo "바뀐 내용 없음 → 커밋 안 함"
 else

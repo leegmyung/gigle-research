@@ -1,0 +1,60 @@
+{
+ "as_of": "2026-11-29",
+ "lines": [
+  "곧 발표: 음악취향Y 올해의 신인 (예상 12~1월)",
+  "곧 발표: IZM 올해의 신인 (예상 12월)",
+  "곧 발표: 한대음 장르 부문 후보·수상 (예상 1~3월)",
+  "곧 발표: 한국힙합어워즈 올해의 신인 (예상 1~3월)"
+ ],
+ "upcoming": [
+  {
+   "program": "musicy_rookie",
+   "label": "음악취향Y 올해의 신인",
+   "kind": "outcome",
+   "status": "soon",
+   "window": [
+    "2026-12-01",
+    "2027-01-31"
+   ],
+   "collect": "auto",
+   "line": "곧 발표: 음악취향Y 올해의 신인 (예상 12~1월)"
+  },
+  {
+   "program": "izm_rookie",
+   "label": "IZM 올해의 신인",
+   "kind": "outcome",
+   "status": "soon",
+   "window": [
+    "2026-12-01",
+    "2026-12-31"
+   ],
+   "collect": "auto",
+   "line": "곧 발표: IZM 올해의 신인 (예상 12월)"
+  },
+  {
+   "program": "kma_genre",
+   "label": "한대음 장르 부문 후보·수상",
+   "kind": "outcome",
+   "status": "soon",
+   "window": [
+    "2027-01-01",
+    "2027-03-31"
+   ],
+   "collect": "manual",
+   "line": "곧 발표: 한대음 장르 부문 후보·수상 (예상 1~3월)"
+  },
+  {
+   "program": "khha_rookie",
+   "label": "한국힙합어워즈 올해의 신인",
+   "kind": "outcome",
+   "status": "soon",
+   "window": [
+    "2027-01-01",
+    "2027-03-31"
+   ],
+   "collect": "manual",
+   "line": "곧 발표: 한국힙합어워즈 올해의 신인 (예상 1~3월)"
+  }
+ ],
+ "overdue": []
+}

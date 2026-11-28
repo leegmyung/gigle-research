@@ -8,7 +8,7 @@ from __future__ import annotations
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List
+from typing import Callable, Dict, Iterable, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from data_checks import (GIG_FUTURE_MAX_DAYS, Check, _days, _examples, _level, _pct,  # noqa: E402
@@ -155,6 +155,29 @@ def _non_venue_skip(root: Path) -> set:
     return handles | names
 
 
+def _raw_outcome_dates(root: Path) -> Dict[str, List[str]]:
+    import outcome_calendar as oc
+    return oc.raw_outcome_dates(root / "data" / "raw")
+
+
+def check_outcome_calendar(entries: List[dict], outcomes: Iterable[dict], festivals: dict, today: str,
+                           extra_dates: Optional[Dict[str, List[str]]] = None) -> Check:
+    """예상 발표 창이 끝나고 30일 지났는데 새 정답(페스티벌은 그해 라인업)이 없는 프로그램 (config/outcome_calendar.json)."""
+    from datetime import date as _date
+    import outcome_calendar as oc   # 함수 안에서 불러 서로 부르기 꼬임을 피함
+    dates: Dict[str, List[str]] = {}
+    for o in outcomes:
+        if o.get("announced_date"):
+            dates.setdefault(o["program"], []).append(str(o["announced_date"])[:10])
+    dates = oc.merge_dates(dates, extra_dates or {})   # 수집 원본 발표일(정리 규칙으로 빠진 행 포함)
+    day = _date.fromisoformat(str(today)[:10])
+    late = [e["label"] for e in entries if oc.is_overdue(e, dates.get(e["program"], []), day, festivals=festivals)]
+    return Check("outcome_calendar", "정답 발표 일정", f"예상 발표 달이 끝나고 {oc.GRACE_DAYS}일 안에 새 정답(페스티벌은 그해 라인업)이 들어옴",
+                 f"늦음 {len(late)}곳" + (f": {_examples(late)}" if late else f" / 일정 {len(entries)}곳"),
+                 "warn" if late else "pass",
+                 "docs/outcome_calendar.md 절차대로 발표를 확인해 data/raw/raw_outcome_*_manual_*.csv 로 넣기(발표가 미뤄졌으면 config/outcome_calendar.json months 수정)")
+
+
 def extra_checks(root: Path, lab: Path, meta: dict, tables: Dict[str, List[dict]]) -> List[Check]:
     """data_checks.run_all 이 기존 검사 뒤에 붙이는 순서 그대로."""
     venues = (_read_json(lab / "venue_profiles.json").get("venues") or {})
@@ -164,6 +187,9 @@ def extra_checks(root: Path, lab: Path, meta: dict, tables: Dict[str, List[dict]
         check_alerts(_read_json(root / "docs" / "data" / "alerts.json")),
         check_venue_coverage(tables["signals"], venues if isinstance(venues, dict) else {}),
         check_venue_master(tables["signals"], _venue_matcher(root), _non_venue_skip(root)),
+        check_outcome_calendar(_read_json(root / "config" / "outcome_calendar.json").get("programs") or [], tables["outcomes"],
+                               _read_json(lab / "festival_profiles.json").get("festivals") or {},
+                               str(meta.get("data_end") or "2000-01-01"), _raw_outcome_dates(root)),
     ]
 
 

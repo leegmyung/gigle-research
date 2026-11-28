@@ -22,7 +22,7 @@ RELEASE_SOURCES = {
 GIG_SOURCES = {"indiego", "indistreet", "sangsangmadang", "manual", "regional", "festival", "kopis"}   # regional: 지역 음악창작소·지역 페스티벌 (collect_regional_gigs) · festival: 큰 페스티벌 본무대 라인업(collect_festival_lineups — 화면 정보만, 점수·검증에 안 씀) · kopis: 공연예술통합전산망 대중음악 공연(collect_kopis)
 PRESS_SOURCES = {"musicy", "rhythmer", "liak", "izm", "weiv", "youtube", "rss", "manual",
                  "visla", "overtone", "instagram", "hiphople", "trackzero"}
-OUTCOME_SOURCES = {"manual", "aside"}
+OUTCOME_SOURCES = {"manual", "aside", "musicy", "izm"}   # musicy·izm: 연말 결산 올해의 신인 (collect_year_end_rookies.py)
 
 RELEASE_TYPES = {"single", "EP", "LP", "OST", "compilation"}
 
