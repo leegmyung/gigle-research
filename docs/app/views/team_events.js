@@ -8,8 +8,8 @@ import { eventAfterSentence, eventsSummarySentence } from '../insight_text.js';
 
 const FIRST_SHOWN = 6;
 const WINDOW_DAYS = 28;
-/** 전후 28일 표를 붙이는 사건(선정·큰 공연장 첫 출연·매체 첫 소개 + 정답·처음 서울 공연) */
-const WINDOW_KINDS = new Set(['selection', 'big_venue_first', 'magazine', 'outcome', 'first_seoul_gig']);
+/** 전후 28일 표를 붙이는 사건(선정·큰 공연장·큰 페스티벌 첫 출연·매체 첫 소개 + 정답·처음 서울 공연) */
+const WINDOW_KINDS = new Set(['selection', 'big_venue_first', 'festival_first', 'magazine', 'outcome', 'first_seoul_gig']);
 
 function starsHtml(n) {
   const full = '★'.repeat(n);

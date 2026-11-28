@@ -30,3 +30,21 @@ test('과거 수상·선정 기록 추가: 기본 보기·홈 알림 요약에�
   assert.match(html, /에이/);
   assert.equal(easyAlertTypeLabel('past_outcome', {}), '과거 수상·선정 기록 추가');
 });
+
+// 큰 페스티벌 첫 출연(festival_first) — 옛 날짜는 past_festival_first(과거 기록 추가)로 기본 보기·홈 요약에서 빠짐
+test('큰 페스티벌 첫 출연: 이름은 쉬운 말, 옛 기록 추가는 기본 보기·홈 요약에서 빠짐', () => {
+  assert.equal(easyAlertTypeLabel('festival_first', {}), '큰 페스티벌 첫 출연');
+  assert.equal(easyAlertTypeLabel('past_festival_first', {}), '과거 큰 페스티벌 기록 추가');
+  assert.equal(isImportantAlert({ type: 'festival_first' }), true);
+  assert.equal(isImportantAlert({ type: 'past_festival_first' }), false);
+  const data = {
+    as_of: '2026-11-28', types: {},
+    alerts: [
+      { type: 'past_festival_first', team_key: 'old', name: '옛팀', date: '2023-08-04', found_on: '2026-11-28', text: '큰 페스티벌 첫 출연 — 펜타포트 2023', stars: null, importance: 5, evidence: [] },
+      { type: 'festival_first', team_key: 'f', name: '에프', date: '2026-11-27', found_on: '2026-11-28', text: '큰 페스티벌 첫 출연 — 펜타포트 2026', stars: 4, importance: 55, evidence: [] },
+    ],
+  };
+  const html = renderHomeAlertsSummaryHtml(data, {});
+  assert.doesNotMatch(html, /옛팀/);
+  assert.match(html, /에프/);
+});

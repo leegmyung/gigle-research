@@ -387,3 +387,34 @@ class BuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FestivalFirstAlertTest(unittest.TestCase):
+    """큰 페스티벌 첫 출연 알림 — 신인 후보(졸업 전)만, 지난 실행에 없던 것만, 옛 날짜는 '과거 기록 추가'(past_festival_first)."""
+
+    FIRSTS = {"a": ("2026-11-20", "인천 펜타포트 락 페스티벌 2026"), "b": ("2023-08-04", "인천 펜타포트 락 페스티벌 2023"),
+              "n": ("2026-11-25", "그랜드 민트 페스티벌 2026"), "w": ("2026-11-24", "그랜드 민트 페스티벌 2026")}
+
+    def test_detect(self):
+        got = ba.detect_festival_first(self.FIRSTS, known={"n|2026-11-25"}, teams=TEAMS, as_of=AS_OF,
+                                       candidates={"a", "b", "n"})
+        self.assertEqual({x["team_key"]: x["type"] for x in got}, {"a": "festival_first", "b": "past_festival_first"})
+        a = next(x for x in got if x["team_key"] == "a")
+        self.assertIn("펜타포트", a["text"])
+        self.assertGreater(a["importance"], next(x for x in got if x["team_key"] == "b")["importance"])
+        self.assertEqual(ba.STAR_KINDS["festival_first"], "festival_first")
+        self.assertNotIn("past_festival_first", ba.STAR_KINDS)
+
+    def test_build_first_run_without_festival_state_does_not_flood(self):
+        data = {"signals": [sig("a", "공연", "2026-11-25", venue="클럽")], "outcomes": [], "teams": TEAMS, "programs": {},
+                "capacity": None, "snap_now": {}, "snap_before": {}, "snap_dates": (None, None), "event_stars": {},
+                "festival_firsts": self.FIRSTS}
+        base = {"as_of": "2026-11-26", "signals": [], "outcomes": [], "pairs": []}      # 옛 상태 파일 = festivals 칸 없음
+        doc, state = ba.build(data, {"a": 1, "b": 1, "n": 1}, {"a": 1, "b": 1, "n": 1}, baseline=base, as_of=AS_OF)
+        fest = {x["team_key"]: x["type"] for x in doc["alerts"] if "festival" in x["type"]}
+        self.assertEqual(fest, {"a": "festival_first", "n": "festival_first"})   # b(2023)는 이미 본 것으로
+        self.assertIn("b|2023-08-04", state["current"]["festivals"])
+        doc2, _ = ba.build(data, {"a": 1, "b": 1, "n": 1}, {}, baseline=ba.baseline_from_state(state, "2026-11-28"),
+                           as_of="2026-11-28")
+        self.assertFalse([x for x in doc2["alerts"] if "festival" in x["type"]])  # 다음 날엔 다시 안 뜸
+        self.assertIn("festival_first", doc["types"])

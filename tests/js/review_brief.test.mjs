@@ -101,3 +101,15 @@ test('현황 브리핑: 이상 없으면 데이터 줄은 "정상" 한 줄, 알�
   assert.match(html, /<h1[^>]*>지금 확인할 것<\/h1>/);
   assert.match(html, /2026-11-28/);
 });
+
+test('현황 브리핑 \'처음 큰 무대\' 줄: 큰 공연장 첫 출연과 큰 페스티벌 첫 출연을 함께 (옛 기록 추가는 뺌)', () => {
+  const alerts = { alerts: [
+    { type: 'big_venue_first', team_key: 'e', name: '이', text: '큰 공연장 첫 출연 — 롤링홀', date: '2026-12-02' },
+    { type: 'festival_first', team_key: 'f', name: '에프', text: '큰 페스티벌 첫 출연 — 펜타포트 2026', date: '2026-11-27' },
+    { type: 'past_festival_first', team_key: 'o', name: '옛팀', text: '큰 페스티벌 첫 출연 — 펜타포트 2023', date: '2023-08-04' },
+  ] };
+  const stage = briefItems({ alerts, health: { ok: true, issues: [] }, review: null }).find(i => i.kind === 'stage');
+  assert.match(stage.text, /처음 큰 무대 2팀/);
+  assert.match(stage.text, /에프/);
+  assert.doesNotMatch(stage.text, /옛팀/);
+});

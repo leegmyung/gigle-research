@@ -48,7 +48,7 @@ export function briefItems({ alerts = null, health = null, review = null } = {})
       go: { href: `#/team/${encodeURIComponent(top.team_key)}`, label: '팀 보기' } });
   }
 
-  const stage = list.filter(a => a.type === 'big_venue_first');
+  const stage = list.filter(a => a.type === 'big_venue_first' || a.type === 'festival_first');   // 큰 공연장·큰 페스티벌 첫 출연 (옛 기록 추가는 뺌)
   if (stage.length) {
     items.push({ kind: 'stage', tone: 'focus',
       text: `처음 큰 무대 ${stage.length}팀 — ${names(stage)}`,

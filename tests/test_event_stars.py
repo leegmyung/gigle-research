@@ -171,3 +171,79 @@ class BuildFileTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FestivalFirstTest(unittest.TestCase):
+    """큰 페스티벌 첫 출연(festival_first) — config/festival_lineups.json 큰 7곳, 국내·unlinked/루키 무대 제외, 날짜 = 공연일.
+    화면용 사건(점수·검증엔 안 씀)."""
+
+    LINEUPS = {"festivals": {
+        "penta": {"label": "인천 펜타포트 락 페스티벌", "editions": {
+            "2023": {"acts": [{"name": "에이", "day": "2023-08-04", "korean": True},
+                              {"name": "해외팀", "day": "2023-08-04", "korean": False},
+                              {"name": "동명", "day": "2023-08-04", "korean": True, "unlinked": True},
+                              {"name": "루키", "day": "2023-08-04", "korean": True, "rookie_stage": True}]},
+            "2025": {"acts": [{"name": "에이", "day": "2025-08-01", "korean": True}]}}},
+        "gmf": {"label": "그랜드 민트 페스티벌", "editions": {
+            "2022": {"acts": [{"name": "비", "day": "2022-10-22", "korean": True}]}}},
+        "zandari": {"label": "잔다리페스타", "editions": {
+            "2021": {"acts": [{"name": "에이", "day": "2021-10-01", "korean": True}]}}}}}
+    KEY = {"에이": "a", "비": "b", "해외팀": "f", "동명": "u", "루키": "r"}.get
+
+    def firsts(self):
+        return es.festival_firsts(self.LINEUPS, self.KEY, festivals=("penta", "gmf"))
+
+    def test_first_appearance_per_team(self):
+        self.assertEqual(self.firsts(), {"a": ("2023-08-04", "인천 펜타포트 락 페스티벌 2023"),
+                                         "b": ("2022-10-22", "그랜드 민트 페스티벌 2022")})
+
+    def test_big_festivals_match_validation_board(self):
+        import festival_outcome_retest as fr
+        self.assertEqual(tuple(es.BIG_FESTIVALS), tuple(fr.BIG))      # 두 번째 검증 지표와 같은 7곳
+
+    def test_event_only_for_known_teams_up_to_as_of(self):
+        signals = [sig("a", "2023-01-10", "공연", venue="Club 빵")]
+        ev = es.detect_events(signals, [], TIERS, CITY, "2024-12-31", festival_firsts=self.firsts())
+        fest = [e for e in ev if e["kind"] == "festival_first"]
+        self.assertEqual([(e["team_key"], e["date"], e["base"]) for e in fest], [("a", "2023-08-04", 3)])   # b 는 우리 신호 없음
+        self.assertIn("펜타포트", fest[0]["detail"])
+        early = es.detect_events(signals, [], TIERS, CITY, "2023-08-01", festival_firsts=self.firsts())
+        self.assertFalse([e for e in early if e["kind"] == "festival_first"])                              # 기준일 뒤
+
+    def test_same_day_big_venue_merges_into_festival(self):
+        signals = [sig("a", "2023-01-10", "공연", venue="Club 빵"), sig("a", "2023-08-04", "공연", venue="롤링홀")]
+        ev = es.detect_events(signals, [], TIERS, CITY, "2024-12-31", festival_firsts=self.firsts())
+        same = [e for e in ev if e["date"] == "2023-08-04"]
+        self.assertEqual([e["kind"] for e in same], ["festival_first"])
+        self.assertIn("롤링홀", same[0]["detail"])
+
+    def test_rows_label_and_stage_adjust(self):
+        data = {"signals": [sig("a", "2023-01-10", "공연", venue="Club 빵")], "outcomes": [], "tiers": TIERS,
+                "venue_city": CITY, "festival_firsts": self.firsts(), "first_release": {"a": "2021-01-01"}}
+        rows = [r for r in es.build_rows(data, "2024-12-31") if r["kind"] == "festival_first"]
+        self.assertEqual(rows[0]["kind_label"], "큰 페스티벌 첫 출연")
+        self.assertEqual(rows[0]["stars"], 4)           # 기본 3 + 그때 '첫 신호' +1
+        self.assertIn("festival_first", es.KINDS)
+
+
+class FestivalFirstEstablishedTest(unittest.TestCase):
+    """기성 팀(첫 발매가 출연 5년 넘게 전 — 정답의 5년 규칙과 같음)의 큰 페스티벌 첫 출연은 작은 팀 가산을 주지 않는다.
+    우리 신호가 적어 '첫 신호'로 보이는 유명 팀(10cm·악뮤)이 4별로 뜨지 않게. 라벨의 '(본무대 전체)' 같은 괄호는 뺀다."""
+
+    LINEUPS = {"festivals": {"penta": {"label": "인천 펜타포트 락 페스티벌 (본무대 전체)", "editions": {
+        "2023": {"acts": [{"name": "오래", "day": "2023-08-04", "korean": True},
+                          {"name": "새팀", "day": "2023-08-04", "korean": True},
+                          {"name": "모름", "day": "2023-08-04", "korean": True}]}}}}}
+
+    def test_no_small_team_bonus_for_established(self):
+        firsts = es.festival_firsts(self.LINEUPS, {"오래": "old", "새팀": "new", "모름": "unk"}.get, festivals=("penta",))
+        self.assertEqual(firsts["old"][1], "인천 펜타포트 락 페스티벌 2023")
+        data = {"signals": [sig(t, "2023-01-10", "공연", venue="Club 빵") for t in ("old", "new", "unk")],
+                "outcomes": [], "tiers": TIERS, "venue_city": CITY, "festival_firsts": firsts,
+                "first_release": {"old": "2012-03-01", "new": "2021-05-01"}}
+        rows = {r["team_key"]: r for r in es.build_rows(data, "2024-12-31") if r["kind"] == "festival_first"}
+        self.assertEqual(rows["new"]["stars"], 4)       # 기본 3 + 첫 신호 +1
+        self.assertEqual(rows["old"]["stars"], 3)       # 데뷔 5년 넘음 → 가산 없음
+        self.assertIn("5년", rows["old"]["reason"])
+        self.assertEqual(rows["unk"]["stars"], 3)       # 첫 발매 모름 → 기성인지 몰라 가산 없음 (정답도 첫 발매 모르면 안 셈)
+        self.assertIn("첫 발매 모름", rows["unk"]["reason"])

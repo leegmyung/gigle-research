@@ -5,7 +5,7 @@
 
 const WINDOW_DAYS = 28;
 /** 전후 28일을 세는 사건 (event_stars.py 와 같은 묶음) */
-const WINDOW_KINDS = new Set(['selection', 'big_venue_first', 'magazine', 'outcome', 'first_seoul_gig']);
+const WINDOW_KINDS = new Set(['selection', 'big_venue_first', 'festival_first', 'magazine', 'outcome', 'first_seoul_gig']);
 const PAST_WINDOWS = 6;          // 이상치 기준: 지난 6개 4주 창(24주)
 const MIN_SPIKE = 3;             // 최근 4주 이 건수 이상일 때만 '늘었다'고 말함
 const SPIKE_RATIO = 2;           // 평소의 2배 이상

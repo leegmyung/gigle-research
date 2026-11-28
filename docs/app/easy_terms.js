@@ -35,11 +35,13 @@ export const EASY_ALERT_TYPE_LABELS = Object.freeze({
   blank_first_mention: '언급 전 신인 첫 언급',
   stage_up: '단계 상승',
   big_venue_first: '큰 공연장 첫 출연',
+  festival_first: '큰 페스티벌 첫 출연',
   peer_winner: '같은 무대 수상 팀',
   rank_jump: '순위 급상승',
   spike: '언급 급증',
   new_gig: '새 공연',
   past_outcome: '과거 수상·선정 기록 추가',
+  past_festival_first: '과거 큰 페스티벌 기록 추가',
 });
 
 /**

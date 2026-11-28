@@ -78,6 +78,7 @@ class NewDataTest(unittest.TestCase):
         doc = {"as_of": TODAY, "alerts": [
             {"type": "new_gig", "team_key": "a", "date": "2026-12-01"},
             {"type": "big_venue_first", "team_key": "a", "date": "2026-12-01"},
+            {"type": "festival_first", "team_key": "f", "date": "2027-05-30"},       # 라인업 발표 = 다가오는 공연
             {"type": "new_outcome", "team_key": "b", "date": "2026-11-01"}]}
         self.assertEqual(dx.check_alerts(doc).status, "pass")   # 공연 기반 알림은 미래 날짜가 정상
         doc["alerts"].append({"type": "new_outcome", "team_key": "c", "date": "2027-01-01"})

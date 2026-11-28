@@ -18,6 +18,10 @@
 - 정렬: 미래 날짜(선정 기간 끝날 등)는 알게 된 날로 친다.
 - 큰 공연장 첫 출연은 발굴 단계 후보(신인) 중 졸업(4단계: S·A 정답·유명 팀) 전인 팀만 — 기성·해외 팀(내한 공연 등)과
   우리 기록에 과거가 전혀 없는 팀('첫' 출연인지 알 수 없음)은 뺀다 (2026-11-28).
+- 큰 페스티벌 첫 출연(2026-11-29): config/festival_lineups.json 큰 7곳의 팀별 첫 출연(event_stars.festival_firsts — 사건 별점과 같은 규칙)
+  중 지난 실행에 없던 것, 신인 후보(졸업 전)만. 다가오는 공연(라인업 발표)도 알림. 공연일이 기준일 30일보다 옛날이면
+  포스터를 늦게 읽어 넣은 옛 기록이라 'past_festival_first'(과거 기록 추가, 기본 보기에서 빠짐). 상태 파일에 페스티벌 칸이
+  없으면(처음) 기준일 7일 전보다 옛날 출연은 이미 본 것으로 친다(옛 출연 수백 건이 한꺼번에 뜨지 않게). 점수·검증엔 안 씀.
 
 실행: .venv/bin/python scripts/build_alerts.py [--as-of YYYY-MM-DD] [--no-state] [--out 파일]
 """
@@ -43,7 +47,7 @@ CAPACITY = ROOT / "config" / "venue_capacity.json"
 EVENT_STARS = "event_stars.csv"   # scripts/event_stars.py 결과 (build_app_extras.sh 에서 이 스크립트보다 먼저 돈다)
 # 알림 종류 → 사건 별점 종류 (앱 docs/app/views/today_alerts.js STAR_KINDS 와 같게)
 STAR_KINDS = {"new_outcome": "outcome", "new_selection": "selection", "big_venue_first": "big_venue_first",
-              "blank_first_mention": "first_mention"}
+              "blank_first_mention": "first_mention", "festival_first": "festival_first"}
 
 WINDOW_DAYS = 7                 # 상태 파일이 없을 때: 기준일 7일 전까지는 이미 본 것
 RECENT_DAYS = 30                # 새로 본 신호라도 이보다 옛날 날짜면 '늦게 알게 된 일'
@@ -73,11 +77,13 @@ TYPES = {   # 종류 → (이름, 기본 중요도)
     "blank_first_mention": ("백지 신인 첫 언급", 65),
     "stage_up": ("단계 상승", 50),
     "big_venue_first": ("큰 공연장 첫 출연", 55),
+    "festival_first": ("큰 페스티벌 첫 출연", 55),
     "peer_winner": ("같은 무대 수상 팀", 45),
     "rank_jump": ("순위 급상승", 40),
     "spike": ("언급 급증", 50),
     "new_gig": ("새 공연", 10),
     "past_outcome": ("과거 수상·선정 기록 추가", 5),   # 옛 정답을 오늘 되짚어 넣은 것 — 새 소식 아님(앱 기본 보기에서 빠짐)
+    "past_festival_first": ("과거 큰 페스티벌 기록 추가", 5),   # 옛 라인업 포스터를 오늘 읽어 넣은 것 — 새 소식 아님
 }
 BASE = {k: v[1] for k, v in TYPES.items()}
 
@@ -326,6 +332,26 @@ def detect_big_venue(new_signals: Sequence[Signal], all_signals: Sequence[Signal
     return out
 
 
+def festival_key(team: str, day: str) -> str:
+    return f"{team}|{day}"
+
+
+def detect_festival_first(firsts: Dict[str, Tuple[str, str]], known: Set[str], teams: Dict[str, str], as_of: str,
+                          candidates: Optional[Set[str]] = None) -> List[Alert]:
+    """큰 페스티벌 첫 출연 중 지난번에 없던 것 (firsts = event_stars.festival_firsts: {팀: (공연일, '페스티벌 해')}).
+    candidates(신인 후보) 밖 팀은 뺀다. 공연일이 기준일 RECENT_DAYS 일보다 옛날이면 'past_festival_first'."""
+    stale = _shift(as_of, -RECENT_DAYS)
+    out = []
+    for team, (day, label) in sorted(firsts.items()):
+        if festival_key(team, day) in known or (candidates is not None and team not in candidates):
+            continue
+        kind = "past_festival_first" if day < stale else "festival_first"
+        out.append(_alert(kind, team, teams, day, f"큰 페스티벌 첫 출연 — {label}",
+                          [{"branch": "공연", "source": "festival", "program": label, "date": day}],
+                          upcoming=day > as_of))
+    return out
+
+
 def peer_winner_pairs(signals: Sequence[Signal], outcomes: Sequence[Dict[str, object]]) -> Dict[str, Tuple[str, str, str, str]]:
     """같은 날·같은 공연장에 '그날 이미 센 정답을 받은 팀'과 선 팀 → {지문: (팀, 수상 팀, 날짜, 공연장)} (features.sql peer_winner 와 같은 뜻)."""
     first_win: Dict[str, str] = {}
@@ -473,6 +499,14 @@ def window_baseline(signals: Sequence[Signal], outcomes: Sequence[Dict[str, obje
             "pairs": sorted(peer_winner_pairs(old_sigs, old_outs))}
 
 
+def festival_baseline(firsts: Dict[str, Tuple[str, str]], base: dict, as_of: str, days: int = WINDOW_DAYS) -> Set[str]:
+    """이미 본 큰 페스티벌 첫 출연. 기준선에 페스티벌 칸이 없으면(옛 상태 파일·첫 실행) 기준일 − days 전 출연은 본 것으로."""
+    if "festivals" in base:
+        return set(base["festivals"])
+    cut = _shift(as_of, -days)
+    return {festival_key(t, d) for t, (d, _) in firsts.items() if d < cut}
+
+
 # ---------- 조립 ----------
 
 def build(data: dict, stages_now: Dict[str, int], stages_before: Dict[str, int], baseline: Optional[dict],
@@ -493,6 +527,7 @@ def build(data: dict, stages_now: Dict[str, int], stages_before: Dict[str, int],
     fresh_gigs = {(str(s["team_key"]), str(s.get("signal_date") or ""), str(s.get("venue") or ""))
                   for s in fresh if s.get("branch") == "공연"}
     pairs = peer_winner_pairs(signals, outcomes)
+    firsts = data.get("festival_firsts") or {}
 
     blank = detect_blank_first_mention(fresh, before, teams, data.get("programs", {}))
     blank_teams = {a["team_key"] for a in blank}
@@ -504,6 +539,8 @@ def build(data: dict, stages_now: Dict[str, int], stages_before: Dict[str, int],
                 if not (a["team_key"] in blank_teams and int(before.get(a["team_key"], 0)) == 0)]
              + detect_big_venue(new_sigs, signals, data.get("capacity"), teams, as_of=as_of,
                                 candidates={t for t, st in stages_now.items() if int(st) < 4} or None)
+             + detect_festival_first(firsts, festival_baseline(firsts, base, as_of), teams, as_of,
+                                     candidates={t for t, st in stages_now.items() if int(st) < 4} or None)
              + detect_new_peer_winner(pairs, known_pairs, teams, as_of=as_of, fresh_gigs=fresh_gigs)
              + detect_spike(signals, fresh, teams, as_of)
              + detect_new_gigs(fresh, teams, as_of))
@@ -530,8 +567,10 @@ def build(data: dict, stages_now: Dict[str, int], stages_before: Dict[str, int],
         "alerts": alerts,
     }
     current = {"as_of": as_of, "signals": sorted(signal_key(s) for s in signals),
-               "outcomes": sorted(outcome_key(o) for o in outcomes), "pairs": sorted(pairs), "stages": dict(stages_now)}
-    state = {"as_of": as_of, "current": current, "baseline": {**base, "stages": before}}
+               "outcomes": sorted(outcome_key(o) for o in outcomes), "pairs": sorted(pairs), "stages": dict(stages_now),
+               "festivals": sorted(festival_key(t, d) for t, (d, _) in firsts.items())}
+    state = {"as_of": as_of, "current": current,
+             "baseline": {**base, "stages": before, "festivals": sorted(festival_baseline(firsts, base, as_of))}}
     return doc, state
 
 
@@ -578,8 +617,19 @@ def load_data(data_dir: Path = LAB_DATA, as_of: Optional[str] = None, capacity_p
     data = {"signals": signals, "outcomes": _read_csv(data_dir / "outcomes.csv"), "teams": teams, "programs": programs,
             "capacity": capacity, "snap_dates": (now, before), "event_stars": load_event_stars(data_dir / EVENT_STARS),
             "snap_now": read_snapshot(data_dir / "snapshots" / f"{now}.csv") if now else {},
-            "snap_before": read_snapshot(data_dir / "snapshots" / f"{before}.csv") if before else {}}
+            "snap_before": read_snapshot(data_dir / "snapshots" / f"{before}.csv") if before else {},
+            "festival_firsts": load_festival_firsts()}
     return data, as_of
+
+
+def load_festival_firsts() -> Dict[str, Tuple[str, str]]:
+    """큰 페스티벌 팀별 첫 출연 (사건 별점과 같은 규칙 — event_stars.festival_firsts). 라인업 파일이 없으면 빈 것."""
+    import event_stars as es
+    try:
+        lineups = json.loads(es.LINEUPS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return es.festival_firsts(lineups, es.festival_key_of())
 
 
 def stages_at(con, day: str) -> Dict[str, int]:

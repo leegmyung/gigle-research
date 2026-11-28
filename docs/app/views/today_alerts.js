@@ -13,6 +13,7 @@ import {
 const ALERT_TEAM_TAB = {
   new_gig: 'gigs', big_venue_first: 'gigs', peer_winner: 'network', rank_jump: 'score',
   new_outcome: 'events', new_selection: 'events', stage_up: 'events', blank_first_mention: 'events', spike: 'events',
+  festival_first: 'events', past_festival_first: 'events',
 };
 export function alertTeamHref(a) {
   const tab = ALERT_TEAM_TAB[a.type] || 'events';
@@ -22,6 +23,7 @@ const UP_TYPES = new Set(['stage_up', 'rank_jump', 'spike']);
 /** 알림 종류 → event_stars.csv 사건 종류(같은 팀·같은 날이면 별점을 빌려 씀) */
 const STAR_KINDS = {
   new_outcome: 'outcome', new_selection: 'selection', big_venue_first: 'big_venue_first', blank_first_mention: 'first_mention',
+  festival_first: 'festival_first',
 };
 
 /** alerts.json 의 알림마다 stars 칸이 있으면 true — 그러면 event_stars.csv(2.4MB)를 받을 필요가 없다 */
@@ -81,7 +83,9 @@ const OLD_DATE_DAYS = 30;   // 발표일이 기록 추가일보다 이만큼 이
  * @returns {string}
  */
 /** 기본 보기에서 뺄 알림 종류: 새 공연(양이 많음)·새 정답(이미 뜬 팀 소식) — docs/ux_simplify_2026-11-28.md ⑤ */
-const NOT_IMPORTANT_TYPES = new Set(['new_gig', 'new_outcome', 'past_outcome']);   // past_outcome = 옛 정답을 오늘 되짚어 넣은 것
+// past_outcome·past_festival_first = 옛 정답·옛 라인업 포스터를 오늘 되짚어 넣은 것(새 소식 아님)
+const PAST_TYPES = new Set(['past_outcome', 'past_festival_first']);
+const NOT_IMPORTANT_TYPES = new Set(['new_gig', 'new_outcome', ...PAST_TYPES]);
 
 /**
  * 알림 화면 기본 보기('중요한 것')에 넣을 알림인가 — 아직 안 뜬 팀의 발굴 신호.
@@ -223,7 +227,7 @@ export function renderHomeAlertsSummaryHtml(alertsData, {
   limit = 5,
 } = {}) {
   // 옛 정답을 오늘 되짚어 넣은 '과거 기록 추가'는 이번 주 소식이 아니라 홈 요약에서 뺌(알림 센터 '전체'에는 있음)
-  const all = (Array.isArray(alertsData?.alerts) ? alertsData.alerts : []).filter(a => a?.type !== 'past_outcome');
+  const all = (Array.isArray(alertsData?.alerts) ? alertsData.alerts : []).filter(a => !PAST_TYPES.has(a?.type));
   if (!alertsData) return '';
   const foundTotal = Object.values(alertsData.counts_found || {}).reduce((s, n) => s + (Number(n) || 0), 0) || all.length;
   const head = `

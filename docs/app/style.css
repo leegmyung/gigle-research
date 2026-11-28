@@ -4503,6 +4503,7 @@ table.data-table tbody tr[data-nav-row]:focus-visible {
 }
 
 .alert-kind-chip.alert-kind-big_venue_first,
+.alert-kind-chip.alert-kind-festival_first,
 .alert-kind-chip.alert-kind-peer_winner,
 .alert-kind-chip.alert-kind-blank_first_mention {
   background: var(--surface-alt);
@@ -4536,6 +4537,7 @@ table.data-table tbody tr[data-nav-row]:focus-visible {
 }
 
 [data-theme="dark"] .alert-kind-chip.alert-kind-big_venue_first,
+[data-theme="dark"] .alert-kind-chip.alert-kind-festival_first,
 [data-theme="dark"] .alert-kind-chip.alert-kind-peer_winner,
 [data-theme="dark"] .alert-kind-chip.alert-kind-blank_first_mention {
   background: #1f2430;
