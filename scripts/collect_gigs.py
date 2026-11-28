@@ -431,6 +431,60 @@ def collect_venue_history(targets, out_dir, today, seen, fetch=http_get, delay=H
     return path, rows, st
 
 
+SITEMAP_EVENT = re.compile(r"<loc>\s*https://www\.indiego\.co\.kr/events/(\d+)[^<]*</loc>")
+INDIEGO_EVENT_SITEMAP = f"{INDIEGO}/events/sitemap.xml"   # robots.txt 가 허용(막힌 곳은 /api/ 뿐)
+
+
+def sitemap_event_ids(xml):
+    """인디고 공연 사이트맵 → 공연 번호 목록(처음 나온 순서, 중복 없이). 공연장 등 다른 주소는 뺀다."""
+    out, seen = [], set()
+    for pid in SITEMAP_EVENT.findall(xml or ""):
+        if pid not in seen:
+            seen.add(pid)
+            out.append(pid)
+    return out
+
+
+def collect_sitemap_history(ids, out_dir, today, seen, fetch=http_get, delay=HTTP_DELAY_SEC):
+    """사이트맵의 공연 중 아직 안 받은 것만 공연 페이지로 읽어, 지난 공연(오늘 이전)만 쓴다.
+    공연장 페이지 기준 되짚기(collect_venue_history)는 공연장 페이지에 실린 공연만 보므로 빠지는 공연이 있다."""
+    collected_at = datetime.now(KST).replace(microsecond=0).isoformat()
+    rows = []
+    st = {"ids": len(ids), "skipped_seen": 0, "fetched": 0, "future": 0, "failed": 0, "no_performer": 0}
+    for pid in ids:
+        if pid in seen:
+            st["skipped_seen"] += 1
+            continue
+        try:
+            detail = parse_event_page(fetch(f"{INDIEGO}/events/{pid}"), f"{INDIEGO}/events/{pid}")
+        except (OSError, ValueError, TypeError, AttributeError) as e:
+            print(f"  ⚠️ 공연 페이지 실패 {pid}: {e}", file=sys.stderr)
+            detail = None
+        st["fetched"] += 1
+        if detail is None:
+            st["failed"] += 1
+            continue
+        if (detail.get("startDate") or "")[:10] >= today:   # 예정 공연은 매일 수집이 맡는다
+            st["future"] += 1
+            continue
+        new = [dict(r, collector="script", collected_at=collected_at) for r in to_rows("indiego", detail, collected_at)]
+        st["no_performer"] += 0 if new else 1
+        rows.extend(new)
+        time.sleep(delay)
+    path = write_csv(rows, Path(out_dir), "indiego_history", today) if rows else None
+    return path, rows, st
+
+
+def run_sitemap_history(out_dir):
+    today = f"{datetime.now(KST):%Y-%m-%d}"
+    ids = sitemap_event_ids(http_get(INDIEGO_EVENT_SITEMAP))
+    path, rows, st = collect_sitemap_history(ids, out_dir, today, seen_indiego_ids(out_dir))
+    print(f"✅ 인디고 사이트맵 지난 공연: 공연 {st['ids']}건 중 이미 받음 {st['skipped_seen']} · 새로 읽음 {st['fetched']}"
+          f"(예정 {st['future']}·실패 {st['failed']}) → {len(rows)}행 (출연 팀 없음 {st['no_performer']})"
+          + (f" → {path}" if path else ""))
+    return 0
+
+
 def run_venue_history(scope, out_dir):
     cfg = json.loads(VENUES_KR.read_text(encoding="utf-8"))
     today = f"{datetime.now(KST):%Y-%m-%d}"
@@ -448,7 +502,11 @@ def main(argv):
     ap.add_argument("--out", default=str(ROOT / "data" / "raw"))
     ap.add_argument("--venue-history", choices=["regional", "all"],
                     help="인디고 공연장 페이지로 지난 공연 되짚기 (regional = 서울 밖 공연장만)")
+    ap.add_argument("--sitemap-history", action="store_true",
+                    help="인디고 공연 사이트맵 전체로 지난 공연 되짚기 (공연장 페이지에 없는 공연까지, 일반 HTTP)")
     args = ap.parse_args(argv)
+    if args.sitemap_history:
+        return run_sitemap_history(Path(args.out))
     if args.venue_history:
         return run_venue_history(args.venue_history, Path(args.out))
     if not 0 <= args.days <= 14:

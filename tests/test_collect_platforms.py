@@ -186,3 +186,38 @@ class IsolationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BugsHistoryTest(unittest.TestCase):
+    """벅스 인디 최신 앨범 목록을 과거 쪽까지 넘겨 발매 이력을 채우는 되짚기(목록만 — 상세는 안 연다).
+    놓친 정답 팀의 가장 흔한 첫 흔적이 음원 발매였다(docs/early_traces_2026-11-29.md)."""
+
+    def test_js_fetches_given_pages_in_one_tab(self):
+        js = cp.bugs_history_js([3, 4])
+        self.assertIn("/newest/album/nindie?page=", js)
+        self.assertIn("[3, 4]", js)
+        self.assertIn("ul.albumList > li", js)
+
+    def test_collects_until_empty_page_and_saves_state(self):
+        pages = {1: [BUGS_ITEM], 2: [BUGS_COLLAB], 3: []}
+        calls = []
+
+        def fake_run(code):
+            import re as _re
+            nums = [int(n) for n in _re.search(r"const pages = (\[[^\]]*\])", code).group(1).strip("[]").split(",")]
+            calls.append(nums)
+            return [{"page": n, "items": pages.get(n, [])} for n in nums]
+
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d) / "bugs_history.json"
+            path, n_rows, st = cp.collect_bugs_history(Path(d), "2026-11-29", state, start=1, max_pages=10,
+                                                       batch=2, run=fake_run)
+            saved = __import__("json").loads(state.read_text(encoding="utf-8"))
+            errs = [i for i in validate_csv.validate_file(path) if i.level == "error"]
+            self.assertTrue(path.name.startswith("raw_kr_release_2026-11-29_bugs_history"))
+        self.assertEqual(errs, [])
+        self.assertEqual(calls, [[1, 2], [3, 4]])          # 빈 쪽(3)이 나온 묶음에서 멈춤
+        self.assertEqual(st["pages"], 2)
+        self.assertGreater(n_rows, 0)
+        self.assertEqual(saved["next_page"], 3)             # 다음 실행은 3쪽부터(빈 쪽이라 끝으로 표시)
+        self.assertTrue(saved["done"])

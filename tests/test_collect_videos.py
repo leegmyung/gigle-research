@@ -363,3 +363,21 @@ class EnvTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LiveSessionChannelsConfigTest(unittest.TestCase):
+    """놓친 정답 팀의 정답 전 흔적(docs/early_traces_2026-11-29.md)에서 확인한 라이브 세션·방송사 채널이 무대 채널 목록에 있고,
+    업로드 재생목록이 채널 번호와 맞는지(UC… → UU…), 업로드가 많은 채널은 한 번에 넘길 쪽 수 상한이 있는지."""
+
+    def test_live_session_channels_present_and_consistent(self):
+        import json as _json
+        cfg = _json.loads((ROOT / "config" / "video_channels.json").read_text(encoding="utf-8"))
+        by_handle = {c["handle"]: c for c in cfg["channels"]}
+        for handle in ("@arirangradio", "@gugaktv", "@gugakfm991", "@forrestlive"):
+            self.assertIn(handle, by_handle)
+            ch = by_handle[handle]
+            self.assertTrue(ch["channel_id"].startswith("UC"))
+            self.assertEqual(ch["uploads"], "UU" + ch["channel_id"][2:])
+            self.assertTrue(ch.get("active"))
+        for handle in ("@arirangradio", "@gugaktv", "@gugakfm991"):   # 업로드 수천~만 개 — 첫 훑기 상한
+            self.assertTrue(by_handle[handle].get("max_pages"))

@@ -283,6 +283,74 @@ DETAIL_PARSERS = {"bugs": parse_bugs_detail, "genie": parse_genie_detail, "melon
                   "flo": parse_flo_detail}
 
 
+# ── 벅스 과거 발매 되짚기 (목록만) ─────────────────────
+BUGS_HISTORY_BATCH = 20        # aside 한 번에 넘길 쪽 수 (한 번 호출이 너무 길면 aside 연결이 끊긴다)
+BUGS_HISTORY_STATE = ROOT / "data" / "raw" / "state" / "bugs_history.json"
+
+
+def bugs_history_js(pages):
+    """한 탭 안에서 벅스 인디 최신 앨범 목록 여러 쪽을 fetch 로 받아 앨범 칸(li) HTML만 돌려준다."""
+    sel = json.dumps(LIST_SELECTOR["bugs"])
+    return f"""await (async () => {{
+  const pages = {json.dumps(list(pages))};
+  const t = await openTab('https://music.bugs.co.kr/newest/album/nindie?page=1'); await sleep({PAGE_WAIT_MS});
+  const out = await t.evaluate(async (args) => {{
+    const res = [];
+    for (const p of args.pages) {{
+      try {{
+        const html = await (await fetch('/newest/album/nindie?page=' + p)).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        res.push({{page: p, items: [...doc.querySelectorAll(args.sel)].map(e => e.outerHTML)}});
+      }} catch (e) {{ res.push({{page: p, error: String(e)}}); }}
+    }}
+    return res;
+  }}, {{pages, sel: {sel}}});
+  await closeTab(t);
+  console.log('RESULT ' + JSON.stringify(out));
+}})();"""
+
+
+def collect_bugs_history(out_dir, today, state_path=BUGS_HISTORY_STATE, start=None, max_pages=1000,
+                         batch=BUGS_HISTORY_BATCH, run=None):
+    """벅스 인디 최신 앨범 목록을 start 쪽부터 넘기며 발매(팀·제목·발매일·형태)를 모은다. 빈 쪽이 나오면 끝.
+    상세 페이지는 열지 않는다(목록에 필요한 칸이 있음). 끊겨도 state 의 next_page 부터 이어 간다.
+    source 는 매일 수집과 같은 'bugs', 파일 이름만 ..._bugs_history."""
+    run = run or run_repl
+    try:
+        state = json.loads(Path(state_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {"next_page": 1, "done": False}
+    page = start or state.get("next_page", 1)
+    collected_at = datetime.now(KST).replace(microsecond=0).isoformat()
+    rows, st, seen_ids = [], {"pages": 0, "albums": 0, "failed_pages": 0}, set()
+    last = page + max_pages
+    done = False
+    while page < last and not done:
+        nums = list(range(page, min(page + batch, last)))
+        for res in sorted(run(bugs_history_js(nums)), key=lambda r: r["page"]):
+            if res.get("error"):
+                st["failed_pages"] += 1
+                done = True            # 실패한 쪽에서 멈추고 다음 실행에 다시
+                break
+            if not res.get("items"):
+                done = True
+                state = {"next_page": res["page"], "done": True}
+                break
+            st["pages"] += 1
+            for album in parse_bugs_list(res["items"]):
+                if album["album_id"] in seen_ids:
+                    continue
+                seen_ids.add(album["album_id"])
+                st["albums"] += 1
+                rows.extend(to_rows("bugs", album, collected_at))
+            page = res["page"] + 1
+            state = {"next_page": page, "done": False}
+        Path(state_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(state_path).write_text(json.dumps(state), encoding="utf-8")
+    path = write_csv(rows, Path(out_dir), today, "bugs_history") if rows else None
+    return path, len(rows), st
+
+
 def fetch_list(platform):
     return LIST_PARSERS[platform](run_repl(_list_js(platform)))
 
@@ -349,8 +417,16 @@ def collect(platforms, days):
 def main(argv):
     ap = argparse.ArgumentParser(description="음원 플랫폼 인디 신보 수집 (aside 브라우저, 하루 1번)")
     ap.add_argument("--site", default=",".join(PLATFORMS), help="melon,genie,flo,bugs 중 쉼표로")
+    ap.add_argument("--bugs-history", type=int, metavar="PAGES", default=0,
+                    help="벅스 인디 최신 앨범 목록을 상태 파일의 다음 쪽부터 PAGES쪽 되짚기(목록만, 과거 발매 이력)")
     ap.add_argument("--days", type=int, default=3)
     args = ap.parse_args(argv)
+    if args.bugs_history:
+        today = f"{datetime.now(KST):%Y-%m-%d}"
+        path, n_rows, st = collect_bugs_history(ROOT / "data" / "raw", today, max_pages=args.bugs_history)
+        print(f"✅ 벅스 과거 발매: {st['pages']}쪽 · 앨범 {st['albums']} → {n_rows}행 (실패 쪽 {st['failed_pages']})"
+              + (f" → {path}" if path else ""))
+        return 0
     platforms = [p for p in args.site.split(",") if p in PLATFORMS]
     paths, report, failed = collect(platforms, args.days)
     print("\n".join(report + [f"  → {p}" for p in paths]))

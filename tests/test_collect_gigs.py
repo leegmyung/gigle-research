@@ -314,3 +314,36 @@ class VenueHistoryCollectTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SitemapHistoryTest(unittest.TestCase):
+    """인디고 공연 사이트맵 전체 되짚기 — 공연장 페이지 기준 되짚기에서 빠진 지난 공연(예: Mombrimz 2023-08)을 채운다."""
+
+    SITEMAP = ('<?xml version="1.0"?><urlset>'
+               '<url><loc>https://www.indiego.co.kr/events/1609-a</loc></url>'
+               '<url><loc>https://www.indiego.co.kr/events/1700-b</loc></url>'
+               '<url><loc>https://www.indiego.co.kr/events/1500-c</loc></url>'
+               '<url><loc>https://www.indiego.co.kr/events/1609-a</loc></url>'
+               '<url><loc>https://www.indiego.co.kr/venues/2-b</loc></url></urlset>')
+
+    def test_sitemap_event_ids_unique_events_only(self):
+        self.assertEqual(cg.sitemap_event_ids(self.SITEMAP), ["1609", "1700", "1500"])
+
+    def test_collects_unseen_past_events_and_skips_future(self):
+        pages = {"https://www.indiego.co.kr/events/1609": _event_html(1609, "2026-11-01"),
+                 "https://www.indiego.co.kr/events/1700": _event_html(1700, "2026-12-24")}
+        fetched = []
+
+        def fake_fetch(url):
+            fetched.append(url)
+            return pages[url]
+
+        with tempfile.TemporaryDirectory() as d:
+            path, rows, st = cg.collect_sitemap_history(["1609", "1700", "1500"], Path(d), "2026-11-27",
+                                                        seen={"1500"}, fetch=fake_fetch, delay=0)
+            errs = [i for i in validate_csv.validate_file(path) if i.level == "error"]
+            self.assertEqual(path.name, "raw_kr_gig_2026-11-27_indiego_history.csv")
+        self.assertEqual(errs, [])
+        self.assertNotIn("https://www.indiego.co.kr/events/1500", fetched)          # 이미 받은 공연은 안 연다
+        self.assertEqual([r["artist_text"] for r in rows], ["가상밴드"])             # 예정 공연(1700)은 매일 수집이 맡음
+        self.assertEqual((st["ids"], st["skipped_seen"], st["fetched"], st["future"]), (3, 1, 2, 1))
