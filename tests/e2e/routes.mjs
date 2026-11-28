@@ -8,6 +8,7 @@ export const ROUTES = [
   `compare?teams=${encodeURIComponent('포져군단')},pcr`,
   // 2026-11-28 추가: 씬 네트워크(캔버스) · 공연장 전후 흐름 탭 · 도시 지도 시·도 확대
   'venues/network',
+  'review',   // 2026-11-29 사람 검수
   `venue/${encodeURIComponent('Club FF')}/flow`,
   {
     route: 'cities',

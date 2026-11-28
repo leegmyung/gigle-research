@@ -27,6 +27,7 @@ import lab_sql  # noqa: E402
 EXTRAS = ("team_cities.csv", "venue_tiers.csv", "venue_profiles.json", "city_profiles.json",
           "festival_profiles.json", "lineup_roles.csv", "event_stars.csv", "venue_ladder.json",
           "players.csv",   # players.csv = 바로 듣기 표(team_key·kind·id·title·source)
+          "review_queue.csv",   # 사람 검수 목록 (scripts/review_queue.py) — 앱 #/review·검수 배지
           "genre_seen.csv",   # 장르 처음 확인한 날 (scripts/genre_seen.py) — 앱 동료 비교 '그때 장르' 판
           "venue_index.json",   # 공연장 이름 → 도시·크기만 (scripts/venue_index.py) — 앱 팀 '공연' 탭 (프로필 600KB 대신)
           "signals.parquet")    # signals.csv 의 Parquet 판 (scripts/export_signals_parquet.py) — 앱이 행 수가 맞을 때만 읽음

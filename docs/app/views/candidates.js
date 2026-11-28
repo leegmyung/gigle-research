@@ -29,6 +29,7 @@ import { attachTeamPeek, peekKeyFromHash } from '../components/team_peek.js';
 import { buildHeatRows, nextHeatSort, renderHeatmapHtml } from './candidates_heatmap.js';
 import { queryPeerCompare } from '../db_peer.js';
 import { wireSavedRow } from './cand_saved.js';
+import { loadReviewQueue, reviewBadgeHtml } from '../review_data.js';
 
 const DEBUT_MIN_SAMPLE = 5;
 const HEAT_MIN_ROWS = 25; // 색 지도는 촘촘해서 한 화면 25줄부터
@@ -622,6 +623,7 @@ export async function renderCandidatesView(root) {
     isRisingPreset ? queryRisingPreset() : Promise.resolve(null),
     loadVenueLadder(),
     ensureVideosLoaded().catch(() => null), // 표의 '영상' 버튼(스포티파이·유튜브 채널 없는 팀)용
+    loadReviewQueue().catch(() => []),        // 팀 줄 '검수 필요' 배지 (scripts/review_queue.py)
   ]);
   // 가장 큰 무대 체급(venue_ladder.json teams[].max) — 발굴 '체급' 필터
   const TIER_RANK = { S: 1, M: 2, L: 3, XL: 4 };
@@ -1171,6 +1173,8 @@ export async function renderCandidatesView(root) {
       if (isKnownGenre(r.primary_genre)) {
         subItems.push(`<span class="row-genre-wrap"><span class="cell-truncate" title="${escapeHtml(r.primary_genre)}">${escapeHtml(r.primary_genre)}</span>${inferredTag}</span>`);
       }
+      const reviewBadge = reviewBadgeHtml(r.team_key);
+      if (reviewBadge) subItems.push(reviewBadge);   // 사람 검수 필요 — 이름 뒤가 아니라 아래 줄(정렬 규칙)
       if (r.had_outcome) {
         subItems.push(`<span class="muted">${escapeHtml(TERMS.priorOutcome)}</span>`);
       }

@@ -8,6 +8,8 @@
  * 6. 이번 주 다가오는 공연 (관심 팀 · 구독 공연장 먼저)
  * 7. 근거 줄 (데이터 갱신 시각 · 수집 이상 배너(조용할 때 숨김) · 검증 성적 → #/verify)
  */
+import { briefHtml, briefItems } from '../home_brief.js';
+import { loadReviewQueue } from '../review_data.js';
 import {
   appState, getWatchlist, hasCustomWeights, setExportContext,
 } from '../state.js';
@@ -197,6 +199,13 @@ export async function renderTodayView(root) {
   const debutTotal = debutData?.total || 0;
   const debutMent = debutData?.mentioned?.length || 0;
 
+  // 사람 검수 요약(지금 확인할 것 마지막 줄) — 파일이 없으면 줄이 빠짐
+  const reviewRows = await loadReviewQueue();
+  const reviewSummary = reviewRows.length ? {
+    rows: reviewRows.length,
+    teams: new Set(reviewRows.map(r => r.team_key)).size,
+    byReason: Object.entries(reviewRows.reduce((m, r) => ({ ...m, [r.reason_label]: (m[r.reason_label] || 0) + 1 }), {})),
+  } : null;
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
     const subVenues = new Set(listVenueSubs());
@@ -216,10 +225,10 @@ export async function renderTodayView(root) {
     const remUpcoming = prioritizedUpcoming.length - visUpcoming.length;
 
     const headlineHtml = `
-      <section class="home-headline" aria-label="이번 주 한 줄 요약">
+      <section class="home-headline is-secondary" aria-label="이번 주 숫자 요약">
         <div class="home-headline-top">
           <div class="home-headline-kicker">
-            <h1 class="home-headline-title">이번 주 브리핑</h1>
+            <h2 class="home-headline-title">이번 주 숫자</h2>
             <span class="home-date-tag mono">${escapeHtml(periodLabel)}</span>
             ${customW ? '<span class="briefing-tag">사용자 가중치</span>' : ''}
           </div>
@@ -368,8 +377,9 @@ export async function renderTodayView(root) {
 
     root.innerHTML = `
       <div class="home-page" id="homePageRoot">
-        ${headlineHtml}
+        ${briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary }), { asOf })}
         ${weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf))}
+        ${headlineHtml}
         ${renderOnboardingStripHtml()}
         <div id="todayAlertsHost">${alertsSummaryHtml}</div>
         ${renderSavedCardShellHtml()}

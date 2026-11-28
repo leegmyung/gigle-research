@@ -24,6 +24,7 @@ export const ROUTES = [
   'search',
   'help',
   'compare',
+  'review',
 ];
 
 // ---------- 정보 구조 v2 (docs/app_structure_v2.md) ----------
@@ -178,6 +179,7 @@ export const appState = {
   mineTab: 'watch', // MINE_TABS — #/mine?tab=
   compareKeys: [], // 팀 나란히 비교 #/compare?teams= (compare_list.js)
   searchQuery: '', // #/search?q=
+  reviewTeam: '', // #/review?team= — 사람 검수 화면에서 한 팀만
   festivalName: '', // #/festival/<이름>
   prevRoute: null,
   prevParam: '',
@@ -484,6 +486,9 @@ function parseHashString(hash) {
     appState.mineTab = MINE_TABS.includes(p.get('tab')) ? p.get('tab') : 'watch';
   } else if (head === 'help') {
     appState.route = 'help';
+  } else if (head === 'review') {
+    appState.route = 'review';
+    appState.reviewTeam = String(p.get('team') || '').slice(0, 80);
   } else if (head === 'compare') {
     appState.route = 'compare';
     appState.compareKeys = compareKeysFromQuery(queryPart);   // 키 안 쉼표를 지키려고 원문에서 직접 나눔
@@ -645,6 +650,9 @@ function publicPath(normRoute, param, verifyTab, p) {
       return '#/alerts';
     case 'help':
       return '#/help';
+    case 'review':
+      if (appState.reviewTeam) p.set('team', appState.reviewTeam);
+      return '#/review';
     case 'search':
       if (appState.searchQuery) p.set('q', appState.searchQuery);
       return '#/search';

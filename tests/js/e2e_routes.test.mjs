@@ -22,11 +22,11 @@ test('예전 경로 17개는 그대로 남는다', () => {
   assert.ok(hashes.some(h => h.startsWith('compare?')));
 });
 
-test('칸 수 = 경로 × 폭 3 × 테마 2 = 120', () => {
+test('칸 수 = 경로 × 폭 3 × 테마 2 = 126 (2026-11-29 검수 화면 더함)', () => {
   assert.deepEqual(WIDTHS, [1280, 1920, 375]);
   assert.deepEqual(THEMES, ['light', 'dark']);
-  assert.equal(ROUTES.length, 20);
-  assert.equal(cellCount(), 120);
+  assert.equal(ROUTES.length, 21);
+  assert.equal(cellCount(), 126);
 });
 
 test('이름표: 문자열 경로는 한글 그대로, 동작 경로는 붙인 이름', () => {

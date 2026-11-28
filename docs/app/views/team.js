@@ -1,3 +1,4 @@
+import { loadReviewQueue, reviewBadgeHtml } from '../review_data.js';
 import { appState, navigateTo, setExportContext } from '../state.js';
 import { backTarget } from '../back_nav.js';
 import {
@@ -210,6 +211,7 @@ export async function renderTeamView(root, teamKey) {
     loadVenueMeta(),
     queryTeamGigActs(teamKey),
     ensureTeamCitiesLoaded().catch(() => null),
+    loadReviewQueue().catch(() => []).then(() => null),   // 팀 머리 '검수 필요' 배지 — 결과는 review_data.js 가 기억
   ]);
   const { profile, scored, timeline, outcomes, precedents, related, links, videos } = data;
   const sceneComm = sceneMap?.teamToCommunity?.get(teamKey) || null;
@@ -686,6 +688,7 @@ export async function renderTeamView(root, teamKey) {
             <h1 class="action-banner-title">${escapeHtml(displayName)}</h1>
             ${dormantBadgeHtml(isDormant)}
             ${newcomerUnverifiedBadgeHtml(teamKey, profile)}
+            ${reviewBadgeHtml(teamKey)}
           </div>
           <p class="team-subline">${escapeHtml(metaParts.join(' · ') || '기록된 활동 ' + fmtInt(mergedTimeline.length) + '건')}</p>
           ${teamWhyHtml(scored, rcRow?.rank ?? null)}

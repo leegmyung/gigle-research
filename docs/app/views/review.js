@@ -1,0 +1,133 @@
+/**
+ * 사람 검수 #/review[?team=키] (2026-11-29) — 상위 300 후보·정답 팀 중 사람이 봐야 할 것(scripts/review_queue.py)을
+ * 이유별로 보여 주고, 줄마다 '맞음/틀림/모름 + 메모'를 브라우저에 저장, '검수 결과 내보내기'(CSV 내려받기·복사)로 넘긴다.
+ */
+import { appState } from '../state.js';
+import { escapeHtml, fmtInt } from '../ui.js';
+import {
+  VERDICTS, groupByReason, loadReviewQueue, readVerdicts, saveVerdict, verdictKey, verdictsCsv,
+} from '../review_data.js';
+
+const ui = { reason: '', todoOnly: false };
+
+function toast(msg) {
+  window.dispatchEvent(new CustomEvent('app:toast', { detail: msg }));
+}
+
+function rowHtml(r, v) {
+  const sub = [r.rank ? `후보 ${fmtInt(Number(r.rank))}위` : '', r.is_outcome === '1' ? '수상·선정 팀' : ''].filter(Boolean).join(' · ');
+  const k = verdictKey(r);
+  const btns = VERDICTS.map(x => `<button type="button" class="btn btn-sm rv-v${v?.verdict === x.id ? ' is-on' : ''}" data-rv-key="${escapeHtml(k)}" data-rv-verdict="${x.id}" aria-pressed="${v?.verdict === x.id}">${x.label}</button>`).join('');
+  return `
+    <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
+      <td class="col-name" data-label="팀"><a href="#/team/${encodeURIComponent(r.team_key)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(r.detail)}"><span class="why-clamp">${escapeHtml(r.detail)}</span></td>
+      <td class="col-fit" data-label="근거">${r.evidence_url ? `<a href="${escapeHtml(r.evidence_url)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>` : '<span class="muted">—</span>'}</td>
+      <td class="rv-act" data-label="검수">
+        <div class="rv-btns" role="group" aria-label="${escapeHtml(r.display_name)} 검수">${btns}</div>
+        <input class="input rv-memo" data-rv-memo="${escapeHtml(k)}" value="${escapeHtml(v?.memo || '')}" placeholder="메모 (예: 동명이인, 2019 데뷔)" maxlength="500" aria-label="${escapeHtml(r.display_name)} 메모">
+      </td>
+    </tr>`;
+}
+
+/** @param {HTMLElement} root */
+export async function renderReviewView(root) {
+  const all = await loadReviewQueue();
+  const team = appState.reviewTeam || '';
+  let verdicts = readVerdicts();
+  // 화면 하나짜리 상자에 그리고 듣기도 여기에 단다(공용 viewRoot 에 달면 다른 화면으로 새어 나감)
+  root.innerHTML = '<div class="rv-page"></div>';
+  const page = root.firstElementChild;
+
+  const paint = () => {
+    const scoped = team ? all.filter(r => r.team_key === team) : all;
+    const groups = groupByReason(scoped);
+    const done = scoped.filter(r => verdicts[verdictKey(r)]?.verdict).length;
+    const shownGroups = groups.filter(g => !ui.reason || g.reason === ui.reason);
+    const chips = [`<button type="button" class="alerts-chip${ui.reason ? '' : ' is-active'}" data-rv-reason="" aria-pressed="${!ui.reason}">전체 <span class="alerts-chip-n">${fmtInt(scoped.length)}</span></button>`,
+      ...groups.map(g => `<button type="button" class="alerts-chip${ui.reason === g.reason ? ' is-active' : ''}" data-rv-reason="${escapeHtml(g.reason)}" aria-pressed="${ui.reason === g.reason}">${escapeHtml(g.label)} <span class="alerts-chip-n">${fmtInt(g.rows.length)}</span></button>`)].join('');
+    const body = shownGroups.map((g) => {
+      const rows = g.rows.filter(r => !ui.todoOnly || !verdicts[verdictKey(r)]?.verdict);
+      return `
+        <section class="block rv-group">
+          <div class="block-head"><h2>${escapeHtml(g.label)}</h2><span class="block-meta">${fmtInt(g.rows.length)}건 · 우선순위 ${g.priority}</span></div>
+          ${rows.length ? `<div class="table-wrap"><table class="data-table stack-table rv-table">
+            <thead><tr><th class="col-name">팀</th><th>확인할 것</th><th class="col-fit">근거</th><th>검수</th></tr></thead>
+            <tbody>${rows.map(r => rowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>`
+            : '<p class="small muted">남은 것이 없습니다.</p>'}
+        </section>`;
+    }).join('');
+    page.innerHTML = `
+      <div class="discover-head">
+        <h1 class="discover-title">사람 검수</h1>
+        <p class="small muted">상위 300 후보·수상·선정 팀 중 자동으로 판단하기 어려운 것 — 맞음/틀림/모름과 메모를 남기면 이 브라우저에 저장되고, '검수 결과 내보내기'로 그대로 넘길 수 있어요.</p>
+      </div>
+      <div class="rv-toolbar">
+        <span class="rv-progress"><strong>${fmtInt(done)}</strong> / ${fmtInt(scoped.length)}건 검수${team ? ` · 팀 <strong>${escapeHtml(scoped[0]?.display_name || team)}</strong> 만 <a href="#/review">모두 보기</a>` : ''}</span>
+        <label class="cf-crit-check"><input type="checkbox" id="rvTodo"${ui.todoOnly ? ' checked' : ''}><span>남은 것만</span></label>
+        <span class="rv-export">
+          <button type="button" class="btn btn-sm btn-primary" id="rvCsv">검수 결과 내보내기 (CSV)</button>
+          <button type="button" class="btn btn-sm" id="rvCopy">결과 복사</button>
+        </span>
+      </div>
+      <div class="alerts-type-chips rv-chips" role="group" aria-label="이유">${chips}</div>
+      ${all.length ? body : '<section class="block"><p class="muted">검수 목록(review_queue.csv)이 아직 없습니다 — scripts/review_queue.py 를 돌리면 생깁니다.</p></section>'}
+      <p class="small muted place-evidence">근거: 검수 목록 = scripts/review_queue.py (기성 의심 · 동명 위험 · 중복 의심 · 연결 애매 · 신인 미확인 · 표시 이름 이상 · 장르 추정·빈칸) · 결과는 이 브라우저에만 저장돼요</p>`;
+  };
+
+  paint();
+
+  page.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.rvReason !== undefined) {
+      ui.reason = b.dataset.rvReason;
+      paint();
+      return;
+    }
+    if (b.dataset.rvVerdict) {
+      const row = all.find(r => verdictKey(r) === b.dataset.rvKey);
+      if (!row) return;
+      const cur = verdicts[b.dataset.rvKey] || {};
+      const next = cur.verdict === b.dataset.rvVerdict ? '' : b.dataset.rvVerdict;   // 다시 누르면 지움
+      saveVerdict(row, { verdict: next, memo: cur.memo || '' });
+      verdicts = readVerdicts();
+      paint();
+      return;
+    }
+    if (b.id === 'rvCsv' || b.id === 'rvCopy') {
+      const csv = verdictsCsv(all, verdicts);
+      const n = csv.trim().split('\n').length - 1;
+      if (!n) { toast('아직 검수한 줄이 없어요'); return; }
+      if (b.id === 'rvCsv') {
+        const url = URL.createObjectURL(new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `review_results_${appState.dataEnd || 'today'}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`검수 결과 ${n}줄을 내려받았어요`);
+      } else {
+        navigator.clipboard?.writeText(csv).then(() => toast(`검수 결과 ${n}줄을 복사했어요 — 대화창에 붙여 넣으세요`),
+          () => toast('복사하지 못했어요 — CSV 내려받기를 써 주세요'));
+      }
+    }
+  });
+  page.addEventListener('change', (e) => {
+    if (e.target.id === 'rvTodo') {
+      ui.todoOnly = e.target.checked;
+      paint();
+      return;
+    }
+    const k = e.target.dataset?.rvMemo;
+    if (!k) return;
+    const row = all.find(r => verdictKey(r) === k);
+    if (!row) return;
+    const cur = verdicts[k] || {};
+    saveVerdict(row, { verdict: cur.verdict || '', memo: e.target.value });
+    verdicts = readVerdicts();
+    toast('메모를 저장했어요');
+  });
+}

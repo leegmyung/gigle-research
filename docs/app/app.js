@@ -19,6 +19,7 @@ import { initCompareTray } from './components/compare_tray.js';
 import { initChartPng } from './chart_png.js';
 import { applyChartDefaults } from './chart_theme.js';
 import { skeletonAllowed } from './render_guard.js';
+import './dev_feedback.js'; // 개발 중 임시 피드백 단추 — 지울 때 이 줄·dev_feedback.js·css/dev_feedback.css
 
 const ADVANCED_ROUTES = new Set(['verify', 'backtest', 'signals', 'evidence', 'scorecard', 'quality', 'sql']);
 
@@ -37,6 +38,7 @@ const VIEW_LOADERS = {
   alerts: () => import('./views/alerts.js').then(m => m.renderAlertsView),
   search: () => import('./views/search.js').then(m => m.renderSearchView),
   help: () => import('./views/help.js').then(m => m.renderHelpView),
+  review: () => import('./views/review.js').then(m => m.renderReviewView),   // 사람 검수 (scripts/review_queue.py)
   compare: () => import('./views/compare.js').then(m => m.renderCompareView),
 };
 
@@ -69,6 +71,7 @@ function currentNavKey() {
   if (r === 'venue') return 'venues';
   if (r === 'watchlist') return 'mine';
   if (r === 'alerts') return 'alerts';
+  if (r === 'review') return 'review';
   if (r === 'quality' || r === 'sql') return r;
   if (ADVANCED_ROUTES.has(r)) return 'verify';
   return '';
