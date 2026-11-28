@@ -20,6 +20,10 @@ const DEFAULT_ROUTES = ['home', 'discover', `team/${encodeURIComponent('포져�
 const AFTER_READY_MS = 3000;
 const POLL_MS = 50;
 // '첫 글자' = 본문에 글자가 채워짐(뼈대 아님) — 미리 만든 첫 화면(app/first_paint.js)이어도 셈. '다 그림' = READY_EXPR(엔진으로 그림)
+// '제목 보임' = 본문 첫 제목(h1)에 글자 — 팀·공연장 뼈대(app/first_paint.js showShell)는 이름을 바로 보여 준다
+const TITLE_EXPR = `(() => { const h = document.querySelector('#viewRoot h1'); return Boolean(h && h.textContent.trim()); })()`;
+// --no-first-paint: first_paint.js 를 아무것도 안 하는 판으로 바꿔 보냄 (app.js 가 부르는 이름만)
+const FIRST_PAINT_STUB = 'export const isFirstPaintShown = () => false; export const verifyFirstPaint = () => []; export const lastFirstPaintCheck = () => null;';
 const FIRST_TEXT_EXPR = `(() => { const r = document.getElementById('viewRoot');
   return Boolean(r && !r.querySelector('.skeleton-wrap, .skel, .skeleton, .view-skeleton') && r.innerText.trim().length > ${MIN_TEXT}); })()`;
 const KB = 1024;
@@ -72,16 +76,18 @@ async function measureOnce(cdp, base, route, transfers) {
   const t0 = Date.now();
   await cdp.send('Page.navigate', { url: `${base}#/${route}` });
   let firstMs = null;
+  let titleMs = null;
   let ok = false;
   while (Date.now() - t0 < BOOT_LIMIT_MS) {
     await sleep(POLL_MS);
     if (firstMs === null && await cdp.ev(FIRST_TEXT_EXPR)) firstMs = Date.now() - t0;
+    if (titleMs === null && await cdp.ev(TITLE_EXPR)) titleMs = Date.now() - t0;
     if (await cdp.ev(READY_EXPR)) { ok = true; break; }
   }
   const ms = Date.now() - t0;
   const atReady = transfers.slice();
   await sleep(AFTER_READY_MS);
-  return { ok, ms, firstMs: firstMs ?? ms, atReady, all: transfers.slice(), errors: cdp.takeErrors() };
+  return { ok, ms, firstMs: firstMs ?? ms, titleMs: titleMs ?? ms, atReady, all: transfers.slice(), errors: cdp.takeErrors() };
 }
 
 async function main() {
@@ -109,13 +115,18 @@ async function main() {
   await throttle();
   if (opts.noSlim || opts.noFirstPaint) {                   // meta.json 을 고쳐 보냄 (파일은 안 건드림)
     cdp.on('Fetch.requestPaused', async (p) => {
+      if (p.request.url.includes('first_paint.js')) {
+        await cdp.send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200,
+          body: Buffer.from(FIRST_PAINT_STUB).toString('base64'), responseHeaders: [{ name: 'Content-Type', value: 'text/javascript' }] });
+        return;
+      }
       const meta = await (await fetch(p.request.url)).json();
       if (opts.noSlim) delete meta.app_slim;                 // 날씬한 파일 대신 전체 파일
       if (opts.noFirstPaint) meta.extras = (meta.extras || []).filter(x => x !== 'first_paint');   // 미리 만든 첫 화면 안 씀
       await cdp.send('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200,
         body: Buffer.from(JSON.stringify(meta)).toString('base64'), responseHeaders: [{ name: 'Content-Type', value: 'application/json' }] });
     });
-    await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*meta.json*' }] });
+    await cdp.send('Fetch.enable', { patterns: [{ urlPattern: '*meta.json*' }, ...(opts.noFirstPaint ? [{ urlPattern: '*app/first_paint.js*' }] : [])] });
   }
   await cdp.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true });
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -129,12 +140,12 @@ async function main() {
       const all = summarizeTransfers(runs.at(-1).all, { localHost, top: 6 });
       const row = {
         route: decodeURIComponent(route), ok: runs.every(r => r.ok), ms: median(runs.map(r => r.ms)), runsMs: runs.map(r => r.ms),
-        firstMs: median(runs.map(r => r.firstMs)), runsFirstMs: runs.map(r => r.firstMs),
+        firstMs: median(runs.map(r => r.firstMs)), runsFirstMs: runs.map(r => r.firstMs), titleMs: median(runs.map(r => r.titleMs)),
         totalBytes: ready.totalBytes, localBytes: ready.localBytes, externalBytes: ready.externalBytes, requests: ready.requests,
         afterBytes: all.totalBytes - ready.totalBytes, top: ready.top, errors: runs.flatMap(r => r.errors).slice(0, 3),
       };
       results.push(row);
-      console.log(`${row.ok ? '✓' : '✗'} ${row.route.padEnd(14)} 첫 글자 ${String(row.firstMs).padStart(5)}ms (${row.runsFirstMs.join('·')}) · 다 그림 ${String(row.ms).padStart(6)}ms (${row.runsMs.join('·')})`
+      console.log(`${row.ok ? '✓' : '✗'} ${row.route.padEnd(14)} 제목 ${String(row.titleMs).padStart(5)}ms · 첫 글자 ${String(row.firstMs).padStart(5)}ms (${row.runsFirstMs.join('·')}) · 다 그림 ${String(row.ms).padStart(6)}ms (${row.runsMs.join('·')})`
         + `  받은 양 ${Math.round(row.totalBytes / KB)}KB (앱 ${Math.round(row.localBytes / KB)} · CDN ${Math.round(row.externalBytes / KB)}) 요청 ${row.requests}`
         + `  뒤에서 +${Math.round(row.afterBytes / KB)}KB`);
       console.log(`    큰 파일: ${row.top.map(t => `${t.name} ${Math.round(t.bytes / KB)}KB`).join(' · ')}`);

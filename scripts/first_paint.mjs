@@ -68,7 +68,8 @@ async function main() {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
     const screens = await captureAll(cdp, server.base);
     writeFileSync(process.argv[i + 1], JSON.stringify({
-      version: VERSION, generated_at: meta.generated_at, data_end: meta.data_end, made_at: new Date().toISOString(), screens,
+      version: VERSION, generated_at: meta.generated_at, data_end: meta.data_end, extras_updated_at: meta.extras_updated_at || '',
+      made_at: new Date().toISOString(), screens,
     }));
   } finally {
     await cdp.close();

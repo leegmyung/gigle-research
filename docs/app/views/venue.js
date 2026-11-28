@@ -1,4 +1,5 @@
 import { appState, navigateTo, setExportContext, VENUE_TABS } from '../state.js';
+import { VENUE_TAB_LABELS } from '../tab_labels.js';
 import { backTarget } from '../back_nav.js';
 import {
   loadAlertsJson, loadVenueProfiles, queryCandidates, queryDiscoveryStages, queryVenueRecentShows,
@@ -6,6 +7,8 @@ import {
 import { loadVenueLadder, queryVenueTeams } from '../db_venue.js';
 import { buildVenueFlow } from '../components/venue_flow.js';
 import { mountVenueTables, qualityTagText, venueSourcesHtml } from './venue_tables.js';
+import { officialPhotoLinkHtml, venueLocatorHtml, venuePhotoHtml } from './venue_locator.js';
+import { loadKrMap } from './city_page.js';
 import { entityCellHtml } from '../components/entity_cell.js';
 import { alertsForSubscribedVenues, isVenueSubscribed, toggleVenueSub } from '../venue_subs.js';
 import { venueQuestions, venueSubForecastText } from '../insight_text.js';
@@ -365,7 +368,7 @@ export async function renderVenueView(root, venueName) {
   // ---------- 정보 구조 v2 묶음 D: 고정 머리 + 탭 4개(개요·출연 팀·공연·흐름) + 근거 줄 ----------
   const tab = VENUE_TABS.includes(appState.venueTab) ? appState.venueTab : 'overview';
   const tabHref = t => `#/venue/${encodeURIComponent(cleanVenue)}${t === 'overview' ? '' : `/${t}`}`;
-  const TAB_LABELS = { overview: '개요', teams: `출연 팀 ${fmtInt(venueTeams.length)}`, gigs: '공연', flow: '흐름' };
+  const TAB_LABELS = { ...VENUE_TAB_LABELS, teams: `${VENUE_TAB_LABELS.teams} ${fmtInt(venueTeams.length)}` };   // 글자는 tab_labels.js
   const tabsHtml = `
     <nav class="venue-tabs" aria-label="공연장 탭">
       ${VENUE_TABS.map(t => `<a class="venue-tab${t === tab ? ' is-active' : ''}" href="${tabHref(t)}"${t === tab ? ' aria-current="page"' : ''}>${TAB_LABELS[t]}</a>`).join('')}
@@ -382,6 +385,15 @@ export async function renderVenueView(root, venueName) {
     : [{ q: '신인을 일찍 세우는 곳인가?' }, { q: '여기서 공연한 신인이 어디까지 갔나?' }, { q: '지금 여기서 볼 만한 팀은?' }]
       .map(x => ({ ...x, a: '공연장 프로필이 아직 없어 답할 수 없어요 — 출연 팀·공연 탭에서 기록을 볼 수 있어요' }));
   const qaHtml = placeQaHtml(questions, '이 공연장 요약 질문');
+  // 머리 오른쪽 — 위키미디어 공용 사진(있을 때만) · 자체 좌표 위치 그림(경계 파일 받은 뒤 채움) · 공식 계정 사진 링크
+  const hasCoords = Number.isFinite(Number(profile?.lat)) && Number.isFinite(Number(profile?.lon)) && profile?.lat != null;
+  const photoHtml = profile ? venuePhotoHtml(profile.photo, cleanVenue) : '';
+  const photoLinkHtml = profile ? officialPhotoLinkHtml(profile.sources) : '';
+  const placeHtml = photoHtml || hasCoords || photoLinkHtml ? `
+      <aside class="venue-place" aria-label="공연장 위치·사진">
+        ${photoHtml}${hasCoords ? '<div class="venue-locator-slot" data-venue-locator></div>' : ''}
+        ${photoLinkHtml ? `<p class="venue-photo-link-row small">${photoLinkHtml}</p>` : ''}
+      </aside>` : '';
   const metaSummary = [profile?.city, profile && Number(profile.capacity) > 0 ? `수용 약 ${fmtInt(profile.capacity)}명` : '', profile?.first_night ? `공연 기록 ${String(profile.first_night).slice(0, 4)}~` : ''].filter(Boolean).join(' · ');
 
   const headHtml = `
@@ -396,7 +408,9 @@ export async function renderVenueView(root, venueName) {
       ${tabsHtml}
     </div>
     <section class="venue-head">
-      ${qaHtml}
+      <div class="venue-head-top${placeHtml ? ' has-place' : ''}">
+        ${qaHtml}${placeHtml}
+      </div>
       ${profile ? `
 ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
         <p class="venue-hero-meta">${showGroups.length ? `수집된 공연 날짜 ${fmtInt(showGroups.length)}일 · 마지막 기록 ${escapeHtml(showGroups[0].date)}` : '이 공연장의 공연 기록이 아직 없습니다.'}</p>`}
@@ -502,6 +516,7 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
   // 4-2 출연 팀 표 + 공연 표
   const candByKey = new Map(candRows.map((r, i) => [r.team_key, { score: r.score, rank: i + 1 }]));
   const stageByTeam = new Map((stageData?.rows || []).map(r => [r.team_key, r.stage]));
+  mountVenueLocator(root, cleanVenue, profile, profilesData);
   mountVenueTables(root, { venue: cleanVenue, asOf: effectiveAsOf, teams: venueTeams, showGroups, candByKey, stageByTeam, totalNights: profile ? Number(profile.nights) + Number(profile.upcoming_nights || 0) : null });
   // 5-5 공연장 구독 + 알림 미리보기(이번 주 알림 중 이 공연장 관련 건수)
   loadAlertsJson().then((ad) => {
@@ -527,4 +542,17 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
     if (back.useHistory && window.history.length > 1) window.history.back();
     else navigateTo(back.route, back.param);
   });
+}
+
+/** 위치 그림 칸 채우기 — 시·도 경계 파일(78KB, 한 번 받으면 재사용)을 받은 뒤. 실패하거나 그릴 수 없으면 칸을 지운다 */
+function mountVenueLocator(root, name, profile, profilesData) {
+  const slot = root.querySelector('[data-venue-locator]');
+  if (!slot) return;
+  const others = Object.entries(profilesData?.venues || {}).map(([n, v]) => ({ name: n, ...v }));
+  loadKrMap().then((geo) => {
+    if (!slot.isConnected) return;
+    const html = venueLocatorHtml({ geo, venue: { ...profile, name }, others });
+    if (html) slot.innerHTML = html;
+    else slot.remove();
+  }).catch(() => { if (slot.isConnected) slot.remove(); });
 }

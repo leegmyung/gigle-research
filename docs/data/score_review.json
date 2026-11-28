@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T04:06:13+09:00",
+ "generated_at": "2026-11-29T04:20:29+09:00",
  "run_date": "2026-11-29",
  "rules": {
   "change": "교차 검증 평균 가중 AUC가 기본값보다 0.01 이상 높고 기준일 4개 이상에서 앞서면 점수 변경 제안",
@@ -10,7 +10,7 @@
  "per_cutoff": [
   {
    "cutoff": "2023-01-01",
-   "n": 3821,
+   "n": 3789,
    "pos": 31,
    "picked": {
     "w_branch": 0,
@@ -25,12 +25,12 @@
     "w_context": 0,
     "w_collab": 0
    },
-   "auc_picked": 0.8500322486074465,
-   "auc_default": 0.866889475227206
+   "auc_picked": 0.8500384365206077,
+   "auc_default": 0.866944592277216
   },
   {
    "cutoff": "2023-07-01",
-   "n": 3947,
+   "n": 3917,
    "pos": 24,
    "picked": {
     "w_branch": 0,
@@ -45,12 +45,12 @@
     "w_context": 0,
     "w_collab": 0
    },
-   "auc_picked": 0.8221599116322542,
-   "auc_default": 0.8153778416332583
+   "auc_picked": 0.8220271038149283,
+   "auc_default": 0.8155430492959391
   },
   {
    "cutoff": "2024-01-01",
-   "n": 4016,
+   "n": 3984,
    "pos": 20,
    "picked": {
     "w_branch": 0,
@@ -65,12 +65,12 @@
     "w_context": 0.25,
     "w_collab": 0
    },
-   "auc_picked": 0.8970387053720384,
-   "auc_default": 0.8400483817150481
+   "auc_picked": 0.8973427514295325,
+   "auc_default": 0.8404389505549951
   },
   {
    "cutoff": "2024-07-01",
-   "n": 3704,
+   "n": 3674,
    "pos": 26,
    "picked": {
     "w_branch": 1,
@@ -85,12 +85,12 @@
     "w_context": 1,
     "w_collab": 0
    },
-   "auc_picked": 0.8282470589795621,
-   "auc_default": 0.8089099324924736
+   "auc_picked": 0.8285395271715875,
+   "auc_default": 0.8091236093281985
   },
   {
    "cutoff": "2025-01-01",
-   "n": 3603,
+   "n": 3575,
    "pos": 30,
    "picked": {
     "w_branch": 1,
@@ -105,12 +105,12 @@
     "w_context": 1,
     "w_collab": 0
    },
-   "auc_picked": 0.8408958391641012,
-   "auc_default": 0.8352399944024628
+   "auc_picked": 0.8406911142454163,
+   "auc_default": 0.8348965679360602
   },
   {
    "cutoff": "2025-07-01",
-   "n": 3213,
+   "n": 3188,
    "pos": 24,
    "picked": {
     "w_branch": 0,
@@ -125,12 +125,12 @@
     "w_context": 0,
     "w_collab": 0
    },
-   "auc_picked": 0.8774405439751779,
-   "auc_default": 0.880939413444241
+   "auc_picked": 0.8772539756470824,
+   "auc_default": 0.8807721737973253
   }
  ],
- "mean_pick": 0.8526357179550969,
- "mean_default": 0.8412341731524484,
+ "mean_pick": 0.8526488181381925,
+ "mean_default": 0.8412864905316223,
  "wins": 4,
  "compared": 6,
  "recommended": {
@@ -146,8 +146,8 @@
   "w_context": 0,
   "w_collab": 0
  },
- "recommended_mean": 0.8689811284257054,
- "default_mean_all": 0.8412341731524484,
+ "recommended_mean": 0.8689335578509967,
+ "default_mean_all": 0.8412864905316223,
  "defaults": {
   "w_branch": 1.0,
   "w_stage": 1.0,
@@ -176,34 +176,34 @@
  "festival_board": {
   "data_end": "2026-11-29",
   "awards": {
-   "auc_v2": 0.8412,
+   "auc_v2": 0.8413,
    "auc_cv": 0.8526,
-   "auc_gigs": 0.7858,
+   "auc_gigs": 0.7857,
    "hits50_v2": 33,
    "hits20_v2": 22,
    "pos": 155,
-   "n": 22304,
+   "n": 22127,
    "ci": [
-    0.7964,
-    0.863
+    0.798,
+    0.8619
    ]
   },
   "festival": {
-   "auc_v2": 0.8621,
+   "auc_v2": 0.8622,
    "auc_cv": 0.8786,
-   "auc_gigs": 0.8431,
+   "auc_gigs": 0.843,
    "hits50_v2": 26,
    "hits20_v2": 17,
    "pos": 110,
-   "n": 22568,
+   "n": 22379,
    "ci": [
-    0.8111,
-    0.8769
+    0.806,
+    0.8802
    ],
    "v2_minus_gigs": [
-    0.0464,
-    0.0078,
-    0.0888
+    0.048,
+    0.0059,
+    0.0905
    ]
   }
  }

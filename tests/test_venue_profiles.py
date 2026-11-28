@@ -357,3 +357,42 @@ class TypeTagsTest(unittest.TestCase):
                           "status": "closed", "status_checked": "2026-11-29"}}
         p = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, meta=meta)["작은클럽"]
         self.assertEqual((p["type_checked"], p["type_confidence"], p["status_checked"]), ("2026-11-29", "high", "2026-11-29"))
+
+
+class PhotoTest(unittest.TestCase):
+    """공연장 사진 = 위키미디어 공용 파일만, 저작자·라이선스·원본 링크가 다 있을 때 (docs/venue_photo_sources_2026-11-29.md)."""
+
+    GOOD = {"file": "File:A.jpg", "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg",
+            "artist": "찍은이", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:A.jpg", "checked": "2026-11-29", "kind": "stage"}
+
+    def _write(self, data):
+        d = tempfile.mkdtemp()
+        p = Path(d) / "venue_photos.json"
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return p
+
+    def test_load_photos_keeps_only_complete_commons_entries(self):
+        p = self._write({"_설명": "x", "photos": {
+            "작은클럽": self.GOOD,
+            "저작자없음": {**self.GOOD, "artist": ""},
+            "다른곳사진": {**self.GOOD, "thumb": "https://example.com/a.jpg"},
+            "비자유": {**self.GOOD, "license": "Fair use"},
+        }})
+        photos = vp.load_photos(p)
+        self.assertEqual(set(photos), {"작은클럽"})
+        self.assertEqual(photos["작은클럽"]["license"], "CC BY 4.0")
+
+    def test_missing_or_broken_file_is_empty(self):
+        self.assertEqual(vp.load_photos(Path("/nonexistent/venue_photos.json")), {})
+        self.assertEqual(vp.load_photos(self._write(["not", "a", "dict"])), {})
+
+    def test_profile_carries_photo_or_none(self):
+        prof = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {}, AS_OF, photos={"작은클럽": self.GOOD})
+        self.assertEqual(prof["작은클럽"]["photo"]["url"], self.GOOD["url"])
+        self.assertTrue(all(p.get("photo") is None for v, p in prof.items() if v != "작은클럽"))
+
+    def test_repo_config_is_valid(self):
+        path = Path(__file__).resolve().parent.parent / "config" / "venue_photos.json"
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(len(vp.load_photos(path)), len(raw["photos"]), "config 의 사진은 모두 조건(공용·저작자·자유 라이선스)을 지켜야 함")

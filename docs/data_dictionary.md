@@ -385,6 +385,17 @@ _자동 생성: `python3 scripts/build_data_dictionary.py` — 칸 이름은 코
 | `extras_rows` | 보조 데이터 파일별 행 수(JSON은 true) |
 | `extras_updated_at` | 보조 데이터 목록을 적은 시각 |
 
+### `docs/lab/data/first_paint.json`
+
+| 칸 | 뜻 |
+|---|---|
+| `version` | 판 (1) |
+| `generated_at` | 만든 때의 랩 데이터 — meta.json 과 다르면 앱이 안 씀 |
+| `data_end` | 만든 때의 기준일 |
+| `extras_updated_at` | 만든 때의 보조 데이터 시각 — meta.json 과 다르면(알림·검수 목록을 다시 만든 뒤) 앱이 안 씀 |
+| `made_at` | 뜬 시각 |
+| `screens` | 홈·발굴 첫 화면 (scripts/first_paint.py — 진짜 앱을 헤드리스 크롬으로 떠 둠): html(#viewRoot 안) · signature(숫자 서명 — 엔진 화면과 다르면 엔진 값이 남고 콘솔 경고). meta.json extras 에 first_paint 가 있을 때만 앱이 받음 |
+
 ### `docs/lab/data/source_roles.json`
 
 | 칸 | 뜻 |

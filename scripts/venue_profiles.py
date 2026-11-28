@@ -35,6 +35,7 @@ import venues_kr as vk  # noqa: E402
 OUT = lab_sql.DATA_DIR / "venue_profiles.json"
 CITIES = lab_sql.ROOT / "config" / "venues_kr.json"
 ALIASES = lab_sql.ROOT / "config" / "venue_aliases.json"
+PHOTOS = lab_sql.ROOT / "config" / "venue_photos.json"
 YEAR = timedelta(days=365)
 CANDIDATE_LOOKBACK_YEARS = 3   # '지금 후보 상위 팀' = 최근 3년 안에 이 공연장에 선 후보 (점수 v2 신호 창과 같게)
 TOP_CANDIDATES = 5
@@ -179,6 +180,32 @@ def load_master_meta(names: Iterable[str], path: Path = CITIES) -> Dict[str, dic
     return out
 
 
+PHOTO_FIELDS = ("file", "thumb", "artist", "license", "license_url", "url", "checked", "kind", "caption")
+PHOTO_IMG = re.compile(r"^https://(upload|thumb)\.wikimedia\.org/")
+PHOTO_PAGE = re.compile(r"^https://commons\.wikimedia\.org/wiki/File:")
+FREE_LICENSE = re.compile(r"^(CC BY(-SA)? \d\.\d|CC0|Public domain)", re.I)
+
+
+def _usable_photo(e: object) -> bool:
+    """위키미디어 공용 썸네일·파일 문서 주소 + 저작자 + 자유 라이선스가 다 있어야 화면에 낸다 (앱 venue_locator.js isUsablePhoto 와 같은 조건)."""
+    return (isinstance(e, dict) and bool(PHOTO_IMG.match(str(e.get("thumb") or "")))
+            and bool(PHOTO_PAGE.match(str(e.get("url") or ""))) and bool(str(e.get("artist") or "").strip())
+            and bool(FREE_LICENSE.match(str(e.get("license") or "").strip())))
+
+
+def load_photos(path: Path = PHOTOS) -> Dict[str, dict]:
+    """config/venue_photos.json {photos: {공연장: {file·thumb·artist·license·license_url·url·checked·kind}}} →
+    조건을 지킨 것만. 파일이 없거나 모양이 다르면 빈 표(사진 없음 = 위치 그림만)."""
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    photos = raw.get("photos") if isinstance(raw, dict) else None
+    if not isinstance(photos, dict):
+        return {}
+    return {v: {k: e.get(k) for k in PHOTO_FIELDS if e.get(k)} for v, e in photos.items() if _usable_photo(e)}
+
+
 def load_alias_notes(path: Path = ALIASES) -> Dict[str, dict]:
     """config/venue_aliases.json → {대표 이름: {variants: 묶인 표기('@계정' 제외), not_merged: [{names, reason}]}}.
     '묶지 않음' 근거는 거기 이름이 나온 공연장마다 붙인다(앱 공연장 상세 접힌 칸)."""
@@ -258,7 +285,8 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
                    snapshot: Dict[str, Tuple[int, float]], cfg: dict, cities: Dict[str, str],
                    as_of: date, geo: Optional[Dict[str, dict]] = None,
                    meta: Optional[Dict[str, dict]] = None, alias_notes: Optional[Dict[str, dict]] = None,
-                   team_meta: Optional[Dict[str, dict]] = None) -> Dict[str, dict]:
+                   team_meta: Optional[Dict[str, dict]] = None,
+                   photos: Optional[Dict[str, dict]] = None) -> Dict[str, dict]:
     """team_meta(load_team_meta): KOPIS 에만 나오는 이름은 팀 수·첫 출연·흐름에서 빼고(공연 날짜 수에는 남김),
     첫 무대 신인에서 기성 팀(첫 발매 5년 넘음)을 뺀다."""
     skip = vl.not_venues(cfg)
@@ -299,7 +327,7 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
         scene, basis = venue_scene({**prof, "mainstream": meta.get(v, {}).get("mainstream")})
         out[v] = {**prof, "lat": g.get("lat"), "lon": g.get("lon"), "geo_confidence": g.get("geo_confidence"),
                   **_extra_fields(v, caps.get(v, {}), meta.get(v, {}), alias_notes.get(v, {})),
-                  "scene": scene, "scene_basis": basis}
+                  "scene": scene, "scene_basis": basis, "photo": (photos or {}).get(v)}
     prior_new, prior_win = discovery_priors(out)
     return {v: {**p, "discovery": discovery_block({**p, **p["discovery"]}, prior_new, prior_win)}
             for v, p in out.items()}
@@ -436,6 +464,8 @@ def payload(profiles: Dict[str, dict], as_of: date) -> dict:
                                  "not_merged = 묶지 않은 비슷한 이름과 근거",
                       "capacity_source": "capacity_source·note·confidence·checked = config/venue_capacity.json 수용 인원 출처·"
                                          "설명·확실도(high·medium·low)·확인일",
+                      "photo": "photo = config/venue_photos.json 위키미디어 공용 사진(file·thumb·artist 저작자·license·license_url·"
+                               "url 원본 문서·checked 확인일·kind). 공용 주소·저작자·자유 라이선스가 다 있을 때만, 없으면 null",
                       "geo": "lat·lon·geo_confidence = config/venues_kr.json 좌표(OpenStreetMap Nominatim, "
                              "high 건물 · medium 도로 · low 이름 검색). 없으면 null"},
             "venues": {v: profiles[v] for v in order}}
@@ -462,6 +492,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--config", type=Path, default=vl.CONFIG)
     ap.add_argument("--cities", type=Path, default=CITIES)
     ap.add_argument("--aliases", type=Path, default=ALIASES)
+    ap.add_argument("--photos", type=Path, default=PHOTOS)
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
     gigs, teams, outcomes, snap, as_of = load_lab(args.data_dir)
@@ -469,7 +500,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     geo = load_geo(names, args.cities)
     prof = build_profiles(gigs, teams, outcomes, snap, vl.load_config(args.config), load_cities(args.cities), as_of,
                           geo=geo, meta=load_master_meta(names, args.cities), alias_notes=load_alias_notes(args.aliases),
-                          team_meta=load_team_meta(args.data_dir))
+                          team_meta=load_team_meta(args.data_dir), photos=load_photos(args.photos))
     args.out.write_text(json.dumps(payload(prof, as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
                         encoding="utf-8")
     print(summary(prof))

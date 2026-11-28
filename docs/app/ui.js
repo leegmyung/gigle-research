@@ -1,5 +1,6 @@
 import { appState, exportTableToCsv, isWatched } from './state.js';
 import { downloadBlob, emitToast, escapeHtml, recentMonths, toNumOrNull } from './util.js';
+import { WATCH_LABELS } from './watch_labels.js';
 export { downloadBlob, emitToast, escapeHtml, recentMonths, toNumOrNull };
 import { INFO_TIPS, infoTip, wireInfoTips, closeInfoTip } from './components/infotip.js';
 export { INFO_TIPS, infoTip, wireInfoTips, closeInfoTip };
@@ -442,7 +443,7 @@ export function wireSpotifyButtons() {}
 export const DATA_REPORT_LABEL = '데이터 오류 신고 ↗';
 export const DATA_REPORT_TITLE = '팀·공연장 정보가 틀렸을 때 — 공개 저장소 이슈로 접수돼요(누구나 볼 수 있어요). 개인 연락처는 적지 마세요';
 
-export const WATCH_LABELS = Object.freeze({ off: '담기', on: '담음', tip: '내 목록에 담기 — 새 소식이 홈·알림에 모여요' });
+export { WATCH_LABELS };   // 글자는 watch_labels.js (first_paint.js 도 씀)
 
 export function watchButtonHtml(teamKey, displayName, small = true, reveal = false) {
   const on = isWatched(teamKey);

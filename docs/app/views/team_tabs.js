@@ -2,41 +2,42 @@
 // 고정 머리(team.js) 아래 탭 7개. 주소 #/team/<키>/<탭>. 탭을 바꾸면 그 자리에서 칸만 바꾸고 주소는 pushState(뒤로 가기 가능).
 import { appState, buildHashUrl, TEAM_TABS } from '../state.js';
 import { escapeHtml } from '../ui.js';
+import { TEAM_TAB_LABELS } from '../tab_labels.js';
 
 /** 탭 정의: 이름 · 근거 줄(검증 쪽 링크) */
 export const TEAM_TAB_DEFS = {
   overview: {
-    label: '개요',
+    label: TEAM_TAB_LABELS.overview,
     evidence: [['데이터 수집·품질', '#/verify/quality'], ['점수 신뢰도', '#/verify/backtest']],
     note: '상태 막대·변화는 기준일 전 신호만 씀',
   },
   score: {
-    label: '점수',
+    label: TEAM_TAB_LABELS.score,
     evidence: [['점수 신뢰도·백테스트', '#/verify/backtest'], ['출처 성적표', '#/verify/scorecard']],
     note: '점수는 검증된 발굴 출처만, 공연장 수는 최근 2년',
   },
   events: {
-    label: '사건',
+    label: TEAM_TAB_LABELS.events,
     evidence: [['신호 원본', '#/verify/signals'], ['수상·선정 근거', '#/verify/evidence']],
     note: '별점은 그때 작은 팀일수록 높음(점수 미반영)',
   },
   gigs: {
-    label: '공연',
+    label: TEAM_TAB_LABELS.gigs,
     evidence: [['공연 근거', '#/verify/evidence'], ['공연장 크기 출처·수집 상태', '#/verify/quality']],
     note: '공연은 인디스트릿·상상마당·인디고·공연장 인스타·KOPIS(공연예술통합전산망) 기록',
   },
   network: {
-    label: '관계',
+    label: TEAM_TAB_LABELS.network,
     evidence: [['정답(수상) 근거', '#/verify/evidence'], ['출처 성적표', '#/verify/scorecard']],
     note: '같은 무대·같은 소속사 연결 — 같은 주최 수상·선정은 검증에서 뺌',
   },
   videos: {
-    label: '영상',
+    label: TEAM_TAB_LABELS.videos,
     evidence: [['수집 상태', '#/verify/quality']],
     note: '무대 영상·채널은 연결된 계정 기준',
   },
   precedents: {
-    label: '선례',
+    label: TEAM_TAB_LABELS.precedents,
     evidence: [['점수 신뢰도·백테스트', '#/verify/backtest'], ['정답 근거', '#/verify/evidence']],
     note: '같은 경로였던 과거 수상 팀 — 예측이 아니라 참고',
   },

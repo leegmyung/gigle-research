@@ -1,0 +1,32 @@
+{
+  "_설명": "공연장 페이지 머리 사진. 위키미디어 공용(Wikimedia Commons) 파일만, 파일 설명 문서에서 저작자·라이선스를 한 장씩 확인해 적는다. 화면에는 사진 아래 '사진: 저작자 · 라이선스 · 위키미디어 공용(원본 링크)'로 표시. 공연자 얼굴 클로즈업이 아니라 무대·공간이 보이는 사진만 (docs/venue_photo_sources_2026-11-29.md). 공식 누리집·인스타·블로그 사진은 허락 없이 넣지 않는다. scripts/venue_profiles.py 가 읽어 venue_profiles.json 의 photo 칸으로 옮김.",
+  "_조사": "2026-11-29 우리 공연 밤 상위 인디 공연장 30곳을 공용 API(파일·분류 이름공간)로 한글·영문 이름 검색. 관련 파일이 있는 곳은 4곳(롤링홀·KT&G 상상마당 홍대 라이브홀·Club 빵·Club Victim), 그중 무대가 보이는 2곳만 씀.",
+  "photos": {
+    "KT&G 상상마당 홍대 라이브홀": {
+      "file": "File:민트페스타 vol.28 Summer in the city.jpg",
+      "thumb": "https://upload.wikimedia.org/wikipedia/commons/d/dc/%EB%AF%BC%ED%8A%B8%ED%8E%98%EC%8A%A4%ED%83%80_vol.28_Summer_in_the_city.jpg",
+      "artist": "횬젠",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%EB%AF%BC%ED%8A%B8%ED%8E%98%EC%8A%A4%ED%83%80_vol.28_Summer_in_the_city.jpg",
+      "checked": "2026-11-29",
+      "kind": "stage",
+      "caption": "2010년 7월 공연 때 무대 ('상상마당 Live Hall' 간판)"
+    },
+    "Club 빵": {
+      "file": "File:Zzzaam in Club Bbang, 2025.jpg",
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Zzzaam_in_Club_Bbang%2C_2025.jpg/960px-Zzzaam_in_Club_Bbang%2C_2025.jpg",
+      "artist": "올해의수상자",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Zzzaam_in_Club_Bbang,_2025.jpg",
+      "checked": "2026-11-29",
+      "kind": "stage",
+      "caption": "2025년 1월 공연 때 무대 ('빵' 네온 간판)"
+    }
+  },
+  "_검토했지만_안_씀": [
+    {"venue": "롤링홀", "files": "File:20160131 롤링홀 21주년 기념 공연.jpg · File:170224 롤링홀 22주년 기념 콘서트 박시환 (여러 장, CC BY 4.0)", "reason": "모두 공연자 얼굴 클로즈업 — 무대·공간이 안 보여 공연장 대표 사진으로 맞지 않음(사람 사진을 공연장 얼굴로 쓰지 않음)", "checked": "2026-11-29"},
+    {"venue": "Club Victim", "files": "File:18fevers-victim-20240630-daehanmindecline.jpg (CC BY 4.0)", "reason": "공연자 두 명 클로즈업 — 공간이 안 보임", "checked": "2026-11-29"}
+  ]
+}
