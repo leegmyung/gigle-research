@@ -6,6 +6,7 @@
 import { escapeHtml } from './ui.js';
 
 export const REVIEW_CSV = 'lab/data/review_queue.csv';
+export const TODAY_CSV = 'lab/data/review_today.csv';       // 오늘 먼저 볼 20개 (scripts/review_queue.py · review_assist.py)
 export const SAMPLE_CSV = 'lab/data/quality_sample.csv';   // 정확도 표본 검사 (scripts/quality_sample.py) — 배지에는 안 씀
 const STORE_KEY = 'gr_review_v1';
 export const VERDICTS = Object.freeze([
@@ -65,6 +66,7 @@ export function resetReviewMemory() {
   byTeam = new Map();
   loading = null;
   sampleLoading = null;
+  todayLoading = null;
   memory = {};
 }
 
@@ -101,6 +103,102 @@ export function loadReviewSample() {
       .then(text => parseReviewCsv(text).filter(isSampleRow));
   }
   return sampleLoading;
+}
+
+let todayLoading = null;
+const SECONDS_PER_ROW = 30;      // 근거가 펼쳐져 있을 때 한 줄 보는 데 드는 시간(어림)
+
+/** 오늘 먼저 볼 줄 한 번만 받기 — 파일이 없거나 실패하면 빈 목록(묶음 생략) */
+export function loadReviewToday() {
+  if (!todayLoading) {
+    todayLoading = fetch(TODAY_CSV, { cache: 'no-cache' })
+      .then(r => (r.ok ? r.text() : ''))
+      .catch(() => '')
+      .then(text => parseReviewCsv(text).sort((a, b) => Number(a.today_order) - Number(b.today_order)));
+  }
+  return todayLoading;
+}
+
+/** 그 줄을 판단할 때 열어 볼 링크 [{label, url}] — links 칸(JSON [[이름, 주소]])이 먼저, 없으면 evidence_url 하나 */
+export function rowLinks(row) {
+  const ok = u => /^https?:\/\//i.test(String(u || ''));
+  let list = [];
+  try {
+    const parsed = row?.links ? JSON.parse(row.links) : [];
+    if (Array.isArray(parsed)) list = parsed.filter(x => Array.isArray(x) && ok(x[1])).map(x => ({ label: String(x[0] || '열기'), url: String(x[1]) }));
+  } catch (_) { /* 깨진 칸 → 아래 evidence_url */ }
+  if (!list.length && ok(row?.evidence_url)) list = [{ label: '열기', url: row.evidence_url }];
+  return list;
+}
+
+export function linksHtml(row) {
+  const list = rowLinks(row);
+  if (!list.length) return '<span class="muted">—</span>';
+  return list.map(l => `<a class="rv-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`).join(' ');
+}
+
+// 이유마다 '맞음'의 뜻이 다르다(의심이 맞다 / 값이 맞다) — 줄마다 적어 준다. scripts/apply_review.py 의 규칙과 같은 뜻.
+const VERDICT_HELP = Object.freeze({
+  established: '맞음 = 기성 팀이 맞다(데뷔한 지 5년 넘음) · 틀림 = 신인이 맞다(옛 기록은 다른 팀이거나 잘못 붙은 것)',
+  namesake: '맞음 = 다른 사람(동명이인) 프로필이 붙어 있다 · 틀림 = 이 팀 프로필이 맞다',
+  duplicate: '맞음 = 두 이름은 같은 팀이다 · 틀림 = 서로 다른 팀이다',
+  link_mid: '맞음 = 이 팀의 계정·표기가 맞다 · 틀림 = 다른 팀 것이 섞였다',
+  newcomer_unverified: '맞음 = 신인이 맞다(최근 3년 안 데뷔) · 틀림 = 신인이 아니다(메모에 데뷔 연도)',
+  display_name: '맞음 = 이름 표기가 이상하다(메모에 바른 이름) · 틀림 = 공식 표기가 맞다',
+  genre: '맞음 = 적힌 장르가 맞다 · 틀림 = 다르다(메모에 맞는 장르)',
+  sample: '맞음 = 적힌 값이 실제와 같다 · 틀림 = 다르다(메모에 맞는 값)',
+  venue: '맞음 = KOPIS 공연시설과 우리 공연장이 같은 공연장이다 · 틀림 = 같은 주소의 다른 공연장이다',
+});
+
+/**
+ * 검수 줄의 이름 링크 — 공연장 짝 확인(team_key 'venue:<KOPIS 시설 ID>', 이름 'KOPIS 이름 ↔ 우리 공연장')은 우리 공연장 페이지로.
+ * @param {{team_key?: string, display_name?: string}} r
+ * @returns {string}
+ */
+export function subjectHref(r) {
+  const key = String(r?.team_key || '');
+  if (!key.startsWith('venue:')) return `#/team/${encodeURIComponent(key)}`;
+  const ours = String(r?.display_name || '').split(' ↔ ')[1]?.trim();
+  return ours ? `#/venue/${encodeURIComponent(ours)}` : '#/venues';
+}
+
+export function verdictHelp(reason) {
+  const r = String(reason || '');
+  return VERDICT_HELP[r.startsWith('sample_') ? 'sample' : r] || '';
+}
+
+/** 오늘 볼 줄 진행 — {total, done, text('약 N분' | '모두 확인했어요')} */
+export function todayEta(rows, verdicts) {
+  const total = (rows || []).length;
+  const done = (rows || []).filter(r => verdicts?.[verdictKey(r)]?.verdict).length;
+  const minutes = Math.ceil(((total - done) * SECONDS_PER_ROW) / 60);
+  return { total, done, text: total - done > 0 ? `약 ${minutes}분` : '모두 확인했어요' };
+}
+
+/** 맞음/틀림/모름 단추 + 메모 칸 (검수 목록 줄·오늘 볼 줄 공용) */
+export function verdictControlsHtml(row, v) {
+  const k = escapeHtml(verdictKey(row));
+  const name = escapeHtml(row.display_name || row.team_key);
+  const btns = VERDICTS.map(x => `<button type="button" class="btn btn-sm rv-v${v?.verdict === x.id ? ' is-on' : ''}" data-rv-key="${k}" data-rv-verdict="${x.id}" aria-pressed="${v?.verdict === x.id}">${x.label}</button>`).join('');
+  return `<div class="rv-btns" role="group" aria-label="${name} 검수">${btns}</div>
+        <input class="input rv-memo" data-rv-memo="${k}" value="${escapeHtml(v?.memo || '')}" placeholder="메모 (예: 동명이인, 2019 데뷔)" maxlength="500" aria-label="${name} 메모">`;
+}
+
+/** 오늘 먼저 볼 줄 — 접지 않고 근거 문장·한 줄 요약·판정 뜻·링크를 모두 펼쳐 보인다 */
+export function todayRowHtml(r, v) {
+  const sub = [r.today_group, r.rank ? `후보 ${r.rank}위` : '', r.is_outcome === '1' && r.today_group !== '수상·선정 팀' ? '수상·선정 팀' : '']
+    .filter(Boolean).join(' · ');
+  const help = verdictHelp(r.reason);
+  return `
+    <tr data-rv-row="${escapeHtml(verdictKey(r))}" class="${v?.verdict ? 'is-done' : ''}">
+      <td class="num col-fit" data-label="순서">${escapeHtml(r.today_order || '')}</td>
+      <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a><div class="small muted">${escapeHtml(sub)}</div></td>
+      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(r.detail || '')}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}</td>
+      <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
+      <td class="rv-act" data-label="검수">
+        ${verdictControlsHtml(r, v)}
+      </td>
+    </tr>`;
 }
 
 export function reviewRowsFor(teamKey) {

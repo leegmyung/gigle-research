@@ -1,0 +1,73 @@
+// 검수 화면 '오늘 먼저 볼 20개' — 근거 링크·한 줄 요약·판정 뜻·남은 시간 (docs/app/review_data.js) (node --test)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv } from '../../docs/app/review_data.js';
+
+const ROW = {
+  priority: '1', reason: 'established', reason_label: '기성 의심', team_key: '아토', display_name: '아토', rank: '10', is_outcome: '0',
+  detail: '가장 이른 기록 2018-07-31 — 우리 신호(공연 indistreet) 2018-07-31 · 5년보다 이름, 독립 출처 1곳',
+  evidence_url: 'https://www.melon.com/artist/detail.htm?artistId=1',
+  summary: '첫 포착 2018-07-31 · 첫 발매 2024-02-21 · 공연 33',
+  links: JSON.stringify([['멜론', 'https://www.melon.com/artist/detail.htm?artistId=1'], ['인스타그램', 'https://www.instagram.com/ato/']]),
+  today_order: '1', today_group: '상위 50 팀',
+};
+
+test('근거 링크: links 칸(JSON)을 읽고, 없으면 evidence_url 하나, 이상한 주소는 버린다', () => {
+  assert.deepEqual(rowLinks(ROW).map(l => l.label), ['멜론', '인스타그램']);
+  assert.deepEqual(rowLinks({ evidence_url: 'https://x.test/a' }), [{ label: '열기', url: 'https://x.test/a' }]);
+  assert.deepEqual(rowLinks({ links: '깨진 글자', evidence_url: '' }), []);
+  assert.deepEqual(rowLinks({ links: JSON.stringify([['나쁜', 'javascript:alert(1)'], ['좋은', 'https://ok.test/']]) }).map(l => l.label), ['좋은']);
+});
+
+test('근거 링크 HTML: 새 창으로 열리고, 없으면 —', () => {
+  const html = linksHtml(ROW);
+  assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, 2);
+  assert.match(html, /멜론 ↗/);
+  assert.match(linksHtml({}), /—/);
+});
+
+test('판정 뜻: 이유마다 "맞음"이 무엇인지 알려 준다 (표본은 달이 붙어도 같은 뜻)', () => {
+  assert.match(verdictHelp('established'), /맞음 = .*기성/);
+  assert.match(verdictHelp('duplicate'), /맞음 = .*같은 팀/);
+  assert.match(verdictHelp('link_mid'), /틀림 = /);
+  assert.match(verdictHelp('sample_debut@2026-11'), /맞음 = .*적힌 값/);
+  assert.equal(verdictHelp('모르는이유'), '');
+});
+
+test('남은 시간: 한 줄에 30초, 20줄이면 약 10분 · 다 보면 끝', () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({ team_key: `t${i}`, reason: 'genre' }));
+  assert.deepEqual(todayEta(rows, {}), { total: 20, done: 0, text: '약 10분' });
+  const verdicts = Object.fromEntries(rows.slice(0, 19).map(r => [`${r.team_key}|genre`, { verdict: 'right' }]));
+  assert.deepEqual(todayEta(rows, verdicts), { total: 20, done: 19, text: '약 1분' });
+  verdicts['t19|genre'] = { verdict: 'unsure' };
+  assert.equal(todayEta(rows, verdicts).text, '모두 확인했어요');
+});
+
+test('오늘 볼 줄: 번호·묶음·전체 근거 문장·요약·판정 뜻·링크·단추가 펼쳐져 있다', () => {
+  const html = todayRowHtml(ROW, { verdict: 'right', memo: '2018 데뷔' });
+  assert.match(html, /data-rv-row="아토\|established"/);
+  assert.match(html, /class="[^"]*is-done/);
+  assert.match(html, />1</);
+  assert.match(html, /상위 50 팀/);
+  assert.match(html, /후보 10위/);
+  assert.match(html, /독립 출처 1곳/);
+  assert.ok(!html.includes('why-clamp'));                       // 접지 않는다
+  assert.match(html, /첫 포착 2018-07-31/);
+  assert.match(html, /맞음 = /);
+  assert.match(html, /인스타그램 ↗/);
+  assert.equal((html.match(/data-rv-verdict="/g) || []).length, 3);
+  assert.match(html, /data-rv-verdict="right" aria-pressed="true"/);
+  assert.match(html, /value="2018 데뷔"/);
+});
+
+test('오늘 볼 줄: 글자는 그대로 태그가 되지 않는다', () => {
+  const html = todayRowHtml({ ...ROW, display_name: '<img src=x>', detail: '<b>', summary: '<i>' }, undefined);
+  assert.ok(!html.includes('<img src=x>'));
+  assert.ok(!html.includes('<b>'));
+  assert.ok(!html.includes('<i>'));
+});
+
+test('오늘 볼 파일도 같은 CSV 읽기를 쓴다 (따옴표 안 JSON)', () => {
+  const csv = 'reason,team_key,links,today_order\ngenre,a,"[[""멜론"", ""https://m.test/a""]]",1\n';
+  assert.deepEqual(rowLinks(parseReviewCsv(csv)[0]), [{ label: '멜론', url: 'https://m.test/a' }]);
+});

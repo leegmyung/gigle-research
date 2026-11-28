@@ -12,6 +12,9 @@
   장르 추정·빈칸(4)   대표 장르 빈칸 또는 같은 무대 팀으로 짐작한 장르
 
 앱 #/review 가 이 파일을 읽어 이유별 목록·'맞음/틀림/모름+메모'(브라우저 저장)·검수 결과 내보내기를 보여 준다.
+사람이 보기 전에 데이터로 풀 수 있는 것은 먼저 푼다(scripts/review_assist.py): 두 번째 출처가 확인한 인스타 연결은 빼고,
+프로필 없는 팀의 신인·장르 두 줄은 한 줄로, 줄마다 한 줄 요약(summary)·링크 묶음(links)을 붙인다.
+같이 만드는 파일: review_today.csv(오늘 먼저 볼 20개) · review_auto.json(줄어든 수·데뷔일 제안 후보).
 사람이 '맞음'으로 확인한 줄(config/review_confirmed.json — scripts/apply_review.py)은 근거 문장이 그대로인 동안 다시 넣지 않는다.
 연결표 원본(data/raw/state/)이 없으면 그 이유들은 건너뛴다(공개 저장소엔 결과 CSV만 올라감).
 """
@@ -39,11 +42,17 @@ REASONS: Dict[str, Tuple[str, int]] = {   # 이유 코드 → (이름, 우선순
     "newcomer_unverified": ("신인 미확인", 3),
     "display_name": ("표시 이름 이상", 3),
     "genre": ("장르 추정·빈칸", 4),
+    "venue": ("공연장 짝 확인", 2),   # KOPIS 공연시설이 우리 공연장과 주소만 같음 (scripts/kopis_venue_link.py)
 }
-COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url"]
+COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url",
+           "summary", "links"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
+TODAY_COLUMNS = COLUMNS + ["today_order", "today_group"]
+TODAY_OUT = LAB / "review_today.csv"     # 오늘 먼저 볼 20개 (앱 #/review 맨 위)
+AUTO_OUT = LAB / "review_auto.json"      # 데이터로 먼저 푼 것·데뷔일 제안 후보
 GUESSED_GENRE = {"inferred", "inferred_low", "review"}
 LINK_ORDER = ("melon", "spotify", "youtube", "instagram", "bugs", "genie")
 WEAK_DUP_KINDS = {"한 글자 차이", "짧은 이름 표기 흔들림"}   # 목록만 보는 낮음 등급 — 검수 목록엔 안 넣음
+MAX_ALIASES_SHOWN = 6      # '연결 애매' 줄에 보여 줄 묶인 표기 수
 MELON_ARTIST = "https://www.melon.com/artist/detail.htm?artistId={}"
 
 
@@ -105,11 +114,32 @@ def review_subject(item: Mapping) -> Optional[Tuple[str, str, str]]:
     return None
 
 
+VENUE_REVIEW = STATE / "kopis_venue_review.json"
+
+
+def venue_rows(items: Iterable[Mapping]) -> List[dict]:
+    """kopis_venue_link 사람 확인 목록 → 검수 줄 (팀 칸 = 'venue:<KOPIS 시설 ID>', 이름 = 'KOPIS 이름 ↔ 우리 공연장')."""
+    label, pri = REASONS["venue"]
+    rows = []
+    for it in items:
+        cands = [c for c in it.get("candidates") or [] if c]
+        if not cands:
+            continue
+        rows.append({**{c: "" for c in COLUMNS}, "priority": str(pri), "reason": "venue", "reason_label": label,
+                     "team_key": f"venue:{it.get('id', '')}", "display_name": f"{it.get('kopis_name', '')} ↔ {cands[0]}",
+                     "detail": (f"KOPIS 공연시설 '{it.get('kopis_name', '')}'({it.get('address', '')}, 공연 {it.get('nights', 0)}일)과 "
+                                f"같은 주소의 우리 공연장 {', '.join(cands)} — 같은 공연장이면 맞음, 다른 곳이면 틀림"),
+                     "evidence_url": it.get("url", "")})
+    return rows
+
+
 def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping], outcomes: Set[str],
                 links: Mapping[str, str], artists: Iterable[Mapping], review: Iterable[Mapping],
                 dups: Iterable[Tuple[str, str, str, str]], old: Mapping[str, str],
-                key_of: Callable[[str], str]) -> List[dict]:
-    """scope = {팀 키: 상위 순위 또는 None(정답 팀만)}. 같은 팀·같은 이유는 한 줄로(근거 문장을 ' · '로 잇는다)."""
+                key_of: Callable[[str], str], ig_confirmed: Iterable[Tuple[str, str]] = ()) -> List[dict]:
+    """scope = {팀 키: 상위 순위 또는 None(정답 팀만)}. 같은 팀·같은 이유는 한 줄로(근거 문장을 ' · '로 잇는다).
+    ig_confirmed = 두 번째 출처가 같은 계정을 적은 (팀, 인스타 계정 소문자) — 그 연결은 확인된 것으로 보고 넣지 않는다."""
+    ig_ok = set(ig_confirmed)
     rows: Dict[Tuple[str, str], dict] = {}
 
     def add(key: str, reason: str, detail: str, evidence: str = "") -> None:
@@ -148,10 +178,13 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
     for a in artists:
         key = str(a.get("artist_key") or "")
         if a.get("confidence") == "mid":
-            add(key, "link_mid", "여러 표기를 한 팀으로 묶은 확신이 보통(mid)")
+            names = [str(n) for n in (a.get("aliases") or [])[:MAX_ALIASES_SHOWN]]
+            add(key, "link_mid", "여러 표기를 한 팀으로 묶은 확신이 보통(mid)" + (f" — 묶인 표기: {' / '.join(names)}" if names else ""))
         for ig in a.get("instagram") or []:
             if ig.get("confidence") == "mid" and ig.get("handle"):
                 h = str(ig["handle"]).lstrip("@")
+                if (key, h.lower()) in ig_ok:
+                    continue
                 add(key, "link_mid", f"인스타 @{h} 연결 확신 보통(mid)", f"https://www.instagram.com/{h}/")
     for item in review:
         subj = review_subject(item)
@@ -175,10 +208,10 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
                                                 int(r["rank"]) if r["rank"] else big, r["team_key"], r["reason"]))
 
 
-def write_csv(rows: Sequence[dict], path: Path = OUT) -> None:
+def write_csv(rows: Sequence[dict], path: Path = OUT, columns: Sequence[str] = COLUMNS) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=list(columns), extrasaction="ignore", restval="")
         w.writeheader()
         w.writerows(rows)
 
@@ -213,21 +246,22 @@ def best_links(rows: Iterable[dict]) -> Dict[str, str]:
     return {k: next((v[p] for p in LINK_ORDER if v.get(p)), "") for k, v in by.items()}
 
 
-def old_flags(scope: Iterable[str], as_of: str, key_of: Callable[[str], str]) -> Dict[str, str]:
-    """기성 의심 — newcomer_audit 의 출처별 가장 이른 날짜 규칙을 그대로 쓴다. 원본이 없으면 빈 결과."""
+def old_notes(scope: Iterable[str], as_of: str, key_of: Callable[[str], str]) -> Dict[str, dict]:
+    """기성 의심 — newcomer_audit 의 출처별 가장 이른 날짜를 독립 출처 묶음으로 센다(review_assist.established_notes).
+    원본이 없으면 빈 결과."""
     try:
         import newcomer_audit as na
-        ev = na.earliest_by_source(na.gather_rows(key_of))
+        import review_assist as ra
+        return ra.established_notes(na.earliest_by_source(na.gather_rows(key_of)), scope, as_of, na.YEARS)
     except (OSError, ValueError, KeyError):
         return {}
-    out = {}
-    for key in scope:
-        flag = na.flag_old(ev.get(key, {}), as_of) if ev.get(key) else None
-        if flag:
-            srcs = "·".join(flag["old_sources"])
-            sure = "출처 2곳 이상" if flag["sure"] else "출처 1곳"
-            out[key] = f"가장 이른 기록 {flag['earliest']} ({srcs}) — {na.YEARS}년보다 이름, {sure}"
-    return out
+
+
+def _bugs_releases(key_of: Callable[[str], str]) -> List[dict]:
+    rows: List[dict] = []
+    for f in sorted((ROOT / "data" / "raw").glob("raw_kr_release_*bugs*.csv")):
+        rows += [{**r, "artist_key": key_of(r.get("artist_text") or "") or r.get("artist_key", "")} for r in _csv(f)]
+    return rows
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -249,17 +283,47 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     dups = dc.duplicate_candidates(list(teams), links_rows, _json(ROOT / "config" / "artist_aliases.json", {}))
     # 기성 의심은 지금 후보(상위 순위)에만 뜻이 있다 — 정답 팀은 원래 활동이 오래된 팀이 많음
     ranked = [k for k, r in scope.items() if r is not None and r <= TOP_N]
-    old = old_flags(ranked, as_of or "2026-01-01", key_of) if (STATE / "itunes.json").exists() else {}
-    rows = build_queue(scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
+    import review_assist as ra
+    notes = old_notes(ranked, as_of or "2026-01-01", key_of) if (STATE / "itunes.json").exists() else {}
+    old = {k: n["detail"] for k, n in notes.items()}
+    ig_ok = ra.confirmed_instagram({s: _json(STATE / f"{s}_sns.json", {}) for s in ("indiego", "indistreet")},
+                                   _json(STATE / "musicbrainz.json", {}))
+    args = (scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
+    before = len(build_queue(*args))                       # 데이터로 풀기 전 줄 수 (비교용)
+    rows = build_queue(*args, ig_confirmed=ig_ok)
+    after_links = len(rows)
+    rows += venue_rows(_json(VENUE_REVIEW, []))   # 공연장 짝 확인 (팀이 아니라 공연장 — 앱은 공연장으로 연결)
     found = len(rows)
     rows = drop_confirmed(rows, _json(CONFIRMED, {}).get("confirmed", {}))
+    by_human = found - len(rows)
+    rows, folded = ra.fold_profileless(rows)
+    bugs_first = ra.bugs_first_releases(_bugs_releases(key_of)) if (ROOT / "data" / "raw").exists() else {}
+    rows = ra.add_newcomer_hints(rows, bugs_first)
+    hinted = sum(1 for r in rows if r["reason"] == "newcomer_unverified" and r["team_key"] in bugs_first)
+    sample = _csv(LAB / "quality_sample.csv")
+    keys = {r["team_key"] for r in rows} | {r["team_key"] for r in sample} | set(teams) & set(scope)
+    link_map = ra.links_by_team(links_rows)
+    counts = ra.branch_counts(_csv(LAB / "signals.csv"), keys)
+    won: Dict[str, int] = {}
+    for o in _csv(LAB / "outcomes.csv"):
+        won[o["team_key"]] = won.get(o["team_key"], 0) + 1
+    rows = ra.annotate(rows, teams, link_map, counts, won)
     write_csv(rows)
+    today = ra.pick_today(rows, ra.annotate(sample, teams, link_map, counts, won))
+    write_csv(today, TODAY_OUT, TODAY_COLUMNS)
+    candidates = ra.debut_candidates(notes, teams, ranks)
+    AUTO_OUT.write_text(json.dumps({
+        "as_of": as_of, "counts": {"before": before, "after": len(rows), "instagram_confirmed": before - after_links,
+                                   "confirmed_by_human": by_human, "folded_profileless": folded, "newcomer_hints": hinted,
+                                   "established": len(notes), "established_sure": len(candidates), "today": len(today)},
+        "debut_candidates": candidates}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     counts: Dict[str, int] = {}
     for r in rows:
         counts[r["reason_label"]] = counts.get(r["reason_label"], 0) + 1
     print(f"✅ 검수 목록 {len(rows)}줄 · 팀 {len({r['team_key'] for r in rows})} / 대상 {len(scope)} "
           f"({', '.join(f'{k} {v}' for k, v in counts.items())})"
-          f"{f' · 사람이 확인해 뺀 줄 {found - len(rows)}' if found != len(rows) else ''} → {OUT.relative_to(ROOT)}")
+          f" · 풀기 전 {before}줄 → 인스타 확인 {before - after_links} · 한 줄로 합침 {folded} · 사람이 확인 {by_human}"
+          f" · 기성 확실 {len(candidates)} · 오늘 먼저 볼 {len(today)}줄 → {OUT.relative_to(ROOT)}")
     return 0
 
 

@@ -97,6 +97,28 @@ class BuildQueueTest(unittest.TestCase):
         rows = rq.build_queue({"a": 1}, self.teams, set(), {}, [], [], [("x", "zz", "qq", "")], {"q": "old"}, key_of=str)
         self.assertEqual([r for r in rows if r["team_key"] not in ("a",)], [])
 
+    def test_merged_spellings_are_listed_for_mid_confidence_teams(self):
+        artists = [{"artist_key": "x", "display_name": "엑스", "confidence": "mid", "aliases": ["엑스", "X band", "EKS"], "instagram": []}]
+        rows = rq.build_queue(self.scope, self.teams, set(), {}, artists, [], [], {}, key_of=str)
+        self.assertIn("묶인 표기: 엑스 / X band / EKS", next(r for r in rows if r["team_key"] == "x")["detail"])
+
+    def test_instagram_confirmed_by_second_source_is_not_queued(self):
+        rows = rq.build_queue(self.scope, self.teams, self.outcomes, self.links, self.artists, self.review, [], {},
+                              key_of=str, ig_confirmed={("a", "a_band")})
+        self.assertEqual([r for r in rows if r["team_key"] == "a"], [])        # 두 번째 출처가 같은 계정을 적음 → 자동 확인
+        self.assertEqual([r["reason"] for r in rows if r["team_key"] == "x"], ["link_mid"])
+
+    def test_optional_evidence_columns_are_written(self):
+        self.assertEqual(rq.COLUMNS[-2:], ["summary", "links"])
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "today.csv"
+            rq.write_csv([{**self.rows[0], "summary": "첫 포착 2024", "links": "[]", "today_order": "1", "today_group": "상위 50 팀"}],
+                         p, rq.TODAY_COLUMNS)
+            with open(p, encoding="utf-8", newline="") as f:
+                got = list(csv.DictReader(f))
+        self.assertEqual(got[0]["today_group"], "상위 50 팀")
+        self.assertEqual(got[0]["summary"], "첫 포착 2024")
+
     def test_write_csv_columns(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "review_queue.csv"

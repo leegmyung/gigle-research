@@ -5,7 +5,8 @@
 import { appState } from '../state.js';
 import { escapeHtml, fmtInt } from '../ui.js';
 import {
-  VERDICTS, groupByReason, loadReviewQueue, loadReviewSample, readVerdicts, saveVerdict, verdictKey, verdictsCsv, withSampleRows,
+  groupByReason, linksHtml, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
+  subjectHref, verdictControlsHtml, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
 const ui = { reason: '', todoOnly: false };
@@ -17,24 +18,40 @@ function toast(msg) {
 function rowHtml(r, v) {
   const sub = [r.rank ? `후보 ${fmtInt(Number(r.rank))}위` : '', r.is_outcome === '1' ? '수상·선정 팀' : ''].filter(Boolean).join(' · ');
   const k = verdictKey(r);
-  const btns = VERDICTS.map(x => `<button type="button" class="btn btn-sm rv-v${v?.verdict === x.id ? ' is-on' : ''}" data-rv-key="${escapeHtml(k)}" data-rv-verdict="${x.id}" aria-pressed="${v?.verdict === x.id}">${x.label}</button>`).join('');
+  const tip = [r.detail, r.summary, verdictHelp(r.reason)].filter(Boolean).join('\n');
   return `
     <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
-      <td class="col-name" data-label="팀"><a href="#/team/${encodeURIComponent(r.team_key)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
-      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(r.detail)}"><span class="why-clamp">${escapeHtml(r.detail)}</span></td>
-      <td class="col-fit" data-label="근거">${r.evidence_url ? `<a href="${escapeHtml(r.evidence_url)}" target="_blank" rel="noopener noreferrer">열기 ↗</a>` : '<span class="muted">—</span>'}</td>
+      <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(r.detail)}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}</td>
+      <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
-        <div class="rv-btns" role="group" aria-label="${escapeHtml(r.display_name)} 검수">${btns}</div>
-        <input class="input rv-memo" data-rv-memo="${escapeHtml(k)}" value="${escapeHtml(v?.memo || '')}" placeholder="메모 (예: 동명이인, 2019 데뷔)" maxlength="500" aria-label="${escapeHtml(r.display_name)} 메모">
+        ${verdictControlsHtml(r, v)}
       </td>
     </tr>`;
+}
+
+/** 맨 위 '오늘 먼저 볼 N개' — 영향 큰 순, 근거가 펼쳐진 줄 (scripts/review_assist.py pick_today) */
+function todayHtml(today, verdicts, todoOnly) {
+  if (!today.length) return '';
+  const eta = todayEta(today, verdicts);
+  const rows = today.filter(r => !todoOnly || !verdicts[verdictKey(r)]?.verdict);
+  return `
+    <section class="block rv-group rv-today" id="rvToday">
+      <div class="block-head"><h2>오늘 먼저 볼 ${fmtInt(eta.total)}개</h2><span class="block-meta">${escapeHtml(eta.text)} · ${fmtInt(eta.done)} / ${fmtInt(eta.total)} 확인</span></div>
+      <p class="small muted">영향이 큰 순서예요 — 상위 50 팀의 문제 → 수상·선정 팀 → 표본 검사(항목마다 1개). 근거 링크를 열어 보고 맞음/틀림/모름만 누르면 돼요. 줄마다 '맞음'이 무슨 뜻인지 적어 두었어요.</p>
+      ${rows.length ? `<div class="table-wrap"><table class="data-table stack-table rv-table">
+        <thead><tr><th class="num col-fit">순서</th><th class="col-name">팀</th><th>확인할 것</th><th>근거</th><th>검수</th></tr></thead>
+        <tbody>${rows.map(r => todayRowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>`
+        : '<p class="small muted">남은 것이 없습니다.</p>'}
+    </section>`;
 }
 
 /** @param {HTMLElement} root */
 export async function renderReviewView(root) {
   // 검수 목록(의심스러운 것) + 이달 표본 검사(무작위 — 정확도 재기, scripts/quality_sample.py)
-  const [queue, sample] = await Promise.all([loadReviewQueue(), loadReviewSample()]);
+  const [queue, sample, today] = await Promise.all([loadReviewQueue(), loadReviewSample(), loadReviewToday()]);
   const all = withSampleRows(queue, sample);
+  const findRow = key => all.find(r => verdictKey(r) === key) || today.find(r => verdictKey(r) === key);
   const team = appState.reviewTeam || '';
   let verdicts = readVerdicts();
   // 화면 하나짜리 상자에 그리고 듣기도 여기에 단다(공용 viewRoot 에 달면 다른 화면으로 새어 나감)
@@ -54,7 +71,7 @@ export async function renderReviewView(root) {
         <section class="block rv-group">
           <div class="block-head"><h2>${escapeHtml(g.label)}</h2><span class="block-meta">${fmtInt(g.rows.length)}건 · 우선순위 ${g.priority}</span></div>
           ${rows.length ? `<div class="table-wrap"><table class="data-table stack-table rv-table">
-            <thead><tr><th class="col-name">팀</th><th>확인할 것</th><th class="col-fit">근거</th><th>검수</th></tr></thead>
+            <thead><tr><th class="col-name">팀</th><th>확인할 것</th><th>근거</th><th>검수</th></tr></thead>
             <tbody>${rows.map(r => rowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>`
             : '<p class="small muted">남은 것이 없습니다.</p>'}
         </section>`;
@@ -73,6 +90,7 @@ export async function renderReviewView(root) {
         </span>
       </div>
       <div class="alerts-type-chips rv-chips" role="group" aria-label="이유">${chips}</div>
+      ${!team && !ui.reason ? todayHtml(today, verdicts, ui.todoOnly) : ''}
       ${all.length ? body : '<section class="block"><p class="muted">검수 목록(review_queue.csv)이 아직 없습니다 — scripts/review_queue.py 를 돌리면 생깁니다.</p></section>'}
       <p class="small muted place-evidence">근거: 검수 목록 = scripts/review_queue.py (기성 의심 · 동명 위험 · 중복 의심 · 연결 애매 · 신인 미확인 · 표시 이름 이상 · 장르 추정·빈칸) · 표본 = scripts/quality_sample.py (달마다 항목별 30개, 고정 씨앗) · 결과는 이 브라우저에만 저장돼요</p>`;
   };
@@ -88,7 +106,7 @@ export async function renderReviewView(root) {
       return;
     }
     if (b.dataset.rvVerdict) {
-      const row = all.find(r => verdictKey(r) === b.dataset.rvKey);
+      const row = findRow(b.dataset.rvKey);
       if (!row) return;
       const cur = verdicts[b.dataset.rvKey] || {};
       const next = cur.verdict === b.dataset.rvVerdict ? '' : b.dataset.rvVerdict;   // 다시 누르면 지움
@@ -125,7 +143,7 @@ export async function renderReviewView(root) {
     }
     const k = e.target.dataset?.rvMemo;
     if (!k) return;
-    const row = all.find(r => verdictKey(r) === k);
+    const row = findRow(k);
     if (!row) return;
     const cur = verdicts[k] || {};
     saveVerdict(row, { verdict: cur.verdict || '', memo: e.target.value });
