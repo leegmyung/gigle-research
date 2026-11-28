@@ -100,7 +100,9 @@ def fold_profileless(rows: Sequence[Mapping]) -> Tuple[List[dict], int]:
         if r["team_key"] in fold and r["reason"] == "genre":
             continue
         if r["team_key"] in fold and r["reason"] == "newcomer_unverified":
-            out.append({**r, "detail": f"{r['detail']} · {genre[r['team_key']]['detail']}"})
+            g = genre[r["team_key"]]                          # 합친 줄에 장르 줄의 핵심 값 지문도 담는다 — 확인은 이유별로 따로 적힌다
+            out.append({**r, "detail": f"{r['detail']} · {g['detail']}",
+                        "sub_keys": json.dumps([{"reason": "genre", "key_hash": g.get("key_hash", "")}], ensure_ascii=False)})
         else:
             out.append(dict(r))
     return out, len(fold)

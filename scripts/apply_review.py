@@ -13,13 +13,14 @@
         장르 '틀림' · 표본 장르 '틀림'         → config/genre_overrides.json
       제안마다 draft(읽어 낸 값)와 needs(사람이 채울 것 — 근거 링크 등)를 적는다. 확인 후 직접 설정에 옮긴다.
   (c) 확인 완료  config/review_confirmed.json — '맞음' 판정(팀|이유 → 확인 날짜, 메모는 넣지 않음).
-                scripts/review_queue.py 가 읽어 다음 검수 목록에서 뺀다(근거 문장이 바뀌면 다시 뜬다).
+                scripts/review_queue.py 가 읽어 다음 검수 목록에서 뺀다(핵심 값이 바뀌면 다시 뜬다 — 문장만 바뀐 것은 안 뜬다).
   (d) 표본 정확도 config/quality_sample_results.json — 달·항목별 맞음/틀림/모름 수 → scripts/quality_scorecard.py 정확도.
 같은 파일을 여러 번 넣어도 결과가 같다(누적본에서 매번 다시 계산).
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from dataclasses import dataclass
@@ -31,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quality_tags as qt  # noqa: E402
 import review_queue as rq  # noqa: E402
 
-COLUMNS = ["team_key", "display_name", "reason", "reason_label", "verdict", "verdict_label", "memo", "detail", "checked_at"]
+COLUMNS = ["team_key", "display_name", "reason", "reason_label", "verdict", "verdict_label", "memo", "detail", "checked_at",
+           "key_hash", "sub_keys"]   # key_hash·sub_keys = 선택 칸(핵심 값 지문 — 옛 내보내기 파일에는 없음)
 VERDICTS = {"right": "맞음", "wrong": "틀림", "unsure": "모름"}
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MEMO_DATE = re.compile(r"((?:19|20)\d{2})(?:[-./년]\s?(\d{1,2}))?(?:[-./월]\s?(\d{1,2}))?")
@@ -159,10 +161,29 @@ def suggestions(rows: Iterable[Mapping]) -> List[dict]:
     return out
 
 
+def _sub_keys(raw: str) -> List[dict]:
+    try:
+        items = json.loads(raw) if raw else []
+    except ValueError:
+        return []
+    return [x for x in items if isinstance(x, dict) and x.get("reason") and x.get("key_hash")] if isinstance(items, list) else []
+
+
 def confirmed_entries(rows: Iterable[Mapping]) -> Dict[str, dict]:
-    """'맞음'으로 확인된 검수 목록 줄 → {팀|이유: {checked, detail_hash}} (표본 줄·메모는 넣지 않음)."""
-    return {f"{r['team_key']}|{r['reason']}": {"checked": r["checked_at"], "detail_hash": rq.detail_hash(r["detail"])}
-            for r in rows if r["verdict"] == "right" and parse_reason(r["reason"])[0] == "queue"}
+    """'맞음'으로 확인된 검수 목록 줄 → {팀|이유: {checked, key_hash, detail_hash}} (표본 줄·메모는 넣지 않음).
+    key_hash = 핵심 값 지문(문장이 바뀌어도 같음), detail_hash = 옛 방식(문장 지문, 옛 내보내기 파일용으로 같이 적음).
+    합쳐 보이던 줄(sub_keys)은 담긴 이유마다 따로 적는다."""
+    out: Dict[str, dict] = {}
+    for r in rows:
+        if r["verdict"] != "right" or parse_reason(r["reason"])[0] != "queue":
+            continue
+        entry = {"checked": r["checked_at"]}
+        if r.get("key_hash"):
+            entry["key_hash"] = r["key_hash"]
+        out[f"{r['team_key']}|{r['reason']}"] = {**entry, "detail_hash": rq.detail_hash(r["detail"])}
+        for sub in _sub_keys(r.get("sub_keys") or ""):
+            out.setdefault(f"{r['team_key']}|{sub['reason']}", {"checked": r["checked_at"], "key_hash": sub["key_hash"]})
+    return out
 
 
 def sample_summary(rows: Iterable[Mapping]) -> Dict[str, Dict[str, Dict[str, int]]]:
@@ -216,8 +237,8 @@ def apply(src: Path, paths: Paths, today: str, dry_run: bool = False) -> dict:
 
 
 CONFIRMED_NOTE = ("사람이 #/review 에서 '맞음'으로 확인한 검수 줄 (scripts/apply_review.py 가 씀, scripts/review_queue.py 가 읽어 "
-                  "다음 검수 목록에서 뺌). 키 = 팀 키|이유 코드, checked = 확인 날짜, detail_hash = 확인 당시 근거 문장 지문 — "
-                  "근거 문장이 바뀌면 다시 검수 목록에 뜬다. 메모는 넣지 않는다(공개 저장소).")
+                  "다음 검수 목록에서 뺌). 키 = 팀 키|이유 코드, checked = 확인 날짜, key_hash = 확인 당시 핵심 값 지문(문장이 바뀌어도 같음), detail_hash = 옛 방식(근거 문장 지문) — "
+                  "핵심 값(첫 포착일·대표 장르·계정·번호 등)이 바뀌면 다시 검수 목록에 뜬다. 메모는 넣지 않는다(공개 저장소).")
 SAMPLE_NOTE = ("정확도 표본 검사 결과 (scripts/apply_review.py 가 누적본에서 매번 다시 계산, scripts/quality_scorecard.py 가 읽음). "
                "months = 달 → 항목(debut·genre·link·lineup·outcome) → 맞음(right)·틀림(wrong)·모름(unsure) 수. "
                "정확도 = right / (right + wrong).")

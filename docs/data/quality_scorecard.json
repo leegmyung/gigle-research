@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T03:54+09:00",
+ "generated": "2026-11-29T04:04+09:00",
  "as_of": "2026-11-29",
  "week": "2026-W48",
  "prev_week": "",
@@ -17,7 +17,7 @@
   {
    "id": "outcome",
    "label": "정답 팀",
-   "teams": 418
+   "teams": 419
   }
  ],
  "groups": [
@@ -62,9 +62,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 67.7,
-     "n": 283,
-     "d": 418,
+     "pct": 68.7,
+     "n": 288,
+     "d": 419,
      "sub": ""
     }
    }
@@ -88,9 +88,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 86.8,
-     "n": 363,
-     "d": 418,
+     "pct": 86.9,
+     "n": 364,
+     "d": 419,
      "sub": ""
     }
    }
@@ -115,8 +115,8 @@
     },
     "outcome": {
      "pct": 89.7,
-     "n": 375,
-     "d": 418,
+     "n": 376,
+     "d": 419,
      "sub": ""
     }
    }
@@ -140,9 +140,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 79.2,
+     "pct": 79.0,
      "n": 331,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -166,9 +166,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 67.2,
-     "n": 281,
-     "d": 418,
+     "pct": 67.3,
+     "n": 282,
+     "d": 419,
      "sub": ""
     }
    }
@@ -194,7 +194,7 @@
     "outcome": {
      "pct": 30.1,
      "n": 126,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -218,9 +218,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 26.1,
+     "pct": 26.0,
      "n": 109,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -244,9 +244,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 48.6,
+     "pct": 48.4,
      "n": 203,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -272,7 +272,7 @@
     "outcome": {
      "pct": 32.5,
      "n": 136,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -296,9 +296,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 62.9,
+     "pct": 62.8,
      "n": 263,
-     "d": 418,
+     "d": 419,
      "sub": ""
     }
    }
@@ -322,9 +322,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 84.5,
-     "n": 322,
-     "d": 381,
+     "pct": 84.6,
+     "n": 323,
+     "d": 382,
      "sub": ""
     }
    }
@@ -348,9 +348,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 56.2,
-     "n": 214,
-     "d": 381,
+     "pct": 56.3,
+     "n": 215,
+     "d": 382,
      "sub": ""
     }
    }
@@ -400,9 +400,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 68.8,
+     "pct": 67.3,
      "n": 33,
-     "d": 48,
+     "d": 49,
      "sub": ""
     }
    }
@@ -452,9 +452,9 @@
      "sub": ""
     },
     "outcome": {
-     "pct": 75.2,
+     "pct": 74.6,
      "n": 88,
-     "d": 117,
+     "d": 118,
      "sub": ""
     }
    }
@@ -526,6 +526,20 @@
    }
   },
   {
+   "group": "agree",
+   "id": "agree.sample_machine",
+   "label": "표본 · 다른 출처와 일치율 (기계가 먼저 본 답)",
+   "better": "high",
+   "values": {
+    "all": {
+     "pct": 97.8,
+     "n": 45,
+     "d": 46,
+     "sub": "판단 없음 104 · 표본 150"
+    }
+   }
+  },
+  {
    "group": "fresh",
    "id": "fresh.debut",
    "label": "데뷔일",
@@ -550,10 +564,10 @@
     "outcome": {
      "pct": 0.0,
      "n": 0,
-     "d": 255,
-     "sub": "중앙값 1일 · 날짜 없음 9.9%",
+     "d": 260,
+     "sub": "중앙값 1일 · 날짜 없음 9.7%",
      "median_days": 1,
-     "undated_pct": 9.9
+     "undated_pct": 9.7
     }
    }
   },
@@ -582,10 +596,10 @@
     "outcome": {
      "pct": 0.0,
      "n": 0,
-     "d": 206,
-     "sub": "중앙값 2일 · 날짜 없음 45.1%",
+     "d": 207,
+     "sub": "중앙값 2일 · 날짜 없음 44.9%",
      "median_days": 2,
-     "undated_pct": 45.1
+     "undated_pct": 44.9
     }
    }
   },
@@ -710,7 +724,7 @@
     "outcome": {
      "pct": 0.0,
      "n": 0,
-     "d": 322,
+     "d": 323,
      "sub": "중앙값 1일",
      "median_days": 1,
      "undated_pct": 0.0
@@ -742,7 +756,7 @@
     "outcome": {
      "pct": 0.0,
      "n": 0,
-     "d": 207,
+     "d": 208,
      "sub": "중앙값 0일",
      "median_days": 0,
      "undated_pct": 0.0
@@ -766,7 +780,7 @@
     "top300": {
      "pct": 0.9,
      "n": 1,
-     "d": 112,
+     "d": 113,
      "sub": "중앙값 2일",
      "median_days": 2,
      "undated_pct": 0.0
@@ -774,7 +788,7 @@
     "outcome": {
      "pct": 0.4,
      "n": 1,
-     "d": 273,
+     "d": 278,
      "sub": "중앙값 0일",
      "median_days": 0,
      "undated_pct": 0.0
@@ -806,10 +820,10 @@
     "outcome": {
      "pct": 0.0,
      "n": 0,
-     "d": 754,
-     "sub": "중앙값 2일 · 날짜 없음 8.2%",
+     "d": 759,
+     "sub": "중앙값 2일 · 날짜 없음 8.1%",
      "median_days": 2,
-     "undated_pct": 8.2
+     "undated_pct": 8.1
     }
    }
   },
@@ -887,24 +901,24 @@
  "tag_coverage": [
   {
    "field": "debut",
-   "total": 423,
-   "sourced": 385,
-   "dated": 385,
-   "with_confidence": 423
+   "total": 428,
+   "sourced": 390,
+   "dated": 390,
+   "with_confidence": 428
   },
   {
    "field": "genre",
-   "total": 638,
-   "sourced": 395,
-   "dated": 395,
-   "with_confidence": 638
+   "total": 639,
+   "sourced": 396,
+   "dated": 396,
+   "with_confidence": 639
   },
   {
    "field": "link",
-   "total": 1485,
+   "total": 1486,
    "sourced": 861,
    "dated": 861,
-   "with_confidence": 675
+   "with_confidence": 676
   },
   {
    "field": "photo",
@@ -922,31 +936,31 @@
   },
   {
    "field": "venue_coords",
-   "total": 342,
-   "sourced": 342,
-   "dated": 342,
-   "with_confidence": 342
+   "total": 343,
+   "sourced": 343,
+   "dated": 343,
+   "with_confidence": 343
   },
   {
    "field": "venue_type",
-   "total": 293,
-   "sourced": 293,
-   "dated": 293,
-   "with_confidence": 293
+   "total": 299,
+   "sourced": 299,
+   "dated": 299,
+   "with_confidence": 299
   },
   {
    "field": "venue_size",
-   "total": 215,
-   "sourced": 215,
-   "dated": 215,
-   "with_confidence": 201
+   "total": 216,
+   "sourced": 216,
+   "dated": 216,
+   "with_confidence": 202
   },
   {
    "field": "outcome",
-   "total": 821,
-   "sourced": 754,
-   "dated": 754,
-   "with_confidence": 821
+   "total": 826,
+   "sourced": 759,
+   "dated": 759,
+   "with_confidence": 826
   }
  ],
  "baseline": {
@@ -999,12 +1013,12 @@
     "fill.debut": {
      "top50": 88.0,
      "top300": 47.3,
-     "outcome": 67.7
+     "outcome": 68.7
     },
     "fill.debut_hint": {
      "top50": 98.0,
      "top300": 74.7,
-     "outcome": 86.8
+     "outcome": 86.9
     },
     "fill.genre": {
      "top50": 100.0,
@@ -1014,12 +1028,12 @@
     "fill.genre_confirmed": {
      "top50": 94.0,
      "top300": 61.3,
-     "outcome": 79.2
+     "outcome": 79.0
     },
     "fill.link_melon": {
      "top50": 88.0,
      "top300": 47.7,
-     "outcome": 67.2
+     "outcome": 67.3
     },
     "fill.link_spotify": {
      "top50": 14.0,
@@ -1029,12 +1043,12 @@
     "fill.link_youtube": {
      "top50": 12.0,
      "top300": 7.7,
-     "outcome": 26.1
+     "outcome": 26.0
     },
     "fill.link_instagram": {
      "top50": 80.0,
      "top300": 63.0,
-     "outcome": 48.6
+     "outcome": 48.4
     },
     "fill.photo": {
      "top50": 54.0,
@@ -1044,17 +1058,17 @@
     "fill.player": {
      "top50": 96.0,
      "top300": 37.7,
-     "outcome": 62.9
+     "outcome": 62.8
     },
     "fill.venue_coords": {
      "top50": 83.7,
      "top300": 84.3,
-     "outcome": 84.5
+     "outcome": 84.6
     },
     "fill.venue_size": {
      "top50": 62.8,
      "top300": 55.0,
-     "outcome": 56.2
+     "outcome": 56.3
     },
     "agree.debut_melon_spotify": {
      "top300": 100.0,
@@ -1063,7 +1077,7 @@
     "agree.debut_melon_itunes": {
      "top50": 84.6,
      "top300": 86.0,
-     "outcome": 68.8
+     "outcome": 67.3
     },
     "agree.debut_melon_musicbrainz": {
      "top300": 0.0,
@@ -1072,7 +1086,7 @@
     "agree.debut_all": {
      "top50": 84.6,
      "top300": 86.3,
-     "outcome": 75.2
+     "outcome": 74.6
     },
     "agree.ig_sites": {
      "top50": 100.0,
@@ -1086,6 +1100,9 @@
     },
     "agree.festival_dates": {
      "all": 93.3
+    },
+    "agree.sample_machine": {
+     "all": 97.8
     },
     "fresh.debut": {
      "top50": 0.0,

@@ -64,7 +64,10 @@ class Top100CheckDataTest(unittest.TestCase):
             self.assertTrue(team, key)
             self.assertIn(reason, rq.REASONS, key)
             self.assertRegex(v["checked"], r"^\d{4}-\d{2}-\d{2}$")
-            self.assertRegex(v["detail_hash"], r"^[0-9a-f]{8}$")
+            hashes = [v[h] for h in ("key_hash", "detail_hash") if v.get(h)]   # 2026-11-29: 핵심 값 지문(key_hash) 또는 옛 문장 지문
+            self.assertTrue(hashes, key)
+            for h in hashes:
+                self.assertRegex(h, r"^[0-9a-f]{8}$")
 
     def test_confirmations_match_current_queue_text(self):
         """확인 지문이 지금 검수 목록 근거 문장과 맞아야 실제로 목록에서 빠진다 (근거 문장이 바뀌면 다시 확인)."""

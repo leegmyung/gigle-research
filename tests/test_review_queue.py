@@ -109,7 +109,7 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual([r["reason"] for r in rows if r["team_key"] == "x"], ["link_mid"])
 
     def test_optional_evidence_columns_are_written(self):
-        self.assertEqual(rq.COLUMNS[-2:], ["summary", "links"])
+        self.assertEqual(rq.COLUMNS[-4:], ["summary", "links", "key_hash", "sub_keys"])
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "today.csv"
             rq.write_csv([{**self.rows[0], "summary": "첫 포착 2024", "links": "[]", "today_order": "1", "today_group": "상위 50 팀"}],
@@ -118,6 +118,55 @@ class BuildQueueTest(unittest.TestCase):
                 got = list(csv.DictReader(f))
         self.assertEqual(got[0]["today_group"], "상위 50 팀")
         self.assertEqual(got[0]["summary"], "첫 포착 2024")
+
+    def test_key_hash_follows_core_values_not_wording(self):
+        teams = {"n": {**team("n", profile="unknown"), "first_seen": "2024-03-21", "first_release": ""},
+                 "g": {**team("g", conf="inferred"), "first_seen": "2024-01-01"}}
+        scope = {"n": 1, "g": 2}
+        base = {(r["team_key"], r["reason"]): r["key_hash"] for r in rq.build_queue(scope, teams, set(), {}, [], [], [], {}, key_of=str)}
+        self.assertEqual(base[("n", "newcomer_unverified")], rq.key_hash("newcomer_unverified", "2024-03-21"))
+        self.assertEqual(base[("g", "genre")], rq.key_hash("genre", "록·밴드"))
+        moved = {**teams, "n": {**teams["n"], "first_release": "2019-05-01"}, "g": {**teams["g"], "primary_genre": "재즈"}}
+        after = {(r["team_key"], r["reason"]): r["key_hash"] for r in rq.build_queue(scope, moved, set(), {}, [], [], [], {}, key_of=str)}
+        self.assertNotEqual(after[("n", "newcomer_unverified")], base[("n", "newcomer_unverified")])   # 더 이른 첫 발매가 생김
+        self.assertNotEqual(after[("g", "genre")], base[("g", "genre")])                               # 대표 장르가 바뀜
+
+    def test_key_hash_for_links_duplicates_and_established(self):
+        by = {(r["team_key"], r["reason"]): r["key_hash"] for r in self.rows}
+        self.assertEqual(by[("a", "link_mid")], rq.key_hash("link_mid", "instagram:a_band"))
+        self.assertEqual(by[("a", "duplicate")], rq.key_hash("duplicate", "a|zz"))
+        self.assertEqual(by[("w", "namesake")], rq.key_hash("namesake", "melon:999"))
+        old = {"w": {"detail": "가장 이른 기록 2015-03-01 — 멜론 2015-03-01 · 5년보다 이름", "core": "2015-03-01|멜론"}}
+        rows = rq.build_queue(self.scope, self.teams, self.outcomes, self.links, [], [], [], old, key_of=str)
+        est = next(r for r in rows if r["reason"] == "established")
+        self.assertEqual(est["key_hash"], rq.key_hash("established", "2015-03-01|멜론"))
+        self.assertIn("가장 이른 기록 2015-03-01", est["detail"])
+
+    def test_confirmed_by_key_hash_survives_reworded_detail_and_legacy_detail_hash_still_counts(self):
+        rows = [{"team_key": "a", "reason": "genre", "detail": "새로 쓴 문장", "key_hash": "k1"},
+                {"team_key": "b", "reason": "genre", "detail": "옛 문장", "key_hash": "k2"},
+                {"team_key": "c", "reason": "genre", "detail": "문장", "key_hash": "k3"},
+                {"team_key": "d", "reason": "genre", "detail": "문장", "key_hash": "k4"}]
+        confirmed = {"a|genre": {"checked": "2026-11-29", "key_hash": "k1", "detail_hash": rq.detail_hash("옛 문장")},   # 핵심 값 같음
+                     "b|genre": {"checked": "2026-11-29", "detail_hash": rq.detail_hash("옛 문장")},                    # 옛 지문만 — 문장이 같음
+                     "c|genre": {"checked": "2026-11-29", "key_hash": "zz", "detail_hash": rq.detail_hash("딴 문장")},   # 핵심 값이 바뀜
+                     "d|genre": {"checked": "2026-11-29"}}                                                             # 지문 없이 확인만
+        self.assertEqual([r["team_key"] for r in rq.drop_confirmed(rows, confirmed)], ["c"])
+
+    def test_upgrade_gives_legacy_entries_a_key_hash_once(self):
+        rows = [{"team_key": "a", "reason": "newcomer_unverified", "detail": "바뀐 문장", "key_hash": "kn"},
+                {"team_key": "a", "reason": "genre", "detail": "장르 짐작", "key_hash": "kg"},
+                {"team_key": "b", "reason": "genre", "detail": "x", "key_hash": "kb"}]
+        confirmed = {"a|newcomer_unverified": {"checked": "2026-11-29", "detail_hash": "old1"},
+                     "b|genre": {"checked": "2026-11-29", "key_hash": "kb", "detail_hash": "old2"},
+                     "gone|genre": {"checked": "2026-11-29", "detail_hash": "old3"}}
+        new, n = rq.upgrade_confirmed(confirmed, rows)
+        self.assertEqual(new["a|newcomer_unverified"], {"checked": "2026-11-29", "detail_hash": "old1", "key_hash": "kn"})
+        self.assertEqual(new["a|genre"], {"checked": "2026-11-29", "key_hash": "kg"})   # 합쳐 보이던 줄을 확인했던 것 → 장르도 같이
+        self.assertEqual(new["gone|genre"], confirmed["gone|genre"])                    # 지금 줄이 없으면 그대로
+        self.assertEqual(n, 2)
+        self.assertEqual(rq.upgrade_confirmed(new, rows), (new, 0))                     # 두 번째는 바꿀 것이 없다
+        self.assertNotIn("key_hash", confirmed["a|newcomer_unverified"])                # 원본은 그대로
 
     def test_write_csv_columns(self):
         with tempfile.TemporaryDirectory() as d:

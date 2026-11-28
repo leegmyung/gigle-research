@@ -74,6 +74,15 @@ class FoldTest(unittest.TestCase):
         self.assertIn("장르 '록·밴드'는 짐작", out[0]["detail"])
         self.assertEqual(rows[0]["detail"], "멜론·스포티파이 프로필 없음 — 신인인지 확인 못 함")   # 원본은 그대로
 
+    def test_folded_row_carries_each_reason_key_so_they_are_confirmed_separately(self):
+        rows = [{**qrow("a", "newcomer_unverified", 3, detail="멜론·스포티파이 프로필 없음 — 신인인지 확인 못 함"), "key_hash": "kn"},
+                {**qrow("a", "genre", 4, detail="장르 '록·밴드'는 짐작"), "key_hash": "kg"},
+                {**qrow("b", "genre", 4, detail="대표 장르 빈칸"), "key_hash": "kb"}]
+        out, _ = ra.fold_profileless(rows)
+        self.assertEqual(out[0]["key_hash"], "kn")
+        self.assertEqual(json.loads(out[0]["sub_keys"]), [{"reason": "genre", "key_hash": "kg"}])
+        self.assertEqual(out[1].get("sub_keys", ""), "")
+
 
 class BugsTest(unittest.TestCase):
     def test_first_release_per_team(self):

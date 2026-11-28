@@ -75,6 +75,16 @@ class ConfirmedAndSampleTest(unittest.TestCase):
         self.assertEqual(list(conf), ["a|genre"])
         self.assertEqual(conf["a|genre"], {"checked": "2026-11-29", "detail_hash": rq.detail_hash("확인할 것")})
 
+    def test_confirmed_entries_use_key_hash_and_sub_keys_when_exported(self):
+        r = {**row("a", "newcomer_unverified", "right"), "key_hash": "kn", "sub_keys": '[{"reason": "genre", "key_hash": "kg"}]'}
+        old_export = row("b", "genre", "right")                                   # 옛 내보내기 파일(칸 없음)도 읽힌다
+        conf = ar.confirmed_entries([r, old_export])
+        self.assertEqual(conf["a|newcomer_unverified"], {"checked": "2026-11-29", "key_hash": "kn", "detail_hash": rq.detail_hash("확인할 것")})
+        self.assertEqual(conf["a|genre"], {"checked": "2026-11-29", "key_hash": "kg"})
+        self.assertEqual(conf["b|genre"], {"checked": "2026-11-29", "detail_hash": rq.detail_hash("확인할 것")})
+        broken = {**row("c", "genre", "right"), "sub_keys": "깨진 글자"}
+        self.assertEqual(list(ar.confirmed_entries([broken])), ["c|genre"])
+
     def test_sample_summary_counts_by_month_and_item(self):
         rows = [row("a", "sample_debut@2026-11", "right"), row("b", "sample_debut@2026-11", "wrong"),
                 row("c", "sample_debut@2026-11", "unsure"), row("d", "sample_link@2026-12", "right"), row("e", "genre", "right")]

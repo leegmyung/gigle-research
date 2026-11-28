@@ -47,7 +47,7 @@ REASONS: Dict[str, Tuple[str, int]] = {   # 이유 코드 → (이름, 우선순
 }
 VENUE_TYPE_TOP = 20      # #/review 에 올릴 공연장 수 (공연 밤 많은 순)
 COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url",
-           "summary", "links"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
+           "summary", "links", "key_hash", "sub_keys"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
 TODAY_COLUMNS = COLUMNS + ["today_order", "today_group"]
 TODAY_OUT = LAB / "review_today.csv"     # 오늘 먼저 볼 20개 (앱 #/review 맨 위)
 AUTO_OUT = LAB / "review_auto.json"      # 데이터로 먼저 푼 것·데뷔일 제안 후보
@@ -67,15 +67,46 @@ def detail_hash(detail: str) -> str:
     return hashlib.sha1(str(detail or "").encode("utf-8")).hexdigest()[:8]
 
 
+def key_hash(reason: str, core: str) -> str:
+    """핵심 값 지문 — 이유마다 정한 핵심 값(첫 포착일·대표 장르·계정·번호 등)이 그대로면 문장이 바뀌어도 같다.
+    신인 미확인 = 첫 포착일·첫 발매일 중 이른 날 · 장르 = 대표 장르 · 기성 의심 = 가장 이른 기록 날짜|출처 종류
+    연결 애매 = 플랫폼:계정(또는 묶인 표기 키) · 동명 = 플랫폼:번호 · 중복 = 두 키(정렬) · 공연장 = 공연장 표기."""
+    return hashlib.sha1(f"{reason}|{core}".encode("utf-8")).hexdigest()[:8]
+
+
+def _is_confirmed(row: Mapping, c: Optional[Mapping]) -> bool:
+    if not c:
+        return False
+    kh, dh = c.get("key_hash"), c.get("detail_hash")
+    if not kh and not dh:
+        return True                                        # 지문 없이 확인만 적힌 줄
+    return bool(kh and kh == row.get("key_hash")) or bool(dh and dh == detail_hash(row.get("detail", "")))
+
+
 def drop_confirmed(rows: Iterable[Mapping], confirmed: Mapping[str, Mapping]) -> List[dict]:
-    """사람이 이미 '맞음'으로 확인한 줄(팀|이유)을 뺀다 — 확인 뒤 근거 문장이 바뀐 줄은 다시 보여 준다."""
-    out = []
-    for r in rows:
-        c = confirmed.get(f"{r.get('team_key')}|{r.get('reason')}")
-        if c and c.get("detail_hash") in (None, "", detail_hash(r.get("detail", ""))):
+    """사람이 이미 '맞음'으로 확인한 줄(팀|이유)을 뺀다. 핵심 값 지문(key_hash)이 같으면 문장이 바뀌어도 빼고,
+    옛 문장 지문(detail_hash)만 있는 줄도 둘 중 하나가 맞으면 뺀다. 핵심 값이 바뀐 줄은 다시 보여 준다."""
+    return [dict(r) for r in rows if not _is_confirmed(r, confirmed.get(f"{r.get('team_key')}|{r.get('reason')}"))]
+
+
+def upgrade_confirmed(confirmed: Mapping[str, Mapping], rows: Iterable[Mapping]) -> Tuple[Dict[str, dict], int]:
+    """옛 확인 줄(문장 지문만 있음)에 지금 줄의 핵심 값 지문을 붙인다 — 한 번만(이미 key_hash 가 있으면 그대로).
+    문장이 바뀌어 다시 뜨던 확인 줄을 되살리는 용도(2026-11-29: 확인 90여 줄). 합쳐 보이던 '신인 미확인+장르' 줄을 확인했던
+    팀은 장르 줄도 같이 확인된 것으로 적는다. (새 확인 표, 바꾼 수)"""
+    by = {f"{r.get('team_key')}|{r.get('reason')}": r for r in rows if r.get("key_hash")}
+    out = {k: dict(v) for k, v in confirmed.items()}
+    changed = 0
+    for k, c in confirmed.items():
+        if c.get("key_hash") or k not in by:
             continue
-        out.append(dict(r))
-    return out
+        out[k]["key_hash"] = by[k]["key_hash"]
+        changed += 1
+        team, reason = k.rsplit("|", 1)
+        g = f"{team}|genre"
+        if reason == "newcomer_unverified" and g in by and g not in out:
+            out[g] = {"checked": c.get("checked", ""), "key_hash": by[g]["key_hash"]}
+            changed += 1
+    return out, changed
 
 
 def display_name_issue(name: str) -> str:
@@ -129,6 +160,7 @@ def venue_rows(items: Iterable[Mapping]) -> List[dict]:
             continue
         rows.append({**{c: "" for c in COLUMNS}, "priority": str(pri), "reason": "venue", "reason_label": label,
                      "team_key": f"venue:{it.get('id', '')}", "display_name": f"{it.get('kopis_name', '')} ↔ {cands[0]}",
+                     "key_hash": key_hash("venue", f"{it.get('kopis_name', '')}|{cands[0]}"),
                      "detail": (f"KOPIS 공연시설 '{it.get('kopis_name', '')}'({it.get('address', '')}, 공연 {it.get('nights', 0)}일)과 "
                                 f"같은 주소의 우리 공연장 {', '.join(cands)} — 같은 공연장이면 맞음, 다른 곳이면 틀림"),
                      "evidence_url": it.get("url", "")})
@@ -156,7 +188,7 @@ def venue_type_rows(profiles: Mapping[str, Mapping], limit: int = VENUE_TYPE_TOP
         what = [w for w, on in (("종류 미정", miss_type), ("크기 모름", miss_size), ("종류 확신도 낮음", low)) if on]
         src = next((s.get("url") for s in p.get("sources") or [] if str(s.get("url") or "").startswith("http")), "")
         rows.append({**{c: "" for c in COLUMNS}, "priority": str(pri), "reason": "venue_type", "reason_label": label,
-                     "team_key": f"venue_type:{v}", "display_name": v,
+                     "team_key": f"venue_type:{v}", "display_name": v, "key_hash": key_hash("venue_type", v),
                      "detail": f"{' · '.join(what)} — 공연 {nights}밤. 아는 공연장이면 메모에 종류(라이브클럽·카페·바·소극장·홀)와 수용 인원(스탠딩/좌석)",
                      "evidence_url": src})
     counts["shown"] = len(rows)
@@ -165,18 +197,21 @@ def venue_type_rows(profiles: Mapping[str, Mapping], limit: int = VENUE_TYPE_TOP
 
 def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping], outcomes: Set[str],
                 links: Mapping[str, str], artists: Iterable[Mapping], review: Iterable[Mapping],
-                dups: Iterable[Tuple[str, str, str, str]], old: Mapping[str, str],
+                dups: Iterable[Tuple[str, str, str, str]], old: Mapping[str, object],
                 key_of: Callable[[str], str], ig_confirmed: Iterable[Tuple[str, str]] = ()) -> List[dict]:
     """scope = {팀 키: 상위 순위 또는 None(정답 팀만)}. 같은 팀·같은 이유는 한 줄로(근거 문장을 ' · '로 잇는다).
     ig_confirmed = 두 번째 출처가 같은 계정을 적은 (팀, 인스타 계정 소문자) — 그 연결은 확인된 것으로 보고 넣지 않는다."""
     ig_ok = set(ig_confirmed)
     rows: Dict[Tuple[str, str], dict] = {}
 
-    def add(key: str, reason: str, detail: str, evidence: str = "") -> None:
+    cores: Dict[Tuple[str, str], Set[str]] = {}
+
+    def add(key: str, reason: str, detail: str, evidence: str = "", core: str = "") -> None:
         if key not in scope:
             return
         t = teams.get(key) or {}
         k = (key, reason)
+        cores.setdefault(k, set()).add(core or detail)       # 핵심 값을 안 주면 문장 자체가 핵심 값
         if k in rows:
             if detail and detail not in rows[k]["detail"]:
                 rows[k]["detail"] += f" · {detail}"
@@ -194,28 +229,32 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
         t = teams.get(key)
         if not t:
             continue
+        first_day = min([d for d in ((t.get("first_seen") or "").strip(), (t.get("first_release") or "").strip()) if d],
+                        default="(날짜 없음)")
         if t.get("newcomer_check") == "unverified":
-            add(key, "newcomer_unverified", "신인 확인 안 됨 — 첫 발매·데뷔 날짜 근거가 부족")
+            add(key, "newcomer_unverified", "신인 확인 안 됨 — 첫 발매·데뷔 날짜 근거가 부족", core=first_day)
         elif t.get("profile_status") == "unknown":
-            add(key, "newcomer_unverified", "멜론·스포티파이 프로필 없음 — 신인인지 확인 못 함")
-        if not (t.get("primary_genre") or "").strip():
-            add(key, "genre", "대표 장르 빈칸")
+            add(key, "newcomer_unverified", "멜론·스포티파이 프로필 없음 — 신인인지 확인 못 함", core=first_day)
+        genre = (t.get("primary_genre") or "").strip()
+        if not genre:
+            add(key, "genre", "대표 장르 빈칸", core="(빈칸)")
         elif t.get("genre_confidence") in GUESSED_GENRE:
-            add(key, "genre", f"장르 '{t.get('primary_genre')}'는 짐작(같은 무대 팀·리뷰로 추정)")
+            add(key, "genre", f"장르 '{t.get('primary_genre')}'는 짐작(같은 무대 팀·리뷰로 추정)", core=genre)
         why = display_name_issue(t.get("display_name") or "")
         if why:
-            add(key, "display_name", f"'{t.get('display_name')}' — {why}")
+            add(key, "display_name", f"'{t.get('display_name')}' — {why}", core=str(t.get("display_name") or ""))
     for a in artists:
         key = str(a.get("artist_key") or "")
         if a.get("confidence") == "mid":
             names = [str(n) for n in (a.get("aliases") or [])[:MAX_ALIASES_SHOWN]]
-            add(key, "link_mid", "여러 표기를 한 팀으로 묶은 확신이 보통(mid)" + (f" — 묶인 표기: {' / '.join(names)}" if names else ""))
+            add(key, "link_mid", "여러 표기를 한 팀으로 묶은 확신이 보통(mid)" + (f" — 묶인 표기: {' / '.join(names)}" if names else ""),
+                core="keys:" + ",".join(sorted(str(x) for x in (a.get("keys") or a.get("aliases") or []))))
         for ig in a.get("instagram") or []:
             if ig.get("confidence") == "mid" and ig.get("handle"):
                 h = str(ig["handle"]).lstrip("@")
                 if (key, h.lower()) in ig_ok:
                     continue
-                add(key, "link_mid", f"인스타 @{h} 연결 확신 보통(mid)", f"https://www.instagram.com/{h}/")
+                add(key, "link_mid", f"인스타 @{h} 연결 확신 보통(mid)", f"https://www.instagram.com/{h}/", core=f"instagram:{h.lower()}")
     for item in review:
         subj = review_subject(item)
         if not subj:
@@ -223,15 +262,22 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
         name, reason, melon_id = subj
         key = key_of(name)
         detail = f"{item.get('reason') or ''} ({item.get('detail') or ''})".strip()
-        add(key, reason, detail, MELON_ARTIST.format(melon_id) if melon_id else "")
+        add(key, reason, detail, MELON_ARTIST.format(melon_id) if melon_id else "",
+            core=f"melon:{melon_id}" if melon_id else f"{item.get('kind') or ''}:{item.get('detail') or ''}")
     for kind, a, b, note in dups:
         if kind in WEAK_DUP_KINDS:
             continue
         for me, other in ((a, b), (b, a)):
             name = (teams.get(other) or {}).get("display_name") or other
-            add(me, "duplicate", f"'{name}'({other})와 같은 팀일 수 있음 — {kind}{f' · {note}' if note else ''}")
-    for key, detail in old.items():
-        add(key, "established", detail)
+            add(me, "duplicate", f"'{name}'({other})와 같은 팀일 수 있음 — {kind}{f' · {note}' if note else ''}",
+                core="|".join(sorted((a, b))))
+    for key, note in old.items():          # 값 = 근거 문장, 또는 {detail, core(가장 이른 날짜|출처 종류)}
+        if isinstance(note, Mapping):
+            add(key, "established", str(note.get("detail") or ""), core=str(note.get("core") or ""))
+        else:
+            add(key, "established", note)
+    for k, row in rows.items():
+        row["key_hash"] = key_hash(k[1], ";".join(sorted(cores[k])))
 
     big = 10 ** 9
     return sorted(rows.values(), key=lambda r: (int(r["priority"]), r["is_outcome"] != "1",
@@ -315,7 +361,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ranked = [k for k, r in scope.items() if r is not None and r <= TOP_N]
     import review_assist as ra
     notes = old_notes(ranked, as_of or "2026-01-01", key_of) if (STATE / "itunes.json").exists() else {}
-    old = {k: n["detail"] for k, n in notes.items()}
+    old = {k: {"detail": n["detail"], "core": f"{n['earliest']}|{'+'.join(sorted(n['sources']))}"} for k, n in notes.items()}
     ig_ok = ra.confirmed_instagram({s: _json(STATE / f"{s}_sns.json", {}) for s in ("indiego", "indistreet")},
                                    _json(STATE / "musicbrainz.json", {}))
     args = (scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
@@ -326,7 +372,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     vt_rows, vt_counts = venue_type_rows((_json(LAB / "venue_profiles.json", {}) or {}).get("venues", {}))
     rows += vt_rows                                # 공연장 종류·크기 확인 (공연 밤 많은 인디 공연장 상위 20곳)
     found = len(rows)
-    rows = drop_confirmed(rows, _json(CONFIRMED, {}).get("confirmed", {}))
+    conf_file = _json(CONFIRMED, {})
+    confirmed, upgraded = upgrade_confirmed(conf_file.get("confirmed", {}), rows)
+    if upgraded:                                   # 옛 확인 줄에 핵심 값 지문을 한 번 붙여 둔다 (문장이 바뀌어도 다시 안 뜨게)
+        CONFIRMED.write_text(json.dumps({**conf_file, "confirmed": dict(sorted(confirmed.items()))}, ensure_ascii=False, indent=1) + "\n",
+                             encoding="utf-8")
+        print(f"ℹ️ 확인 완료 표의 옛 줄 {upgraded}개에 핵심 값 지문(key_hash)을 붙였습니다 → {CONFIRMED.relative_to(ROOT)}")
+    rows = drop_confirmed(rows, confirmed)
     by_human = found - len(rows)
     rows, folded = ra.fold_profileless(rows)
     bugs_first = ra.bugs_first_releases(_bugs_releases(key_of)) if (ROOT / "data" / "raw").exists() else {}

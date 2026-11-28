@@ -126,6 +126,18 @@ class AccuracyTest(unittest.TestCase):
         self.assertIn("검수 전", g["sub"])
 
 
+class MachineAgreementTest(unittest.TestCase):
+    def test_sample_precheck_is_its_own_row_not_accuracy(self):
+        sample = [{"item": "debut", "machine": "agree"}, {"item": "debut", "machine": "agree"}, {"item": "genre", "machine": "disagree"},
+                  {"item": "genre", "machine": ""}, {"item": "link"}]
+        row = sc.machine_agreement_row(sample)
+        self.assertEqual((row["group"], row["id"]), ("agree", "agree.sample_machine"))     # 일치율 묶음 — 사람이 본 정확도와 섞지 않는다
+        v = row["values"]["all"]
+        self.assertEqual((v["pct"], v["n"], v["d"]), (66.7, 2, 3))
+        self.assertIn("판단 없음 2", v["sub"])
+        self.assertIsNone(sc.machine_agreement_row([])["values"]["all"]["pct"])
+
+
 class HistoryTest(unittest.TestCase):
     def rows(self, pct):
         return [{"group": "fill", "id": "fill.debut", "label": "데뷔일", "better": "high",

@@ -194,6 +194,16 @@ def freshness_rows(scopes: Scopes, tags: Iterable[Mapping], team_venues: Mapping
     return rows
 
 
+def machine_agreement_row(sample: Iterable[Mapping]) -> dict:
+    """표본 줄에 붙은 '기계가 먼저 본 답'(scripts/sample_precheck.py)의 일치율 — 일치 ÷ (일치 + 불일치).
+    사람이 확인한 '정확도'와 섞지 않고 일치율 묶음에 따로 둔다(2026-11-29 결정). 견줄 출처가 없던 줄은 분모에서 뺀다."""
+    rows = list(sample)
+    agree = sum(1 for r in rows if r.get("machine") == "agree")
+    off = sum(1 for r in rows if r.get("machine") == "disagree")
+    sub = f"판단 없음 {len(rows) - agree - off} · 표본 {len(rows)}" if rows else ""
+    return _row("agree", "agree.sample_machine", "표본 · 다른 출처와 일치율 (기계가 먼저 본 답)", {ALL: value(agree, agree + off, sub)})
+
+
 def accuracy_rows(results: Mapping, sample_sizes: Mapping[str, int], month: str) -> List[dict]:
     """정확도 — 결과가 있는 가장 최근 달(없으면 지금 표본 달). '모름'은 분모에서 뺀다."""
     months = (results or {}).get("months", {})
@@ -360,6 +370,7 @@ def build_card(today: date) -> dict:
                      team_venues, _venue_ok(v for vs in team_venues.values() for v in vs),
                      debut_hints={r["team_key"] for r in qt.read_csv(qt.LAB / "debut_hints.csv")})
     rows += _agreement(scopes, links)
+    rows.append(machine_agreement_row(sample))
     rows += freshness_rows(scopes, tags, team_venues, today)
     rows += accuracy_rows(qt.read_json(SAMPLE_RESULTS, {}), sizes, (sample[0].get("month") if sample else today.strftime("%Y-%m")))
     week = week_label(today)

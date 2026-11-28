@@ -1,7 +1,10 @@
 // 검수 화면 '오늘 먼저 볼 20개' — 근거 링크·한 줄 요약·판정 뜻·남은 시간 (docs/app/review_data.js) (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv, machineBadgeHtml, withSampleRows } from '../../docs/app/review_data.js';
+import {
+  rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv, machineBadgeHtml, withSampleRows,
+  saveVerdict, readVerdicts, freshVerdicts, verdictsCsv, resetReviewMemory,
+} from '../../docs/app/review_data.js';
 
 const ROW = {
   priority: '1', reason: 'established', reason_label: '기성 의심', team_key: '아토', display_name: '아토', rank: '10', is_outcome: '0',
@@ -93,4 +96,35 @@ test('표본 줄 순서: 불일치 → 판단 없음 → 일치 (사람은 위�
   const s = (team, machine) => ({ reason: 'sample_debut@2026-11', reason_label: '표본 · 데뷔일', team_key: team, machine });
   const rows = withSampleRows([{ reason: 'genre', team_key: 'q' }], [s('a', 'agree'), s('b', ''), s('c', 'disagree'), s('d', ''), s('e', 'agree')]);
   assert.deepEqual(rows.map(r => r.team_key), ['q', 'c', 'b', 'd', 'a', 'e']);
+});
+
+function memStore() {
+  const m = new Map();
+  return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+}
+
+test('판정에 핵심 값 지문(key_hash)을 같이 저장하고, 내보내기에도 싣는다 (합친 줄의 sub_keys 포함)', () => {
+  resetReviewMemory();
+  const st = memStore();
+  const r = { team_key: 'a', display_name: 'A', reason: 'newcomer_unverified', reason_label: '신인 미확인', detail: '문장', key_hash: 'kn',
+    sub_keys: '[{"reason": "genre", "key_hash": "kg"}]' };
+  saveVerdict(r, { verdict: 'right', memo: '' }, st);
+  assert.equal(readVerdicts(st)['a|newcomer_unverified'].kh, 'kn');
+  const csv = verdictsCsv([r], readVerdicts(st));
+  const out = parseReviewCsv(csv)[0];
+  assert.equal(out.key_hash, 'kn');
+  assert.equal(JSON.parse(out.sub_keys)[0].key_hash, 'kg');
+  assert.equal(out.verdict, 'right');
+  assert.deepEqual(csv.split('\n')[0].split(',').slice(0, 9),
+    ['team_key', 'display_name', 'reason', 'reason_label', 'verdict', 'verdict_label', 'memo', 'detail', 'checked_at']);   // 옛 칸 순서 그대로
+});
+
+test('핵심 값이 바뀐 줄의 옛 판정은 다시 보게 한다 (문장만 바뀐 것은 그대로, 지문 없는 옛 판정도 그대로)', () => {
+  const rows = [{ team_key: 'a', reason: 'genre', key_hash: 'new' }, { team_key: 'b', reason: 'genre', key_hash: 'same' },
+    { team_key: 'c', reason: 'genre', key_hash: 'k' }, { team_key: 'd', reason: 'genre' }];
+  const verdicts = { 'a|genre': { verdict: 'right', kh: 'old' }, 'b|genre': { verdict: 'right', kh: 'same' },
+    'c|genre': { verdict: 'wrong' }, 'd|genre': { verdict: 'right', kh: 'x' }, 'gone|genre': { verdict: 'right', kh: 'y' } };
+  const fresh = freshVerdicts(rows, verdicts);
+  assert.deepEqual(Object.keys(fresh).sort(), ['b|genre', 'c|genre', 'd|genre', 'gone|genre']);
+  assert.ok(verdicts['a|genre']);                                  // 원본은 그대로
 });

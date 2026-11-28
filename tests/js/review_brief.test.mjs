@@ -55,7 +55,7 @@ test('검수 결과: 맞음/틀림/모름+메모를 브라우저에 저장, 다�
   assert.equal(v['시온|namesake'].verdict, 'wrong');
   const csv = verdictsCsv(rows, v);
   const lines = csv.trim().split('\n');
-  assert.equal(lines[0], 'team_key,display_name,reason,reason_label,verdict,verdict_label,memo,detail,checked_at');
+  assert.equal(lines[0], 'team_key,display_name,reason,reason_label,verdict,verdict_label,memo,detail,checked_at,key_hash,sub_keys');   // 2026-11-29: 핵심 값 지문 칸 추가(뒤에 덧붙임)
   assert.equal(lines.length, 3);   // 결과 적은 2줄만
   assert.match(csv, /시온,시온,namesake,동명 위험,wrong,틀림,"동명이인, 다른 팀"/);
   assert.equal(readVerdicts({ getItem: () => { throw new Error('막힘'); } })['시온|namesake']?.verdict, 'wrong');   // 막혀도 메모리

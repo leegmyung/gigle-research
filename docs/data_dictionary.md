@@ -385,6 +385,17 @@ _자동 생성: `python3 scripts/build_data_dictionary.py` — 칸 이름은 코
 | `extras_rows` | 보조 데이터 파일별 행 수(JSON은 true) |
 | `extras_updated_at` | 보조 데이터 목록을 적은 시각 |
 
+### `docs/lab/data/first_paint.json` (홈·발굴 첫 화면 미리 그린 것, scripts/first_paint.py)
+
+진짜 앱을 헤드리스 크롬으로 열어 다 그려진 화면을 떠 둔 것. 앱(docs/app/first_paint.js)이 DB 엔진보다 먼저 보여 주고, 엔진이 다시 그리면 갈아 끼운다. meta.json `extras` 에 `first_paint` 가 있을 때만 받는다.
+
+| 칸 | 뜻 |
+|---|---|
+| `version` | 판 (1) |
+| `generated_at`·`data_end` | 만든 때의 랩 데이터 — meta.json 과 다르면 앱이 안 씀 |
+| `made_at` | 뜬 시각 |
+| `screens.home`·`screens.discover` | `html`(#viewRoot 안 HTML) · `signature`(숫자 서명 — 홈: 지금 확인할 것 문장·볼 신인 팀 주소와 점수, 발굴: 프리셋 숫자·상위 20줄 팀 키·순위·점수). 엔진 화면의 서명과 다르면 엔진 값이 남고 콘솔 경고 |
+
 ### `docs/lab/data/source_roles.json`
 
 | 칸 | 뜻 |

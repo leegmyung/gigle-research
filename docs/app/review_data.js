@@ -267,7 +267,10 @@ export function saveVerdict(row, { verdict = '', memo = '' } = {}, storage) {
   const all = readVerdicts(storage);
   const k = verdictKey(row);
   if (!verdict && !memo) delete all[k];
-  else all[k] = { verdict, memo: String(memo || '').slice(0, 500), at: new Date().toISOString().slice(0, 10) };
+  else {
+    all[k] = { verdict, memo: String(memo || '').slice(0, 500), at: new Date().toISOString().slice(0, 10) };
+    if (row.key_hash) all[k].kh = row.key_hash;      // 판정할 때의 핵심 값 지문 — 핵심 값이 바뀌면 다시 보게 한다(freshVerdicts)
+  }
   memory = all;
   const st = store(storage);
   try {
@@ -279,7 +282,22 @@ export function saveVerdict(row, { verdict = '', memo = '' } = {}, storage) {
   }
 }
 
-const OUT_COLS = ['team_key', 'display_name', 'reason', 'reason_label', 'verdict', 'verdict_label', 'memo', 'detail', 'checked_at'];
+// key_hash·sub_keys = 핵심 값 지문(scripts/review_queue.py) — scripts/apply_review.py 가 '맞음' 확인을 이 지문으로 적는다(문장이 바뀌어도 유지)
+const OUT_COLS = ['team_key', 'display_name', 'reason', 'reason_label', 'verdict', 'verdict_label', 'memo', 'detail', 'checked_at',
+  'key_hash', 'sub_keys'];
+
+/**
+ * 지금 줄의 핵심 값과 맞는 판정만 — 판정 뒤 핵심 값(첫 포착일·대표 장르·계정 등)이 바뀐 줄은 다시 보게 뺀다.
+ * 지문 없이 저장된 옛 판정, 지문 없는 줄, 지금 목록에 없는 줄의 판정은 그대로 둔다.
+ * @param {Array<object>} rows @param {Record<string, {verdict?:string, memo?:string, kh?:string}>} verdicts
+ */
+export function freshVerdicts(rows, verdicts) {
+  const now = new Map((rows || []).map(r => [verdictKey(r), r.key_hash || '']));
+  return Object.fromEntries(Object.entries(verdicts || {}).filter(([k, v]) => {
+    const kh = now.get(k);
+    return !kh || !v?.kh || v.kh === kh;
+  }));
+}
 
 /** 결과를 적은 줄만 CSV 로 (사용자가 그대로 넘길 수 있게) */
 export function verdictsCsv(rows, verdicts) {
@@ -288,7 +306,7 @@ export function verdictsCsv(rows, verdicts) {
     const v = verdicts[verdictKey(r)];
     if (!v || (!v.verdict && !v.memo)) continue;
     lines.push([r.team_key, r.display_name, r.reason, r.reason_label, v.verdict || '', VERDICT_LABEL[v.verdict] || '',
-      v.memo || '', r.detail, v.at || ''].map(csvCell).join(','));
+      v.memo || '', r.detail, v.at || '', r.key_hash || '', r.sub_keys || ''].map(csvCell).join(','));
   }
   return `${lines.join('\n')}\n`;
 }

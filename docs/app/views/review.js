@@ -6,7 +6,7 @@ import { appState } from '../state.js';
 import { escapeHtml, fmtInt, SOURCE_LABELS } from '../ui.js';
 import { easyEventText, easyText } from '../easy_terms.js';
 import {
-  groupByReason, linksHtml, machineBadgeHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
+  freshVerdicts, groupByReason, linksHtml, machineBadgeHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
   subjectHref, verdictControlsHtml, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
@@ -52,9 +52,11 @@ export async function renderReviewView(root) {
   // 검수 목록(의심스러운 것) + 이달 표본 검사(무작위 — 정확도 재기, scripts/quality_sample.py)
   const [queue, sample, today] = await Promise.all([loadReviewQueue(), loadReviewSample(), loadReviewToday()]);
   const all = withSampleRows(queue, sample);
+  // 핵심 값이 바뀐 줄의 옛 판정은 빼고 본다(다시 확인) — review_data.js freshVerdicts
+  const fresh = () => freshVerdicts([...all, ...today], readVerdicts());
   const findRow = key => all.find(r => verdictKey(r) === key) || today.find(r => verdictKey(r) === key);
   const team = appState.reviewTeam || '';
-  let verdicts = readVerdicts();
+  let verdicts = fresh();
   // 화면 하나짜리 상자에 그리고 듣기도 여기에 단다(공용 viewRoot 에 달면 다른 화면으로 새어 나감)
   root.innerHTML = '<div class="rv-page"></div>';
   const page = root.firstElementChild;
@@ -120,7 +122,7 @@ export async function renderReviewView(root) {
       const cur = verdicts[b.dataset.rvKey] || {};
       const next = cur.verdict === b.dataset.rvVerdict ? '' : b.dataset.rvVerdict;   // 다시 누르면 지움
       saveVerdict(row, { verdict: next, memo: cur.memo || '' });
-      verdicts = readVerdicts();
+      verdicts = fresh();
       paint();
       return;
     }
@@ -156,7 +158,7 @@ export async function renderReviewView(root) {
     if (!row) return;
     const cur = verdicts[k] || {};
     saveVerdict(row, { verdict: cur.verdict || '', memo: e.target.value });
-    verdicts = readVerdicts();
+    verdicts = fresh();
     toast('메모를 저장했어요');
   });
 }

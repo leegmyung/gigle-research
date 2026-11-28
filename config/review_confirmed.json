@@ -2,25 +2,45 @@
  "_설명": "사람이 #/review 에서 '맞음'으로 확인한 검수 줄 (scripts/apply_review.py 가 씀, scripts/review_queue.py 가 읽어 다음 검수 목록에서 뺌). 키 = 팀 키|이유 코드, checked = 확인 날짜, detail_hash = 확인 당시 근거 문장 지문 — 근거 문장이 바뀌면 다시 검수 목록에 뜬다. 메모는 넣지 않는다(공개 저장소).",
  "updated": "2026-11-29",
  "confirmed": {
+  "amyiie|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
+  },
   "amyiie|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "4db4ec85"
   },
   "archie|newcomer_unverified": {
    "checked": "2026-11-29",
    "detail_hash": "be19d034"
   },
+  "djkn|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
+  },
   "djkn|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "1cf89b00"
+  },
+  "easyoon|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "easyoon|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "3e333df5"
+  },
+  "exhibita|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "exhibita|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "b58aed72"
   },
   "hangmanstree|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -28,147 +48,259 @@
   },
   "hanz|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "c63f3ac3"
+   "detail_hash": "c63f3ac3",
+   "key_hash": "4e4f520f"
+  },
+  "hirikari|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "hirikari|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "3d2065cb"
   },
   "kave|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "c3511e01"
+   "detail_hash": "c3511e01",
+   "key_hash": "4d8e81d3"
   },
   "leson|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "9a8a3e3a"
+   "detail_hash": "9a8a3e3a",
+   "key_hash": "01cfe7ba"
   },
   "ondea|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be19d034"
+   "detail_hash": "be19d034",
+   "key_hash": "eed806ed"
   },
   "oure|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "d9be0f3c"
+   "detail_hash": "d9be0f3c",
+   "key_hash": "8fe267a7"
   },
   "placebojunkies|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "c3e46831"
+   "detail_hash": "c3e46831",
+   "key_hash": "2acb6351"
   },
   "quri|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "059a6cda"
+   "detail_hash": "059a6cda",
+   "key_hash": "4a28bb6f"
   },
   "reversenrebirth|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "f7736ca5"
+   "detail_hash": "f7736ca5",
+   "key_hash": "888835ca"
+  },
+  "sthq|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "sthq|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "c98b63c2"
   },
   "sunsoo|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "3c88dc09"
+   "detail_hash": "3c88dc09",
+   "key_hash": "e93c7b31"
   },
   "xinner|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "ea7f9694"
+   "detail_hash": "ea7f9694",
+   "key_hash": "85935ccd"
   },
   "y507|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be19d034"
+   "detail_hash": "be19d034",
+   "key_hash": "23685768"
+  },
+  "고요이|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "고요이|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "0b23c0a2"
   },
   "극야|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "e51049fd"
+   "detail_hash": "e51049fd",
+   "key_hash": "63e6ee1e"
+  },
+  "글라이드|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "글라이드|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "af6ec303"
   },
   "김유진|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "8484417e"
+   "detail_hash": "8484417e",
+   "key_hash": "431abd28"
+  },
+  "나인라인즈|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "나인라인즈|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "d54847cd"
   },
   "나타샤|link_mid": {
    "checked": "2026-11-29",
-   "detail_hash": "a6ec8128"
+   "detail_hash": "a6ec8128",
+   "key_hash": "7c8a9867"
+  },
+  "노백|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "노백|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "b0ac003e"
+  },
+  "더크래커|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "더크래커|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "1bfd401d"
+  },
+  "디비아이디|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "디비아이디|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "5595d1ab"
+  },
+  "디지먼지|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "디지먼지|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "b34c746e"
+  },
+  "러브이즈사이클|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "러브이즈사이클|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "c4766809"
+  },
+  "레플리카드림|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "레플리카드림|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "d4c820bb"
+  },
+  "루즌도어즈|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "루즌도어즈|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "6c1ed880"
+  },
+  "리브포레버|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "리브포레버|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "355abfd0"
   },
   "모스펠|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "3f7bc626"
+   "detail_hash": "3f7bc626",
+   "key_hash": "d0161394"
   },
   "모우들|link_mid": {
    "checked": "2026-11-29",
-   "detail_hash": "88d1ad0f"
+   "detail_hash": "88d1ad0f",
+   "key_hash": "cb28004b"
   },
   "몽돌|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "d3791fe3"
+   "detail_hash": "d3791fe3",
+   "key_hash": "1b0639d3"
+  },
+  "바니쉬|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "바니쉬|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "2250b867"
+  },
+  "벙커프로덕션|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "벙커프로덕션|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "6a13b251"
+  },
+  "복숭아를던져라|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "복숭아를던져라|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "b450ee7e"
+  },
+  "브론|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "브론|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "2e85bc6a"
+  },
+  "서브마린블루|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "서브마린블루|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "59d4a0bf"
+  },
+  "셔츠안자켓|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "셔츠안자켓|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "83c3585a"
   },
   "시너|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -176,207 +308,330 @@
   },
   "심단|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "8b34691b"
+   "detail_hash": "8b34691b",
+   "key_hash": "522d195b"
+  },
+  "아가미|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "아가미|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "dea9dd52"
+  },
+  "아더|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "아더|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "8cc11029"
+  },
+  "안덕근99problems|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "안덕근99problems|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "81f01fa4"
+   "detail_hash": "81f01fa4",
+   "key_hash": "1836e9e7"
   },
   "언더플로우|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "ad81cace"
+   "detail_hash": "ad81cace",
+   "key_hash": "6816179b"
   },
   "에디앤더브릭스|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "a7360661"
+   "detail_hash": "a7360661",
+   "key_hash": "9683b7fd"
+  },
+  "에브리데이먼데이|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "에브리데이먼데이|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "2250b867"
+  },
+  "에조와난쟁이들|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "57a8365f"
   },
   "에조와난쟁이들|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "6575018b"
+   "detail_hash": "6575018b",
+   "key_hash": "605bcdb5"
+  },
+  "영임마그릴즈|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "57a8365f"
   },
   "영임마그릴즈|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "6575018b"
+   "detail_hash": "6575018b",
+   "key_hash": "7dfd765d"
   },
   "오예본|genre": {
    "checked": "2026-11-29",
-   "detail_hash": "a6a49636"
+   "detail_hash": "a6a49636",
+   "key_hash": "4981fb0c"
+  },
+  "오일오사|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "오일오사|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "28d355d1"
   },
   "오하이오블루팁|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "3985602f"
+   "detail_hash": "3985602f",
+   "key_hash": "48bdd308"
   },
   "온|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "71972ef3"
+   "detail_hash": "71972ef3",
+   "key_hash": "b1b41f0f"
+  },
+  "올드카콜렉션|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "올드카콜렉션|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "3a39be92"
   },
   "유령서점|link_mid": {
    "checked": "2026-11-29",
-   "detail_hash": "6ff93515"
+   "detail_hash": "6ff93515",
+   "key_hash": "394cc08d"
+  },
+  "유스티나스|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "유스티나스|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "f6ea6847"
   },
   "이랑이|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "d20b5c0d"
+   "detail_hash": "d20b5c0d",
+   "key_hash": "9b9fdf4e"
   },
   "이봄|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "0ee9ab68"
+   "detail_hash": "0ee9ab68",
+   "key_hash": "b1b41f0f"
   },
   "이상웅|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "02ab34f1"
+   "detail_hash": "02ab34f1",
+   "key_hash": "95543926"
   },
   "이지안|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "69d15852"
+   "detail_hash": "69d15852",
+   "key_hash": "b2685a58"
+  },
+  "일명월|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "일명월|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "c5be17e5"
   },
   "재림|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "5b12d193"
+   "detail_hash": "5b12d193",
+   "key_hash": "a489ce72"
   },
   "제인과산호초|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "d681ebc9"
+   "detail_hash": "d681ebc9",
+   "key_hash": "13916af7"
   },
   "젬베콜라|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "3ad2aef8"
+   "detail_hash": "3ad2aef8",
+   "key_hash": "3207edb1"
+  },
+  "종이유람선|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "종이유람선|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "94b96f57"
   },
   "주우|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "bbf1d59d"
+   "detail_hash": "bbf1d59d",
+   "key_hash": "a4bd70a1"
   },
   "지베뉴|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "75b41acc"
+   "detail_hash": "75b41acc",
+   "key_hash": "f2c192ba"
+  },
+  "지아|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "지아|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "a30699fc"
   },
   "직사광선|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "9defcc46"
+   "detail_hash": "9defcc46",
+   "key_hash": "b2685a58"
   },
   "채윤|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "4497dcfa"
+   "detail_hash": "4497dcfa",
+   "key_hash": "6e2e9f07"
   },
   "천둥오리|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "f7e9c951"
+   "detail_hash": "f7e9c951",
+   "key_hash": "86b097d8"
+  },
+  "철근콘크리트|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "철근콘크리트|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "17375f17"
   },
   "청록|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "c339e39e"
+   "detail_hash": "c339e39e",
+   "key_hash": "98694c5d"
   },
   "최인경|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "70b599cd"
+   "detail_hash": "70b599cd",
+   "key_hash": "b7dea377"
   },
   "최재흠|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "04f8625b"
+   "detail_hash": "04f8625b",
+   "key_hash": "f951c414"
   },
   "최춘목밴드|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "5ee49203"
+   "detail_hash": "5ee49203",
+   "key_hash": "7bc47536"
   },
   "쿠라니|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "d75a33c8"
+   "detail_hash": "d75a33c8",
+   "key_hash": "6dd1eecc"
   },
   "쿠란데|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "848a1edf"
+   "detail_hash": "848a1edf",
+   "key_hash": "82db098f"
+  },
+  "크림슨빌|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "크림슨빌|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "b09770a7"
   },
   "클라우드팩토리|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "06374b79"
+   "detail_hash": "06374b79",
+   "key_hash": "b20222a8"
+  },
+  "테스토스테론|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "테스토스테론|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "e084445b"
   },
   "테트라포드|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "5accdbb3"
+   "detail_hash": "5accdbb3",
+   "key_hash": "595c6e35"
   },
   "투모로우|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "96813fff"
+   "detail_hash": "96813fff",
+   "key_hash": "7a78eb6e"
+  },
+  "파도프린트|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "파도프린트|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "d9cd2d6b"
   },
   "파아란|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "da81bd9b"
+   "detail_hash": "da81bd9b",
+   "key_hash": "a4264f2d"
   },
   "퍼퓨라|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "3fed25e9"
+   "detail_hash": "3fed25e9",
+   "key_hash": "b06f2fbb"
   },
   "포져군단|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "2551a578"
+   "detail_hash": "2551a578",
+   "key_hash": "ce59f168"
   },
   "포프|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "536c6c90"
+   "detail_hash": "536c6c90",
+   "key_hash": "0a18389d"
+  },
+  "피스피자피스|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "e96d8143"
   },
   "피스피자피스|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "cd64759c"
+   "detail_hash": "cd64759c",
+   "key_hash": "2b80787a"
   },
   "피카블룸|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "bf118685"
+   "detail_hash": "bf118685",
+   "key_hash": "48b7dc68"
+  },
+  "해티스|genre": {
+   "checked": "2026-11-29",
+   "key_hash": "eac71536"
   },
   "해티스|newcomer_unverified": {
    "checked": "2026-11-29",
-   "detail_hash": "be0685f4"
+   "detail_hash": "be0685f4",
+   "key_hash": "d8045f68"
   }
  }
 }
