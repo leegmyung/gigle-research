@@ -177,6 +177,33 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual(len(got), len(self.rows))
 
 
+class TodayDataTest(unittest.TestCase):
+    """지금 저장소의 '오늘 먼저 볼' 목록이 검수 목록과 같은 판에서 나왔고, 이미 확인된 줄이 섞이지 않았는지."""
+
+    def test_today_rows_come_from_the_current_queue_and_are_not_confirmed(self):
+        import json
+        lab = ROOT / "docs" / "lab" / "data"
+        today_path, queue_path = lab / "review_today.csv", lab / "review_queue.csv"
+        if not today_path.exists() or not queue_path.exists():
+            self.skipTest("검수 목록 파일이 없음")
+
+        def read(path):
+            with open(path, encoding="utf-8", newline="") as f:
+                return list(csv.DictReader(f))
+        today, queue = read(today_path), read(queue_path)
+        sample = read(lab / "quality_sample.csv") if (lab / "quality_sample.csv").exists() else []
+        hashes = {(r["team_key"], r["reason"]): r.get("key_hash", "") for r in queue}
+        samples = {(r["team_key"], r["reason"]) for r in sample}
+        confirmed = json.loads(rq.CONFIRMED.read_text(encoding="utf-8")).get("confirmed", {}) if rq.CONFIRMED.exists() else {}
+        self.assertEqual([r["today_order"] for r in today], [str(i) for i in range(1, len(today) + 1)])
+        for r in today:
+            k = (r["team_key"], r["reason"])
+            self.assertTrue(k in hashes or k in samples, f"검수 목록에 없는 줄: {k}")
+            if k in hashes:
+                self.assertEqual(r.get("key_hash", ""), hashes[k], f"검수 목록과 지문이 다름(옛 판): {k}")
+            self.assertFalse(rq._is_confirmed(r, confirmed.get(f"{k[0]}|{k[1]}")), f"이미 확인된 줄: {k}")
+
+
 if __name__ == "__main__":
     unittest.main()
 

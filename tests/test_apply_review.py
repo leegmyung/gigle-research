@@ -62,6 +62,13 @@ class SuggestionTest(unittest.TestCase):
         dup = ar.suggestions([row("c", "duplicate", "right", detail="'씨'(c2)와 같은 팀일 수 있음 — 한영 병기")])[0]
         self.assertEqual(dup["draft"]["other_key"], "c2")
 
+    def test_namesake_draft_names_the_wrong_profile_number(self):
+        s = ar.suggestions([row("w", "namesake", "right", detail="대형 기획사 소속 프로필인데 인디 공연 신호가 있음 (Young K melon:895389 ((주)JYP엔터테인먼트))")])[0]
+        self.assertEqual((s["draft"]["platform"], s["draft"]["not"]), ("melon", ["895389"]))      # 붙어 있던 번호 = 막을 번호
+        self.assertEqual(s["needs"], ["id", "evidence"])                                          # 맞는 번호와 근거는 사람이
+        two = ar.suggestions([row("r", "namesake", "right", detail="한 팀에 플랫폼 번호가 여러 개 (ROSIE melon 2190397, 5213636)")])[0]
+        self.assertEqual(two["draft"]["not"], ["2190397", "5213636"])                             # 둘 중 맞는 것을 id 로, 나머지를 not 으로
+
     def test_no_suggestion_when_nothing_to_change(self):
         rows = [row("a", "genre", "right"), row("b", "link_mid", "unsure"), row("c", "sample_debut@2026-11", "right"),
                 row("d", "duplicate", "wrong")]
@@ -91,6 +98,65 @@ class ConfirmedAndSampleTest(unittest.TestCase):
         self.assertEqual(ar.sample_summary(rows), {
             "2026-11": {"debut": {"right": 1, "wrong": 1, "unsure": 1}},
             "2026-12": {"link": {"right": 1, "wrong": 0, "unsure": 0}}})
+
+
+HEAD = "team_key,display_name,reason,reason_label,verdict,verdict_label,memo,detail,checked_at,key_hash,sub_keys"
+
+
+class PasteTest(unittest.TestCase):
+    def test_plain_copy_with_commas_quotes_and_line_breaks_inside_cells(self):
+        text = HEAD + '\na,A,genre,장르 추정·빈칸,wrong,틀림,"재즈, ""퓨전""\n둘째 줄",짐작,2026-11-29,kg,\n'
+        rows = ar.parse_pasted(text)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["memo"], '재즈, "퓨전"\n둘째 줄')
+        self.assertEqual(rows[0]["key_hash"], "kg")
+
+    def test_chat_wrapping_is_tolerated(self):
+        text = ("검수 결과 붙여요!\r\n```csv\r\n\ufeff" + HEAD + "\r\n"
+                "a,A,genre,장르 추정·빈칸,right,맞음,,짐작,2026-11-29,kg,   \r\n"
+                "b,B,link_mid,연결 애매,wrong,틀림,“동명이인, 다른 팀”,인스타 @b_band,2026-11-29,kb,\r\n```\r\n고마워요")
+        rows = ar.parse_pasted(text)
+        self.assertEqual([r["team_key"] for r in rows], ["a", "b"])           # 앞뒤 말·코드 울타리·BOM·CRLF 무시
+        self.assertEqual(rows[1]["memo"], "동명이인, 다른 팀")                  # 둥근 따옴표로 바뀌어도 한 칸
+        self.assertEqual(rows[0]["sub_keys"], "")
+
+    def test_tab_separated_and_old_header_without_new_columns(self):
+        old_head = "team_key\tdisplay_name\treason\treason_label\tverdict\tverdict_label\tmemo\tdetail\tchecked_at"
+        rows = ar.parse_pasted(old_head + "\na\tA\tgenre\t장르\tright\t맞음\t\t짐작\t2026-11-29\n")
+        self.assertEqual((rows[0]["team_key"], rows[0]["verdict"]), ("a", "right"))
+
+    def test_no_header_means_nothing_readable(self):
+        self.assertEqual(ar.parse_pasted("안녕하세요\n검수 다 했어요"), [])
+
+    def test_sub_keys_json_survives_paste(self):
+        text = HEAD + '\na,A,newcomer_unverified,신인 미확인,right,맞음,,문장,2026-11-29,kn,"[{""reason"": ""genre"", ""key_hash"": ""kg""}]"\n'
+        conf = ar.confirmed_entries(ar.clean_rows(ar.parse_pasted(text), "2026-11-29")[0])
+        self.assertEqual(sorted(conf), ["a|genre", "a|newcomer_unverified"])
+
+
+class CliTest(unittest.TestCase):
+    def test_paste_from_stdin_into_a_rehearsal_folder_leaves_real_files_alone(self):
+        import io
+        text = HEAD + ("\na,A,genre,장르 추정·빈칸,wrong,틀림,재즈,짐작,2026-11-29,kg,"
+                       "\nb,B,genre,장르 추정·빈칸,right,맞음,,짐작,2026-11-29,kb,"
+                       "\nc,C,sample_debut@2026-11,표본 · 데뷔일,right,맞음,,데뷔,2026-11-29,,\n")
+        real = ar.Paths().confirmed.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d:
+            old = sys.stdin
+            sys.stdin = io.StringIO(text)
+            try:
+                code = ar.main(["--paste", "--out-dir", d])
+            finally:
+                sys.stdin = old
+            self.assertEqual(code, 0)
+            out = Path(d)
+            self.assertIn("config/genre_overrides.json", (out / "review_results" / "apply_suggestions.md").read_text(encoding="utf-8"))
+            self.assertEqual(list(json.loads((out / "review_confirmed.json").read_text(encoding="utf-8"))["confirmed"]), ["b|genre"])
+            self.assertEqual(json.loads((out / "quality_sample_results.json").read_text(encoding="utf-8"))["months"]["2026-11"]["debut"]["right"], 1)
+        self.assertEqual(ar.Paths().confirmed.read_text(encoding="utf-8"), real)    # 실제 확인 표는 그대로
+
+    def test_needs_a_file_or_paste(self):
+        self.assertEqual(ar.main([]), 1)
 
 
 class DropConfirmedTest(unittest.TestCase):

@@ -25,7 +25,7 @@
 | 2. 출처끼리 대조 | 스크립트 · 매주 | 같은 값을 두 곳에서 받아 서로 맞는지(데뷔 연도, 인스타 계정, 페스티벌 날짜) | `scripts/quality_scorecard.py` 일치율 |
 | 3. 사람 확인 | 사람 · 수시 + 매달 표본 | 자동으로 판단 못 하는 것(동명이인·기성 의심 등) + 무작위 표본 | 앱 `#/review` (`scripts/review_queue.py` · `scripts/quality_sample.py`) |
 
-사람이 확인한 결과는 이렇게 돌아옵니다.
+사람이 확인한 결과는 이렇게 돌아옵니다. (반영하는 쪽 절차는 [review_apply_howto.md](review_apply_howto.md))
 
 ```
 앱 #/review 에서 맞음/틀림/모름 + 메모

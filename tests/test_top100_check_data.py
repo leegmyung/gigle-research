@@ -20,7 +20,7 @@ DEBUT_FIXED = {"신주협": "2020-08-22", "김의엽": "2017-02-15", "제임스�
                # 신인 미확인에 섞여 있던 기성 정답 팀 (위키 근거)
                "볼빨간사춘기": "2016-01-01", "딘": "2016-03-25", "유키카": "2019-01-01"}
 BLOCKED = [("bandits", "melon", "3752676")]     # 다른 'Bandits'(Eurosong 2014 옴니버스)
-CONFIRMED_REASONS = {"newcomer_unverified", "link_mid", "genre"}   # '맞음' = 지금 데이터가 맞다는 뜻인 이유만
+CONFIRMED_REASONS = {"newcomer_unverified", "link_mid", "genre", "venue"}   # '맞음' = 지금 데이터가 맞다는 뜻인 이유만
 
 
 def load(name):
