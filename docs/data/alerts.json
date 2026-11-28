@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T02:16:31+09:00",
+ "generated_at": "2026-11-29T02:41:12+09:00",
  "as_of": "2026-11-29",
  "baseline": {
   "kind": "state",
@@ -35,28 +35,54 @@
   "past_outcome": 20
  },
  "counts_found": {
-  "past_outcome": 84,
-  "new_selection": 8,
+  "past_outcome": 88,
+  "new_selection": 4202,
   "blank_first_mention": 6,
-  "stage_up": 11,
-  "big_venue_first": 2,
-  "peer_winner": 59,
+  "stage_up": 28,
+  "big_venue_first": 8,
+  "peer_winner": 61,
   "spike": 2,
-  "new_gig": 7,
+  "new_gig": 9,
   "rank_jump": 15
  },
  "counts_shown": {
-  "new_selection": 8,
+  "new_selection": 20,
   "blank_first_mention": 6,
-  "stage_up": 11,
-  "big_venue_first": 2,
+  "stage_up": 20,
+  "big_venue_first": 8,
   "peer_winner": 20,
   "rank_jump": 15,
   "spike": 2,
-  "new_gig": 7,
+  "new_gig": 9,
   "past_outcome": 20
  },
  "alerts": [
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "지베뉴",
+   "name": "지베뉴",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-11-19",
+     "venue": "벨르"
+    }
+   ],
+   "importance": 85,
+   "stage": 2,
+   "rank": 48,
+   "also": [
+    "new_selection",
+    "rank_jump"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
   {
    "type": "new_selection",
    "type_label": "새 선정·지원",
@@ -77,6 +103,106 @@
    "rank": 36,
    "also": [],
    "stars": 5,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "보이드",
+   "name": "보이드",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-11-28",
+     "venue": "숲세권 라이브 카인드스퀘어점"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 126,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "소소욘",
+   "name": "소소욘",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-22",
+     "venue": "Hukez"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 90,
+   "also": [
+    "new_selection",
+    "rank_jump"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "오렌지섬",
+   "name": "오렌지섬",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-06",
+     "venue": "Hukez"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 53,
+   "also": [
+    "new_selection",
+    "rank_jump"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "우무해",
+   "name": "우무해",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-01",
+     "venue": "록집"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 60,
+   "also": [
+    "new_selection",
+    "rank_jump"
+   ],
+   "stars": null,
    "found_on": "2026-11-29"
   },
   {
@@ -106,7 +232,7 @@
    "team_key": "테트라포드",
    "name": "테트라포드",
    "date": "2026-11-29",
-   "text": "287위 → 99위 (+188)",
+   "text": "287위 → 98위 (+189)",
    "evidence": [
     {
      "source": "점수 스냅샷",
@@ -115,8 +241,8 @@
    ],
    "importance": 73,
    "rank_before": 287,
-   "rank_now": 99,
-   "rank": 99,
+   "rank_now": 98,
+   "rank": 98,
    "also": [],
    "stars": null,
    "found_on": "2026-11-29"
@@ -139,6 +265,7 @@
    "rank_now": 50,
    "rank": 50,
    "also": [
+    "new_selection",
     "peer_winner"
    ],
    "stars": null,
@@ -161,7 +288,9 @@
    "rank_before": 221,
    "rank_now": 55,
    "rank": 55,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -182,7 +311,9 @@
    "rank_before": 98,
    "rank_now": 45,
    "rank": 45,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -203,7 +334,10 @@
    "rank_before": 100,
    "rank_now": 48,
    "rank": 48,
-   "also": [],
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -227,6 +361,7 @@
    ],
    "rank": 50,
    "also": [
+    "new_selection",
     "rank_jump"
    ],
    "stars": null,
@@ -262,7 +397,7 @@
     "리프",
     "기나이직"
    ],
-   "rank": 109,
+   "rank": 108,
    "also": [],
    "stars": null,
    "found_on": "2026-11-29"
@@ -344,9 +479,9 @@
    ],
    "importance": 70,
    "late": true,
-   "rank": 201,
+   "rank": 200,
    "also": [],
-   "stars": 4,
+   "stars": 3,
    "found_on": "2026-11-29"
   },
   {
@@ -399,7 +534,7 @@
    "team_key": "소소욘",
    "name": "소소욘",
    "date": "2026-11-29",
-   "text": "상위 100 새 진입 (91위, 2026-11-20엔 300위 밖)",
+   "text": "상위 100 새 진입 (90위, 2026-11-20엔 300위 밖)",
    "evidence": [
     {
      "source": "점수 스냅샷",
@@ -408,9 +543,12 @@
    ],
    "importance": 65,
    "rank_before": null,
-   "rank_now": 91,
-   "rank": 91,
-   "also": [],
+   "rank_now": 90,
+   "rank": 90,
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -420,7 +558,7 @@
    "team_key": "피스피자피스",
    "name": "피스피자피스",
    "date": "2026-11-29",
-   "text": "201위 → 100위 (+101)",
+   "text": "201위 → 99위 (+102)",
    "evidence": [
     {
      "source": "점수 스냅샷",
@@ -429,8 +567,8 @@
    ],
    "importance": 65,
    "rank_before": 201,
-   "rank_now": 100,
-   "rank": 100,
+   "rank_now": 99,
+   "rank": 99,
    "also": [
     "peer_winner"
    ],
@@ -471,12 +609,14 @@
      "branch": "공연",
      "source": "kopis",
      "date": "2026-11-17",
-     "venue": "HD아트센터(구 현대예술관)"
+     "venue": "HD아트센터(구 현대예술관) 대공연장"
     }
    ],
    "importance": 65,
    "rank": null,
-   "also": [],
+   "also": [
+    "big_venue_first"
+   ],
    "stars": 3,
    "found_on": "2026-11-29"
   },
@@ -525,7 +665,7 @@
     "화노",
     "뉴클리어이디엇츠"
    ],
-   "rank": 100,
+   "rank": 99,
    "also": [
     "rank_jump"
    ],
@@ -595,8 +735,411 @@
    ],
    "importance": 65,
    "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "캐주얼리커넥티드",
+   "name": "캐주얼리 커넥티드",
+   "date": "2026-06-30",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-06-30 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-06-30"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 22,
    "also": [],
-   "stars": 3,
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "imf",
+   "name": "I.M.F",
+   "date": "2026-06-30",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-06-30 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-06-30"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 9,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "차차웅",
+   "name": "차차웅",
+   "date": "2026-05-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-05-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-05-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 40,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "나타샤",
+   "name": "나타샤",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 44,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "로우브라더스",
+   "name": "로우 브라더스",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 46,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "모우들",
+   "name": "모우들",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 6,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "블랙테일",
+   "name": "블랙테일",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 38,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "스웰시티",
+   "name": "스웰시티",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 16,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "스키틀즈",
+   "name": "스키틀즈",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 17,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "오예본",
+   "name": "오예본",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 31,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "웰컴투초초랜드",
+   "name": "웰컴투 초초랜드",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 45,
+   "also": [
+    "rank_jump"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "유령서점",
+   "name": "유령서점",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 11,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "줄라이원츠모어",
+   "name": "줄라이원츠모어",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 12,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "지베뉴",
+   "name": "지베뉴",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 48,
+   "also": [
+    "stage_up",
+    "rank_jump"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "직사광선",
+   "name": "직사광선",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 18,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "천둥오리",
+   "name": "천둥오리",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 7,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "최춘목밴드",
+   "name": "최춘목밴드",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 13,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_selection",
+   "type_label": "새 선정·지원",
+   "team_key": "퍼퓨라",
+   "name": "퍼퓨라",
+   "date": "2026-03-31",
+   "text": "hello_rookie_applicant 응모 (늦게 확인 — 2026-03-31 일)",
+   "evidence": [
+    {
+     "branch": "선정·지원",
+     "source": "ebs",
+     "program": "hello_rookie_applicant",
+     "date": "2026-03-31"
+    }
+   ],
+   "importance": 65,
+   "late": true,
+   "rank": 43,
+   "also": [],
+   "stars": null,
    "found_on": "2026-11-29"
   },
   {
@@ -637,7 +1180,9 @@
    "rank_before": 120,
    "rank_now": 57,
    "rank": 57,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -658,30 +1203,33 @@
    "rank_before": 129,
    "rank_now": 60,
    "rank": 60,
-   "also": [],
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
   {
    "type": "stage_up",
    "type_label": "단계 상승",
-   "team_key": "day",
-   "name": "DAY",
+   "team_key": "forest",
+   "name": "FOR:EST",
    "date": "2026-11-29",
    "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@musinsagarage",
-     "date": "2026-11-17",
-     "venue": "무신사개러지"
+     "source": "kopis",
+     "date": "2026-11-28",
+     "venue": "동덕여대공연예술센터"
     }
    ],
    "importance": 60,
    "stage": 2,
    "rank": null,
    "also": [
+    "new_selection",
     "big_venue_first"
    ],
    "stars": null,
@@ -690,37 +1238,48 @@
   {
    "type": "stage_up",
    "type_label": "단계 상승",
-   "team_key": "가경",
-   "name": "가경",
+   "team_key": "islander",
+   "name": "islander",
    "date": "2026-11-29",
    "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@cakeshopseoul",
-     "date": "2026-11-25",
-     "venue": "Cakeshop"
-    },
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@dhj.global",
-     "date": "2026-11-25",
-     "venue": "@dhj.global"
-    },
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@mixmag_kr",
-     "date": "2026-11-25"
+     "source": "indiego",
+     "date": "2026-11-19",
+     "venue": "우주정거장"
     }
    ],
    "importance": 60,
    "stage": 2,
    "rank": null,
    "also": [
-    "spike"
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "noback",
+   "name": "NOBACK",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-11-19",
+     "venue": "벨르"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
    ],
    "stars": null,
    "found_on": "2026-11-29"
@@ -733,6 +1292,12 @@
    "date": "2026-11-29",
    "text": "첫 신호 → 여러 갈래",
    "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-11-13",
+     "venue": "경주예술의전당 대공연장(화랑홀)"
+    },
     {
      "branch": "공연",
      "source": "kopis",
@@ -761,7 +1326,7 @@
      "branch": "공연",
      "source": "kopis",
      "date": "2026-10-31",
-     "venue": "제주문예회관"
+     "venue": "제주문예회관 대극장"
     }
    ],
    "importance": 60,
@@ -797,6 +1362,126 @@
   {
    "type": "stage_up",
    "type_label": "단계 상승",
+   "team_key": "너울시",
+   "name": "너울시",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-15",
+     "venue": "제이에스아트홀&뮤직바"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "데이",
+   "name": "데이",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@underadio_",
+     "date": "2026-11-13"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "드림파이",
+   "name": "드림파이",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-15",
+     "venue": "제이에스아트홀&뮤직바"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "라일리",
+   "name": "라일리",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-11-24",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "마이베리엔드",
+   "name": "마이베리엔드",
+   "date": "2026-11-29",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-11-15",
+     "venue": "제이에스아트홀&뮤직바"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
    "team_key": "밴드",
    "name": "밴드",
    "date": "2026-11-29",
@@ -812,7 +1497,9 @@
    "importance": 60,
    "stage": 2,
    "rank": null,
-   "also": [],
+   "also": [
+    "big_venue_first"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -851,86 +1538,39 @@
      "branch": "공연",
      "source": "kopis",
      "date": "2026-10-31",
-     "venue": "어울아트센터(구. 대구북구문예회관)"
+     "venue": "어울아트센터"
     }
    ],
    "importance": 60,
    "stage": 2,
    "rank": null,
-   "also": [],
+   "also": [
+    "big_venue_first"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
   {
    "type": "stage_up",
    "type_label": "단계 상승",
-   "team_key": "장사익",
-   "name": "장사익",
+   "team_key": "에고이데",
+   "name": "에고이데",
    "date": "2026-11-29",
    "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
      "branch": "공연",
-     "source": "kopis",
-     "program": "small",
-     "date": "2026-11-13",
-     "venue": "CJ아지트 광흥창"
+     "source": "indiego",
+     "date": "2026-11-15",
+     "venue": "Hukez"
     }
    ],
    "importance": 60,
    "stage": 2,
    "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "최민석",
-   "name": "최민석",
-   "date": "2026-11-29",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "kopis",
-     "date": "2026-10-31",
-     "venue": "문래레코드"
-    },
-    {
-     "branch": "공연",
-     "source": "kopis",
-     "date": "2026-11-21",
-     "venue": "문래레코드"
-    }
+   "also": [
+    "new_selection"
    ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "황호규",
-   "name": "황호규",
-   "date": "2026-11-29",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "kopis",
-     "date": "2026-11-17",
-     "venue": "플레이리스트"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -951,7 +1591,10 @@
    "rank_before": 112,
    "rank_now": 53,
    "rank": 53,
-   "also": [],
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -973,6 +1616,7 @@
    "rank_now": 69,
    "rank": 69,
    "also": [
+    "new_selection",
     "peer_winner"
    ],
    "stars": null,
@@ -996,8 +1640,10 @@
    "winners": [
     "아톰뮤직하트"
    ],
-   "rank": 125,
-   "also": [],
+   "rank": 124,
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -1019,7 +1665,7 @@
    "winners": [
     "율음"
    ],
-   "rank": 221,
+   "rank": 220,
    "also": [],
    "stars": null,
    "found_on": "2026-11-29"
@@ -1042,7 +1688,7 @@
    "winners": [
     "율음"
    ],
-   "rank": 225,
+   "rank": 224,
    "also": [],
    "stars": null,
    "found_on": "2026-11-29"
@@ -1090,6 +1736,7 @@
    ],
    "rank": 69,
    "also": [
+    "new_selection",
     "rank_jump"
    ],
    "stars": null,
@@ -1127,7 +1774,48 @@
     "ddbb"
    ],
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "청난",
+   "name": "청난",
+   "date": "2026-11-21",
+   "text": "같은 무대에 선 수상 팀: 향우회, 컨파인드화이트, 릴리 잇 머신 외 1팀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-11-21",
+     "venue": "@delay_relay"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-11-21",
+     "venue": "@delay_relay"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-11-21",
+     "venue": "@delay_relay"
+    }
+   ],
+   "importance": 60,
+   "winners": [
+    "향우회",
+    "컨파인드화이트",
+    "릴리잇머신",
+    "ddbb"
+   ],
+   "rank": null,
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -1163,7 +1851,9 @@
     "ddbb"
    ],
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -1238,9 +1928,33 @@
    "past_weekly_avg": 0.0,
    "rank": null,
    "also": [
-    "stage_up"
+    "new_selection"
    ],
    "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "forest",
+   "name": "FOR:EST",
+   "date": "2026-11-28",
+   "text": "큰 공연장 첫 출연 — 동덕여대공연예술센터 (L급)",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-11-28",
+     "venue": "동덕여대공연예술센터"
+    }
+   ],
+   "importance": 55,
+   "rank": null,
+   "also": [
+    "new_selection",
+    "stage_up"
+   ],
+   "stars": 4,
    "found_on": "2026-11-29"
   },
   {
@@ -1316,24 +2030,66 @@
   {
    "type": "big_venue_first",
    "type_label": "큰 공연장 첫 출연",
-   "team_key": "day",
-   "name": "DAY",
-   "date": "2026-11-17",
-   "text": "큰 공연장 첫 출연 — 무신사개러지 (L급)",
+   "team_key": "이창호",
+   "name": "이창호",
+   "date": "2026-11-20",
+   "text": "큰 공연장 첫 출연 — 롤링홀 (L급)",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@musinsagarage",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-11-20",
+     "venue": "롤링홀"
+    }
+   ],
+   "importance": 55,
+   "rank": null,
+   "also": [],
+   "stars": 3,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "낭만",
+   "name": "낭만",
+   "date": "2026-11-17",
+   "text": "큰 공연장 첫 출연 — HD아트센터(구 현대예술관) 대공연장 (L급)",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
      "date": "2026-11-17",
-     "venue": "무신사개러지"
+     "venue": "HD아트센터(구 현대예술관) 대공연장"
     }
    ],
    "importance": 55,
    "rank": null,
    "also": [
-    "stage_up"
+    "blank_first_mention"
    ],
+   "stars": 3,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "이재성",
+   "name": "이재성",
+   "date": "2026-11-12",
+   "text": "큰 공연장 첫 출연 — 부안예술회관 (L급)",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-11-12",
+     "venue": "부안예술회관"
+    }
+   ],
+   "importance": 55,
+   "rank": null,
+   "also": [],
    "stars": 3,
    "found_on": "2026-11-29"
   },
@@ -1361,27 +2117,70 @@
    "found_on": "2026-11-29"
   },
   {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "cantbeblue",
-   "name": "can't be blue",
-   "date": "2024-08-28",
-   "text": "부산록페 루키즈 선정 (늦게 확인 — 2024-08-28 일)",
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "senesi",
+   "name": "Senesi",
+   "date": "2026-10-31",
+   "text": "큰 공연장 첫 출연 — 서울 노들섬 라이브하우스 (L급)",
    "evidence": [
     {
-     "branch": "선정·지원",
-     "source": "busanrock",
-     "program": "burock_rookies",
-     "date": "2024-08-28"
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-10-31",
+     "venue": "서울 노들섬 라이브하우스"
     }
    ],
    "importance": 55,
-   "late": true,
+   "rank": null,
+   "also": [],
+   "stars": 3,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "밴드",
+   "name": "밴드",
+   "date": "2026-10-31",
+   "text": "큰 공연장 첫 출연 — 서초문화예술회관(구. 서초구민회관) (L급)",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-10-31",
+     "venue": "서초문화예술회관(구. 서초구민회관)"
+    }
+   ],
+   "importance": 55,
    "rank": null,
    "also": [
-    "past_outcome"
+    "stage_up"
    ],
-   "stars": 1,
+   "stars": 3,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "big_venue_first",
+   "type_label": "큰 공연장 첫 출연",
+   "team_key": "시인과촌장",
+   "name": "시인과 촌장",
+   "date": "2026-10-31",
+   "text": "큰 공연장 첫 출연 — 어울아트센터 (L급)",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-10-31",
+     "venue": "어울아트센터"
+    }
+   ],
+   "importance": 55,
+   "rank": null,
+   "also": [
+    "stage_up"
+   ],
+   "stars": 3,
    "found_on": "2026-11-29"
   },
   {
@@ -1445,26 +2244,26 @@
   {
    "type": "peer_winner",
    "type_label": "같은 무대 수상 팀",
-   "team_key": "근처",
-   "name": "근처",
+   "team_key": "이성우",
+   "name": "이성우",
    "date": "2026-11-13",
-   "text": "같은 무대에 선 수상 팀: 이상웅, 윤새",
+   "text": "같은 무대에 선 수상 팀: 터치드, 안예은",
    "evidence": [
     {
      "branch": "공연",
      "date": "2026-11-13",
-     "venue": "누구의 집"
+     "venue": "무신사개러지"
     },
     {
      "branch": "공연",
      "date": "2026-11-13",
-     "venue": "누구의 집"
+     "venue": "무신사개러지"
     }
    ],
    "importance": 50,
    "winners": [
-    "이상웅",
-    "윤새"
+    "터치드",
+    "안예은"
    ],
    "rank": null,
    "also": [],
@@ -1501,145 +2300,10 @@
    "found_on": "2026-11-29"
   },
   {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "papercup",
-   "name": "Paper °Cup",
-   "date": "2026-10-15",
-   "text": "슈퍼루키챌린지 라인업·쇼케이스 (늦게 확인 — 2026-10-15 일)",
-   "evidence": [
-    {
-     "branch": "선정·지원",
-     "source": "routenote",
-     "program": "superrookie",
-     "date": "2026-10-15"
-    }
-   ],
-   "importance": 50,
-   "late": true,
-   "rank": null,
-   "also": [],
-   "stars": 3,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "포에타",
-   "name": "포에타",
-   "date": "2026-03-24",
-   "text": "슈퍼루키챌린지 라인업·쇼케이스 (늦게 확인 — 2026-03-24 일)",
-   "evidence": [
-    {
-     "branch": "선정·지원",
-     "source": "routenote",
-     "program": "superrookie",
-     "date": "2026-03-24"
-    }
-   ],
-   "importance": 50,
-   "late": true,
-   "rank": null,
-   "also": [],
-   "stars": 4,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "tokai",
-   "name": "Tokai",
-   "date": "2025-07-04",
-   "text": "상상마당 밴드 디스커버리 라인업·쇼케이스 (늦게 확인 — 2025-07-04 일)",
-   "evidence": [
-    {
-     "branch": "선정·지원",
-     "source": "sangsangmadang",
-     "program": "band_discovery",
-     "date": "2025-07-04"
-    }
-   ],
-   "importance": 50,
-   "late": true,
-   "rank": null,
-   "also": [
-    "past_outcome"
-   ],
-   "stars": 3,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "viewsini",
-   "name": "views in i",
-   "date": "2024-10-14",
-   "text": "슈퍼루키챌린지 라인업·쇼케이스 (늦게 확인 — 2024-10-14 일)",
-   "evidence": [
-    {
-     "branch": "선정·지원",
-     "source": "poclanos",
-     "program": "superrookie",
-     "date": "2024-10-14"
-    }
-   ],
-   "importance": 50,
-   "late": true,
-   "rank": null,
-   "also": [],
-   "stars": 3,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "new_selection",
-   "type_label": "새 선정·지원",
-   "team_key": "about",
-   "name": "ABOUT",
-   "date": "2021-09-30",
-   "text": "상상마당 밴드 디스커버리 라인업·쇼케이스 (늦게 확인 — 2021-09-30 일)",
-   "evidence": [
-    {
-     "branch": "선정·지원",
-     "source": "sangsangmadang",
-     "program": "band_discovery",
-     "date": "2021-09-30"
-    }
-   ],
-   "importance": 50,
-   "late": true,
-   "rank": null,
-   "also": [],
-   "stars": 4,
-   "found_on": "2026-11-29"
-  },
-  {
    "type": "peer_winner",
    "type_label": "같은 무대 수상 팀",
    "team_key": "공원첫번째",
    "name": "공원 첫 번째",
-   "date": "2026-11-28",
-   "text": "같은 무대에 선 수상 팀: 공원",
-   "evidence": [
-    {
-     "branch": "공연",
-     "date": "2026-11-28",
-     "venue": "무신사개러지"
-    }
-   ],
-   "importance": 45,
-   "winners": [
-    "공원"
-   ],
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "peer_winner",
-   "type_label": "같은 무대 수상 팀",
-   "team_key": "박시은",
-   "name": "박시은",
    "date": "2026-11-28",
    "text": "같은 무대에 선 수상 팀: 공원",
    "evidence": [
@@ -1676,7 +2340,9 @@
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -1758,13 +2424,13 @@
    "team_key": "부활",
    "name": "부활",
    "date": "2026-12-31",
-   "text": "예정 공연 2026-12-31 마포아트센터",
+   "text": "예정 공연 2026-12-31 마포아트센터 아트홀맥",
    "evidence": [
     {
      "branch": "공연",
      "source": "kopis",
      "date": "2026-12-31",
-     "venue": "마포아트센터"
+     "venue": "마포아트센터 아트홀맥"
     }
    ],
    "importance": 15,
@@ -1802,13 +2468,57 @@
    "team_key": "이기욱",
    "name": "이기욱",
    "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 수성아트피아",
+   "text": "예정 공연 2026-12-30 수성아트피아 소극장",
    "evidence": [
     {
      "branch": "공연",
      "source": "kopis",
      "date": "2026-12-30",
-     "venue": "수성아트피아"
+     "venue": "수성아트피아 소극장"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "홍대광",
+   "name": "홍대광",
+   "date": "2026-12-08",
+   "text": "예정 공연 2026-12-08 성산아트홀 소극장",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-08",
+     "venue": "성산아트홀 소극장"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "홍대광의하얀",
+   "name": "홍대광의 하얀",
+   "date": "2026-12-08",
+   "text": "예정 공연 2026-12-08 성산아트홀 소극장",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-08",
+     "venue": "성산아트홀 소극장"
     }
    ],
    "importance": 15,
@@ -1863,6 +2573,27 @@
   {
    "type": "past_outcome",
    "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "nardis",
+   "name": "nardis",
+   "date": "2026-08-31",
+   "text": "올해의 헬로루키 (A등급)",
+   "evidence": [
+    {
+     "program": "hello_rookie_year",
+     "date": "2026-08-31"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
    "team_key": "peeppeep",
    "name": "PEEPPEEP",
    "date": "2026-08-31",
@@ -1875,7 +2606,72 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "64ksana",
+   "name": "64ksana",
+   "date": "2026-07-13",
+   "text": "뮤콘(MU:CON) (B등급)",
+   "evidence": [
+    {
+     "program": "mucon",
+     "date": "2026-07-13"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "hanz",
+   "name": "HANZ",
+   "date": "2026-06-04",
+   "text": "뮤즈온 최종 (B등급)",
+   "evidence": [
+    {
+     "program": "museon_final",
+     "date": "2026-06-04"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
+   "stars": null,
+   "found_on": "2026-11-29"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "nardis",
+   "name": "nardis",
+   "date": "2026-06-04",
+   "text": "뮤즈온 최종 (B등급)",
+   "evidence": [
+    {
+     "program": "museon_final",
+     "date": "2026-06-04"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -1894,7 +2690,9 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -2056,7 +2854,9 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -2075,7 +2875,9 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -2094,7 +2896,9 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -2113,7 +2917,9 @@
    ],
    "importance": 5,
    "rank": null,
-   "also": [],
+   "also": [
+    "new_selection"
+   ],
    "stars": null,
    "found_on": "2026-11-29"
   },
@@ -2128,82 +2934,6 @@
     {
      "program": "khha_rookie",
      "date": "2022-03-10"
-    }
-   ],
-   "importance": 5,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "past_outcome",
-   "type_label": "과거 수상·선정 기록 추가",
-   "team_key": "dallant",
-   "name": "D'allant",
-   "date": "2021-06-16",
-   "text": "뮤즈온 최종 (A등급)",
-   "evidence": [
-    {
-     "program": "museon_final",
-     "date": "2021-06-16"
-    }
-   ],
-   "importance": 5,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "past_outcome",
-   "type_label": "과거 수상·선정 기록 추가",
-   "team_key": "롤링쿼츠",
-   "name": "롤링쿼츠",
-   "date": "2020-10-21",
-   "text": "인디스땅스 결선 (A등급)",
-   "evidence": [
-    {
-     "program": "indiestance",
-     "date": "2020-10-21"
-    }
-   ],
-   "importance": 5,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "past_outcome",
-   "type_label": "과거 수상·선정 기록 추가",
-   "team_key": "불고기디스코",
-   "name": "불고기디스코",
-   "date": "2020-10-21",
-   "text": "인디스땅스 결선 (A등급)",
-   "evidence": [
-    {
-     "program": "indiestance",
-     "date": "2020-10-21"
-    }
-   ],
-   "importance": 5,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-11-29"
-  },
-  {
-   "type": "past_outcome",
-   "type_label": "과거 수상·선정 기록 추가",
-   "team_key": "우자앤쉐인",
-   "name": "우자앤쉐인",
-   "date": "2020-10-21",
-   "text": "인디스땅스 결선 (A등급)",
-   "evidence": [
-    {
-     "program": "indiestance",
-     "date": "2020-10-21"
     }
    ],
    "importance": 5,

@@ -267,3 +267,27 @@ class ExistingKeysTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VenueNameLinkTest(unittest.TestCase):
+    """공연장 칸 = 우리 목록 이름(kopis_venue_link 짝) · 짝이 없으면 [지역]을 앞으로 옮긴 KOPIS 이름 · 규모는 홀 객석으로."""
+
+    FAC = {"FC9": {"mt10id": "FC9", "fcltynm": "아트센터 인천", "seatscale": 2069, "mt13cnt": 2, "adres": "인천광역시 연수구",
+                   "halls": [{"name": "콘서트홀", "id": "FC9-01", "seats": 1727},
+                             {"name": "다목적홀", "id": "FC9-02", "seats": 342}]},
+           "FC7": {"mt10id": "FC7", "fcltynm": "KBS홀 [부산]", "seatscale": 1500, "mt13cnt": 1, "adres": "부산광역시",
+                   "halls": [{"name": "KBS홀 [부산]", "id": "FC7-01", "seats": 1500}]}}
+
+    def rows(self, d, names):
+        cache = {d["mt20id"]: {**d, "fetched": "2026-11-29"}}
+        return ck.build_rows([d["mt20id"]], cache, self.FAC, lambda n: False, "t", [], venue_names=names)
+
+    def test_mapped_hall_uses_master_name_and_hall_seats(self):
+        d = detail(mt20id="P1", mt10id="FC9", fcltynm="아트센터 인천 (다목적홀)", prfnm="해서웨이 단독 공연", prfcast="해서웨이")
+        r = self.rows(d, {"FC9-02": "아트센터 인천 다목적홀"})[0]
+        self.assertEqual(r["venue_text"], "아트센터 인천 다목적홀")
+        self.assertEqual(r["gig_scale"], "")            # 342석: 대형 아님 (시설 전체 2,069석으로 보면 대형으로 잘못 표시)
+
+    def test_unmapped_moves_region_tag_to_front(self):
+        d = detail(mt20id="P2", mt10id="FC7", fcltynm="KBS홀 [부산] (KBS홀 [부산])", prfnm="해서웨이 단독 공연", prfcast="해서웨이")
+        self.assertEqual(self.rows(d, {})[0]["venue_text"], "부산 KBS홀")

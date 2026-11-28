@@ -42,6 +42,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import kopis_api as ka
 import kopis_title_names as ktn
+import kopis_venue_link as kvl
 from csv_schema import TABLES
 from normalize import artist_key
 
@@ -212,13 +213,13 @@ def gig_scale(flags: Sequence[str], seats: Optional[int]) -> str:
 
 
 def rows_from_detail(d: Dict[str, str], names: Sequence[Tuple[str, str]], collected_at: str,
-                     scale: str = "") -> List[Dict[str, str]]:
+                     scale: str = "", venue: Optional[str] = None) -> List[Dict[str, str]]:
     rows = []
     for name, _basis in names:
         row = {c: "" for c in COLUMNS}
         row.update({"collected_at": collected_at, "source": SOURCE, "collector": "script", "source_id": d["mt20id"],
                     "gig_date": d.get("prfpdfrom", ""), "gig_time": _gig_time(d.get("dtguidance", "")),
-                    "title": d.get("prfnm", ""), "venue_text": venue_text(d.get("fcltynm", "")),
+                    "title": d.get("prfnm", ""), "venue_text": venue or venue_text(d.get("fcltynm", "")),
                     "artist_text": name, "gig_url": ka.performance_url(d["mt20id"]),
                     "lineup_size": str(len(names)), "gig_scale": scale})
         rows.append(row)
@@ -366,8 +367,19 @@ def known_checker(teams_csv: Path = TEAMS_CSV) -> Known:
     return lambda name: ax.canonical_key(name, index) in keys
 
 
+def venue_and_seats(d: Dict[str, str], fac: dict, names: Dict[str, str]) -> Tuple[str, Optional[int]]:
+    """공연장 칸 이름과 객석: 우리 목록 짝(kopis_venue_link, 홀 ID → 시설 ID) → 없으면 [지역]을 앞으로 옮긴 KOPIS 이름.
+    객석은 그 홀의 객석, 홀을 모르면 시설 전체 객석."""
+    f = fac.get(d.get("mt10id", "")) or {}
+    if not f.get("fcltynm"):
+        return venue_text(d.get("fcltynm", "")), f.get("seatscale")
+    s = kvl.site(f, kvl.split_hall(d.get("fcltynm", ""))[1])
+    name = names.get(str(s["id"])) or names.get(str(f.get("mt10id", ""))) or str(s["name"])
+    return name, s["seats"] or f.get("seatscale")
+
+
 def build_rows(ids: Iterable[str], cache: dict, fac: dict, known: Known, collected_at: str,
-               report: List[str]) -> List[Dict[str, str]]:
+               report: List[str], venue_names: Optional[Dict[str, str]] = None) -> List[Dict[str, str]]:
     rows: List[Dict[str, str]] = []
     basis, flags = Counter(), Counter()
     no_team = 0
@@ -375,16 +387,24 @@ def build_rows(ids: Iterable[str], cache: dict, fac: dict, known: Known, collect
         d = cache.get(pid)
         if not d or not d.get("fetched"):
             continue
-        seats = (fac.get(d.get("mt10id", "")) or {}).get("seatscale")
+        venue, seats = venue_and_seats(d, fac, venue_names or {})
         names = performers(d, known)
         d["flags"] = big_flags(d, seats)
         d["performers"] = [list(p) for p in names]
         flags.update(d["flags"])
         basis.update(b for _, b in names)
         no_team += not names
-        rows.extend(rows_from_detail(d, names, collected_at, gig_scale(d["flags"], seats)))
+        rows.extend(rows_from_detail(d, names, collected_at, gig_scale(d["flags"], seats), venue))
     report.append(f"  팀 이름 근거: {dict(basis)} · 팀을 못 찾은 공연 {no_team}건 · 표시: {dict(flags)}")
     return rows
+
+
+def master_venue_names() -> Dict[str, str]:
+    """config/venues_kr.json 의 kopis_ids → {KOPIS 시설·홀 ID: 공연장 이름} (kopis_venue_link --apply 가 채움)."""
+    try:
+        return kvl.venue_names(json.loads(kvl.CONFIG.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return {}
 
 
 def rebuild_file(rows: Sequence[Dict[str, str]], raw_dir: Path, day: str) -> Path:
@@ -401,7 +421,8 @@ def rebuild(now: datetime, report: List[str]) -> None:
     """인터넷 없이 상세 모음(state)만으로 행을 다시 만든다 (--rebuild)."""
     cache, fac = load_cache(PERF_CACHE), load_cache(FAC_CACHE)
     ids = sorted(i for i, d in cache.items() if d.get("fetched"))
-    rows = build_rows(ids, cache, fac, known_checker(), now.isoformat(timespec="seconds"), report)
+    rows = build_rows(ids, cache, fac, known_checker(), now.isoformat(timespec="seconds"), report,
+                      master_venue_names())
     save_cache(PERF_CACHE, cache)
     scale = Counter(r["gig_scale"] or "모름" for r in rows)
     report.append(f"  다시 만든 행 {len(rows)}개 (규모: {dict(scale)})")
@@ -436,7 +457,8 @@ def main(argv: Sequence[str]) -> int:
         report.append(f"  ❌ {e}")
         print("\n".join(report))
         return 1
-    rows = build_rows(ids, cache, fac, known_checker(), now.isoformat(timespec="seconds"), report)
+    rows = build_rows(ids, cache, fac, known_checker(), now.isoformat(timespec="seconds"), report,
+                      master_venue_names())
     save_cache(PERF_CACHE, cache)
     fresh = only_new(rows, existing_keys(RAW_DIR))
     report.append(f"  행 {len(rows)}개 중 새 행 {len(fresh)}개 · KOPIS 호출 {client.calls}번")
