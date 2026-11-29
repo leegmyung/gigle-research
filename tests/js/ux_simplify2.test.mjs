@@ -50,12 +50,12 @@ test('필터 패널에는 프리셋을 두 번 두지 않음 (프리셋 줄로 �
   assert.match(html, /data-set-genre/);   // 조건 자체는 그대로
 });
 
-test('결과 위 줄: "+ 필터 추가" 단추가 패널을 여닫음 (기본 닫힘)', () => {
-  const closed = renderCandResultsBarHtml({ appState: baseState(), panelOpen: false });
-  assert.match(closed, /필터 추가/);
-  assert.match(closed, /id="candMobileFilterToggle"[^>]*aria-expanded="false"/);
-  const open = renderCandResultsBarHtml({ appState: baseState(), panelOpen: true });
-  assert.match(open, /aria-expanded="true"/);
+test('결과 위 줄: 왼쪽 필터가 늘 보여 "+ 필터 추가" 여닫기 단추는 없음 — 검색 · 보기 전환만 (2026-11-29 공연장 탭과 같은 틀)', () => {
+  const html = renderCandResultsBarHtml({ appState: baseState() });
+  assert.doesNotMatch(html, /필터 추가/);
+  assert.doesNotMatch(html, /candMobileFilterToggle/);
+  assert.match(html, /id="candFilterInput"/);
+  assert.match(html, /data-cand-view="heat"/);
 });
 
 // ---------- ④ 발굴 ↔ 차트 역할 ----------

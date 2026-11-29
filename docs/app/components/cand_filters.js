@@ -244,7 +244,7 @@ export function renderCandPanelHtml({ appState, counts }) {
     <p class="small muted dp-foot">조건은 주소에 남아요 · 발굴 단계 4(졸업)는 기본 숨김</p>`;
 }
 
-/** 발굴 결과 위 줄 — [+ 필터 추가](패널 여닫기) · 검색 · 보기 [표 | 색 지도] · 조건 꼬리표(ⓧ) · 모두 지우기 */
+/** 발굴 결과 위 줄 — 검색 · 보기 [표 | 색 지도] · 조건 꼬리표(ⓧ) · 모두 지우기 (왼쪽 필터는 늘 보여 여닫기 단추 없음, 2026-11-29) */
 /** '지방 씬'일 때 도시 칩 줄 — regionCities = [[도시, 지방 기반 팀 수]] (team_base.localCityCounts) */
 function regionCityChipsHtml(appState, regionCities) {
   if (appState.candRegion !== 'non_seoul' || !regionCities?.length) return '';
@@ -255,7 +255,7 @@ function regionCityChipsHtml(appState, regionCities) {
   return `<div class="cf-city-chips" role="group" aria-label="지방 기반 팀 도시로 거르기"><span class="cf-city-lbl">도시</span>${btn('', '전체')}${regionCities.map(([c, n]) => btn(c, `${c} ${n}`)).join('')}</div>`;
 }
 
-export function renderCandResultsBarHtml({ appState, panelOpen = false, regionCities = [] }) {
+export function renderCandResultsBarHtml({ appState, regionCities = [] }) {
   const activeChips = buildActiveFilterChips(appState);
   const removableCount = activeChips.filter(ch => ch.removable).length;
   const isHeat = appState.candView === 'heat';
@@ -264,7 +264,6 @@ export function renderCandResultsBarHtml({ appState, panelOpen = false, regionCi
     : `<span class="cf-chip is-derived" title="프리셋에 포함된 조건이에요">${escapeHtml(ch.label)}</span>`)).join('');
   return `
     <div class="dr-bar">
-      <button type="button" class="btn btn-sm dr-filter-toggle${panelOpen ? ' is-active' : ''}" id="candMobileFilterToggle" aria-controls="candPanel" aria-expanded="${panelOpen ? 'true' : 'false'}">${panelOpen ? '필터 닫기 ▴' : '+ 필터 추가 ▾'}${removableCount ? ` <span class="cf-count-num">${removableCount}</span>` : ''}</button>
       <input type="search" id="candFilterInput" class="input dr-search" value="${escapeHtml(appState.candQuery || '')}" placeholder="팀·장르·이유 검색..." aria-label="결과 안에서 팀 검색">
       <div class="cf-view-switch" role="group" aria-label="보기 전환">
         <button type="button" class="cf-view-btn${isHeat ? '' : ' is-active'}" data-cand-view="" aria-pressed="${isHeat ? 'false' : 'true'}">표</button>

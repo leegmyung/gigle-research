@@ -1,3 +1,5 @@
+import { candTeamCellHtml } from '../cand_row.js';
+import { updatedLine } from '../venue_filters.js';
 import {
   ALL_BRANCHES, appState, getActiveFilterSummary, getTableDensity, isWatched, navigateTo,
   setExportContext, setTableDensity, syncHash,
@@ -37,7 +39,7 @@ const HEAT_MIN_ROWS = 25; // 색 지도는 촘촘해서 한 화면 25줄부터
 let candDocListeners = null; // 후보 필터 묶음 메뉴의 문서 단위 듣기(다시 그릴 때 끊음)
 // 쉬운 화면 ③: 필터 패널은 기본 접힘('+ 필터 추가'로 엶) · 채움 숫자(51/100팀)·장르 순위 칸은 '고급 보기'에서만.
 // 조건을 바꾸면 화면을 다시 그리므로 이 탭이 열려 있는 동안 상태를 기억한다.
-let discoverPanelOpen = false;
+let discoverPanelOpen = true;   // 2026-11-29: 왼쪽 필터는 늘 보임(공연장 탭과 같은 틀) — 휴대폰만 '조건 고르기'로 접힘
 let discoverAdvanced = false;
 const DEBUT_DOC_URL = 'https://github.com/leegmyung/gigle-research/blob/main/docs/debut_cohort.md';
 const VALID_SORT_COLS = new Set(['score', 'display_name', 'next_gig_sort', 'momentum_pct', 'genre_rank']);
@@ -879,20 +881,24 @@ export async function renderCandidatesView(root) {
     ? `지난달(${rankChangeData.monthDate})`
     : (rankChangeData?.weekDate ? `지난주(${rankChangeData.weekDate})` : '이전 스냅샷');
 
+  const updated = updatedLine(appState.meta);
+  const sideOpen = typeof window === 'undefined' || window.innerWidth >= 900;
   root.innerHTML = `
     <div class="discover-head">
       <h1 class="discover-title">발굴</h1>
       <p class="small muted disc-role">${escapeHtml(ROLE_LINES.discover)} · 정해진 순위표는 <a href="#/charts">차트</a> · 점수가 얼마나 맞았는지는 <a href="#/verify/backtest">검증</a></p>
-      <p class="small disc-summary">${summaryLineHtml}</p>
+      ${updated ? `<p class="small muted vl-updated">${escapeHtml(updated)} · 기준 ${escapeHtml(asOf)}</p>` : ''}
     </div>
-    <div id="candPresetHost"></div>
-    <div id="candPresetNote"></div>
-    <div class="discover-layout${discoverPanelOpen ? '' : ' is-panel-closed'}" id="candFilterBarHost">
-    <aside class="discover-panel${discoverPanelOpen ? ' is-open' : ''}" id="candPanel" aria-label="발굴 필터"${discoverPanelOpen ? '' : ' hidden'}>
-      <div class="dp-head"><strong>필터</strong><button type="button" class="btn btn-sm dp-close" id="candPanelClose" aria-label="필터 닫기">닫기</button></div>
-      <div id="candPanelHost"></div>
-    </aside>
+    <div class="vl-layout" id="candFilterBarHost">
+    <details class="vl-side" id="candPanel" aria-label="발굴 필터"${sideOpen ? ' open' : ''}>
+      <summary class="vl-side-sum">조건 고르기</summary>
+      <div class="vl-filter disc-filter">
+        <div class="vl-f"><span class="vl-f-lbl">빠른 조건</span><div id="candPresetHost"></div></div>
+        <div id="candPanelHost"></div>
+      </div>
+    </details>
     <div class="discover-results">
+    <div id="candPresetNote"></div>
     <div class="disc-toolrow"><div id="candResultsBar"></div><div id="candSavedHost" class="disc-save-host"></div></div>
 
     <div class="block" style="padding:0;overflow:hidden;">
@@ -928,7 +934,6 @@ export async function renderCandidatesView(root) {
               <th class="nowrap sortable next-gig-col" data-sort="next_gig_sort">다음 공연<span class="th-coverage" data-cov="next_gig"></span></th>
               <th class="num nowrap sortable cand-activity-col" data-sort="momentum_pct">최근 활동${infoTip('최근 활동', INFO_TIPS.recent_activity, { compact: true })}<span class="th-coverage" data-cov="activity"></span></th>
               <th class="num sortable cand-score-col" data-sort="score">점수${infoTip('종합 점수', INFO_TIPS.score, { compact: true })}<span class="th-coverage" data-cov="score"></span></th>
-              <th class="nowrap cand-listen-col">듣기<span class="th-coverage" data-cov="listen"></span></th>
               <th class="nowrap cand-watch-col">담기<span class="th-coverage" data-cov="watch"></span></th>
             </tr>
           </thead>
@@ -1142,8 +1147,6 @@ export async function renderCandidatesView(root) {
     const hasAnyImg = shown.some(r => appState.imagesByTeam.has(r.team_key));
     root.querySelector('#candPhotoCredit').hidden = !hasAnyImg;
 
-    const avatarSize = density === 'compact' ? 22 : 28;
-
     tbody.innerHTML = shown.map((r, idx) => {
       const stagePill = stageBadgeHtml(r.stage, { short: true });
       const dormantPill = dormantBadgeHtml(r.is_dormant);
@@ -1173,7 +1176,6 @@ export async function renderCandidatesView(root) {
         : naCell('점수가 아직 계산되지 않았어요');
 
       const rankDeltaHtml = formatRankDeltaHtml(r.rank_change, idx + 1);
-      const isExpanded = expandedTeamKey === r.team_key;
       const nameTxt = r.display_name || r.team_key;
 
       const subItems = [];
@@ -1192,34 +1194,15 @@ export async function renderCandidatesView(root) {
       return `
         <tr class="clickable" tabindex="0" data-nav-row="1" data-team-key="${escapeHtml(r.team_key)}">
           <td class="num cand-rank-col"><span class="cand-rank-num">${idx + 1}</span>${rankDeltaHtml}</td>
-          <td>
-            <div class="row-team-cell">
-              <button type="button" class="cand-expand-btn" data-expand-team="${escapeHtml(r.team_key)}" aria-expanded="${isExpanded ? 'true' : 'false'}" aria-label="${escapeHtml(nameTxt)} 미리보기 ${isExpanded ? '접기' : '펼치기'}" title="${isExpanded ? '미리보기 접기' : '미리보기 펼치기'}">${isExpanded ? '▾' : '▸'}</button>
-              ${avatarHtml(r.team_key, nameTxt, avatarSize, { shape: 'circle', genre: r.primary_genre })}
-              <div class="row-team-text">
-                <div class="row-team-name">
-                  <span class="cand-mobile-rank">#${idx + 1}</span>
-                  <strong class="cell-truncate" title="${escapeHtml(nameTxt)}">${escapeHtml(nameTxt)}</strong>
-                  ${dormantPill}${unverifiedPill}
-                </div>
-                ${subRowHtml}
-                <div class="cand-mobile-meta">
-                  <span class="cand-mobile-why why-clamp" title="${escapeHtml(whyTxt)}">${escapeHtml(whyTxt)}</span>
-                  <div class="cand-mobile-chips">
-                    ${rankDeltaHtml}
-                    ${hasAct ? act.html : ''}
-                    ${r.next_gig_text ? `<span class="next-gig-chip">${escapeHtml(r.next_gig_text)}</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </td>
+          <td>${candTeamCellHtml(r, {
+            idx, badgesHtml: `${dormantPill}${unverifiedPill}`, subRowHtml, whyTxt,
+            rankDeltaHtml, actHtml: hasAct ? act.html : '', nextGigText: r.next_gig_text,
+          })}</td>
           <td class="nowrap cand-genre-rank-col">${genreRankCell}</td>
           <td class="why-cell" title="${escapeHtml(whyTxt)}"><span class="why-clamp">${whyCellHtml}</span></td>
           <td class="nowrap next-gig-col">${nextGigCell}</td>
           <td class="num nowrap cand-activity-col">${actCellHtml}</td>
           <td class="num cand-score-col">${scoreCellHtml}</td>
-          <td class="nowrap cand-listen-col">${renderRowListenControl(r)}</td>
           <td class="nowrap cand-watch-col">${watchButtonHtml(r.team_key, nameTxt, true, true)} ${compareToggleHtml(r.team_key, nameTxt, { variant: 'icon' })}</td>
         </tr>
       `;

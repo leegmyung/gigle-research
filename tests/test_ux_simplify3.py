@@ -19,7 +19,8 @@ class WhyCellTwoLinesTest(unittest.TestCase):
     def test_reason_cell_wraps_text_in_clamp_with_full_title(self):
         js = read("docs/app/views/candidates.js")
         self.assertRegex(js, r'class="why-cell[^"]*" title="\$\{escapeHtml\(whyTxt\)\}"><span class="why-clamp">')
-        self.assertIn('class="cand-mobile-why why-clamp" title="${escapeHtml(whyTxt)}"', js)
+        # 휴대폰 줄 '주목 이유'는 2026-11-29 발굴 정리에서 cand_row.js(팀 칸)로 옮김
+        self.assertIn('class="cand-mobile-why why-clamp" title="${escapeHtml(o.whyTxt)}"', read("docs/app/cand_row.js"))
 
     def test_clamp_css_two_lines(self):
         css = read("docs/app/css/ux.css")
