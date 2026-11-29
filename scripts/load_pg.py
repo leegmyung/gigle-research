@@ -20,6 +20,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import record_splits
 import validate_csv
 from csv_schema import CAREER_FILTER_YEARS, CAREER_FILTERED, OUTCOME_SAME_FAMILY, OUTCOME_TIER, SAME_PROGRAM, STAGE_RANK, TABLES
 from newcomer import FAME_FANS, FAME_YEARS, FAME_YEARS_MIN_FANS, MAX_ALBUMS, MAX_YEARS
@@ -185,12 +186,14 @@ def load(raw_dir=RAW_DIR):
         psql(ddl(table))
         files = sorted(p for p in glob.glob(str(Path(raw_dir) / f"{table}_*.csv")) if validate_csv.table_for(p) == table)
         rows = []
+        splits = record_splits.load()   # 이름 키가 같은 다른 팀의 원본 한 줄만 다른 이름으로 (config/artist_aliases.json record_splits)
         for f in files:
             if [i for i in validate_csv.validate_file(f) if i.level == "error"]:
                 skipped.append(Path(f).name)
                 continue
             with open(f, encoding="utf-8-sig", newline="") as fh:
-                rows.extend(normalize_row(table, x, Path(f).name) for r in csv.DictReader(fh) for x in expand_rows(table, r))
+                rows.extend(normalize_row(table, record_splits.apply(x, splits), Path(f).name)
+                            for r in csv.DictReader(fh) for x in expand_rows(table, r))
         if rows:
             with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8", newline="") as tmp:
                 csv.writer(tmp).writerows([columns(table)] + rows)

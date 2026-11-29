@@ -68,6 +68,7 @@ DETAILS_MAX = 200            # '자세히' 목록에 보여 줄 최대 줄 수
 DUP_MIN_LATIN = 6            # 한 글자 차이·로마자 비교는 영문 6글자 이상만 (짧은 영문 이름은 잡음이 많음)
 DUP_MIN_HANGUL = 4           # 한글은 4글자 이상만
 DUP_PRIORITY = {"띄어쓰기·대소문자·the": "높음", "표기 흔들림": "높음", "같은 링크 주소": "높음",
+                "같은 날·같은 공연장 한영 표기": "높음",   # scripts/cobill_name_pairs.py 가 artist_aliases.json review_pairs 에 넣음
                 "로마자 표기": "중간", "한 글자 차이": "낮음", "짧은 이름 표기 흔들림": "낮음"}
 
 LINK_HOSTS = {"melon": {"www.melon.com"}, "genie": {"www.genie.co.kr"}, "bugs": {"music.bugs.co.kr"},
@@ -418,6 +419,11 @@ def duplicate_candidates(team_keys: Iterable[str], links: Iterable[dict] = (),
         for i, a in enumerate(ks):
             for b in ks[i + 1:]:
                 add("같은 링크 주소", a, b, urlparse(url).netloc)
+    present = set(keys)
+    for e in (curated or {}).get("review_pairs") or []:   # 같은 날·같은 공연장 한영 두 이름 — 인스타·멜론으로 확인 못 한 쌍
+        names = [artist_key(n) for n in (e.get("names") or [])][:2]
+        if len(names) == 2 and all(n in present for n in names):
+            add("같은 날·같은 공연장 한영 표기", names[0], names[1], e.get("note", ""))
     latin = {s: k for k, s in sq.items() if re.fullmatch(r"[0-9a-z]+", s) and len(s) >= DUP_MIN_LATIN}
     for k, s in sq.items():
         if re.search("[가-힣]", s) and romanize(s) in latin:

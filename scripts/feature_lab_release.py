@@ -31,6 +31,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab_sql  # noqa: E402
+import record_splits  # noqa: E402
 import score_tune as st  # noqa: E402
 import validation_expand as ve  # noqa: E402
 from normalize import artist_key  # noqa: E402
@@ -115,9 +116,10 @@ def load_applications(raw_dir: Path = ROOT / "data" / "raw") -> Dict[str, List[d
     except (OSError, ValueError):
         pass
     out = defaultdict(list)
+    splits = record_splits.load()   # 동명 다른 팀 응모 한 줄 떼어내기 (load_pg 와 같은 규칙)
     for path in sorted(glob.glob(str(raw_dir / "raw_kr_selection_*hello_rookie_applicants*.csv"))):
         with open(path, encoding="utf-8", newline="") as fh:
-            for r in csv.DictReader(fh):
+            for r in (record_splits.apply(x, splits) for x in csv.DictReader(fh)):
                 k = artist_key(r["artist_text"])
                 n = 1
                 if "그해 응모 " in r.get("note", ""):

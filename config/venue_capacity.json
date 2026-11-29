@@ -121,15 +121,17 @@
   "Club Victim": {
    "rank": 7,
    "events": 192,
-   "capacity": null,
+   "capacity": 130,
    "tier": "S",
-   "checked": "2026-11-27",
-   "tier_only": true,
+   "checked": "2026-11-29",
    "seats": null,
-   "standing": null,
-   "source": "https://namu.wiki/w/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC/%EA%B3%B5%EC%97%B0%EC%9E%A5",
-   "source_note": "나무위키 홍대거리/공연장 '소형' 분류 (상수역 부근, 와우산로 53 지하) — 숫자 없음",
-   "confidence": "low"
+   "standing": 130,
+   "source": "https://blog.naver.com/pilmo9raphy/224340945626",
+   "source_note": "관객 블로그 공연장 정리 '빅팀 · 수용 인원 스탠딩 기준 ~130명' — 나무위키 홍대거리/공연장 문서도 '소형'으로 분류 (출처 2곳, 숫자는 1곳)",
+   "confidence": "low",
+   "other_sources": [
+    "https://namu.wiki/w/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC/%EA%B3%B5%EC%97%B0%EC%9E%A5 (소형)"
+   ]
   },
   "무신사개러지": {
    "rank": 8,
@@ -180,7 +182,7 @@
    "seats": null,
    "standing": null,
    "source": "https://namu.wiki/w/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC/%EA%B3%B5%EC%97%B0%EC%9E%A5",
-   "source_note": "나무위키 홍대거리/공연장 '소형' 분류 (상수역 부근) — 숫자 없음",
+   "source_note": "나무위키 홍대거리/공연장 '소형' 분류 (상수역 부근) — 숫자 없음 · 2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함",
    "confidence": "low"
   },
   "언드": {
@@ -552,8 +554,8 @@
    "events": 21,
    "capacity": null,
    "tier": null,
-   "checked": "2026-11-27",
-   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함"
+   "checked": "2026-11-29",
+   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함 · 2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
   },
   "리얼라이즈": {
    "rank": 59,
@@ -689,8 +691,8 @@
    "events": 11,
    "capacity": null,
    "tier": null,
-   "checked": "2026-11-27",
-   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함"
+   "checked": "2026-11-29",
+   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함 · 2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
   },
   "웨스트브릿지 라이브홀": {
    "rank": 53,
@@ -996,15 +998,18 @@
   "제비다방": {
    "rank": 81,
    "events": 4,
-   "capacity": null,
+   "capacity": 80,
    "tier": "S",
-   "checked": "2026-11-27",
-   "tier_only": true,
+   "checked": "2026-11-29",
    "seats": null,
-   "standing": null,
-   "source": "https://namu.wiki/w/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC/%EA%B3%B5%EC%97%B0%EC%9E%A5",
-   "source_note": "나무위키 홍대거리/공연장 '소형' 분류 (상수역 부근) — 숫자 없음",
-   "confidence": "low"
+   "standing": 80,
+   "source": "http://weekly.cnbnews.com/news/article.html?no=117722",
+   "source_note": "CNB저널 리노베이션 기사 '수용인원 80명밖에 되지 않는 공간' — 관객 블로그 정리 '몇 십명 단위, 1층 2층 관람, 협소함'·나무위키 '소형'과 맞음 (출처 3곳, 숫자는 1곳)",
+   "confidence": "low",
+   "other_sources": [
+    "https://blog.naver.com/pilmo9raphy/224340945626 (몇 십명 단위)",
+    "https://namu.wiki/w/%ED%99%8D%EB%8C%80%EA%B1%B0%EB%A6%AC/%EA%B3%B5%EC%97%B0%EC%9E%A5 (소형)"
+   ]
   },
   "KT&G 상상마당 춘천": {
    "rank": 82,
@@ -1169,8 +1174,8 @@
    "events": 3,
    "capacity": null,
    "tier": null,
-   "checked": "2026-11-27",
-   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함"
+   "checked": "2026-11-29",
+   "note": "공개 자료(공식 사이트·대관 안내·위키·기사)에서 수용 인원을 찾지 못함 · 2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
   },
   "KT&G 상상마당 부산 13층 루프탑": {
    "rank": 98,
@@ -8421,6 +8426,43 @@
    "source_note": "KOPIS 공연시설 정보 '블루스퀘어 · 우리은행홀 (구. 인터파크홀, 구. 신한카드홀)' 등록 객석 1766석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
    "confidence": "mid",
    "added_by": "kopis"
+  },
+  "허밋": {
+   "capacity": 100,
+   "tier": "S",
+   "checked": "2026-11-29",
+   "seats": 40,
+   "standing": 100,
+   "source": "https://www.mule.co.kr/bbs/info/club?idx=63599213&v=v",
+   "source_note": "운영자 대관 안내(뮬, 인스타 @hermit_kr) '스탠딩 100인 가능, 좌석만 할 경우 40인' — 다른 대관 행사 글은 '스탠딩으로 60인까지'(파티 배치)라 둘 다 소형 (출처 2곳)",
+   "confidence": "mid",
+   "other_sources": [
+    "https://www.mule.co.kr/bbs/info/contest?idx=63795320&v=v (스탠딩 60인 — 파티 대관 배치)"
+   ]
+  },
+  "스케치홀": {
+   "capacity": null,
+   "tier": null,
+   "checked": "2026-11-29",
+   "note": "KOPIS: 본관(구.소극장 선물 1관) 객석 211석, 대중음악 공연이 열리는 SA Hall(지하1층)은 객석 수 '-' — 음악 공연 공간 크기를 몰라 비움 https://kopis.or.kr/mob/db/prfplcView.do?mt10Id=FC003462"
+  },
+  "달빛산책": {
+   "capacity": null,
+   "tier": null,
+   "checked": "2026-11-29",
+   "note": "2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
+  },
+  "클럽 딥퍼플": {
+   "capacity": null,
+   "tier": null,
+   "checked": "2026-11-29",
+   "note": "2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
+  },
+  "문래레코드": {
+   "capacity": null,
+   "tier": null,
+   "checked": "2026-11-29",
+   "note": "2026-11-29 웹 검색(네이버 '<이름> 수용인원')에서 수용 인원을 찾지 못함"
   }
  }
 }
