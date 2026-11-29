@@ -103,6 +103,15 @@
 | 문서 | 한 줄 설명 |
 |---|---|
 | [app_structure_v2.md](app_structure_v2.md) | 앱 정보 구조 v2 설계(홈/찾기/내 것/검증, 전역 검색, 팀 7탭, 공연장 4탭) |
+| [ux_review_2026-11-29.md](ux_review_2026-11-29.md) | 화면이 늘어난 뒤 한 바퀴 다시 정돈한 기록(11-29 아침 사진 `ux/2026-11-29/morning/`) |
+| [ux/2026-11-29/discover/notes.md](ux/2026-11-29/discover/notes.md) | 발굴 정리 1·2차 — 조건은 왼쪽 한 곳, 필터 접기, 주목 이유는 드문 이유부터 ([사진](ux/2026-11-29/discover/after2_discover.jpg)) |
+| [ux/2026-11-29/charts/notes.md](ux/2026-11-29/charts/notes.md) | 차트 정리 — 종류 고르기 한 줄, 차트마다 뜻 한 줄, 같은 색 규칙 ([사진](ux/2026-11-29/charts/after_charts_1280.jpg)) |
+| [ux/2026-11-29/home_team/notes.md](ux/2026-11-29/home_team/notes.md) | 홈·팀 페이지 정리 — 반영 대기 줄, 팀 머리 한 줄, 탭 순서, 출처 한 줄 ([홈](ux/2026-11-29/home_team/after_home_1280.jpg) · [팀](ux/2026-11-29/home_team/after_team_1280.jpg)) |
+| [ux/2026-11-29/rest/notes.md](ux/2026-11-29/rest/notes.md) | 페스티벌·알림·내 목록 정리와 늦깎이 표시(데이터 → 화면) ([페스티벌](ux/2026-11-29/rest/after_festival_1280.jpg) · [알림](ux/2026-11-29/rest/after_alerts_1280.jpg)) |
+| [citymap_reference_2026-11-29.md](citymap_reference_2026-11-29.md) | 도시 지도 시·군·구 확대 + 오른쪽 목록·필터의 참고 원리 ([마포](ux/2026-11-29/citymap/after3_mapo_filters_light_1280.jpeg)) |
+| [terms_audit_2026-11-29.md](terms_audit_2026-11-29.md) | 등급·크기 용어 통일(소형·중형·대형·초대형 / 최상위 상·주요 상·일반 상)과 해요체 |
+| [design_tokens_audit_2026-11-29.md](design_tokens_audit_2026-11-29.md) | 색·글자·간격·모서리·그림자 토큰 점검, 강조색 두 줄로 앱 전체 바꾸기 |
+| [review_rules.md](review_rules.md) | 검수 결과 올리기(GitHub 이슈) → 판정에서 규칙 배우기 → 비슷한 줄 자동 판정 |
 | [ux_simplify_2026-11-28.md](ux_simplify_2026-11-28.md) | 처음 온 사람 관점의 단순화 개선안 10개(쉬운 화면 1~3차 근거) |
 | [layout_rules.md](layout_rules.md) | 표·목록·카드 정렬 규칙과 숫자·배지 배치 기준 |
 | [ui_review_2026-11-28.md](ui_review_2026-11-28.md) | 32화면 × 2폭(데스크톱·모바일) 와이어프레임 대비 점검과 수정 내역 |

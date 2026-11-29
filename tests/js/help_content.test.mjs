@@ -25,9 +25,18 @@ test('메뉴 설명이 왼쪽 메뉴 항목을 빠짐없이 덮음 (화면 이�
 test('5분 안에 읽는 길이 (글자 2,600자 이하) · 스크린샷 없이 단추 이름으로', () => {
   const text = helpPlainText();
   assert.ok(text.length <= 2600, `길이 ${text.length}`);
-  for (const btn of ['☆ 담기', '☆ 이 조건 담기', '검수 결과 내보내기', '개발 중 의견', '데이터 오류 신고']) assert.ok(text.includes(btn), btn);
+  for (const btn of ['☆ 담기', '☆ 이 조건 담기', '검수 결과 올리기', '개발 중 의견', '데이터 오류 신고']) assert.ok(text.includes(btn), btn);
   assert.ok(HELP_FLOWS.length >= 2 && HELP_FLOWS.length <= 4);
   assert.ok(HELP_TAGS.length >= 3);
+});
+
+test("검수 결과 올리기 쓰는 법: 판정 → '검수 결과 올리기'(GitHub 이슈) → 반영되면 규칙 학습, 세 단계 (2026-11-29)", () => {
+  const flow = HELP_FLOWS.find(f => f.title === '검수 결과 올리기');
+  assert.ok(flow, '흐름 있음');
+  assert.match(flow.text, /①[\s\S]*②[\s\S]*③/);
+  assert.match(flow.text, /GitHub 이슈/);
+  assert.match(flow.text, /개인정보/);
+  assert.doesNotMatch(helpPlainText(), /내보내기/, '옛 단추 이름(검수 결과 내보내기)이 남지 않음');
 });
 
 test('어려운 안쪽 말이 없음', () => {

@@ -18,7 +18,7 @@
 
 | 결과물 | 무엇 | 바로 가기 |
 |---|---|---|
-| 앱 (대시보드) | 메뉴 홈 / 찾기(발굴·차트·공연장·도시·페스티벌) / 내 것(알림·내 목록) / 검증. 위쪽 검색(`/`)으로 팀·공연장·도시·페스티벌을 바로 찾고, 팀 페이지는 탭 7개(개요·점수·사건·공연·관계·영상·선례), 모든 탭 아래 '근거' 줄이 검증 화면으로 이어짐 (브라우저 안 DuckDB로 가중치를 바꿔 직접 확인). 아래 '앱 화면' 절 참고 | [열기](https://leegmyung.github.io/gigle-research/dashboard.html) · [사용 안내](https://leegmyung.github.io/gigle-research/dashboard.html#/help) |
+| 앱 (대시보드) | 메뉴 홈 / 찾기(발굴·차트·공연장·도시·페스티벌) / 내 것(알림·내 목록) / 검증. 위쪽 검색(`/`)으로 팀·공연장·도시·페스티벌을 바로 찾고, 팀 페이지는 탭 7개(개요·공연·영상·사건·점수·관계·선례), 모든 탭 아래 '근거' 줄이 검증 화면으로 이어짐. 검수 결과는 화면에서 바로 올리고, 사람 판정에서 규칙을 배워 비슷한 줄을 자동으로 판정 (브라우저 안 DuckDB로 가중치를 바꿔 직접 확인). 아래 '앱 화면' 절 참고 | [열기](https://leegmyung.github.io/gigle-research/dashboard.html) · [사용 안내](https://leegmyung.github.io/gigle-research/dashboard.html#/help) |
 | 주간 엑셀 | 요약·후보 TOP100·이번 주 변화·다가오는 공연·출처 성적표·점수 검증·정의 7시트 (앱과 같은 숫자) | [docs/report/gigle-research_weekly.xlsx](docs/report/gigle-research_weekly.xlsx) |
 | Tableau 추출 | 바로 올릴 긴 형식 CSV 4개 + 시트·계산 필드 설계서 | [docs/tableau/](docs/tableau/README.md) |
 | 사운드 지도 | 같은 무대 공동 출연으로 나눈 씬 묶음 244개, 묶음별 대표 공연장·상위 후보 | [docs/scene_map.md](docs/scene_map.md) |
@@ -26,26 +26,29 @@
 | SQL (PostgreSQL · BigQuery) | 분석 9개·검증 8개 쿼리와 결과, 같은 쿼리의 BigQuery 문법판 | [결과](docs/sql/README.md) · [sql/kr/](sql/kr/) · [sql/bigquery/](sql/bigquery/) |
 | 데이터 사전 | 모든 표의 칸·단위·출처·갱신 주기 (코드에서 자동 생성) | [docs/data_dictionary.md](docs/data_dictionary.md) |
 | 방법론 | 정의·시점 누수 방지·점수 공식·백테스트·한계 | [docs/methods.md](docs/methods.md) |
-| 화면 정보 분석 (점수 미반영) | 발굴 단계·공연장 체급과 사다리·공연장 프로필·도시·라인업 역할·알림·새 특징 실험·신원 점검 — 한 줄 정의와 점수에 안 넣은 이유(교차 검증 숫자) | [방법론 마지막 절](docs/methods.md) |
+| 화면 정보 분석 (점수 미반영) | 발굴 단계·공연장 크기와 사다리·공연장 프로필·도시·라인업 역할·알림·새 특징 실험·신원 점검 — 한 줄 정의와 점수에 안 넣은 이유(교차 검증 숫자) | [방법론 마지막 절](docs/methods.md) |
 | 출처 분류 | 출처별 성적표와 역할(발굴·맥락·제외·검증 대기), 정답 등급 S·A·B | [docs/source_roles.md](docs/source_roles.md) |
 | 점수 교차 검증 | 기준일을 하나씩 빼고 가중치를 고른 결과 | [docs/score_tuning.md](docs/score_tuning.md) |
 
-### 앱 화면 (2026-11-28 새 구조)
+### 앱 화면 (2026-11-29 정리)
 
-경쟁 서비스(Chartmetric·Viberate)의 **정보 구조**(메뉴 나눔·검색 중심·팀 페이지 탭)를 가져와 우리 데이터에 맞게 바꿨습니다 — [화면 구조 설계](docs/app_structure_v2.md). 주소는 모두 `dashboard.html#/…` 형식이고, 예전 주소(`#/today`·`#/candidates` 등)도 새 주소로 자동으로 넘어갑니다.
+경쟁 서비스(Chartmetric·Viberate)의 **정보 구조**(메뉴 나눔·검색 중심·팀 페이지 탭)를 가져와 우리 데이터에 맞게 바꾸고([화면 구조 설계](docs/app_structure_v2.md)), 11-29에 모든 탭을 한 번씩 정리했어요 — 원칙은 **정렬 먼저 · 기능 늘리지 않기 · 같은 정보는 한 번 · 팀 이름 = 링크 · 쉬운 말과 해요체**. 탭마다 '어지러운 곳 → 고친 것·지운 것'을 메모로 남겼어요([한 바퀴 정돈 기록](docs/ux_review_2026-11-29.md)). 주소는 모두 `dashboard.html#/…` 형식이고, 예전 주소(`#/today`·`#/candidates` 등)도 새 주소로 자동으로 넘어가요.
 
-| 메뉴 | 주소 예시 | 무엇을 보나 |
-|---|---|---|
-| 홈 | `#/home` | 이번 주 브리핑 — 알림 요약(새 정답·새 선정·백지 신인 첫 언급·언급 급증), 저장 필터에 새로 들어온 팀 |
-| 발굴 | `#/discover` · `#/discover?preset=rising` | 조건(장르·지역·첫 발매 N개월·발굴 단계·신호)으로 후보 거르기, 표 ↔ 색 지도, 조건 저장 |
-| 차트 | `#/charts/debut` | 정의가 정해진 순위표 — 갓 데뷔(첫 발매 뒤 언급). 전체·장르·도시·떠오르는은 준비 중 |
-| 공연장 | `#/venues` · `#/venue/롤링홀/flow` | 공연장 목록(체급·종류), 공연장 페이지(출연 팀·공연·전후 흐름) |
-| 도시 · 페스티벌 | `#/city/부산` · `#/festivals` | 도시별 공연장·첫 무대 신인, 페스티벌 라인업과 그 뒤 정답 |
-| 알림 · 내 목록 | `#/alerts` · `#/mine` | 받은 알림(준비 중), 관심 팀·구독 공연장·저장한 필터 |
-| 검증 (고급) | `#/verify/backtest` · `#/verify/scorecard` | 백테스트·출처 성적표·신호 원본·데이터 품질·SQL — 우리가 앞선 부분 |
-| 팀 페이지 | `#/team/<팀 이름>/score` | 탭 7개: 개요·점수·사건·공연·관계·영상·선례 (탭마다 '근거' 줄 → 검증) |
-| 검색 결과 | `#/search?q=부산` | 팀·공연장·도시·페스티벌을 종류별로 |
-| 사용 안내 | `#/help` | 메뉴 설명·자주 쓰는 흐름·단축키(`/`·↑↓·Enter·Esc)·꼬리표 뜻 |
+| 메뉴 | 주소 예시 | 무엇을 보나 | 화면 사진 · 정리 메모 |
+|---|---|---|---|
+| 홈 | `#/home` | 맨 위 '지금 확인할 것'(새 수상·선정 · 갑자기 오른 팀 · 처음 큰 무대 · 검수할 팀 · 올린 검수 결과 반영 대기) → 이번 주 볼 신인 5팀 → 떠오르는 5·갓 데뷔 5 → 다가오는 공연. 줄 글의 팀 이름이 바로 링크 | [사진](docs/ux/2026-11-29/home_team/after_home_1280.jpg) · [메모](docs/ux/2026-11-29/home_team/notes.md) |
+| 발굴 | `#/discover` · `#/discover?preset=rising` | 왼쪽 한 곳에 '빠른 조건' + 필터(장르·지역·발굴 단계는 펼침, 나머지는 고르면 펼침), 오른쪽 후보 표. 주목 이유는 그 팀만의 드문 이유부터(첫 발매 N개월 · 지방 기반 · 큰 무대 첫 출연 · 늦깎이) | [사진](docs/ux/2026-11-29/discover/after2_discover.jpg) · [메모](docs/ux/2026-11-29/discover/notes.md) |
+| 차트 | `#/charts` · `#/charts/genre/록·밴드` | 늘 같은 기준으로 매긴 순위표 — 종류 고르기 한 줄(전체·장르별·도시별·떠오르는·갓 데뷔), 차트마다 '무슨 뜻인지' 한 줄, 지난주 대비 ▲▼ | [사진](docs/ux/2026-11-29/charts/after_charts_1280.jpg) · [메모](docs/ux/2026-11-29/charts/notes.md) |
+| 공연장 | `#/venues` · `#/venue/롤링홀/flow` | 왼쪽 필터(검색어·지역 시·도→구·크기·인디/대형까지 전체·장르·공간·다가오는 공연 있음) + 오른쪽 목록(최근 12개월 막대·발굴 주목도), 표·지도·씬 보기, 공연장 페이지(개요·출연 팀·공연·흐름) | [목록](docs/ux/2026-11-29/venues/after_list_filtered.jpg) · [공연장](docs/ux/2026-11-29/venues/after_venue.jpg) |
+| 도시 | `#/cities` · `#/city/부산` | 시·도 → 시·군·구 → 일반구로 들어가는 지도 + 오른쪽 목록(필터: 기간·장르·크기·인디/대형·후보 출연만 · 오늘/예정/지남 꼬리표 · 조건은 주소에 남음), 올린 구역만 얇은 파란 테두리 | [마포](docs/ux/2026-11-29/citymap/after3_mapo_filters_light_1280.jpeg) · [창원](docs/ux/2026-11-29/citymap/after2_changwon_venues_dark_1920.jpeg) · [참고 원리](docs/citymap_reference_2026-11-29.md) |
+| 페스티벌 | `#/festivals` · `#/festival/dmz` | 다가오는 페스티벌 · 회차별 라인업 표 · 페스티벌 페이지(질문 3개 · 회차 · 라인업 · 다른 페스티벌로 이동) | [목록](docs/ux/2026-11-29/rest/after_festivals_1280.jpg) · [페스티벌](docs/ux/2026-11-29/rest/after_festival_1280.jpg) · [메모](docs/ux/2026-11-29/rest/notes.md) |
+| 알림 · 내 목록 | `#/alerts` · `#/mine` | 알림 센터(중요한 것 · 종류 칩 · 늦게 확인 표시), 관심 팀·구독 공연장·저장한 필터 | [알림](docs/ux/2026-11-29/rest/after_alerts_1280.jpg) · [메모](docs/ux/2026-11-29/rest/notes.md) |
+| 팀 페이지 | `#/team/<팀 이름>/gigs` | 이름 아래 한 줄(발굴 단계 · 장르 · 첫 발매 · 늦깎이 · 지역), 탭 7개: 개요('지금까지' 먼저) · 공연(지도) · 영상(듣기) · 사건 · 점수 · 관계 · 선례, 출처는 맨 아래 한 줄 | [사진](docs/ux/2026-11-29/home_team/after_team_1280.jpg) · [메모](docs/ux/2026-11-29/home_team/notes.md) |
+| 검수 | `#/review` | 자동으로 판단하기 어려운 팀을 사람이 확인 — 맞음·틀림·모름 + 메모를 남기고 '검수 결과 올리기'(미리 채운 GitHub 이슈)로 보내면, 반영할 때 판정에서 규칙을 배워 비슷한 줄을 자동으로 판정해요 | [규칙](docs/review_rules.md) |
+| 검증 (고급) | `#/verify/backtest` · `#/verify/scorecard` | 백테스트·출처 성적표·신호 원본·데이터 품질·SQL — 우리가 앞선 부분 | — |
+| 검색 · 사용 안내 | `#/search?q=부산` · `#/help` | 팀·공연장·도시·페스티벌 검색, 메뉴 설명·자주 쓰는 흐름·단축키(`/`·↑↓·Enter·Esc)·꼬리표 뜻 | — |
+
+강조색은 `docs/app/style.css` 두 줄(밝은 테마 `--accent-light` · 어두운 테마 `--accent`)만 바꾸면 앱 전체가 바뀌어요([디자인 토큰 점검](docs/design_tokens_audit_2026-11-29.md)).
 
 ## 데이터 4갈래 + 정답
 
