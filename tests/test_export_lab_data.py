@@ -117,6 +117,23 @@ class TeamOverrideTest(unittest.TestCase):
         earlier = ex.team_rows(TEAMS, debut_overrides={"xyz": {"debut": "2019-03-01", **self.EV}})
         self.assertEqual(earlier[1]["first_release"], "2019-03-01")
 
+    def test_late_bloomer_column_from_debut_overrides(self):
+        """config/debut_overrides.json 의 late_bloomer(데뷔와 첫 기록이 5년 넘게 차이) → teams.csv late_bloomer 열.
+        화면(team_head.js isLateBloomer · why_rank.js)은 'true'를 기다림. 표시가 없으면 빈칸."""
+        self.assertIn("late_bloomer", ex.TEAM_FIELDS)
+        rows = {r["team_key"]: r for r in ex.team_rows(TEAMS, late_bloomers={"abc"})}
+        self.assertEqual(rows["abc"]["late_bloomer"], "true")
+        self.assertEqual(rows["xyz"]["late_bloomer"], "")
+        self.assertEqual({r["late_bloomer"] for r in ex.team_rows(TEAMS)}, {""}, "표시 목록이 없으면 모두 빈칸")
+
+    def test_late_bloomer_keys_read_from_config_even_if_debut_pending(self):
+        """데뷔일이 DB에 아직 안 들어가 보류된 팀이라도 늦깎이 표시는 사람이 확인한 사실이라 그대로 씀."""
+        config = {"abc": {"debut": "2006-01-01", "late_bloomer": True, **self.EV},
+                  "xyz": {"debut": "2022-07-05", **self.EV},
+                  "qqq": {"debut": "2010-01-01", "late_bloomer": False, **self.EV}}
+        self.assertEqual(ex.late_bloomer_keys(config), {"abc"})
+        self.assertEqual(ex.late_bloomer_keys({}), set())
+
     def test_genre_override_replaces_inferred_genre(self):
         rows = ex.team_rows(TEAMS, genre_overrides={"abc": {"genre": "metal", **self.EV}})
         self.assertEqual(rows[0]["primary_genre"], "메탈·하드코어")

@@ -11,6 +11,7 @@ import { loadFestivalProfiles } from '../db_venue.js';
 import { escapeHtml, fmtInt, naCell } from '../ui.js';
 import { catalogTableHtml, dateOnlyRows, editionMatrixHtml, upcomingHtml, upcomingItems } from './festival_rows.js';
 import { collapseItems } from '../place_more.js';
+import { updatedLine } from '../venue_filters.js';
 
 export { editionRowHtml, festivalKindLabel, pctText } from './festival_rows.js';
 
@@ -35,7 +36,7 @@ export async function renderFestivalsList(host) {
     <div class="vl-page-head">
       <div>
         <h1 class="vl-title">페스티벌</h1>
-        <p class="small muted">라인업 있는 곳 ${fmtInt(nLineup)} · 날짜·장소만 ${fmtInt(dateOnly.length)}곳${asOf ? ` · 기준 ${escapeHtml(asOf)}` : ''}</p>
+        <p class="small muted">${escapeHtml([updatedLine(appState.meta), asOf ? `기준 ${asOf}` : ''].filter(Boolean).join(' · '))}</p>
       </div>
     </div>
     <section class="block fest-upcoming">

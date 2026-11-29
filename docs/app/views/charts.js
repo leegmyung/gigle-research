@@ -14,7 +14,7 @@ import { isoMinusDays } from '../components/team_metrics.js';
 import { escapeHtml, fmtInt, naCell, plainWhyLine } from '../ui.js';
 import { attachTeamPeek, peekKeyFromHash } from '../components/team_peek.js';
 import { collapseRows } from '../list_more.js';
-import { rankWhyLines } from '../why_rank.js';
+import { rankWhyLines, whyFacts } from '../why_rank.js';
 import { CHART_SIZE, chartHeadHtml, chartRowHtml, renderChartTabsHtml as chartHead, TAB_LABELS } from '../chart_parts.js';
 
 const POOL = 300; // 도시 차트는 전체 상위 300 안에서 고른다
@@ -64,12 +64,7 @@ function discoverHref(kind, param) {
 function whyByTeam(kind, rows, asOf, ladder) {
   // 떠오르는 차트는 그 차트의 기준(언급이 얼마나 늘었나)이 곧 이유 — 숫자 칸 두 개 대신 이 한 줄 (휴대폰에도 보임)
   if (kind === 'rising') return new Map(rows.map(r => [r.team_key, `언급 ${fmtInt(r.prev_n)}건 → ${fmtInt(r.recent_n)}건 (최근 30일) · ${fmtInt(r.recent_branches)}종류에서 언급`]));
-  const withFacts = rows.map(r => ({
-    ...r,
-    first_release: appState.firstReleaseByTeam?.get(r.team_key) || r.first_release || '',
-    home_city: appState.teamCitiesByTeam.get(r.team_key)?.home_city || '',
-  }));
-  const ranked = rankWhyLines(withFacts, { asOf, ladderTeams: ladder?.teams });
+  const ranked = rankWhyLines(rows.map(r => whyFacts(r, appState)), { asOf, ladderTeams: ladder?.teams });
   return new Map(rows.map(r => [r.team_key, ranked.get(r.team_key) || plainWhyLine(r)]));
 }
 

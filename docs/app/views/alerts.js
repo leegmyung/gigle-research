@@ -6,6 +6,7 @@
  * - 알림 규칙: 저장 필터 알림(새로 맞는 팀 미리보기) · 공연장 구독 · 관심 팀 연동 안내
  */
 import { appState, getWatchlist, setExportContext } from '../state.js';
+import { updatedLine } from '../venue_filters.js';
 import { loadAlertsJson } from '../db.js';
 import { loadEventStars } from '../db_team_extras.js';
 import { querySavedNewMatches } from '../db_saved.js';
@@ -180,7 +181,9 @@ export async function renderAlertsView(root) {
     const bannerHtml = renderActionBanner({
       title: '알림 센터',
       lead: alertsData
-        ? `기준 <strong>${escapeHtml(periodText)}</strong> · 보인 <strong>${fmtInt(allAlerts.length)}건</strong> (찾은 ${fmtInt(foundTotal)}건)${mineTotal > 0 ? ` · 내 관심·구독 관련 <strong>${fmtInt(mineTotal)}건</strong>` : ''}`
+        // 보인 건수는 탭·칩에 있으니 머리엔 기간·최근 업데이트(공연장·발굴과 같은 줄)·찾은 수만 (2026-11-29 정리)
+        ? `기간 <strong>${escapeHtml(periodText)}</strong>${updatedLine(alertsData) ? ` · ${escapeHtml(updatedLine(alertsData))}` : ''}`
+          + `${foundTotal > allAlerts.length ? ` · 찾은 ${fmtInt(foundTotal)}건 중 종류마다 중요한 것만` : ''}${mineTotal > 0 ? ` · 내 관심·구독 관련 <strong>${fmtInt(mineTotal)}건</strong>` : ''}`
         : '알림 자료(alerts.json)를 불러오지 못했어요.',
       buttonsHtml: '<a class="btn btn-sm" href="#/mine?tab=watch">내 목록 보기 →</a>',
     });
@@ -335,6 +338,7 @@ export async function renderAlertsView(root) {
                     isWatch: watchKeys.has(item.a.team_key),
                     isSubVenue: alertMatchesVenueSub(item.a, subVenues),
                     typeLabel: state.type === 'all' || state.type === 'important' ? (typesMap[item.a.type] || item.a.type_label || item.a.type) : '',
+                    kindLabel: typesMap[item.a.type] || item.a.type_label || '',   // 꼬리표가 없어도(한 종류만 볼 때) 제목과 같은 앞말은 뺌
                   },
                 )).join('')}
               </ul>

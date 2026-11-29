@@ -562,6 +562,7 @@ function parseTeamsCsvIndex(text) {
   const newcomerCheckByTeam = new Map();
   const firstReleaseByTeam = new Map();
   const genreConfidenceByTeam = new Map();
+  const lateBloomers = new Set();   // teams.csv late_bloomer 'true' = 늦깎이 (팀 머리 꼬리표 · 주목 이유)
   for (const r of rows) {
     const team_key = r.team_key || '';
     if (!team_key) continue;
@@ -583,12 +584,13 @@ function parseTeamsCsvIndex(text) {
       const gc = String(r.genre_confidence || '').trim().toLowerCase();
       if (gc) genreConfidenceByTeam.set(team_key, gc);
     }
+    if (String(r.late_bloomer || '').trim().toLowerCase() === 'true') lateBloomers.add(team_key);
   }
   teamIndex.sort((a, b) => (a.display_name < b.display_name ? -1 : a.display_name > b.display_name ? 1 : 0));
   const validGenres = [...genreCounts.entries()]
     .sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
     .map(e => e[0]);
-  return { teamIndex, validGenres, newcomerCheckByTeam, firstReleaseByTeam, genreConfidenceByTeam };
+  return { teamIndex, validGenres, newcomerCheckByTeam, firstReleaseByTeam, genreConfidenceByTeam, lateBloomers };
 }
 
 function parseProgramsCsvMap(text) {
@@ -876,6 +878,7 @@ export function ensureFullData() {
     appState.newcomerCheckByTeam = mergeMaps(appState.newcomerCheckByTeam, extra.newcomerCheckByTeam);
     appState.firstReleaseByTeam = mergeMaps(appState.firstReleaseByTeam, extra.firstReleaseByTeam);
     appState.genreConfidenceByTeam = mergeMaps(appState.genreConfidenceByTeam, extra.genreConfidenceByTeam);
+    appState.lateBloomers = new Set([...(appState.lateBloomers || []), ...extra.lateBloomers]);
     const links = new Map(appState.linksByTeam);
     for (const [k, plats] of indexLinksRows(parseCsvObjects(linksTxt))) links.set(k, mergeMaps(links.get(k), plats));
     appState.linksByTeam = links;
@@ -1056,6 +1059,7 @@ export async function bootstrapData(onStatus = () => {}) {
     newcomerCheckByTeam,
     firstReleaseByTeam,
     genreConfidenceByTeam,
+    lateBloomers,
   } = parseTeamsCsvIndex(teamsCsv);
   // 날씬한 파일이면 장르 순서는 전체 팀 기준(app_slim.valid_genres) — 필터·차트 기본 장르가 전체 파일과 같게
   appState.validGenres = slimMode && Array.isArray(meta.app_slim.valid_genres) ? meta.app_slim.valid_genres : validGenres;
@@ -1063,6 +1067,7 @@ export async function bootstrapData(onStatus = () => {}) {
   appState.newcomerCheckByTeam = newcomerCheckByTeam;
   appState.firstReleaseByTeam = firstReleaseByTeam;
   appState.genreConfidenceByTeam = genreConfidenceByTeam;
+  appState.lateBloomers = lateBloomers;
   appState.teamCitiesByTeam = new Map();
   appState.programLabels = parseProgramsCsvMap(progCsv);
   appState.linksByTeam = indexLinksRows(parseCsvObjects(linksCsv));

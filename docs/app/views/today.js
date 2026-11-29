@@ -34,7 +34,7 @@ import { renderOnboardingStripHtml } from '../components/onboarding_cards.js';
 import { renderEvidenceFooterHtml } from './mine.js';
 import { homeChartRowHtml } from '../home_chart_rows.js';
 import { pickWeeklyTeams, weeklyPicksHtml } from '../home_picks.js';
-import { rankWhyLines } from '../why_rank.js';
+import { rankWhyLines, whyFacts } from '../why_rank.js';
 import { updatedLine } from '../venue_filters.js';
 
 const HEADLINE_ALERT_TYPES = [
@@ -222,11 +222,8 @@ export async function renderTodayView(root) {
     fetchJson('data/review_inbox.json', true).catch(() => null),   // 웹에서 올린 검수 결과 중 반영 대기 수 (0이면 줄 없음)
   ]);
   // '이번 주 볼 신인' 이유: 발굴과 같이 상위 100팀에서 드문 이유부터 (why_rank.js)
-  const pickWhy = rankWhyLines(candRows.slice(0, 100).map(r => ({
-    ...r,
-    first_release: appState.firstReleaseByTeam?.get(r.team_key) || r.first_release || '',
-    home_city: appState.teamCitiesByTeam?.get(r.team_key)?.home_city || '',   // 홈에선 도시 표(660KB)를 따로 받지 않음 — 이미 받았을 때만 '지방 기반'
-  })), { asOf });
+  // 홈에선 도시 표(660KB)를 따로 받지 않음 — 이미 받았을 때만 '지방 기반'
+  const pickWhy = rankWhyLines(candRows.slice(0, 100).map(r => whyFacts(r, appState)), { asOf });
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
     const subVenues = new Set(listVenueSubs());

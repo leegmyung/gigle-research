@@ -102,10 +102,26 @@ export function alertDateText(a) {
   if (!date) return '';
   if (!found) return date;
   const gapDays = (Date.parse(found) - Date.parse(date)) / 86400000;
-  return Number.isFinite(gapDays) && gapDays > OLD_DATE_DAYS ? `발표 ${date} · 기록 추가 ${found.slice(5)}` : date;
+  if (!(Number.isFinite(gapDays) && gapDays > OLD_DATE_DAYS)) return date;
+  return `발표 ${date} · ${a?.late ? '늦게 확인' : '기록 추가'} ${found.slice(5)}`;
 }
 
-export function alertRowHtml({ a, stars }, { isWatch = false, isSubVenue = false, typeLabel = '' } = {}) {
+const LATE_NOTE_RE = /\s*\(늦게 확인 — \d{4}-\d{2}-\d{2} 일\)/;
+
+/**
+ * 알림 줄 글에서 같은 말 두 번을 뺀 알맹이 (2026-11-29): 종류 꼬리표와 같은 앞말('큰 공연장 첫 출연 — ')과
+ * 오른쪽 날짜 줄에 있는 '(늦게 확인 — 날짜 일)'.
+ * @param {string} text 알림 글
+ * @param {string} kindLabel 그 줄의 종류 이름(꼬리표·제목)
+ */
+export function alertBodyText(text, kindLabel = '') {
+  let out = String(text || '').replace(LATE_NOTE_RE, '');
+  const prefix = kindLabel ? `${kindLabel} — ` : '';
+  if (prefix && out.startsWith(prefix) && out.length > prefix.length) out = out.slice(prefix.length);
+  return out;
+}
+
+export function alertRowHtml({ a, stars }, { isWatch = false, isSubVenue = false, typeLabel = '', kindLabel = '' } = {}) {
   const ev = evidenceItems(a);
   const textCls = UP_TYPES.has(a.type) ? ' is-up' : '';
   const chipHtml = typeLabel
@@ -126,7 +142,7 @@ export function alertRowHtml({ a, stars }, { isWatch = false, isSubVenue = false
             ${relBadge}
             ${playButtonHtml(a.team_key, a.name || a.team_key, { variant: 'icon' })}
           </span>
-          <span class="today-alert-text${textCls}">${escapeHtml(a.text)}</span>
+          <span class="today-alert-text${textCls}">${escapeHtml(alertBodyText(a.text, kindLabel || typeLabel))}</span>
           <span class="today-alert-meta mono">${escapeHtml(alertDateText(a))}</span>
         </summary>
         <div class="alert-evidence">

@@ -48,3 +48,16 @@ test('큰 페스티벌 첫 출연: 이름은 쉬운 말, 옛 기록 추가는 �
   assert.doesNotMatch(html, /옛팀/);
   assert.match(html, /에프/);
 });
+
+// 알림 줄 글 겹침 줄이기 (2026-11-29 정리): 종류 꼬리표와 같은 앞말 · 오른쪽 날짜와 같은 '(늦게 확인 — 날짜 일)'은 글에서 뺌
+test("알림 글: 종류 꼬리표와 같은 앞말('큰 공연장 첫 출연 — ')과 '(늦게 확인 — 날짜 일)'은 빼고 알맹이만", async () => {
+  const { alertBodyText, alertDateText } = await import('../../docs/app/views/today_alerts.js');
+  assert.equal(alertBodyText('큰 공연장 첫 출연 — 롤링홀 (대형)', '큰 공연장 첫 출연'), '롤링홀 (대형)');
+  assert.equal(alertBodyText('큰 페스티벌 첫 출연 — 사운드 플래닛 2025', '과거 큰 페스티벌 기록 추가'), '큰 페스티벌 첫 출연 — 사운드 플래닛 2025', '꼬리표와 다르면 그대로');
+  assert.equal(alertBodyText('cmyk 선정 (늦게 확인 — 2026-04-20 일)', '새 선정·지원'), 'cmyk 선정');
+  assert.equal(alertBodyText('124위 → 19위 (+105)', ''), '124위 → 19위 (+105)');
+  assert.equal(alertBodyText('', '새 공연'), '');
+  // 늦게 확인된 건 오른쪽 날짜 줄이 '늦게 확인'으로 (글에서 뺀 말을 여기서 한 번)
+  assert.equal(alertDateText({ date: '2026-04-20', found_on: '2026-11-29', late: true }), '발표 2026-04-20 · 늦게 확인 11-29');
+  assert.equal(alertDateText({ date: '2022-05-24', found_on: '2026-11-28' }), '발표 2022-05-24 · 기록 추가 11-28');
+});

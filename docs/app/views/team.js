@@ -677,7 +677,7 @@ export async function renderTeamView(root, teamKey) {
     hasCityData: appState.teamCitiesByTeam.size > 0,
     firstRelease: profile?.first_release || appState.firstReleaseByTeam.get(teamKey) || stageInfo?.first_release || '',
     genre,
-    lateBloomer: isLateBloomer(profile),   // teams.csv late_bloomer (config/debut_overrides.json 에서 내보냄 — 열이 없으면 표시 안 함)
+    lateBloomer: isLateBloomer(profile) || Boolean(appState.lateBloomers?.has(teamKey)),   // teams.csv late_bloomer (config/debut_overrides.json 에서 내보냄)
   });
   const pulseCtx = { timeline, asOf, rc: rcRow };
   const activeTab = activeTeamTab();

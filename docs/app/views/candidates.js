@@ -666,6 +666,7 @@ export async function renderCandidatesView(root) {
       first_release: firstRel,
       genre_confidence: genreConf,
       home_city: cityInfo?.home_city || rc?.home_city || '',
+      late_bloomer: appState.lateBloomers?.has(r.team_key) || false,   // 주목 이유 '늦깎이' (why_rank.js)
       why_line: plainWhyLine(r),
       next_gig: ng,
       next_gig_text: ng ? formatNextGigText(ng) : '',

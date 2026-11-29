@@ -64,6 +64,7 @@ _자동 생성: `python3 scripts/build_data_dictionary.py` — 칸 이름은 코
 | `agency` | 소속사 | — |
 | `newcomer_check` | 신인 판정 확인 상태 — verified 첫 발매일 있음(사람 확인 데뷔일 포함) / unverified 첫 발매일 없고 그 팀을 처음 본 출처의 수집 시작 90일 안에 처음 봄(그 전부터 활동했을 수 있어 신인인지 확실치 않음) / first_seen 첫 발매일 없고 그 뒤에 처음 봄 / kopis_only 신호가 KOPIS(검증 대기)에서만 나온 팀 — 공연장·도시 출연 팀으론 보이되 후보 풀·떠오르는 팀·발굴 단계·갓 데뷔에서 뺌(2026-11-29). 나머지 값은 표시용 — 점수·후보군엔 안 씀 | — |
 | `genre_confidence` | 대표 장르의 확신도 — profile 멜론·발매 장르·사람 확인 / press 확실한 출처 힌트(리드머·밴드 디스커버리) / inferred 같은 무대 다수결·공연장 성향·약한 출처 힌트로 추정 / review 매체 리뷰 장르(음악취향Y·overtone·VISLA) / inferred_low 같은 무대에 장르 아는 팀이 1팀뿐(확신 낮음) — 이 셋은 앱 필터·표시에만('추정' 꼬리표), 비교·분석엔 안 씀(docs/genre_fill.md) / 빈칸 모름 | — |
+| `late_bloomer` | 늦깎이 표시 — 'true' = 사람이 확인한 데뷔일과 우리 첫 기록이 5년 넘게 차이(config/debut_overrides.json late_bloomer), 아니면 빈칸. 팀 머리 꼬리표·주목 이유에만 쓰고 점수·후보군엔 안 씀 (2026-11-29) | — |
 
 ### `outcomes`
 

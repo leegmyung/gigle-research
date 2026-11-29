@@ -12,6 +12,7 @@ import {
   ensureVideosLoaded, loadAlertsJson, queryCandidates, queryDiscoveryStages, queryUpcomingGigs, queryWatchlistEnriched,
 } from '../db.js';
 import { pickWeeklyTeams, weeklyPicksHtml } from '../home_picks.js';
+import { rankWhyLines, whyFacts } from '../why_rank.js';
 import { watchSummary, watchSummaryLine } from '../watch_summary.js';
 import { loadEventStars } from '../db_team_extras.js';
 import { listSavedFilters } from '../saved_filters.js';
@@ -118,6 +119,7 @@ export async function renderWatchlistView(root) {
   let eventStarsMap = null;
   let summary = null;
   let picks = [];   // 비었을 때 추천 (이번 주 볼 신인 5팀 — 홈과 같은 규칙)
+  let pickWhy = new Map();   // 추천 줄 이유 — 홈·발굴과 같이 상위 100팀에서 드문 이유부터 (why_rank.js)
 
   async function loadAll() {
     const raw = getWatchlist();
@@ -137,6 +139,7 @@ export async function renderWatchlistView(root) {
     if (!rows.length) {
       const cands = await queryCandidates().catch(() => []);
       picks = pickWeeklyTeams(cands, alertsData?.alerts || [], appState.cfg.as_of || appState.dataEnd);
+      pickWhy = rankWhyLines(cands.slice(0, 100).map(r => whyFacts(r, appState)), { asOf: appState.cfg.as_of || appState.dataEnd });
     }
     if (rows.length) {
       const asOf = appState.cfg.as_of || appState.dataEnd;
@@ -206,7 +209,7 @@ export async function renderWatchlistView(root) {
         actionLabel: '발굴 프리셋으로 찾기',
         actionHref: '#/discover',
       })}
-      ${picks.length ? `${weeklyPicksHtml(picks)}
+      ${picks.length ? `${weeklyPicksHtml(picks, pickWhy)}
         <p class="mine-picks-all"><button type="button" class="btn btn-sm btn-primary" id="btnWatchAllPicks">☆ 추천 ${fmtInt(picks.length)}팀 모두 담기</button></p>` : ''}`;
     }
 

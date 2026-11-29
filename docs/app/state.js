@@ -252,6 +252,7 @@ export const appState = {
   imageMetaByTeam: new Map(), // team_key → { url, source }
   newcomerCheckByTeam: new Map(), // team_key → 'verified' | 'unverified' | 'first_seen' (optional column)
   firstReleaseByTeam: new Map(), // team_key → 'YYYY-MM-DD'
+  lateBloomers: new Set(), // 늦깎이 팀 키 (teams.csv late_bloomer — config/debut_overrides.json)
   genreConfidenceByTeam: new Map(), // team_key → 'inferred' | ...
   teamCitiesByTeam: new Map(), // team_key → { home_city, cities, first_city, ... }
   teamIndex: [], // [{team_key, display_name, primary_genre}] for autocomplete

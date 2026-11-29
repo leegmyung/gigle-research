@@ -2,8 +2,8 @@
  * 발굴 '주목 이유' 한 줄 — 그 팀만의 다른 점이 앞에 오게 (2026-11-29 발굴 2차 정리).
  * 예전 plainWhyLine(ui.js)은 늘 같은 순서라 상위 100팀 거의 모두가 '최근 2년 공연장 N곳 · 수상 팀과 같은 무대 …'로 같았다.
  * 여기서는 이유마다 목록 안에서 몇 팀에 나오는지 세어, 드문 이유를 앞에 두고 흔한 이유는 뒤로 보낸다.
- * 새 재료: 첫 발매 N개월(24개월 안) · 서울 밖 기반 도시 · 최근 1년 안에 더 큰 무대 첫 출연(venue_ladder.json).
- * 늦깎이 표시는 아직 화면 자료(docs/lab/data)에 없어 넣지 않음.
+ * 새 재료: 첫 발매 N개월(24개월 안) · 서울 밖 기반 도시 · 최근 1년 안에 더 큰 무대 첫 출연(venue_ladder.json) ·
+ * 늦깎이(teams.csv late_bloomer — config/debut_overrides.json 에서 내보냄, 2026-11-29).
  * 쓰는 곳: views/candidates.js · 시험: tests/js/why_rank.test.mjs
  */
 import { venueSizeLabel } from './easy_terms.js';
@@ -49,6 +49,10 @@ export function whyParts(r, ctx = {}) {
     const m = monthsBetween(r.first_release, ctx.asOf);
     if (m !== null && m >= 0 && m <= RECENT_RELEASE_MONTHS) parts.push({ key: 'debut', level: -m, text: m === 0 ? '첫 발매 1개월 안' : `첫 발매 ${m}개월` });
   }
+  if (r.late_bloomer === true) {
+    const yr = /^\d{4}/.test(String(r.first_release || '')) ? String(r.first_release).slice(0, 4) : '';
+    parts.push({ key: 'late', level: 1, text: yr ? `늦깎이 (${yr}년 데뷔)` : '늦깎이' });
+  }
   const city = String(r.home_city || '').trim();
   if (city && city !== '서울') parts.push({ key: 'local', level: 1, text: `${city} 기반` });
   const lad = ctx.ladderTeams?.[r.team_key];
@@ -57,6 +61,21 @@ export function whyParts(r, ctx = {}) {
     if (d !== null && d >= 0 && d <= RECENT_RISE_DAYS) parts.push({ key: 'rise', level: 1, text: `${venueSizeLabel(lad.max)} 무대 첫 출연 (${String(lad.rise_date).slice(0, 7)})` });
   }
   return parts;
+}
+
+/**
+ * 줄에 이유 재료(첫 발매·활동 도시·늦깎이)를 채운 새 객체 — 발굴·차트·홈이 같은 방식으로 (원본은 바꾸지 않음).
+ * @param {object} r 후보 줄 (team_key)
+ * @param {{firstReleaseByTeam?:Map<string,string>, teamCitiesByTeam?:Map<string,{home_city?:string}>, lateBloomers?:Set<string>}} state appState
+ */
+export function whyFacts(r, state = {}) {
+  const key = r.team_key;
+  return {
+    ...r,
+    first_release: state.firstReleaseByTeam?.get(key) || r.first_release || '',
+    home_city: state.teamCitiesByTeam?.get(key)?.home_city || r.home_city || '',
+    late_bloomer: Boolean(state.lateBloomers?.has(key)),
+  };
 }
 
 /**

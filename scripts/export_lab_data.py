@@ -43,7 +43,8 @@ YT_CHANNELS = ROOT / "data" / "raw" / "state" / "yt_channels.json"   # collect_y
 
 SIGNAL_FIELDS = ["team_key", "branch", "source", "program", "stage_rank", "signal_date", "venue", "role"]
 TEAM_FIELDS = ["team_key", "display_name", "first_seen", "first_release", "fan_count", "album_count",
-               "profile_status", "primary_genre", "agency", "newcomer_check", "genre_confidence"]
+               "profile_status", "primary_genre", "agency", "newcomer_check", "genre_confidence",
+               "late_bloomer"]   # late_bloomer: 'true' = 늦깎이(config/debut_overrides.json, 데뷔와 첫 기록이 5년 넘게 차이) · 아니면 빈칸
 # 신인 판정 확인 상태 (2026-11-27 사용자 결정: 후보에서 빼지 않고 표시만, 점수·검증엔 안 씀)
 NEWCOMER_CHECK_DAYS = 90   # 출처 수집 시작 뒤 이 기간 안에 처음 본 팀은 그 전부터 활동했을 수 있다 (데이터 시작점에 잘림)
 LINK_FIELDS = ["team_key", "platform", "url"]
@@ -239,6 +240,12 @@ def loaded_debut_overrides(config: Dict[str, dict], run: Run) -> Tuple[Dict[str,
     return used, pending
 
 
+def late_bloomer_keys(config: Dict[str, dict]) -> set:
+    """debut_overrides 항목 중 late_bloomer 가 참인 팀 키. 데뷔일 보류(DB 아직) 여부와 상관없이 config 그대로 —
+    늦깎이 표시는 점수·정답 셈에 안 쓰는 화면 꼬리표라 load_pg 와 어긋나도 data_checks 일관성이 깨지지 않는다."""
+    return {k for k, e in (config or {}).items() if isinstance(e, dict) and e.get("late_bloomer") is True}
+
+
 def press_genres_by_team(rows: List[dict], reference: Dict[str, str]) -> Dict[str, str]:
     """매체 리뷰 행(team_key·url·genre) → {팀: '장르|장르'}. 행의 genre 가 비면 참고 파일(주소 → 장르)로 보탠다."""
     out: Dict[str, List[str]] = {}
@@ -257,13 +264,14 @@ def _press_genre_ref() -> Dict[str, str]:
 
 
 def team_rows(rows: List[dict], roles: dict | None = None, debut_overrides: Dict[str, dict] | None = None,
-              genre_overrides: Dict[str, dict] | None = None) -> List[dict]:
+              genre_overrides: Dict[str, dict] | None = None, late_bloomers: set | None = None) -> List[dict]:
     """도우미 열(raw_genres 등)로 대표 장르를 정하고, 프로필 없는 팀은 unknown으로.
     candidate_rules.excluded_teams(팀이 아닌 이름·사람이 확인한 기성 팀)는 팀 표에서 빼서 후보군·백테스트에 안 들어가게 한다.
     debut_overrides(사람이 확인한 데뷔일)는 프로필 첫 발매일과 비교해 이른 쪽을 first_release로 — 데뷔는 과거 사실이라
-    과거 기준일 검증에 써도 미래 정보가 새지 않는다. genre_overrides(사람이 확인한 갈래 키)는 자동 추정보다 먼저 쓴다."""
+    과거 기준일 검증에 써도 미래 정보가 새지 않는다. genre_overrides(사람이 확인한 갈래 키)는 자동 추정보다 먼저 쓴다.
+    late_bloomers(늦깎이 팀 키, late_bloomer_keys)는 late_bloomer 열 'true' — 화면 꼬리표·주목 이유용."""
     excluded = ((roles or {}).get("candidate_rules") or {}).get("excluded_teams") or {}
-    debut_overrides, genre_overrides = debut_overrides or {}, genre_overrides or {}
+    debut_overrides, genre_overrides, late_bloomers = debut_overrides or {}, genre_overrides or {}, late_bloomers or set()
     labels = {k: b["label"] for k, b in genre_mod.load_config()["buckets"].items()}
     out = []
     for r in rows:
@@ -272,6 +280,7 @@ def team_rows(rows: List[dict], roles: dict | None = None, debut_overrides: Dict
             continue
         row = {k: r.get(k) or "" for k in TEAM_FIELDS}
         row["profile_status"] = row["profile_status"] or "unknown"
+        row["late_bloomer"] = "true" if key in late_bloomers else ""
         # 대표 장르 + 확신도(profile 플랫폼 장르 / press 확실한 출처 힌트) — 빈칸 추정·리뷰 장르는 export()의 genre_fill
         row["primary_genre"], row["genre_confidence"] = genre_fill.base_genre(
             r.get("raw_genres"), r.get("press_sources"), r.get("sel_programs"))
@@ -827,13 +836,15 @@ def export(out_dir: Path = OUT_DIR, run: Run = psql_csv, today: str | None = Non
     signals = [{**r, "role": signal_role(r, roles)} for r in _records(run(q["signals"]))]
     press = press_genres_by_team(_records(run(q["press_genres"])), press_genre_ref() if press_genre_ref else {})
     team_raw = [{**r, "press_genres": press.get(r.get("team_key") or "", "")} for r in _records(run(q["teams"]))]
-    debut_used, debut_pending = loaded_debut_overrides(load_team_overrides(DEBUT_OVERRIDES_FILE, "debut"), run)
+    debut_config = load_team_overrides(DEBUT_OVERRIDES_FILE, "debut")
+    debut_used, debut_pending = loaded_debut_overrides(debut_config, run)
     if debut_pending:
         print(f"ℹ️ 데뷔일 덮어쓰기 {len(debut_pending)}팀은 DB에 아직 없어 이번 팀 표에 안 씀 (load_pg 를 다시 돌리면 반영): "
               + ", ".join(debut_pending[:10]) + (" …" if len(debut_pending) > 10 else ""))
     teams = team_rows(team_raw, roles,
                       debut_overrides=debut_used,
-                      genre_overrides=load_team_overrides(GENRE_OVERRIDES_FILE, "genre"))
+                      genre_overrides=load_team_overrides(GENRE_OVERRIDES_FILE, "genre"),
+                      late_bloomers=late_bloomer_keys(debut_config))
     teams = first_seen_without_pending(teams, signals, today or date.today().isoformat())
     teams = with_newcomer_check(teams, signals)
     # 장르 빈칸 추정(같은 무대 다수결 → 공연장 성향 → 약한 출처 힌트, 확신도 inferred) — 정답 정보 안 씀 (docs/genre_fill.md)

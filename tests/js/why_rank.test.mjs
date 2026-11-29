@@ -2,7 +2,7 @@
 // 드문 이유(선정 단계·첫 발매 N개월·지방 기반·큰 무대 첫 출연)를 먼저 (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { whyParts, rankWhyLines } from '../../docs/app/why_rank.js';
+import { whyFacts, whyParts, rankWhyLines } from '../../docs/app/why_rank.js';
 
 const CTX = { asOf: '2026-11-27', ladderTeams: { b: { first: 'S', max: 'M', steps: 1, rise_date: '2026-08-10' }, c: { first: 'S', max: 'M', steps: 1, rise_date: '2023-01-01' } } };
 const common = { venues: 7, pts_venues: 1, peer_winner: 1, pts_winner: 1, outlets: 1, pts_outlets: 1 };
@@ -47,4 +47,29 @@ test("숫자 이유는 '목록에서 이 값 이상인 팀 비율'로 드묾을 
   assert.equal(lines.get('top'), '최근 2년 공연장 11곳 · 신인 소개 매체 1곳');
   assert.equal(lines.get('r4'), '신인 소개 매체 3곳 · 최근 2년 공연장 6곳');
   assert.equal(lines.get('r3'), '최근 2년 공연장 4곳 · 신인 소개 매체 1곳', '둘 다 흔하면 원래 순서');
+});
+
+test("늦깎이(teams.csv late_bloomer): '늦깎이 (2006년 데뷔)' — 드문 이유라 앞에 (2026-11-29)", () => {
+  const p = whyParts({ team_key: 'k', late_bloomer: true, first_release: '2006-01-01', ...common }, CTX);
+  assert.ok(p.some(x => x.key === 'late' && x.text === '늦깎이 (2006년 데뷔)'));
+  assert.ok(whyParts({ team_key: 'k', late_bloomer: true }, CTX).some(x => x.text === '늦깎이'), '데뷔일 모르면 늦깎이만');
+  assert.equal(whyParts({ team_key: 'k', late_bloomer: false, ...common }, CTX).some(x => x.key === 'late'), false);
+  const lines = rankWhyLines([
+    { team_key: 'k', late_bloomer: true, first_release: '2006-01-01', ...common },
+    { team_key: 'a', ...common }, { team_key: 'b', ...common },
+  ], { asOf: CTX.asOf });
+  assert.match(lines.get('k'), /^늦깎이 \(2006년 데뷔\) · /);
+});
+
+test('whyFacts: 화면 상태(첫 발매·활동 도시·늦깎이 목록)로 줄에 이유 재료를 채운 새 객체 (원본은 그대로)', () => {
+  const state = {
+    firstReleaseByTeam: new Map([['a', '2025-02-01']]),
+    teamCitiesByTeam: new Map([['a', { home_city: '부산' }]]),
+    lateBloomers: new Set(['a']),
+  };
+  const r = { team_key: 'a', score: 1 };
+  const out = whyFacts(r, state);
+  assert.deepEqual(out, { team_key: 'a', score: 1, first_release: '2025-02-01', home_city: '부산', late_bloomer: true });
+  assert.deepEqual(r, { team_key: 'a', score: 1 });
+  assert.deepEqual(whyFacts({ team_key: 'z', first_release: '2020-01-01' }, {}), { team_key: 'z', first_release: '2020-01-01', home_city: '', late_bloomer: false });
 });

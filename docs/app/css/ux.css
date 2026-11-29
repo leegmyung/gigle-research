@@ -684,3 +684,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   .hb-links > .hb-ev { grid-column: 1; }
   .hb-links > .hb-go { grid-column: 2; }
 }
+/* 페스티벌 페이지 숫자 줄은 3칸(겹치던 2칸을 뺌, 2026-11-29) — 5칸 틀에서 오른쪽이 비지 않게 */
+@media (min-width: 961px) {
+  .place-head .city-kpis.fest-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
