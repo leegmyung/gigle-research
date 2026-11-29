@@ -16,10 +16,10 @@
   }
 }
 .team-tab { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
-.team-tab-n { color: var(--ink-muted); font-weight: 400; font-variant-numeric: tabular-nums; margin-left: 4px; }
-.team-tabpanel { margin-top: var(--space-3, 12px); }
+.team-tab-n { color: var(--ink-muted); font-weight: 400; font-variant-numeric: tabular-nums; margin-left: var(--space-1); }
+.team-tabpanel { margin-top: var(--space-3); }
 .team-tabpanel[hidden] { display: none; }
-.team-evidence-line { margin: var(--space-2, 8px) 0 var(--space-4, 16px); color: var(--ink-muted); font-size: var(--text-xs, 12px); }
+.team-evidence-line { margin: var(--space-2) 0 var(--space-4); color: var(--ink-muted); font-size: var(--text-xs); }
 .team-evidence-line a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .team-evidence-line a:hover { color: var(--accent); }
 
@@ -41,7 +41,7 @@
 /* 비교 화면 '활동 지역' 칩 (views/compare.js — team_base.cityChipNote) */
 .cmp-city-chip {
   display: inline-block;
-  padding: 1px 8px;
+  padding: 1px var(--space-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-card);
   font-weight: 700;

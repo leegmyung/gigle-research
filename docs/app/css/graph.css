@@ -5,7 +5,7 @@
    색은 의미로만: focus = 주인공(점수·후보·이곳) · compare/compare-2 = 비교 기준(회색 두 단계) · neutral = 뜻 없는 한 계열
    · weak = 표본 적음·흐리게 · ref = 기준선 · gig/sel/rel/cur = 신호 갈래. 값은 dataviz 검사기로 맞춤(docs/layout_rules.md 그림 규칙). */
 :root {
-  --viz-focus: #b4501f;   /* 밝은 테마 그림 주인공 — dataviz 검사로 맞춘 값(글자 강조색 --accent 는 대비 때문에 조금 더 진함) */
+  --viz-focus: var(--accent);   /* 그림 주인공 = 강조색 (2026-11-29: 예전엔 #b4501f 고정이라 --accent 를 바꿔도 그림은 주황 그대로였음) */
   --viz-compare: #5e5d5c;
   --viz-compare-2: #929190;
   --viz-neutral: #929190;
@@ -92,7 +92,7 @@
 .rg-head-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -103,7 +103,7 @@
   container-name: rg;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -340,7 +340,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -357,7 +357,7 @@
   bottom: 10px;
   z-index: 2;
   height: 32px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: var(--rg-ctrl-bg);
@@ -377,11 +377,11 @@
   z-index: 1;
   margin: 0;
   max-width: calc(100% - 90px);
-  padding: 4px 10px;
+  padding: var(--space-1) 10px;
   border-radius: 999px;
   background: var(--rg-ctrl-bg);
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   pointer-events: none;
   transition: opacity 0.4s ease;
 }
@@ -390,7 +390,7 @@
 
 .rg .graph-tooltip.rg-tip {
   max-width: 260px;
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   box-shadow: var(--rg-shadow);
 }
 
@@ -401,7 +401,7 @@
 .rg-panel {
   min-width: 0;
   overflow-y: auto;
-  padding: 14px 16px 16px;
+  padding: 14px var(--space-4) var(--space-4);
   background: var(--surface);
   font-size: 13.5px;
   overscroll-behavior: contain;
@@ -437,14 +437,14 @@
   width: 38px;
   height: 4px;
   margin: 0 auto 10px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--line-strong);
 }
 
 .rg-p-head {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: start;
 }
 
@@ -463,7 +463,7 @@
 }
 
 .rg-p-icon.t-venue { border-radius: 12px; }
-.rg-p-icon.t-program { border-radius: 8px; transform: rotate(45deg) scale(0.8); }
+.rg-p-icon.t-program { border-radius: var(--radius-card); transform: rotate(45deg) scale(0.8); }
 .rg-p-icon.t-agency { border-radius: 12px; }
 .rg-p-icon.t-outcome { background: var(--c); color: var(--surface); }
 .rg-p-icon.t-scene { border-style: dashed; }
@@ -471,8 +471,8 @@
 .rg-p-title { min-width: 0; }
 
 .rg-p-title h3 {
-  margin: 4px 0 2px;
-  font-size: 17px;
+  margin: var(--space-1) 0 2px;
+  font-size: var(--text-lg);
   line-height: 1.3;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -510,9 +510,9 @@
 .rg-p-close:hover { color: var(--ink); border-color: var(--line-strong); }
 
 .rg-p-rel {
-  margin: 12px 0 0;
-  padding: 8px 10px;
-  border-radius: 8px;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) 10px;
+  border-radius: var(--radius-card);
   background: var(--surface-alt);
   line-height: 1.5;
 }
@@ -523,20 +523,20 @@
   display: block;
   margin-top: 2px;
   color: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .rg-p-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
 }
 
 .rg-p-actions:empty { display: none; }
 
 .rg-p-status {
-  margin: 8px 0 0;
+  margin: var(--space-2) 0 0;
   color: var(--accent);
   font-size: 12.5px;
   font-weight: 600;
@@ -547,7 +547,7 @@
 .rg-p-nbs h4,
 .rg-p-guide h4 {
   margin: 0 0 6px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
   color: var(--ink-subtle);
   letter-spacing: 0.02em;
@@ -566,7 +566,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 6px;
   border: 0;
   border-radius: 6px;
@@ -589,21 +589,21 @@
 
 .rg-nb-meta {
   color: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
 .rg-nb-more,
 .rg-p-empty {
-  padding: 4px 6px;
+  padding: var(--space-1) 6px;
   margin: 0;
   color: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .rg-p-guide {
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
 
@@ -617,12 +617,12 @@
   font-size: 12.5px;
 }
 
-.rg-p-guide li { display: flex; align-items: center; gap: 8px; }
+.rg-p-guide li { display: flex; align-items: center; gap: var(--space-2); }
 
 .rg-p-tip {
   margin: 10px 0 0;
   color: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
@@ -660,7 +660,7 @@
 .rg-key-color {
   width: 16px;
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: linear-gradient(90deg, var(--rg-team) 0 25%, var(--rg-venue) 25% 50%, var(--rg-program) 50% 75%, var(--rg-agency) 75%);
 }
 
@@ -669,10 +669,10 @@
 .rg-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
+  gap: var(--space-1) var(--space-4);
   margin: 0;
   color: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
 }
 
 .rg-foot span { display: inline-flex; align-items: center; gap: 6px; }
@@ -706,7 +706,7 @@
 .sn-chip-gap {
   flex: 0 0 1px;
   align-self: stretch;
-  margin: 4px 4px;
+  margin: var(--space-1) var(--space-1);
   background: var(--line);
 }
 
@@ -733,7 +733,7 @@
 .rg-chip.is-off .sn-role-mark { opacity: 0.4; }
 
 .sn-win-tag {
-  margin-left: 4px;
+  margin-left: var(--space-1);
   padding: 0 5px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--graph-grade-s, var(--accent)) 16%, transparent);
@@ -744,7 +744,7 @@
   vertical-align: 1px;
 }
 
-.sn-p-icon { font-size: 15px; }
+.sn-p-icon { font-size: var(--text-base); }
 .sn-p-summary .sn-p-icon { --c: var(--rg-scene); }
 
 /* ---------- 공연장 전후 흐름 (components/venue_flow.js — 왼쪽 전 → 이곳 → 오른쪽 뒤) ---------- */
@@ -759,7 +759,7 @@
   container-name: vfl;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 [data-theme="dark"] .vfl {
@@ -799,7 +799,7 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 25%, transparent), var(--ink-muted));
 }
 
-.vfl-key-tip { color: var(--ink-subtle); font-size: 12px; }
+.vfl-key-tip { color: var(--ink-subtle); font-size: var(--text-xs); }
 
 .vfl .is-up { --c: var(--vfl-up); }
 .vfl .is-same { --c: var(--vfl-same); }
@@ -808,7 +808,7 @@
 .vfl-key.is-unknown i { background: transparent; border: 1.5px dashed var(--ink-subtle); }
 
 .vfl-stage {
-  padding: 8px 6px 4px;
+  padding: var(--space-2) 6px var(--space-1);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background-color: var(--vfl-stage);
@@ -837,7 +837,7 @@
 
 .vfl-col-title {
   fill: var(--ink-subtle);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -957,7 +957,7 @@
     max-height: 100vh;
     height: 100vh;
     border-radius: 0;
-    padding: 12px;
+    padding: var(--space-3);
   }
 }
 

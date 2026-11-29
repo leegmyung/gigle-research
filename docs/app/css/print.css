@@ -8,7 +8,7 @@
   top: 6px;
   right: 6px;
   z-index: 3;
-  padding: 2px 8px;
+  padding: 2px var(--space-2);
   font-size: var(--text-xs);
   opacity: 0.85;
 }
@@ -33,20 +33,20 @@
   }
   .print-sheet .ps-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
   .print-sheet .ps-head .avatar { flex: 0 0 auto; width: 96px !important; height: 96px !important; }
-  .print-sheet h1 { font-size: 22pt; margin: 0 0 4px; }
-  .print-sheet h2 { font-size: 12pt; margin: 12px 0 4px; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
-  .print-sheet .team-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10pt; }
-  .print-sheet .team-keystats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+  .print-sheet h1 { font-size: 22pt; margin: 0 0 var(--space-1); }
+  .print-sheet h2 { font-size: 12pt; margin: var(--space-3) 0 var(--space-1); border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+  .print-sheet .team-facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: 10pt; }
+  .print-sheet .team-keystats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: var(--space-2) 0; }
   .print-sheet .ks-plats { display: none; }          /* 링크 아이콘은 종이에선 쓸모없음 */
-  .print-sheet .ks-tile { border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; background: #fff; }
+  .print-sheet .ks-tile { border: 1px solid #ccc; border-radius: 6px; padding: 6px var(--space-2); background: #fff; }
   .print-sheet .ks-value { font-size: 16pt; }
-  .print-sheet .ps-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .print-sheet .ps-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
   .print-sheet .ps-list { margin: 0; padding-left: 18px; }
   .print-sheet .ps-list li { margin: 2px 0; break-inside: avoid; }
-  .print-sheet .ps-date { font-variant-numeric: tabular-nums; color: #555; margin-right: 4px; }
-  .print-sheet .ps-stars { color: #b4501f; margin-right: 4px; }
+  .print-sheet .ps-date { font-variant-numeric: tabular-nums; color: #555; margin-right: var(--space-1); }
+  .print-sheet .ps-stars { color: var(--accent-light); margin-right: var(--space-1); }
   .print-sheet .ps-detail { color: #555; }
-  .print-sheet .ps-tag { border: 1px solid #b4501f; color: #b4501f; border-radius: 4px; padding: 0 4px; font-size: 9pt; }
+  .print-sheet .ps-tag { border: 1px solid var(--accent-light); color: var(--accent-light); border-radius: var(--radius); padding: 0 var(--space-1); font-size: 9pt; }
   .print-sheet .ps-foot { margin-top: 14px; font-size: 8.5pt; color: #777; word-break: break-all; }
   .print-sheet .cd-infotip, .print-sheet button { display: none !important; }
 }

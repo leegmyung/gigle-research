@@ -3,26 +3,26 @@
 
 /* 검색 결과 화면 #/search (views/search.js) */
 .search-view { max-width: 960px; }
-.sr-form { margin: 0 0 var(--space-3, 12px); }
+.sr-form { margin: 0 0 var(--space-3); }
 .sr-input { width: 100%; max-width: 560px; }
 .sr-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sr-summary { margin: 0 0 var(--space-3, 12px); }
-.sr-group { margin-bottom: var(--space-3, 12px); }
-.sr-group-title { font-size: var(--text-h3, 15px); margin: 0 0 var(--space-2, 8px); }
+.sr-summary { margin: 0 0 var(--space-3); }
+.sr-group { margin-bottom: var(--space-3); }
+.sr-group-title { font-size: var(--text-h3, var(--text-base)); margin: 0 0 var(--space-2); }
 .sr-count { color: var(--ink-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .sr-list { list-style: none; margin: 0; padding: 0; }
 .sr-row + .sr-row { border-top: 1px solid var(--line); }
-.sr-link { display: flex; align-items: center; gap: var(--space-2, 8px); flex-wrap: wrap; min-height: 44px; padding: 6px 4px;
+.sr-link { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; min-height: 44px; padding: 6px var(--space-1);
   color: var(--ink); text-decoration: none; }
 .sr-link:hover, .sr-link:focus-visible { background: var(--surface); }
 .sr-name { font-weight: 600; }
 /* 이름 칸 폭 고정(넘치면 말줄임) → 뒤의 단계 꼬리표가 줄마다 같은 자리 (docs/layout_rules.md 2절) */
 .sr-link > .sr-name { flex: 0 1 16em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sr-link > .f-search-stage { flex: none; }
-.sr-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-left: auto; color: var(--ink-muted); font-size: var(--text-xs, 12px);
+.sr-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) 10px; margin-left: auto; color: var(--ink-muted); font-size: var(--text-xs);
   font-variant-numeric: tabular-nums; }
-.sr-more { margin-top: var(--space-2, 8px); }
-.sr-chips { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); }
+.sr-more { margin-top: var(--space-2); }
+.sr-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .f-search-opt.f-search-all .f-search-opt-name { color: var(--accent); }
 @media (max-width: 480px) {
   .sr-meta { margin-left: 36px; width: 100%; }
@@ -31,4 +31,4 @@
 /* 검색 드롭다운 팀 줄: 고르기 버튼 + ▶ (components/global_search.js) */
 .f-search-row { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
 .f-search-row > .f-search-opt { flex: 1 1 auto; min-width: 0; border-bottom: 0; }
-.f-search-row > .play-btn { flex: 0 0 auto; margin: 0 8px 0 2px; }
+.f-search-row > .play-btn { flex: 0 0 auto; margin: 0 var(--space-2) 0 2px; }

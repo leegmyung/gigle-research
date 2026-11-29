@@ -2,8 +2,8 @@
 
 /* ② 팀 머리 '💡 왜 이 팀?' 한 줄 */
 .ux-team-why {
-  margin: 6px 0 8px;
-  font-size: var(--text-md, 15px);
+  margin: 6px 0 var(--space-2);
+  font-size: var(--text-base);
   line-height: 1.45;
   color: var(--ink);
   font-weight: 600;
@@ -85,7 +85,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .disc-saved-lbl { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-subtle); }
 .disc-saved {
   min-height: 32px;
-  padding: 4px 10px;
+  padding: var(--space-1) 10px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
@@ -142,7 +142,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   border-radius: var(--radius-card);
   background: var(--surface);
 }
-.venue-qa-q { margin: 0 0 4px; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-subtle); }
+.venue-qa-q { margin: 0 0 var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-subtle); }
 .venue-qa-a { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
 .venue-qa-item.is-lead { border-color: var(--accent); }
 .venue-meta-fold { margin: var(--space-2) 0 0; }
@@ -357,8 +357,8 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 /* 표본 줄: 기계가 먼저 본 답 (다른 출처와 일치·불일치) */
 .rv-machine-line { margin-top: 2px; white-space: normal; }
 .rv-web { margin-top: 2px; white-space: normal; color: var(--ink-muted); }
-.rv-web-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
-.rv-machine { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
+.rv-web-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius); white-space: nowrap; }
+.rv-machine { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius); white-space: nowrap; }
 .rv-machine.is-agree { color: var(--up, #1f7a3a); }
 .rv-machine.is-disagree { color: var(--down, #b3261e); border-color: currentColor; font-weight: 600; }
 .rv-today { border-left: 3px solid var(--viz-focus, var(--accent)); }
@@ -376,7 +376,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .rv-table tr.is-done td { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
 .rv-upload-note { margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
 .rv-upload-note #rvUpClear { margin-left: var(--space-1); }
-.rv-up-tag { display: inline-block; margin-left: var(--space-1); padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: var(--text-xs, 12px); color: var(--ink-muted); }
+.rv-up-tag { display: inline-block; margin-left: var(--space-1); padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius); font-size: var(--text-xs); color: var(--ink-muted); }
 .rv-auto { margin-top: var(--space-1); padding: 2px 6px; border-left: 3px solid var(--accent); background: var(--accent-soft); }
 
 @media (max-width: 640px) {
@@ -413,7 +413,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 0 2px 4px;
+  padding: 0 2px var(--space-1);
   color: var(--ink);
   text-align: center;
   text-decoration: none;
@@ -465,7 +465,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .gig-recent-list > li:first-child { border-top: 0; }
 .rg-date { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .rg-venue { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rg-tags { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.rg-tags { display: inline-flex; gap: var(--space-1); justify-content: flex-end; }
 
 @media (max-width: 640px) {
   /* 휴대폰: 가로줄 대신 세로 목록 (점 · 이름 · 날짜) */
@@ -520,13 +520,13 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .vs-kpi-sub { font-size: var(--text-xs); color: var(--ink-muted); word-break: keep-all; }
 .vs-limits-title { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-sm); }
 .vs-limits { margin: 0; padding-left: var(--space-4); font-size: var(--text-sm); color: var(--ink); }
-.vs-limit + .vs-limit { margin-top: 4px; }
+.vs-limit + .vs-limit { margin-top: var(--space-1); }
 .vs-links { margin: var(--space-3) 0 0; }
 
 .verify-nav-tabs.is-grouped { gap: 0; align-items: stretch; }
 .verify-nav-group { display: flex; flex-direction: column; min-width: 0; padding: 0 var(--space-2); }
 .verify-nav-group + .verify-nav-group { border-left: 1px solid var(--line); }
-.verify-nav-q { padding: 6px 12px 0; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-muted); white-space: nowrap; }
+.verify-nav-q { padding: 6px var(--space-3) 0; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-muted); white-space: nowrap; }
 .verify-nav-group.is-current .verify-nav-q { color: var(--accent); }
 .verify-nav-group-tabs { display: flex; flex-wrap: wrap; }
 
@@ -588,7 +588,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .vl-f-lbl { padding: 0; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--ink-muted); }
 .vl-f .select, .vl-f .input { width: 100%; min-width: 0; }
 .vl-f .select:disabled { opacity: 0.6; }
-.vl-check { display: flex; align-items: center; gap: 8px; min-height: 28px; font-size: var(--text-sm); cursor: pointer; }
+.vl-check { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; font-size: var(--text-sm); cursor: pointer; }
 .vl-check input { margin: 0; flex: 0 0 auto; }
 .vl-f-n { margin-left: auto; font-size: var(--text-xs); color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 .vl-reset { justify-self: start; }
@@ -596,7 +596,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .vl-results-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
 .vl-count { margin: 0; font-variant-numeric: tabular-nums; }
 .vl-sort { display: inline-flex; align-items: center; gap: 6px; }
-.vl-sep { margin: 0 4px; color: var(--ink-subtle); }
+.vl-sep { margin: 0 var(--space-1); color: var(--ink-subtle); }
 .vl-up { font-size: var(--text-xs); color: var(--accent); white-space: nowrap; }
 .vl-empty { margin: var(--space-4) 0; }
 
@@ -669,7 +669,7 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   .chart-table tbody tr.clickable { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); border-bottom: 1px solid var(--line); }
   .chart-table tbody tr.clickable > td { display: none; border-bottom: none; }
   .chart-table tbody tr.clickable > td.chart-team-col,
-  .chart-table tbody tr.clickable > td.chart-score-col { display: block; width: auto; padding: 10px 12px; }
+  .chart-table tbody tr.clickable > td.chart-score-col { display: block; width: auto; padding: 10px var(--space-3); }
   .chart-table tbody tr.clickable > td.chart-score-col { font-weight: var(--weight-semi); }
 }
 /* 팀 페이지 정리 (2026-11-29): 출처는 맨 아래 한 줄에 작게(왼쪽) + 데이터 오류 신고(오른쪽) · 늦깎이 꼬리표는 옅은 색(강조색 아님) */

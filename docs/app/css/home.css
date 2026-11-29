@@ -5,9 +5,9 @@
 .v2-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-1);
   border-bottom: 1px solid var(--line);
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-4);
 }
 
 .v2-tab {
@@ -62,7 +62,7 @@
 .mine-page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -76,14 +76,14 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
 }
 
 .home-headline-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   flex-wrap: wrap;
   margin-bottom: 10px;
 }
@@ -91,7 +91,7 @@
 .home-headline-kicker {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
   min-width: 0;
 }
@@ -159,7 +159,7 @@
 
 .home-alerts-mine-note {
   margin: 0 0 10px;
-  padding: 8px 10px;
+  padding: var(--space-2) 10px;
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
@@ -229,8 +229,8 @@
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto auto auto;   /* 순위 · 팀 · ▶ · 숫자 · 관심 */
   align-items: center;
-  gap: 8px;
-  padding: 8px 0;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
   border-top: 1px solid var(--line);
   min-width: 0;
 }
@@ -251,7 +251,7 @@
 .home-chart-team {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
   text-decoration: none;
   color: var(--ink);
@@ -287,7 +287,7 @@
 .home-quick-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .home-quick-link {
@@ -319,7 +319,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 14px;
   background: var(--warn-bg);
   border: 1px solid var(--warn-line);
@@ -341,7 +341,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 14px;
+  gap: var(--space-2) 14px;
   padding: 10px 14px;
   background: var(--surface-alt);
   border: 1px solid var(--line);
@@ -377,7 +377,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .home-evidence-links a {
@@ -411,7 +411,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .alerts-filter-lbl {
@@ -423,7 +423,7 @@
 .alerts-seg {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .alerts-type-chips {
@@ -484,8 +484,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -503,7 +503,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   margin-bottom: 6px;
 }
 
@@ -517,7 +517,7 @@
 .mine-panel {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -548,8 +548,8 @@
 .mine-filter-item {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px 0;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -563,14 +563,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: var(--space-2) var(--space-3);
 }
 
 .mine-filter-title-wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -605,14 +605,14 @@
 .mine-filter-match {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .mine-filter-match-line {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 /* ---------- 반응형 (모바일 375px 가로 넘침 0) ---------- */
@@ -625,7 +625,7 @@
 @media (max-width: 520px) {
   .v2-tab {
     min-height: 44px;
-    padding: 8px 10px;
+    padding: var(--space-2) 10px;
     font-size: 0.86rem;
   }
 

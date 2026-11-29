@@ -16,8 +16,8 @@
   display: grid;
   grid-template-columns: minmax(160px, 240px) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 8px 16px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -35,17 +35,17 @@
 .mp-name { font-size: var(--text-sm); }
 .mp-sub { font-size: var(--text-xs); color: var(--ink-muted); }
 .mp-stage { min-width: 0; display: flex; align-items: center; }
-.mp-frame { border: 0; display: block; border-radius: 8px; background: var(--surface-alt); }
+.mp-frame { border: 0; display: block; border-radius: var(--radius-card); background: var(--surface-alt); }
 .mp-frame-audio { width: 100%; height: 80px; }
 .mp-frame-video { width: 142px; height: 80px; }
 .mini-player.is-expanded .mp-frame-video { width: 356px; height: 200px; }
 .mp-empty { margin: 0; font-size: var(--text-sm); color: var(--ink-muted); }
-.mp-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.mp-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.mp-side { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; justify-content: flex-end; }
+.mp-tabs { display: flex; gap: var(--space-1); flex-wrap: wrap; }
 .mp-tab {
   font: inherit;
   font-size: var(--text-xs);
-  padding: 4px 8px;
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--surface);
@@ -53,7 +53,7 @@
   cursor: pointer;
 }
 .mp-tab.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.mp-ctrl { display: flex; gap: 4px; }
+.mp-ctrl { display: flex; gap: var(--space-1); }
 
 /* 플레이어가 열려 있으면 본문 끝·알림 상자가 가려지지 않게 */
 body.has-mini-player .view-main { padding-bottom: 120px; }
@@ -69,8 +69,8 @@ body.has-mini-player .app-toast { bottom: 116px; }
   .mp-inner {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "team ctrl" "stage stage" "tabs tabs";
-    gap: 6px 8px;
-    padding: 6px 12px 8px;
+    gap: 6px var(--space-2);
+    padding: 6px var(--space-3) var(--space-2);
   }
   .mp-team { grid-area: team; }
   .mp-side { display: contents; }
@@ -85,25 +85,25 @@ body.has-mini-player .app-toast { bottom: 116px; }
 }
 
 /* 표 안 팀 칸: 사진 · 이름 · ▶ (차트·알림·검색) */
-.team-cell-inline { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.team-cell-inline { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .team-cell-inline > .avatar { flex: 0 0 auto; }
 .team-cell-inline > .play-btn { flex: 0 0 auto; }
-.sr-row:has(> .play-btn) { display: flex; align-items: center; gap: 8px; }
+.sr-row:has(> .play-btn) { display: flex; align-items: center; gap: var(--space-2); }
 .sr-row:has(> .play-btn) > .sr-link { flex: 1 1 auto; min-width: 0; }
 
 /* 팀 머리 '핵심 숫자 4개 + 출처 아이콘' (Chartmetric 아티스트 머리 지표 타일처럼) */
 .team-keystats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: stretch;
-  margin: 12px 0 4px;
+  margin: var(--space-3) 0 var(--space-1);
 }
 .ks-tile {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -112,15 +112,15 @@ body.has-mini-player .app-toast { bottom: 116px; }
 .ks-label { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--ink-muted); }
 .ks-src {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 20px; height: 18px; padding: 0 4px;
-  border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
+  min-width: 20px; height: 18px; padding: 0 var(--space-1);
+  border-radius: var(--radius); font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
   background: var(--surface-2); color: var(--ink);
 }
 .ks-src-score { background: var(--accent); color: var(--accent-ink); }
-.ks-src-videos { background: #c4302b; color: #fff; }
+.ks-src-videos { background: var(--brand-youtube); color: #fff; }
 .ks-value { font-size: var(--text-xl); font-variant-numeric: tabular-nums; line-height: 1.2; }
 .ks-sub { font-size: var(--text-xs); color: var(--ink-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ks-plats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 4px; }
+.ks-plats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 var(--space-1); }
 .ks-plat {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 50%;
@@ -129,7 +129,7 @@ body.has-mini-player .app-toast { bottom: 116px; }
 }
 .ks-plat:hover, .ks-plat:focus-visible { border-color: var(--accent); color: var(--accent); }
 .ks-plat-spotify { background: #1db954; border-color: #1db954; color: #000; }
-.ks-plat-youtube { background: #c4302b; border-color: #c4302b; color: #fff; }
+.ks-plat-youtube { background: var(--brand-youtube); border-color: var(--brand-youtube); color: #fff; }
 .ks-plat-melon { background: #00cd3c; border-color: #00cd3c; color: #000; }
 .ks-plat-spotify:hover, .ks-plat-spotify:focus-visible, .ks-plat-melon:hover, .ks-plat-melon:focus-visible { color: #000; filter: brightness(1.08); }
 .ks-plat-youtube:hover, .ks-plat-youtube:focus-visible { color: #fff; filter: brightness(1.08); }
@@ -140,5 +140,5 @@ body.has-mini-player .app-toast { bottom: 116px; }
 
 /* 색 지도 팀 칸: 순위 · 사진 · 이름 · ▶ (Chartmetric Rising Index 행처럼) */
 .heat-team .avatar { vertical-align: middle; margin-right: 6px; }
-.heat-team .play-btn { margin-left: 4px; vertical-align: middle; }
+.heat-team .play-btn { margin-left: var(--space-1); vertical-align: middle; }
 .heat-team { max-width: 240px; }

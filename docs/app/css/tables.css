@@ -20,7 +20,7 @@ table.data-table {
 
 table.data-table th,
 table.data-table td {
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: middle;
@@ -164,7 +164,7 @@ table.data-table td :is([class*="-pill"], [class*="-chip"], [class*="-badge"], .
 .cell-entity-sub {
   display: flex;
   align-items: center;
-  gap: 4px 6px;
+  gap: var(--space-1) 6px;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -187,7 +187,7 @@ table.data-table td :is([class*="-pill"], [class*="-chip"], [class*="-badge"], .
 .cell-entity-actions {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin-left: auto;
   flex: none;
 }
@@ -197,7 +197,7 @@ table.data-table td :is([class*="-pill"], [class*="-chip"], [class*="-badge"], .
   display: grid;
   grid-template-columns: var(--alert-stars-w, 64px) minmax(0, var(--alert-who-w, 13em)) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px var(--space-3);
+  gap: var(--space-1) var(--space-3);
   padding: 7px 0;
   min-height: 40px;
   cursor: pointer;

@@ -2,13 +2,13 @@
    이 묶음의 스타일은 이 파일에만 — style.css 는 건드리지 않는다. 색은 var(--토큰)만. */
 
 /* 아직 화면이 없는 새 주소의 자리 (views/placeholder.js) */
-.placeholder-view { max-width: 720px; padding: var(--space-4, 16px) 0; }
-.placeholder-view .view-title { margin: 0 0 var(--space-2, 8px); }
-.placeholder-links { display: flex; flex-wrap: wrap; gap: var(--space-2, 8px); margin: var(--space-3, 12px) 0; }
+.placeholder-view { max-width: 720px; padding: var(--space-4) 0; }
+.placeholder-view .view-title { margin: 0 0 var(--space-2); }
+.placeholder-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
 .placeholder-links a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 
 /* 메뉴 묶음 사이 간격 (홈 / 찾기 / 내 것 / 검증) */
-.nav-list > .nav-group-label { margin-top: var(--space-3, 12px); }
+.nav-list > .nav-group-label { margin-top: var(--space-3); }
 
 /* ---------- 넓은 화면 정리 (1920·2560px) ----------
    기본 .view-main 은 1280px 에서 멈춰 넓은 화면 오른쪽이 비었다. 표·목록 화면은 넓게, 읽는 화면은 적당히.
@@ -40,17 +40,17 @@ body[data-layout="table"] .view-main {
 
 /* 사용 안내 #/help (views/help.js) */
 .help-view { max-width: 820px; }
-.help-block h2 { margin: 0 0 var(--space-2, 8px); }
-.help-menus, .help-tags { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.help-block h2 { margin: 0 0 var(--space-2); }
+.help-menus, .help-tags { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--space-4); margin: 0; }
 .help-menus dt, .help-tags dt { font-weight: 600; }
 .help-menus dd, .help-tags dd { margin: 0; color: var(--ink-muted); }
 .help-flows { margin: 0; padding-left: 1.2em; }
-.help-flows h3 { font-size: var(--text-h3, 15px); margin: var(--space-2, 8px) 0 4px; }
-.help-flows p { margin: 0 0 var(--space-2, 8px); }
+.help-flows h3 { font-size: var(--text-h3, var(--text-base)); margin: var(--space-2) 0 var(--space-1); }
+.help-flows p { margin: 0 0 var(--space-2); }
 .help-keys { border-collapse: collapse; }
-.help-keys th { text-align: left; padding: 4px 16px 4px 0; white-space: nowrap; font-weight: 400; }
-.help-keys td { padding: 4px 0; color: var(--ink-muted); }
-.help-view kbd { border: 1px solid var(--line-strong, var(--line)); border-radius: 4px; padding: 0 5px; font-size: 0.9em; background: var(--surface); }
+.help-keys th { text-align: left; padding: var(--space-1) var(--space-4) var(--space-1) 0; white-space: nowrap; font-weight: 400; }
+.help-keys td { padding: var(--space-1) 0; color: var(--ink-muted); }
+.help-view kbd { border: 1px solid var(--line-strong, var(--line)); border-radius: var(--radius); padding: 0 5px; font-size: 0.9em; background: var(--surface); }
 @media (max-width: 480px) {
   .help-menus, .help-tags { grid-template-columns: 1fr; }
   .help-menus dd, .help-tags dd { margin-bottom: 6px; }
