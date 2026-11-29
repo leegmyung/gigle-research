@@ -1,6 +1,7 @@
 import { compareHash, compareKeysFromQuery } from './compare_list.js';
 import { readMineSection, writeMineSection } from './mine_store.js';
 import { downloadBlob } from './util.js';
+import { VL_KEYS } from './venue_filters.js';
 export const ALL_BRANCHES = ['공연', '선정·지원', '발매', '큐레이션'];
 export const PRESET_CUTOFFS = ['2022-01-01', '2023-01-01', '2024-01-01', '2024-07-01', '2025-01-01', '2025-07-01'];
 export const PRESET_KS = [10, 20, 30, 50, 100, 200];
@@ -172,6 +173,7 @@ export const appState = {
   candTab: 'all', // 'all' | 'debut'
   venuesTab: 'overview', // 'overview' | 'list' | 'city' | 'festival' | 'network'
   venuesCity: '', // 도시 탭에서 고른 도시
+  venueListQs: '', // 공연장 목록 필터 (#/venues?q=…&sido=… — venue_filters.js)
   teamTab: 'overview', // TEAM_TABS — #/team/<키>/<탭>
   venueTab: 'overview', // VENUE_TABS — #/venue/<이름>/<탭>
   chartKind: 'all', // CHART_KINDS — #/charts/<종류>[/<장르·도시>]
@@ -471,6 +473,10 @@ function parseHashString(hash) {
     appState.route = 'venues';
     if (['overview', 'list', 'network'].includes(segs[1])) appState.venuesTab = segs[1];
     else appState.venuesTab = (p.has('genre') && p.get('genre')) ? 'network' : 'overview';
+    // 공연장 목록 필터는 주소에 남긴다 (2026-11-29 공연장 탭 정리)
+    const vq = new URLSearchParams();
+    for (const k of VL_KEYS) if (p.get(k)) vq.set(k, p.get(k));
+    appState.venueListQs = vq.toString();
   } else if (head === 'cities' || head === 'city') {
     appState.route = 'venues';
     appState.venuesTab = 'city';
@@ -707,6 +713,9 @@ export function buildHashUrl(route = appState.route, param = appState.routeParam
   const basePath = publicPath(normRoute, param, normVerifyTab, p);
 
   // Serialize active view-specific filter & sort state so refresh/share preserves exact view
+  if (normRoute === 'venues' && ['overview', 'list'].includes(appState.venuesTab) && appState.venueListQs) {
+    for (const [k, v] of new URLSearchParams(appState.venueListQs)) p.set(k, v);
+  }
   if (normRoute === 'candidates') {
     if (appState.candQuery && appState.candQuery.trim()) p.set('q', appState.candQuery.trim());
     if (appState.candTab === 'debut') {

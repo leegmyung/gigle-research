@@ -38,6 +38,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from term_labels import grade_label, size_label  # noqa: E402  화면과 같은 말 (2026-11-29 용어 통일)
 
 ROOT = Path(__file__).resolve().parent.parent
 LAB_DATA = ROOT / "docs" / "lab" / "data"
@@ -202,7 +203,7 @@ def detect_new_outcomes(outcomes: Sequence[Dict[str, object]], known: Set[str], 
         day = str(o.get("announced_date") or "")
         kind = "past_outcome" if stale_before and day and day < stale_before else "new_outcome"
         out.append(_alert(kind, str(o["team_key"]), teams, day,
-                          f"{label} ({grade}등급)" if grade else str(label),
+                          f"{label} ({grade_label(grade)})" if grade_label(grade) else str(label),
                           [{"program": str(o.get("program") or ""), "date": str(o.get("announced_date") or "")}],
                           bonus=GRADE_POINTS.get(grade, 0) if kind == "new_outcome" else 0))
     return out
@@ -337,7 +338,7 @@ def detect_big_venue(new_signals: Sequence[Signal], all_signals: Sequence[Signal
         first = min(rows, key=lambda s: str(s.get("signal_date")))
         venue = str(first.get("venue"))
         out.append(_alert("big_venue_first", team, teams, str(first.get("signal_date") or ""),
-                          f"큰 공연장 첫 출연 — {venue} ({tiers[venue]}급)", _evidence([first])))
+                          f"큰 공연장 첫 출연 — {venue} ({size_label(tiers[venue])})", _evidence([first])))
     return out
 
 

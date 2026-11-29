@@ -116,11 +116,11 @@ class ScoreTest(unittest.TestCase):
         self.assertIn("첫 공연", reason)
 
     def test_tier_jump_bonus(self):
-        ev = {"kind": "big_venue_first", "base": 3, "detail": "롤링홀 (L급)", "tier_jump": True}
+        ev = {"kind": "big_venue_first", "base": 3, "detail": "롤링홀 (대형)", "tier_jump": True}
         jump, reason = es.score_event(ev, stage=2)
         plain, _ = es.score_event({**ev, "tier_jump": False}, stage=2)
         self.assertEqual(jump, plain + 1)
-        self.assertIn("체급", reason)
+        self.assertIn("공연장 크기 점프", reason)
 
 
 class WindowTest(unittest.TestCase):

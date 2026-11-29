@@ -30,11 +30,12 @@ test('팀 수는 공연장별로 더하면 겹치므로 넘겨준 도시 기준 
 
 const src = f => readFileSync(new URL(`../../docs/app/views/${f}`, import.meta.url), 'utf8');
 
-test('공연장 목록: 대형·대중 공연장은 기본으로 숨기고 체크하면 보임', () => {
+test('공연장 목록: 대형·대중 공연장은 기본으로 숨기고 \'대형까지 전체\'를 고르면 보임 (2026-11-29 필터 정리)', async () => {
   const s = src('venues_list.js');
-  assert.match(s, /showBig: false/);
-  assert.match(s, /st\.showBig \|\| v\.scene !== 'mainstream'/);
-  assert.match(s, /data-vl-big/);
+  const { VL_DEFAULTS } = await import('../../docs/app/venue_filters.js');
+  assert.equal(VL_DEFAULTS.scope, 'indie');
+  assert.match(s, /st\.scope === 'all' \|\| v\.scene !== 'mainstream'/);
+  assert.match(s, /data-vl-scope/);
 });
 
 test('도시 목록 지도: 인디/전체 단추', () => {

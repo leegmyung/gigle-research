@@ -39,10 +39,10 @@ def _gig_nights(signals: List[dict]) -> Counter:
 
 
 def check_venue_coverage(signals: List[dict], profiles: Dict[str, dict]) -> Check:
-    name = "공연장 좌표·체급 보유율 (공연 밤 기준)"
+    name = "공연장 좌표·크기 보유율 (공연 밤 기준)"
     rule = (f"좌표 {int(VENUE_GEO_WARN * 100)}% 밑 경고·{int(VENUE_GEO_FAIL * 100)}% 밑 실패, "
-            f"체급 {int(VENUE_TIER_WARN * 100)}% 밑 경고·{int(VENUE_TIER_FAIL * 100)}% 밑 실패 ('공연장 미정' 제외)")
-    fix = "공연 많은 공연장부터 config/venue_capacity.json(체급)·좌표 캐시를 채운다 — 아래 값의 '빠진 곳'부터"
+            f"크기 {int(VENUE_TIER_WARN * 100)}% 밑 경고·{int(VENUE_TIER_FAIL * 100)}% 밑 실패 ('공연장 미정' 제외)")
+    fix = "공연 많은 공연장부터 config/venue_capacity.json(크기)·좌표 캐시를 채운다 — 아래 값의 '빠진 곳'부터"
     nights = _gig_nights(signals)
     total = sum(nights.values())
     if not total:
@@ -52,8 +52,8 @@ def check_venue_coverage(signals: List[dict], profiles: Dict[str, dict]) -> Chec
     worst = max(("pass", "warn", "fail").index(_level(geo / total, VENUE_GEO_WARN, VENUE_GEO_FAIL, False)),
                 ("pass", "warn", "fail").index(_level(tier / total, VENUE_TIER_WARN, VENUE_TIER_FAIL, False)))
     no_tier = sorted((v for v in nights if not (profiles.get(v) or {}).get("tier")), key=lambda v: -nights[v])
-    value = (f"좌표 {geo:,}/{total:,} ({_pct(geo, total)}) · 체급 {tier:,}/{total:,} ({_pct(tier, total)})"
-             + (" — 체급 빠진 곳(밤 많은 순): " + _examples(f"{v} {nights[v]}" for v in no_tier) if no_tier else ""))
+    value = (f"좌표 {geo:,}/{total:,} ({_pct(geo, total)}) · 크기 {tier:,}/{total:,} ({_pct(tier, total)})"
+             + (" — 크기 빠진 곳(밤 많은 순): " + _examples(f"{v} {nights[v]}" for v in no_tier) if no_tier else ""))
     return Check("venue_coverage", name, rule, value, ("pass", "warn", "fail")[worst], fix)
 
 

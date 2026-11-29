@@ -9,10 +9,10 @@ import { INFO_TIPS } from '../../docs/app/components/infotip.js';
 const hasAvatar = html => /class="avatar[ "]/.test(html);
 const hasPlay = html => /data-play-(team|slot)="/.test(html);
 
-test('공연장 출연 팀 줄: 사진 + ▶(또는 영상 표를 받으면 채울 자리)', () => {
+test('공연장 출연 팀 줄: 팀 이름 자체가 링크 — 사진·▶ 없음 (2026-11-29 사용자 요구: 목록 속 이름 옆에 단추·아이콘 두지 않기)', () => {
   const html = venueTeamRowHtml({ team_key: 'a', display_name: '팀A', primary_genre: '록·밴드', gigs: 3, first_here: '2024-01-01', last_here: '2024-02-01' });
-  assert.ok(hasAvatar(html), html);
-  assert.ok(hasPlay(html), html);
+  assert.ok(!hasAvatar(html), html);
+  assert.ok(!hasPlay(html), html);
   assert.match(html, /href="#\/team\/a"/);
 });
 

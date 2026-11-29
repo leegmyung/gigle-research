@@ -18,8 +18,8 @@ import { easyNotes, venueSizeLabel, venueSizeTip } from '../easy_terms.js';
 import { confidenceLabel, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
 import { venueGenreTags } from '../components/venue_genre.js';
 import {
-  avatarHtml, emitToast, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml,
-  DATA_REPORT_LABEL, DATA_REPORT_TITLE, recentMonths, renderActionBanner, spotifyButtonHtml,
+  emitToast, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml,
+  DATA_REPORT_LABEL, DATA_REPORT_TITLE, recentMonths, renderActionBanner,
   wireAvatarFallbacks, wireSpotifyButtons,
   routeBackLabel,
 } from '../ui.js';
@@ -238,7 +238,6 @@ export async function renderVenueView(root, venueName) {
                 return `
                   <tr>
                     <td class="col-name">${entityCellHtml({
-                      avatar: avatarHtml(w.team_key, w.name || w.team_key, 28, { shape: 'circle' }),
                       name: `<a href="#/team/${encodeURIComponent(w.team_key)}"><strong>${escapeHtml(w.name || w.team_key)}</strong></a>`,
                       title: w.name || w.team_key,
                     })}</td>
@@ -285,7 +284,6 @@ export async function renderVenueView(root, venueName) {
             <li class="venue-cand-profile-row">
               <a class="row-team-cell venue-cand-main" href="#/team/${encodeURIComponent(c.team_key)}">
                 ${c.rank ? `<span class="rank-pill">#${fmtInt(c.rank)}</span>` : ''}
-                ${avatarHtml(c.team_key, c.name || c.team_key, 26, { shape: 'circle' })}
                 <div class="row-team-text">
                   <div class="row-team-name">
                     <strong>${escapeHtml(c.name || c.team_key)}</strong>
@@ -294,13 +292,9 @@ export async function renderVenueView(root, venueName) {
                   ${c.last_here ? `<div class="small muted mono">마지막 출연 ${escapeHtml(c.last_here)}</div>` : ''}
                 </div>
               </a>
-              <div class="venue-cand-right">
-                ${spotifyButtonHtml(c.team_key, true, { iconOnly: true, teamName: c.name || c.team_key, slotId: 'venueCandPlayerSlot' })}
-              </div>
             </li>
           `).join('')}
         </ul>
-        <div class="player-slot" id="venueCandPlayerSlot" data-player-slot></div>
       ` : '<p class="muted small" style="margin:0;">최근 3년 이 공연장에 선 현재 후보 순위권 팀이 없어요.</p>'}
     `;
   }
@@ -436,7 +430,7 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
     <section class="block">
       <div class="block-head"><h2>다가오는 공연</h2><span class="block-meta">${fmtInt(showGroups.filter(g => g.isUpcoming).length)}일</span></div>
       ${upcoming.length ? `<ul class="venue-upcoming-list">${upcoming.map(g => `
-        <li><span class="mono">${escapeHtml(g.date)}</span> ${g.teams.map(t => `<span class="team-cell-inline">${avatarHtml(t.team_key, t.display_name, 18, { shape: 'circle' })}<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.display_name)}</a></span>`).join(' · ')}</li>`).join('')}</ul>`
+        <li><span class="mono">${escapeHtml(g.date)}</span> ${g.teams.map(t => `<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.display_name)}</a>`).join(' · ')}</li>`).join('')}</ul>`
         : '<p class="muted small" style="margin:0;">잡힌 공연 기록이 없어요.</p>'}
     </section>`;
 

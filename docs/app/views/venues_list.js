@@ -1,15 +1,19 @@
 /**
- * 4-4 공연장 목록 탭 — 검색 · 도시 · 체급 막대(눌러서 고르기) · 유형 · 대표 장르 · 예정 공연 있음 · 정렬(발굴 주목도 기본),
- * 좌표가 있는 곳은 SVG 점 지도(외부 지도 타일 없음), 카드마다 최근 12개월 월별 공연 막대 12개.
- * 자료: venue_profiles.json (scripts/venue_profiles.py)
+ * 4-4 공연장 목록 탭 (2026-11-29 정리) — 왼쪽 필터(검색어 · 지역 시·도→시·군·구 · 크기 · 종류 인디/전체 · 장르 · 공간 · 다가오는 공연)
+ * + 오른쪽 결과 표(공연장 이름 자체가 링크). 필터 상태는 주소(#/venues?…)에 남는다(venue_filters.js · state.js venueListQs).
+ * 맨 위 '최근 업데이트 … · N시간 전'(meta.json generated_at). 보기 전환 [표 | 지도 | 씬].
+ * 자료: venue_profiles.json (scripts/venue_profiles.py) · venue_districts.csv (시·군·구)
  */
 import { appState } from '../state.js';
 import { isInstaAccountName, matchesVenueQuery, UNKNOWN_TYPE, venueTypeLabel, venueTypeOptions, venueStatusBadge } from '../components/venue_info.js';
-import { groupUpcomingEvents, loadVenueProfiles, queryCandidates, queryUpcomingGigs } from '../db.js';
-import { isClosedVenue, regionChipsHtml, regionCounts, regionOfVenue, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
+import { fetchText, groupUpcomingEvents, loadVenueProfiles, parseCsvObjects, queryCandidates, queryUpcomingGigs } from '../db.js';
+import { isClosedVenue, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
 import { entityCellHtml } from '../components/entity_cell.js';
 import { matchesVenueGenre, venueGenreOptions, venueGenreTags } from '../components/venue_genre.js';
-import { alignMatrix, boundaryPaths } from '../components/region_map.js';
+import { alignMatrix, boundaryPaths, sidoOfCity } from '../components/region_map.js';
+import {
+  districtIndex, guOptions, matchesPlace, parseVenueFilters, placeOf, sidoOptions, updatedLine, venueFiltersToQs,
+} from '../venue_filters.js';
 import { loadKrMap } from './city_page.js';
 import {
   escapeHtml, fmtInt, fmtNum, INFO_TIPS, infoTip, naCell,
@@ -30,12 +34,13 @@ const SORTS = {
   winners: { label: '나중에 상 받은 팀', fn: v => v.later_winners_total ?? 0 },
   name: { label: '이름', fn: v => shownName(v) },
 };
-const st = { q: '', city: '', region: '', type: '', genre: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, showClosed: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
+// 필터 상태 = 주소(#/venues?…)와 같은 모양 — venue_filters.parseVenueFilters / venueFiltersToQs
+let st = { ...parseVenueFilters(''), limit: CARDS_FIRST };
 const SOON_DAYS = 14;   // '앞으로 14일 우리 후보가 서는 무대'
 
 /** 보기 전환 [표 | 지도 | 씬] — 표·지도는 이 화면 안에서, 씬은 #/venues/network (정보 구조 v2 묶음 D) */
 export function setVenueListMode(mode) {
-  st.mode = mode === 'map' ? 'map' : 'table';
+  st.view = mode === 'map' ? 'map' : 'table';
 }
 
 export function renderVenueViewSwitch(active) {
@@ -83,77 +88,93 @@ function sumLast12(v) {
   return lastMonths(appState.dataEnd || '2026-11-28').reduce((s, ym) => s + (Number(v.monthly?.[ym]) || 0), 0);
 }
 
+let distIdx = new Map();   // 공연장 이름 → {sido, gu} (venue_districts.csv)
+const place = v => placeOf(v, distIdx, sidoOfCity);
+
 function matchesType(v) {
   if (!st.type) return true;
   return st.type === UNKNOWN_TYPE ? !v.type : v.type === st.type;
 }
 
-/** 숨김 조건(인스타 계정 표기·대형·폐업)만 — 지역 칩 수는 이것까지 거른 목록으로 센다 */
+/** 숨김 조건(인스타 계정 표기·대형·폐업)만 — 필터 옆 숫자는 이것까지 거른 목록으로 센다 */
 function baseVisible(v) {
   return (st.showAccounts || !isInstaAccountName(v.name))
-    && (st.showBig || v.scene !== 'mainstream')   // 기본 = 인디 공연이 있었던 곳 (venue_profiles.scene)
+    && (st.scope === 'all' || v.scene !== 'mainstream')   // 기본 = 인디 공연이 있었던 곳 (venue_profiles.scene)
     && (st.showClosed || !isClosedVenue(v));       // 폐업·휴업 표시 공연장은 기본 숨김
 }
 
 function filtered(all) {
   return all.filter(v => baseVisible(v)
-    && (!st.region || regionOfVenue(v) === st.region)
+    && matchesPlace(v, distIdx, st.sido, st.gu, sidoOfCity)
     && matchesVenueQuery(v, st.q)
     && matchesType(v)
     && matchesVenueGenre(v, st.genre)
-    && (!st.city || v.city === st.city)
-    && (!st.tiers.size || st.tiers.has(tierKey(v)))
+    && (!st.sizes.size || st.sizes.has(tierKey(v)))
     && (!st.upcoming || Number(v.upcoming_nights) > 0));
 }
 
-function tierBarsHtml(list) {
-  const counts = Object.fromEntries(TIERS.map(t => [t, 0]));
-  for (const v of list) counts[tierKey(v)] += 1;
-  const max = Math.max(1, ...Object.values(counts));
-  return `<div class="vl-tier-bars" role="group" aria-label="공연장 크기로 고르기">
-    ${TIERS.map(t => `
-      <button type="button" class="vl-tier-btn${st.tiers.has(t) ? ' is-active' : ''}" data-vl-tier="${t}" aria-pressed="${st.tiers.has(t)}">
-        <span class="vl-tier-name"><i class="vl-tier-swatch tier-${t === '?' ? 'u' : t.toLowerCase()}" aria-hidden="true"></i><span title="${escapeHtml(t === '?' ? '공연장 크기 자료 없음' : venueSizeTip(t))}">${TIER_LABEL[t]}</span></span>
-        <span class="vl-tier-track"><span class="vl-tier-fill" style="width:${((counts[t] / max) * 100).toFixed(0)}%"></span></span>
-        <span class="vl-tier-cnt">${fmtInt(counts[t])}</span>
-      </button>`).join('')}
-  </div>`;
-}
+const optHtml = (value, label, n, cur) => `<option value="${escapeHtml(value)}"${cur === value ? ' selected' : ''}>${escapeHtml(label)}${n !== undefined ? ` (${fmtInt(n)})` : ''}</option>`;
 
-function filtersHtml(all) {
+/** 왼쪽 필터 — 한 줄에 하나씩, 이름 위·고르기 아래로 정렬. 숫자 = 지금 숨김 조건(인디/전체·폐업) 안의 공연장 수 */
+function sidebarHtml(all) {
+  const base = all.filter(baseVisible);
+  const inPlace = base.filter(v => matchesPlace(v, distIdx, st.sido, st.gu, sidoOfCity));
+  const sidos = sidoOptions(base, distIdx, sidoOfCity);
+  const gus = st.sido ? guOptions(base, distIdx, st.sido, sidoOfCity) : [];
+  const sizeCounts = Object.fromEntries(TIERS.map(t => [t, inPlace.filter(v => tierKey(v) === t).length]));
+  const indieN = all.filter(v => v.scene !== 'mainstream' && (st.showClosed || !isClosedVenue(v)) && (st.showAccounts || !isInstaAccountName(v.name))).length;
+  const allN = all.filter(v => (st.showClosed || !isClosedVenue(v)) && (st.showAccounts || !isInstaAccountName(v.name))).length;
   const accounts = all.filter(v => isInstaAccountName(v.name)).length;
-  const big = all.filter(v => v.scene === 'mainstream').length;
   const closed = all.filter(isClosedVenue).length;
-  const venues = all.filter(v => st.showAccounts || !isInstaAccountName(v.name));
-  const scope = st.region ? all.filter(v => regionOfVenue(v) === st.region) : all;   // 지역 칩을 고르면 그 안의 도시만
-  const cities = [...new Set(scope.map(v => v.city).filter(Boolean))]
-    .map(c => [c, scope.filter(v => v.city === c).length])
-    .sort((a, b) => b[1] - a[1]);
+  const upN = inPlace.filter(v => Number(v.upcoming_nights) > 0).length;
+  const active = [st.q, st.sido, st.sizes.size, st.scope === 'all', st.genre, st.type, st.upcoming, st.showClosed, st.showAccounts].filter(Boolean).length;
   return `
-    ${regionChipsHtml(regionCounts(all.filter(baseVisible)), st.region)}
-    <div class="vl-filters">
-      <input type="search" class="input vl-search" data-vl-q value="${escapeHtml(st.q)}" placeholder="이름·별칭(한/영) 검색" aria-label="공연장 이름·별칭 검색">
-      <select class="select" data-vl-city aria-label="도시">
-        <option value="">모든 도시 (${fmtInt(all.length)})</option>
-        ${cities.map(([c, n]) => `<option value="${escapeHtml(c)}"${st.city === c ? ' selected' : ''}>${escapeHtml(c)} (${fmtInt(n)})</option>`).join('')}
-      </select>
-      <select class="select" data-vl-type aria-label="공연장 종류">
-        <option value="">모든 종류</option>
-        ${venueTypeOptions(venues).map(o => `<option value="${escapeHtml(o.value)}"${st.type === o.value ? ' selected' : ''}>${escapeHtml(o.label)} (${fmtInt(o.n)})</option>`).join('')}
-      </select>
-      <select class="select" data-vl-genre aria-label="대표 장르">
-        <option value="">모든 장르</option>
-        ${venueGenreOptions(venues).map(o => `<option value="${escapeHtml(o.value)}"${st.genre === o.value ? ' selected' : ''}>${escapeHtml(o.label)} (${fmtInt(o.n)})</option>`).join('')}
-      </select>
-      <label class="vl-check"><input type="checkbox" data-vl-upcoming${st.upcoming ? ' checked' : ''}> 예정 공연 있음</label>
-      ${big ? `<label class="vl-check" title="후보·수상 팀 공연 없이 401명 넘는 큰 공연장이거나 대형·공공 공연장 — 기본으로 숨김"><input type="checkbox" data-vl-big${st.showBig ? ' checked' : ''}> 대형·대중 공연장 ${fmtInt(big)}곳 보기</label>` : ''}
-      ${closed ? `<label class="vl-check" title="공연장 목록에 폐업·휴업으로 표시된 곳 — 기본으로 숨김"><input type="checkbox" data-vl-closed${st.showClosed ? ' checked' : ''}> 폐업·휴업 ${fmtInt(closed)}곳 보기</label>` : ''}
-      ${accounts ? `<label class="vl-check" title="공연장 이름 대신 인스타 기획·레이블 계정이 공연장 칸에 적힌 표기 — 공연장이 아니라 기본으로 숨김"><input type="checkbox" data-vl-accounts${st.showAccounts ? ' checked' : ''}> 인스타 계정 표기 ${fmtInt(accounts)}곳 보기</label>` : ''}
-      <select class="select" data-vl-sort aria-label="정렬">
-        ${Object.entries(SORTS).map(([k, s]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>정렬: ${s.label}</option>`).join('')}
-      </select>
-    </div>
-    ${tierBarsHtml(all.filter(v => (!st.city || v.city === st.city) && (st.showBig || v.scene !== 'mainstream')))}`;
+    <form class="vl-filter" role="search" aria-label="공연장 거르기" data-vl-form>
+      <div class="vl-f">
+        <label class="vl-f-lbl" for="vlQ">검색어</label>
+        <input id="vlQ" type="search" class="input" data-vl-q value="${escapeHtml(st.q)}" placeholder="이름·별칭(한/영)" autocomplete="off">
+      </div>
+      <div class="vl-f">
+        <label class="vl-f-lbl" for="vlSido">지역</label>
+        <select id="vlSido" class="select" data-vl-sido>
+          <option value="">모든 시·도</option>
+          ${sidos.filter(o => o.value).map(o => optHtml(o.value, o.value, o.n, st.sido)).join('')}
+        </select>
+        <select class="select" data-vl-gu aria-label="시·군·구"${st.sido ? '' : ' disabled'}>
+          <option value="">${st.sido ? `${escapeHtml(st.sido)} 전체` : '시·도를 먼저 고르세요'}</option>
+          ${gus.filter(o => o.value).map(o => optHtml(o.value, o.value, o.n, st.gu)).join('')}
+        </select>
+      </div>
+      <fieldset class="vl-f">
+        <legend class="vl-f-lbl">크기</legend>
+        ${TIERS.map(t => `<label class="vl-check" title="${escapeHtml(t === '?' ? '공연장 크기 자료 없음' : venueSizeTip(t))}"><input type="checkbox" data-vl-size="${t}"${st.sizes.has(t) ? ' checked' : ''}> <span>${TIER_LABEL[t]}</span><span class="vl-f-n">${fmtInt(sizeCounts[t])}</span></label>`).join('')}
+      </fieldset>
+      <fieldset class="vl-f">
+        <legend class="vl-f-lbl">종류</legend>
+        <label class="vl-check" title="후보·수상 팀 공연이 있었거나 소형·중형인 공연장"><input type="radio" name="vlScope" value="indie" data-vl-scope${st.scope === 'indie' ? ' checked' : ''}> <span>인디 공연장</span><span class="vl-f-n">${fmtInt(indieN)}</span></label>
+        <label class="vl-check" title="대형·대중 공연장(KOPIS 대형 홀 등)까지"><input type="radio" name="vlScope" value="all" data-vl-scope${st.scope === 'all' ? ' checked' : ''}> <span>대형까지 전체</span><span class="vl-f-n">${fmtInt(allN)}</span></label>
+      </fieldset>
+      <div class="vl-f">
+        <label class="vl-f-lbl" for="vlGenre">장르</label>
+        <select id="vlGenre" class="select" data-vl-genre>
+          <option value="">모든 장르</option>
+          ${venueGenreOptions(base).map(o => optHtml(o.value, o.label, o.n, st.genre)).join('')}
+        </select>
+      </div>
+      <div class="vl-f">
+        <label class="vl-f-lbl" for="vlType">공간</label>
+        <select id="vlType" class="select" data-vl-type>
+          <option value="">모든 공간</option>
+          ${venueTypeOptions(base).map(o => optHtml(o.value, o.label, o.n, st.type)).join('')}
+        </select>
+      </div>
+      <div class="vl-f">
+        <label class="vl-check"><input type="checkbox" data-vl-upcoming${st.upcoming ? ' checked' : ''}> <span>다가오는 공연 있음</span><span class="vl-f-n">${fmtInt(upN)}</span></label>
+        ${closed ? `<label class="vl-check" title="공연장 목록에 폐업·휴업으로 표시된 곳 — 기본으로 숨김"><input type="checkbox" data-vl-closed${st.showClosed ? ' checked' : ''}> <span>폐업·휴업도 보기</span><span class="vl-f-n">${fmtInt(closed)}</span></label>` : ''}
+        ${accounts ? `<label class="vl-check" title="공연장 이름 대신 인스타 기획·레이블 계정이 적힌 표기 — 공연장이 아니라 기본으로 숨김"><input type="checkbox" data-vl-accounts${st.showAccounts ? ' checked' : ''}> <span>인스타 계정 표기도 보기</span><span class="vl-f-n">${fmtInt(accounts)}</span></label>` : ''}
+      </div>
+      ${active ? '<button type="button" class="btn btn-sm vl-reset" data-vl-reset>조건 모두 지우기</button>' : ''}
+    </form>`;
 }
 
 let vlMapGeo = null; // 시·도 경계(app/data/kr_sido.json) — 처음 그릴 때 받아 두고 다시 씀
@@ -216,7 +237,7 @@ function cardHtml(v, months) {
         <span class="vl-card-disc" title="발굴 주목도 0~100">${disc !== undefined && disc !== null ? fmtNum(disc, 1) : '—'}</span>
       </div>
       <div class="vl-card-meta small muted">
-        ${escapeHtml(v.city || '도시 모름')} · ${TIER_LABEL[tierKey(v)]}${v.capacity ? ` (수용 약 ${fmtInt(v.capacity)}명)` : ''} · <span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span>
+        ${escapeHtml(placeText(v))} · ${TIER_LABEL[tierKey(v)]}${v.capacity ? ` (수용 약 ${fmtInt(v.capacity)}명)` : ''} · <span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span>
         ${Number(v.upcoming_nights) > 0 ? `<span class="venue-upcoming-pill">예정 ${fmtInt(v.upcoming_nights)}일</span>` : ''}
       </div>
       ${v.genres?.length ? `<div class="vl-card-genres">${venueGenreTags(v, escapeHtml)}</div>` : ''}
@@ -229,24 +250,31 @@ function cardHtml(v, months) {
     </li>`;
 }
 
+/** 마지막 열 = 지금 정렬 기준 값 (기본 발굴 주목도) — 열을 줄여 오른쪽이 잘리지 않게 (2026-11-29) */
+const METRIC = {
+  discovery: { label: '발굴 주목도', tip: () => infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true }), cell: v => (v.discovery?.score !== undefined && v.discovery?.score !== null ? `<strong>${fmtNum(v.discovery.score, 1)}</strong>` : '—') },
+  share: { label: '첫 무대 신인', tip: () => infoTip('첫 무대 신인 비율', INFO_TIPS.first_timer_share, { compact: true }), cell: v => (v.first_timer_share_1y !== null && v.first_timer_share_1y !== undefined ? `<strong>${Math.round(v.first_timer_share_1y * 100)}%</strong>` : '—') },
+  winners: { label: '수상·선정 전', tip: () => infoTip('수상·선정 전에 선 팀', INFO_TIPS.venue_pre_outcome, { compact: true }), cell: v => `<strong>${fmtInt(v.later_winners_total || 0)}팀</strong>` },
+};
+const metricOf = () => METRIC[st.sort] || METRIC.discovery;
+
+const placeText = (v) => { const p = place(v); return p.sido ? `${p.sido}${p.gu ? ` ${p.gu}` : ''}` : (v.city || '지역 모름'); };
+
+/** 결과 표 한 줄 — 공연장 이름 자체가 링크(옆 단추·아이콘 없음). 이름 아래: 공간 · 장르 · 다가오는 공연 */
 function rowHtml(v, months) {
-  const share = v.first_timer_share_1y;
-  const disc = v.discovery?.score;
+  const up = Number(v.upcoming_nights) > 0 ? `<span class="vl-up">다가오는 공연 ${fmtInt(v.upcoming_nights)}일</span>` : '';
+  const typeTxt = v.type ? `<span title="${escapeHtml(v.type_basis || '종류 근거')}">${escapeHtml(venueTypeLabel(v))}</span>` : '';
   return `
     <tr>
       <td data-label="공연장" class="col-name">${entityCellHtml({
         name: `<a href="#/venue/${encodeURIComponent(v.name)}"><strong>${escapeHtml(shownName(v))}</strong></a>`,
         title: shownName(v),
-        sub: `${venueStatusBadge(v, escapeHtml)}${venueGenreTags(v, escapeHtml)}`,
+        sub: `${venueStatusBadge(v, escapeHtml)}${[typeTxt, venueGenreTags(v, escapeHtml), up].filter(Boolean).join('<span class="vl-sep" aria-hidden="true">·</span>')}`,
       })}</td>
-      <td class="num col-fit" data-label="예정">${Number(v.upcoming_nights) > 0 ? `<span class="venue-upcoming-pill">${fmtInt(v.upcoming_nights)}일</span>` : '<span class="muted">—</span>'}</td>
-      <td class="col-fit" data-label="도시">${escapeHtml(v.city || '도시 모름')}</td>
-      <td class="col-fit" data-label="종류"><span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span></td>
-      <td class="col-fit" data-label="크기" title="${escapeHtml(tierKey(v) === '?' ? '공연장 크기 자료 없음' : venueSizeTip(tierKey(v)))}">${TIER_LABEL[tierKey(v)]}${v.capacity ? ` <span class="small muted">약 ${fmtInt(v.capacity)}명</span>` : ''}</td>
+      <td class="col-fit" data-label="지역">${escapeHtml(placeText(v))}</td>
+      <td class="col-fit" data-label="크기" title="${escapeHtml(`${tierKey(v) === '?' ? '공연장 크기 자료 없음' : venueSizeTip(tierKey(v))}${v.capacity ? ` · 이곳 수용 약 ${fmtInt(v.capacity)}명` : ''}`)}">${TIER_LABEL[tierKey(v)]}</td>
       <td data-label="최근 12개월" class="col-fit"><div class="vl-row-months">${venueMonthBarsHtml(v, months)}<span class="small muted vl-row-nights">${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}일</span></div></td>
-      <td class="num" data-label="첫 무대 신인">${share !== null && share !== undefined ? `${Math.round(share * 100)}%` : '—'}</td>
-      <td class="num" data-label="수상·선정 전">${fmtInt(v.later_winners_total || 0)}팀</td>
-      <td class="num" data-label="발굴 주목도"><strong>${disc !== undefined && disc !== null ? fmtNum(disc, 1) : '—'}</strong></td>
+      <td class="num" data-label="${escapeHtml(metricOf().label)}">${metricOf().cell(v)}</td>
     </tr>`;
 }
 
@@ -264,7 +292,12 @@ export async function renderVenueListPage(root) {
 
 /** @param {HTMLElement} host */
 export async function renderVenueListTab(host) {
-  const vp = await loadVenueProfiles();
+  const [vp, distText] = await Promise.all([
+    loadVenueProfiles(),
+    fetchText('lab/data/venue_districts.csv', true).catch(() => ''),
+  ]);
+  distIdx = districtIndex(distText ? parseCsvObjects(distText) : []);
+  st = { ...parseVenueFilters(appState.venueListQs || ''), limit: CARDS_FIRST };   // 주소(#/venues?…)의 필터로 시작
   if (!vp?.venues) {
     host.innerHTML = `<section class="block">${naCell('공연장 프로필(venue_profiles.json)이 아직 없어요', { block: true })}</section>`;
     return;
@@ -306,39 +339,63 @@ export async function renderVenueListTab(host) {
     lastList = list;
     const shown = list.slice(0, st.limit);
     const more = moreRowHtml(shown.length, list.length);
-    const empty = '<p class="small muted">조건에 맞는 공연장이 없어요.</p>';
+    const empty = '<p class="small muted vl-empty">조건에 맞는 공연장이 없어요. 왼쪽 조건을 줄여 보세요.</p>';
     const tableHtml = shown.length ? `
       <div class="table-wrap">
         <table class="data-table stack-table vl-table">
-          <thead><tr><th>공연장</th><th class="num col-fit">예정${infoTip('예정 공연', { what: '이 공연장에 앞으로 잡힌 공연 날짜 수', period: '기준일 다음 날부터' }, { compact: true })}</th><th class="col-fit">도시</th><th class="col-fit">종류</th><th class="col-fit">크기</th><th>최근 12개월${infoTip('최근 12개월 공연', INFO_TIPS.venue_nights_12m, { compact: true })}</th><th class="num">첫 무대 신인${infoTip('첫 무대 신인 비율', INFO_TIPS.first_timer_share, { compact: true })}</th><th class="num">수상·선정 전${infoTip('수상·선정 전에 선 팀', INFO_TIPS.venue_pre_outcome, { compact: true })}</th><th class="num">발굴 주목도${infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true })}</th></tr></thead>
+          <thead><tr><th>공연장</th><th class="col-fit">지역</th><th class="col-fit">크기</th><th>최근 12개월${infoTip('최근 12개월 공연', INFO_TIPS.venue_nights_12m, { compact: true })}</th><th class="num">${escapeHtml(metricOf().label)}${metricOf().tip()}</th></tr></thead>
           <tbody>${shown.map(v => rowHtml(v, months)).join('')}</tbody>
         </table>
       </div>` : empty;
+    const updated = updatedLine(appState.meta);
+    const sideOpen = typeof window === 'undefined' || window.innerWidth >= 900;   // 휴대폰은 필터를 접어 두고 결과부터
     host.innerHTML = `
       <div class="vl-page-head">
         <div>
           <h1 class="vl-title">공연장</h1>
-          <p class="small muted">${fmtInt(list.length)} / ${fmtInt(all.length)}곳 · 기준 ${escapeHtml(vp.as_of || '')} · 기본 정렬은 발굴 주목도${infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true })}</p>
+          <p class="small muted vl-updated">${updated ? `${escapeHtml(updated)} · ` : ''}기준 ${escapeHtml(vp.as_of || '')}</p>
         </div>
-        ${renderVenueViewSwitch(st.mode)}
+        ${renderVenueViewSwitch(st.view)}
       </div>
-      ${asOf ? soonBlock() : ''}
-      <section class="block vl-block">
-        ${filtersHtml(all)}
-        ${st.mode === 'map' ? `
-          <div class="vl-body">
-            ${mapHtml(list)}
-            <div class="vl-cards-wrap">${shown.length ? `<ul class="vl-cards">${shown.map(v => cardHtml(v, months)).join('')}</ul>` : empty}${more}</div>
-          </div>` : `${tableHtml}${more}`}
-      </section>`;
+      <div class="vl-layout">
+        <details class="vl-side"${sideOpen ? ' open' : ''}>
+          <summary class="vl-side-sum">조건 고르기</summary>
+          ${sidebarHtml(all)}
+        </details>
+        <section class="block vl-results" aria-label="공연장 목록">
+          <div class="vl-results-head">
+            <p class="vl-count"><strong>${fmtInt(list.length)}곳</strong> <span class="muted">/ 전체 ${fmtInt(all.length)}곳</span></p>
+            <label class="vl-sort"><span class="small muted">정렬</span>
+              <select class="select" data-vl-sort aria-label="정렬">
+                ${Object.entries(SORTS).map(([k, x]) => `<option value="${k}"${st.sort === k ? ' selected' : ''}>${x.label}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          ${st.view === 'map' ? `
+            <div class="vl-body">
+              ${mapHtml(list)}
+              <div class="vl-cards-wrap">${shown.length ? `<ul class="vl-cards">${shown.map(v => cardHtml(v, months)).join('')}</ul>` : empty}${more}</div>
+            </div>` : `${tableHtml}${more}`}
+        </section>
+      </div>
+      ${asOf ? soonBlock() : ''}`;
+    writeUrl();
+  };
+
+  /** 필터 상태를 주소에 남긴다 — 화면을 다시 그리지 않게 replaceState (state.js 가 venueListQs 로 다시 읽음) */
+  const writeUrl = () => {
+    appState.venueListQs = venueFiltersToQs(st);
+    const base = String(window.location.hash || '#/venues').split('?')[0];
+    const next = appState.venueListQs ? `${base}?${appState.venueListQs}` : base;
+    if (next !== window.location.hash) window.history.replaceState(null, '', next);
   };
 
   // '더 보기': 이미 그린 줄은 두고 다음 24곳만 붙인다 (예전엔 전체를 다시 그려 1,000곳쯤에서 한 번에 1초 넘게 걸림)
   const appendMore = () => {
     const { from, to } = nextPage(lastList.length, st.limit, CARDS_FIRST);
-    const target = st.mode === 'map' ? host.querySelector('.vl-cards') : host.querySelector('.vl-table tbody');
+    const target = st.view === 'map' ? host.querySelector('.vl-cards') : host.querySelector('.vl-table tbody');
     if (!target || to <= from) { st.limit = to; paint(); return; }
-    target.insertAdjacentHTML('beforeend', lastList.slice(from, to).map(v => (st.mode === 'map' ? cardHtml(v, months) : rowHtml(v, months))).join(''));
+    target.insertAdjacentHTML('beforeend', lastList.slice(from, to).map(v => (st.view === 'map' ? cardHtml(v, months) : rowHtml(v, months))).join(''));
     st.limit = to;
     const oldMore = host.querySelector('.more-row');
     const html = moreRowHtml(to, lastList.length);
@@ -349,40 +406,40 @@ export async function renderVenueListTab(host) {
   };
 
   wireVenueViewSwitch(host, () => { st.limit = CARDS_FIRST; paint(); });
+  const repaint = (focusSel) => {
+    st.limit = CARDS_FIRST;
+    paint();
+    if (focusSel) host.querySelector(focusSel)?.focus();
+  };
   host.addEventListener('click', (e) => {
-    const regionBtn = e.target.closest('[data-vl-region]');
-    if (regionBtn) {
-      st.region = regionBtn.dataset.vlRegion;
-      st.city = '';   // 도시 고르기는 지역 안에서 다시
-      st.limit = CARDS_FIRST;
-      paint();
-      host.querySelector(`[data-vl-region="${CSS.escape(st.region)}"]`)?.focus();
-      return;
-    }
-    const tierBtn = e.target.closest('[data-vl-tier]');
-    if (tierBtn) {
-      const t = tierBtn.dataset.vlTier;
-      if (st.tiers.has(t)) st.tiers.delete(t); else st.tiers.add(t);
-      st.limit = CARDS_FIRST;
-      paint();
-      host.querySelector(`[data-vl-tier="${t}"]`)?.focus();
+    if (e.target.closest('[data-vl-reset]')) {
+      st = { ...parseVenueFilters(''), view: st.view, limit: CARDS_FIRST };
+      repaint('#vlQ');
       return;
     }
     if (e.target.closest('[data-vl-more]')) appendMore();
   });
+  host.addEventListener('submit', e => e.preventDefault());
   host.addEventListener('change', (e) => {
     const el = e.target;
-    if (el.matches('[data-vl-city]')) st.city = el.value;
-    else if (el.matches('[data-vl-type]')) st.type = el.value;
+    if (el.matches('[data-vl-sido]')) { st.sido = el.value; st.gu = ''; return repaint('[data-vl-sido]'); }
+    if (el.matches('[data-vl-gu]')) { st.gu = el.value; return repaint('[data-vl-gu]'); }
+    if (el.matches('[data-vl-size]')) {
+      const t = el.dataset.vlSize;
+      st.sizes = new Set(st.sizes);
+      if (el.checked) st.sizes.add(t); else st.sizes.delete(t);
+      return repaint(`[data-vl-size="${t}"]`);
+    }
+    if (el.matches('[data-vl-scope]')) { st.scope = el.value === 'all' ? 'all' : 'indie'; return repaint(`[data-vl-scope][value="${st.scope}"]`); }
+    if (el.matches('[data-vl-type]')) st.type = el.value;
     else if (el.matches('[data-vl-genre]')) st.genre = el.value;
     else if (el.matches('[data-vl-accounts]')) st.showAccounts = el.checked;
-    else if (el.matches('[data-vl-big]')) st.showBig = el.checked;
     else if (el.matches('[data-vl-closed]')) st.showClosed = el.checked;
     else if (el.matches('[data-vl-sort]')) st.sort = el.value;
     else if (el.matches('[data-vl-upcoming]')) st.upcoming = el.checked;
     else return;
-    st.limit = CARDS_FIRST;
-    paint();
+    const key = [...el.attributes].find(a => a.name.startsWith('data-vl-'))?.name;
+    repaint(key ? `[${key}]` : null);
   });
   let qTimer = null;
   host.addEventListener('input', (e) => {

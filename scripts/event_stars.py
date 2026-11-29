@@ -35,6 +35,9 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from term_labels import grade_label, size_label  # noqa: E402  화면과 같은 말 (2026-11-29 용어 통일)
+
 ROOT = Path(__file__).resolve().parent.parent
 LAB_DATA = ROOT / "docs" / "lab" / "data"
 OUT = LAB_DATA / "event_stars.csv"
@@ -163,7 +166,7 @@ def _gig_events(team: str, rows: List[Row], tiers: Dict[str, str], city: Dict[st
         big = [v for v in venues if tiers.get(v) in BIG_TIERS]
         if big and not had_big:
             v = max(big, key=lambda x: BIG_TIERS[tiers[x]])
-            out.append(_event(team, day, "big_venue_first", BIG_TIERS[tiers[v]], f"{v} ({tiers[v]}급)",
+            out.append(_event(team, day, "big_venue_first", BIG_TIERS[tiers[v]], f"{v} ({size_label(tiers[v])})",
                               tier_jump=max_tier == SMALL_TIER, no_history=day == first_gig_day))
             had_big = True
         seoul = [v for v in venues if city.get(v) == SEOUL]
@@ -185,7 +188,7 @@ def _outcome_events(team: str, outcomes: Sequence[Row], as_of: str) -> List[Row]
         if _truthy(o.get("counted")) and day and day <= as_of:
             grade = str(o.get("grade") or "")
             label = o.get("program_label") or o.get("program") or ""
-            out.append(_event(team, day, "outcome", OUTCOME_BASE.get(grade, 3), f"{label} ({grade})" if grade else str(label)))
+            out.append(_event(team, day, "outcome", OUTCOME_BASE.get(grade, 3), f"{label} ({grade_label(grade)})" if grade_label(grade) else str(label)))
     return out
 
 
@@ -275,13 +278,13 @@ def score_event(event: Row, stage: int) -> Tuple[int, str]:
     parts = [f"{KIND_LABELS.get(str(event['kind']), event['kind'])} — {event.get('detail', '')}", f"기본 {base}",
              f"그때 '{STAGE_LABELS.get(stage, stage)}' {adj:+d}"]
     if event.get("no_history"):
-        parts.append("우리 기록의 첫 공연이라 그 전 체급 모름(작은 팀 가산 없음)")
+        parts.append("우리 기록의 첫 공연이라 그 전 공연장 크기 모름(작은 팀 가산 없음)")
     if event.get("debut") == "old":
         parts.append(f"첫 발매 {CAREER_YEARS}년 넘은 팀(작은 팀 가산 없음)")
     elif event.get("debut") == "unknown":
         parts.append("첫 발매 모름 — 기성 팀인지 몰라 작은 팀 가산 없음")
     if bonus:
-        parts.append("체급 점프(그 전엔 S급 무대뿐) +1")
+        parts.append("공연장 크기 점프(그 전엔 소형 무대뿐) +1")
     return stars, " · ".join(parts) + f" → {stars}"
 
 

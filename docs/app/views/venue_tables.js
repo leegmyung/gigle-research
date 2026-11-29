@@ -4,7 +4,7 @@
  * 공연: 날짜 · 출연진 · 출처(인디스트릿·상상마당·인디고·인스타 등)
  */
 import {
-  avatarHtml, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml, naCell, playButtonHtml, renderTableCsvBtn, SOURCE_LABELS,
+  escapeHtml, fmtInt, fmtNum, gradeBadgeHtml, naCell, renderTableCsvBtn, SOURCE_LABELS,
   STAGE_META, stageBadgeHtml, triggerTableCsvExport, updateSortHeaders, wireAvatarFallbacks,
 } from '../ui.js';
 import { entityCellHtml } from '../components/entity_cell.js';
@@ -63,17 +63,15 @@ function outcomeCell(r) {
   return `<span class="venue-team-outcome">${gradeBadgeHtml(r.grade)}<span class="small muted">${escapeHtml(r.first_outcome || '')}${after ? ' · 이 무대 뒤' : ''}</span></span>`;
 }
 
-/** 출연 팀 표 한 줄 — 사진·▶ 바로 듣기 포함 (다른 팀 목록과 같은 모양, docs/ui_review_2026-11-28.md) */
+/** 출연 팀 표 한 줄 — 팀 이름 자체가 링크, 옆에 사진·▶ 단추는 두지 않음 (2026-11-29 공연장 탭 정리) */
 export function venueTeamRowHtml(r) {
   const name = r.display_name || r.team_key;
   return `
     <tr>
       <td data-label="팀" class="col-name">${entityCellHtml({
-        avatar: avatarHtml(r.team_key, name, 28, { shape: 'circle', genre: r.primary_genre }),
         name: `<a href="#/team/${encodeURIComponent(r.team_key)}"><strong>${escapeHtml(name)}</strong></a>`,
         title: name,
         sub: r.primary_genre ? escapeHtml(r.primary_genre) : '',
-        actions: playButtonHtml(r.team_key, name, { variant: 'icon' }),
       })}</td>
       <td class="num" data-label="공연 수">${fmtInt(r.gigs)}회${r.upcoming ? ` <span class="small muted">+예정 ${fmtInt(r.upcoming)}</span>` : ''}</td>
       <td class="mono col-fit" data-label="첫 출연">${escapeHtml(r.first_here || '—')}</td>

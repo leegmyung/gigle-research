@@ -23,7 +23,8 @@ export const M375_ROUTES = [
   `search?q=${enc('포')}`, `compare?teams=${TEAM},pcr`, 'help',
 ];
 // 화면 아래 고정 띠(미니 플레이어 + 비교 담기)를 연 채로 다시 보는 화면
-const BAR_ROUTES = ['home', 'discover', `team/${TEAM}`, `venue/${enc('Club FF')}`, 'charts'];
+// 공연장 상세는 2026-11-29부터 목록 속 이름 옆에 ▶·비교 단추를 두지 않아(사용자 요구) 띠를 열 수 없음 — 빼 둠
+const BAR_ROUTES = ['home', 'discover', `team/${TEAM}`, 'charts'];
 const OPEN_BARS_EXPR = `(async () => {
   const keys = [...new Set([...document.querySelectorAll('[data-compare-team]')].map(b => b.dataset.compareTeam))].slice(0, 2);
   for (const k of keys) document.querySelector('[data-compare-team="' + CSS.escape(k) + '"]:not(.is-on)')?.click();
