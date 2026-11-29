@@ -1,0 +1,1612 @@
+{
+ "_설명": "사람 판정에서 배운 검수 규칙 (scripts/review_learn.py 가 씀, scripts/review_queue.py 가 읽어 맞는 새 줄을 자동으로 풂). status: on = 켜짐(사람 판정 5건 이상, 일치율 Wilson 95% 하한 0.85 이상) · hold = 작업자 웹 확인과 어긋나 보류 · disabled = 점검 줄에서 사람이 뒤집어 꺼짐(사람이 다시 켜기 전까지) · off = 근거 부족. needs_fix = 그 판정이 설정 수정을 불러 자동으로 풀지 않음. human = 사람 판정 수, worker = 작업자(웹 검색) 판정 수 — 참고만. 메모 원문은 넣지 않는다.",
+ "updated": "2026-11-29",
+ "thresholds": {
+  "min_n": 5,
+  "min_lower": 0.85,
+  "audit_share": 0.1,
+  "worker_hold_rate": 0.7
+ },
+ "counts": {
+  "human": 169,
+  "human_by_verdict": {
+   "right": 164,
+   "wrong": 5,
+   "unsure": 0
+  },
+  "worker": 320,
+  "worker_read": 120,
+  "on": 3,
+  "auto": 3,
+  "hold": 8
+ },
+ "rules": [
+  {
+   "id": "genre:confidence=inferred",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 짐작",
+   "features": {
+    "confidence": "inferred"
+   },
+   "verdict": "right",
+   "n": 36,
+   "agree": 36,
+   "rate": 1.0,
+   "lower": 0.904,
+   "status": "on",
+   "needs_fix": false,
+   "human": {
+    "right": 36,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 8,
+    "wrong": 0,
+    "unread": 9
+   },
+   "worker_rate": 1.0,
+   "enabled_on": "2026-11-29"
+  },
+  {
+   "id": "genre:genre=록·밴드",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 록·밴드",
+   "features": {
+    "genre": "록·밴드"
+   },
+   "verdict": "right",
+   "n": 30,
+   "agree": 30,
+   "rate": 1.0,
+   "lower": 0.886,
+   "status": "on",
+   "needs_fix": false,
+   "human": {
+    "right": 30,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 6,
+    "wrong": 0,
+    "unread": 7
+   },
+   "worker_rate": 1.0,
+   "enabled_on": "2026-11-29"
+  },
+  {
+   "id": "genre:confidence=inferred&genre=록·밴드",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 짐작 · 장르 록·밴드",
+   "features": {
+    "confidence": "inferred",
+    "genre": "록·밴드"
+   },
+   "verdict": "right",
+   "n": 27,
+   "agree": 27,
+   "rate": 1.0,
+   "lower": 0.875,
+   "status": "on",
+   "needs_fix": false,
+   "human": {
+    "right": 27,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 3,
+    "wrong": 0,
+    "unread": 5
+   },
+   "worker_rate": 1.0,
+   "enabled_on": "2026-11-29"
+  },
+  {
+   "id": "newcomer_unverified:kind=profileless",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 프로필 없음",
+   "features": {
+    "kind": "profileless"
+   },
+   "verdict": "right",
+   "n": 90,
+   "agree": 90,
+   "rate": 1.0,
+   "lower": 0.959,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 90,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 8,
+    "wrong": 71,
+    "unread": 115
+   },
+   "worker_rate": 0.101
+  },
+  {
+   "id": "newcomer_unverified:kopis_only=no",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · KOPIS 밖 출처도",
+   "features": {
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 88,
+   "agree": 88,
+   "rate": 1.0,
+   "lower": 0.958,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 88,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 8,
+    "wrong": 74,
+    "unread": 110
+   },
+   "worker_rate": 0.098
+  },
+  {
+   "id": "newcomer_unverified:release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 발매 기록 없음",
+   "features": {
+    "release": "none"
+   },
+   "verdict": "right",
+   "n": 79,
+   "agree": 79,
+   "rate": 1.0,
+   "lower": 0.954,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 79,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 8,
+    "wrong": 26,
+    "unread": 104
+   },
+   "worker_rate": 0.235
+  },
+  {
+   "id": "newcomer_unverified:gig_only=no",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 공연 밖 신호도",
+   "features": {
+    "gig_only": "no"
+   },
+   "verdict": "right",
+   "n": 56,
+   "agree": 56,
+   "rate": 1.0,
+   "lower": 0.936,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 56,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 6,
+    "wrong": 61,
+    "unread": 52
+   },
+   "worker_rate": 0.09
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록",
+   "features": {
+    "bugs": "yes"
+   },
+   "verdict": "right",
+   "n": 47,
+   "agree": 47,
+   "rate": 1.0,
+   "lower": 0.924,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 47,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 25,
+    "unread": 18
+   },
+   "worker_rate": 0.074
+  },
+  {
+   "id": "newcomer_unverified:bugs=no",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음",
+   "features": {
+    "bugs": "no"
+   },
+   "verdict": "right",
+   "n": 43,
+   "agree": 43,
+   "rate": 1.0,
+   "lower": 0.918,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 43,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 6,
+    "wrong": 49,
+    "unread": 97
+   },
+   "worker_rate": 0.109
+  },
+  {
+   "id": "newcomer_unverified:first_source=indistreet",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 indistreet",
+   "features": {
+    "first_source": "indistreet"
+   },
+   "verdict": "right",
+   "n": 38,
+   "agree": 38,
+   "rate": 1.0,
+   "lower": 0.908,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 38,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 3,
+    "wrong": 16,
+    "unread": 54
+   },
+   "worker_rate": 0.158
+  },
+  {
+   "id": "newcomer_unverified:gig_only=yes",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 공연 신호만",
+   "features": {
+    "gig_only": "yes"
+   },
+   "verdict": "right",
+   "n": 32,
+   "agree": 32,
+   "rate": 1.0,
+   "lower": 0.893,
+   "status": "hold",
+   "needs_fix": false,
+   "human": {
+    "right": 32,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 13,
+    "unread": 59
+   },
+   "worker_rate": 0.133
+  },
+  {
+   "id": "newcomer_unverified:first_source=bugs",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 bugs",
+   "features": {
+    "first_source": "bugs"
+   },
+   "verdict": "right",
+   "n": 19,
+   "agree": 19,
+   "rate": 1.0,
+   "lower": 0.832,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 19,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 1,
+    "unread": 6
+   },
+   "worker_rate": 0.667
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=indistreet&gig_only=yes&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 indistreet · 공연 신호만 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "yes",
+    "first_source": "indistreet",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 18,
+   "agree": 18,
+   "rate": 1.0,
+   "lower": 0.824,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 18,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 7,
+    "unread": 40
+   },
+   "worker_rate": 0.222
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=indistreet&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 indistreet · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "indistreet",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 17,
+   "agree": 17,
+   "rate": 1.0,
+   "lower": 0.816,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 17,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 4
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "newcomer_unverified:first_source=indiego",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 indiego",
+   "features": {
+    "first_source": "indiego"
+   },
+   "verdict": "right",
+   "n": 16,
+   "agree": 16,
+   "rate": 1.0,
+   "lower": 0.806,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 16,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 3,
+    "unread": 10
+   },
+   "worker_rate": 0.25
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=indiego&gig_only=yes&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 indiego · 공연 신호만 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "yes",
+    "first_source": "indiego",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 14,
+   "agree": 14,
+   "rate": 1.0,
+   "lower": 0.785,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 14,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 3,
+    "unread": 10
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "link_mid:kind=mid_keys",
+   "reason": "link_mid",
+   "label": "연결 애매 · 여러 표기 묶음",
+   "features": {
+    "kind": "mid_keys"
+   },
+   "verdict": "right",
+   "n": 12,
+   "agree": 12,
+   "rate": 1.0,
+   "lower": 0.757,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 12,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 5,
+    "wrong": 0,
+    "unread": 1
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=bugs&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 bugs · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "bugs",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 12,
+   "agree": 12,
+   "rate": 1.0,
+   "lower": 0.757,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 12,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "newcomer_unverified:release=has",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 발매 기록 있음",
+   "features": {
+    "release": "has"
+   },
+   "verdict": "right",
+   "n": 11,
+   "agree": 11,
+   "rate": 1.0,
+   "lower": 0.741,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 11,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 48,
+    "unread": 11
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "genre:confidence=blank",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 빈칸",
+   "features": {
+    "confidence": "blank"
+   },
+   "verdict": "right",
+   "n": 8,
+   "agree": 8,
+   "rate": 1.0,
+   "lower": 0.676,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 8,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 16
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "genre:confidence=blank&genre=(빈칸)",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 빈칸 · 장르 (빈칸)",
+   "features": {
+    "confidence": "blank",
+    "genre": "(빈칸)"
+   },
+   "verdict": "right",
+   "n": 8,
+   "agree": 8,
+   "rate": 1.0,
+   "lower": 0.676,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 8,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 16
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "genre:genre=(빈칸)",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 (빈칸)",
+   "features": {
+    "genre": "(빈칸)"
+   },
+   "verdict": "right",
+   "n": 8,
+   "agree": 8,
+   "rate": 1.0,
+   "lower": 0.676,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 8,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 16
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=bugs&gig_only=no&kind=profileless&kopis_only=no&release=has",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 bugs · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 있음",
+   "features": {
+    "kind": "profileless",
+    "release": "has",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "bugs",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 7,
+   "agree": 7,
+   "rate": 1.0,
+   "lower": 0.646,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 7,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 3
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "genre:confidence=inferred&genre=힙합·R&B",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 짐작 · 장르 힙합·R&B",
+   "features": {
+    "confidence": "inferred",
+    "genre": "힙합·R&B"
+   },
+   "verdict": "right",
+   "n": 6,
+   "agree": 6,
+   "rate": 1.0,
+   "lower": 0.61,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 6,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "genre:genre=힙합·R&B",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 힙합·R&B",
+   "features": {
+    "genre": "힙합·R&B"
+   },
+   "verdict": "right",
+   "n": 6,
+   "agree": 6,
+   "rate": 1.0,
+   "lower": 0.61,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 6,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "link_mid:kind=instagram",
+   "reason": "link_mid",
+   "label": "연결 애매 · 인스타 연결",
+   "features": {
+    "kind": "instagram"
+   },
+   "verdict": "right",
+   "n": 6,
+   "agree": 6,
+   "rate": 1.0,
+   "lower": 0.61,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 6,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 5,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "link_mid:ig_name_match=no",
+   "reason": "link_mid",
+   "label": "연결 애매 · 인스타 이름 다름",
+   "features": {
+    "ig_name_match": "no"
+   },
+   "verdict": "right",
+   "n": 5,
+   "agree": 5,
+   "rate": 1.0,
+   "lower": 0.566,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 5,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 4,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "link_mid:ig_name_match=no&kind=instagram",
+   "reason": "link_mid",
+   "label": "연결 애매 · 인스타 이름 다름 · 인스타 연결",
+   "features": {
+    "kind": "instagram",
+    "ig_name_match": "no"
+   },
+   "verdict": "right",
+   "n": 5,
+   "agree": 5,
+   "rate": 1.0,
+   "lower": 0.566,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 5,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 4,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "genre:confidence=review",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 리뷰로 짐작",
+   "features": {
+    "confidence": "review"
+   },
+   "verdict": "right",
+   "n": 4,
+   "agree": 4,
+   "rate": 1.0,
+   "lower": 0.51,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 4,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 3,
+    "wrong": 0,
+    "unread": 5
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=yjh&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 yjh · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "yjh",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 4,
+   "agree": 4,
+   "rate": 1.0,
+   "lower": 0.51,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 4,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "newcomer_unverified:first_source=yjh",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 yjh",
+   "features": {
+    "first_source": "yjh"
+   },
+   "verdict": "right",
+   "n": 4,
+   "agree": 4,
+   "rate": 1.0,
+   "lower": 0.51,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 4,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 0
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "venue:name_overlap=no",
+   "reason": "venue",
+   "label": "공연장 짝 확인 · 이름 다른 공연장",
+   "features": {
+    "name_overlap": "no"
+   },
+   "verdict": "wrong",
+   "n": 4,
+   "agree": 3,
+   "rate": 0.75,
+   "lower": 0.301,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 1,
+    "wrong": 3,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "genre:confidence=profile",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 profile",
+   "features": {
+    "confidence": "profile"
+   },
+   "verdict": "right",
+   "n": 3,
+   "agree": 3,
+   "rate": 1.0,
+   "lower": 0.438,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 3,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "genre:genre=일렉트로닉",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 일렉트로닉",
+   "features": {
+    "genre": "일렉트로닉"
+   },
+   "verdict": "right",
+   "n": 3,
+   "agree": 3,
+   "rate": 1.0,
+   "lower": 0.438,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 3,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "link_mid:kind=alias_conflict",
+   "reason": "link_mid",
+   "label": "연결 애매 · 같은 별칭 여러 팀",
+   "features": {
+    "kind": "alias_conflict"
+   },
+   "verdict": "wrong",
+   "n": 3,
+   "agree": 2,
+   "rate": 0.667,
+   "lower": 0.208,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 1,
+    "wrong": 2,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "newcomer_unverified:first_source=poclanos",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 poclanos",
+   "features": {
+    "first_source": "poclanos"
+   },
+   "verdict": "right",
+   "n": 3,
+   "agree": 3,
+   "rate": 1.0,
+   "lower": 0.438,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 3,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 3,
+    "unread": 2
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "genre:confidence=inferred&genre=힙합",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 짐작 · 장르 힙합",
+   "features": {
+    "confidence": "inferred",
+    "genre": "힙합"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "genre:confidence=profile&genre=록·밴드",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 profile · 장르 록·밴드",
+   "features": {
+    "confidence": "profile",
+    "genre": "록·밴드"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 1
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "genre:confidence=review&genre=일렉트로닉",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 근거 리뷰로 짐작 · 장르 일렉트로닉",
+   "features": {
+    "confidence": "review",
+    "genre": "일렉트로닉"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "genre:genre=포크·싱어송라이터",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 포크·싱어송라이터",
+   "features": {
+    "genre": "포크·싱어송라이터"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "genre:genre=힙합",
+   "reason": "genre",
+   "label": "장르 추정·빈칸 · 장르 힙합",
+   "features": {
+    "genre": "힙합"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 2,
+    "wrong": 0,
+    "unread": 1
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=ebs&gig_only=no&kind=profileless&kopis_only=no&release=has",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 ebs · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 있음",
+   "features": {
+    "kind": "profileless",
+    "release": "has",
+    "bugs": "no",
+    "gig_only": "no",
+    "first_source": "ebs",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 8,
+    "unread": 1
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=indiego&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 indiego · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "no",
+    "first_source": "indiego",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=indistreet&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 indistreet · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "no",
+    "first_source": "indistreet",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 1,
+    "unread": 4
+   },
+   "worker_rate": 0.5
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=visla&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 visla · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "no",
+    "first_source": "visla",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 1,
+    "unread": 1
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=poclanos&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 poclanos · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "poclanos",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 2
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&kind=profileless&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 프로필 없음 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "yes"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "newcomer_unverified:first_source=ebs",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 ebs",
+   "features": {
+    "first_source": "ebs"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 23,
+    "unread": 15
+   },
+   "worker_rate": 0.042
+  },
+  {
+   "id": "newcomer_unverified:first_source=visla",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 visla",
+   "features": {
+    "first_source": "visla"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 2,
+    "unread": 1
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "venue:name_overlap=yes",
+   "reason": "venue",
+   "label": "공연장 짝 확인 · 같은 이름 공연장",
+   "features": {
+    "name_overlap": "yes"
+   },
+   "verdict": "right",
+   "n": 2,
+   "agree": 2,
+   "rate": 1.0,
+   "lower": 0.342,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 2,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": null
+  },
+  {
+   "id": "newcomer_unverified:first_source=musicy",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 musicy",
+   "features": {
+    "first_source": "musicy"
+   },
+   "verdict": "right",
+   "n": 1,
+   "agree": 1,
+   "rate": 1.0,
+   "lower": 0.207,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 1,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 7,
+    "unread": 8
+   },
+   "worker_rate": 0.125
+  },
+  {
+   "id": "duplicate:kind=같은 링크 주소",
+   "reason": "duplicate",
+   "label": "중복 의심 · 종류 같은 링크 주소",
+   "features": {
+    "kind": "같은 링크 주소"
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 5,
+    "wrong": 0,
+    "unread": 0
+   },
+   "worker_rate": 1.0
+  },
+  {
+   "id": "established:first_kind=",
+   "reason": "established",
+   "label": "기성 의심 · 가장 이른 기록 ",
+   "features": {
+    "first_kind": ""
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 4,
+    "unread": 18
+   },
+   "worker_rate": 0.2
+  },
+  {
+   "id": "established:first_kind=&n_sources=1",
+   "reason": "established",
+   "label": "기성 의심 · 가장 이른 기록  · 독립 출처 1",
+   "features": {
+    "n_sources": "1",
+    "first_kind": ""
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 4,
+    "unread": 15
+   },
+   "worker_rate": 0.2
+  },
+  {
+   "id": "established:n_sources=1",
+   "reason": "established",
+   "label": "기성 의심 · 독립 출처 1",
+   "features": {
+    "n_sources": "1"
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": true,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 5,
+    "unread": 20
+   },
+   "worker_rate": 0.167
+  },
+  {
+   "id": "newcomer_unverified:bugs=no&first_source=ebs&gig_only=no&kind=profileless&kopis_only=no&release=none",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 기록 없음 · 첫 포착 ebs · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 없음",
+   "features": {
+    "kind": "profileless",
+    "release": "none",
+    "bugs": "no",
+    "gig_only": "no",
+    "first_source": "ebs",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 1,
+    "wrong": 4,
+    "unread": 9
+   },
+   "worker_rate": 0.2
+  },
+  {
+   "id": "newcomer_unverified:bugs=yes&first_source=ebs&gig_only=no&kind=profileless&kopis_only=no&release=has",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 벅스 발매 기록 · 첫 포착 ebs · 공연 밖 신호도 · 프로필 없음 · KOPIS 밖 출처도 · 발매 기록 있음",
+   "features": {
+    "kind": "profileless",
+    "release": "has",
+    "bugs": "yes",
+    "gig_only": "no",
+    "first_source": "ebs",
+    "kopis_only": "no"
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 7,
+    "unread": 0
+   },
+   "worker_rate": 0.0
+  },
+  {
+   "id": "newcomer_unverified:first_source=hiphople",
+   "reason": "newcomer_unverified",
+   "label": "신인 미확인 · 첫 포착 hiphople",
+   "features": {
+    "first_source": "hiphople"
+   },
+   "verdict": "right",
+   "n": 0,
+   "agree": 0,
+   "rate": 0.0,
+   "lower": 0.0,
+   "status": "off",
+   "needs_fix": false,
+   "human": {
+    "right": 0,
+    "wrong": 0,
+    "unsure": 0
+   },
+   "worker": {
+    "right": 0,
+    "wrong": 5,
+    "unread": 6
+   },
+   "worker_rate": 0.0
+  }
+ ],
+ "disabled": {}
+}

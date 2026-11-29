@@ -7,6 +7,7 @@
 
 하는 일 (설정 파일은 자동으로 고치지 않는다 — 사람이 고친 값은 근거와 함께 사람이 넣는다):
   (a) 누적      records/review_results/results.csv — 팀·이유마다 가장 최근 판정 (커밋 안 되는 폴더, 메모 포함)
+                판정 없이 메모만 남긴 줄은 records/review_results/notes.csv (판단 기준 질문 → scripts/review_learn.py)
   (b) 적용 제안  records/review_results/apply_suggestions.json · .md — 고칠 것이 생긴 판정을 설정 파일별로
         신인 미확인 '틀림' · 기성 의심 '맞음'  → config/debut_overrides.json
         연결 애매 '틀림' · 표본 링크 '틀림'    → config/link_blocklist.json
@@ -96,6 +97,19 @@ def clean_rows(rows: Iterable[Mapping], today: str) -> Tuple[List[dict], int]:
         out.append({**{c: str(r.get(c) or "") for c in COLUMNS}, "verdict_label": VERDICTS[r["verdict"]],
                     "checked_at": at if DATE.fullmatch(at) else today})
     return out, dropped
+
+
+def note_rows(rows: Iterable[Mapping], today: str) -> List[dict]:
+    """판정 없이 메모만 남긴 줄 — 판단 기준 질문일 때가 많다(예: '데뷔는 됐지만 안 뜬 팀은 신인인가?'). 버리지 않고 따로 쌓는다."""
+    out = []
+    for r in rows:
+        if r.get("verdict") or not (r.get("memo") or "").strip():
+            continue
+        if not (r.get("team_key") or "").strip() or not (r.get("reason") or "").strip():
+            continue
+        at = r.get("checked_at") or ""
+        out.append({**{c: str(r.get(c) or "") for c in COLUMNS}, "checked_at": at if DATE.fullmatch(at) else today})
+    return out
 
 
 def merge_results(old: Iterable[Mapping], new: Iterable[Mapping]) -> List[dict]:
@@ -244,7 +258,11 @@ def apply(src: Path, paths: Paths, today: str, dry_run: bool = False) -> dict:
 
 
 def apply_rows(raw_rows: Iterable[Mapping], paths: Paths, today: str, dry_run: bool = False) -> dict:
+    raw_rows = list(raw_rows)
     new, dropped = clean_rows(raw_rows, today)
+    notes_new = note_rows(raw_rows, today)
+    dropped -= len(notes_new)                      # 메모만 남긴 줄은 버린 게 아니라 notes.csv 로 간다
+    notes = merge_results(qt.read_csv(paths.store / "notes.csv"), notes_new)
     results = merge_results(qt.read_csv(paths.store / "results.csv"), new)
     items = suggestions(results)
     old_conf = qt.read_json(paths.confirmed, {})
@@ -252,11 +270,14 @@ def apply_rows(raw_rows: Iterable[Mapping], paths: Paths, today: str, dry_run: b
     undone = {f"{r['team_key']}|{r['reason']}" for r in results if r["verdict"] != "right"}
     confirmed = {k: v for k, v in {**old_conf.get("confirmed", {}), **confirmed_entries(results)}.items() if k not in undone}
     months = {**qt.read_json(paths.sample, {}).get("months", {}), **sample_summary(results)}
-    summary = {"rows": len(new), "dropped": dropped, "total": len(results), "suggestions": len(items),
+    summary = {"rows": len(new), "dropped": dropped, "notes": len(notes_new),
+               "memos": sum(1 for r in new if r["memo"].strip()) + len(notes_new), "total": len(results), "suggestions": len(items),
                "confirmed": len(confirmed), "sample": months}
     if dry_run:
         return summary
     qt.write_csv(results, paths.store / "results.csv", COLUMNS)
+    if notes:
+        qt.write_csv(notes, paths.store / "notes.csv", COLUMNS)   # 메모만 남긴 줄 (판단 기준 질문 → scripts/review_learn.py '사람이 정할 기준')
     qt.write_json({"generated": today, "suggestions": items}, paths.store / "apply_suggestions.json")
     (paths.store / "apply_suggestions.md").write_text(render_md(items, today), encoding="utf-8")
     qt.write_json({"_설명": old_conf.get("_설명") or CONFIRMED_NOTE, "updated": today,
@@ -301,11 +322,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 1
     paths = rehearsal_paths(args.out_dir) if args.out_dir else Paths()
     s = apply_rows(rows, paths, date.today().isoformat(), dry_run=args.dry_run)
-    if not s["rows"]:
+    if not s["rows"] and not s["notes"]:
         print("❌ 읽을 수 있는 검수 줄이 없어요 (첫 줄이 칸 이름이어야 해요: " + ", ".join(COLUMNS[:9]) + ")", file=sys.stderr)
         return 1
     print(f"{'(미리 보기) ' if args.dry_run else '✅ '}검수 {s['rows']}줄 반영 (버린 줄 {s['dropped']}) · 누적 {s['total']}줄 · "
-          f"적용 제안 {s['suggestions']}건 · 확인 완료 {s['confirmed']}건{' · 리허설 폴더' if args.out_dir else ''}")
+          f"적용 제안 {s['suggestions']}건 · 확인 완료 {s['confirmed']}건 · 메모만 {s['notes']}줄{' · 리허설 폴더' if args.out_dir else ''}")
     if not args.dry_run and s["suggestions"]:
         print(f"   → 적용 제안: {_shown(paths.store / 'apply_suggestions.md')} (확인 후 설정 파일에 직접 옮기기)")
     return 0

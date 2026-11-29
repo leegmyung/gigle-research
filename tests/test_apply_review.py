@@ -200,6 +200,21 @@ class ApplyFilesTest(unittest.TestCase):
             self.assertEqual(len((paths.store / "results.csv").read_text(encoding="utf-8").strip().splitlines()), 4)
 
 
+class NotesTest(unittest.TestCase):
+    """판정 없이 메모만 남긴 줄(예: '데뷔는 됐지만 안 뜬 팀은 신인인가?')도 버리지 않고 notes.csv 에 쌓는다 (2026-11-29)."""
+    def test_memo_only_rows_go_to_notes(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = ar.rehearsal_paths(Path(d))
+            rows = [row("아토", "established", "", memo="안 뜬 팀은 신인인가?"), row("a", "genre", "right"), row("b", "genre", "")]
+            s = ar.apply_rows(rows, paths, today="2026-11-29")
+            self.assertEqual((s["rows"], s["notes"], s["memos"]), (1, 1, 1))
+            notes = (paths.store / "notes.csv").read_text(encoding="utf-8")
+            self.assertIn("안 뜬 팀은 신인인가?", notes)
+            ar.apply_rows(rows, paths, today="2026-11-29")
+            self.assertEqual(len((paths.store / "notes.csv").read_text(encoding="utf-8").strip().splitlines()), 2)
+            self.assertEqual(ar.apply_rows([row("c", "genre", "", memo="x")], paths, today="2026-11-29", dry_run=True)["notes"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 

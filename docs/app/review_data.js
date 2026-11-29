@@ -312,15 +312,38 @@ export function freshVerdicts(rows, verdicts) {
   }));
 }
 
+export const OUT_HEADER = OUT_COLS.join(',');
+export const DETAIL_CELL = OUT_COLS.indexOf('detail');
+
+/** 판정 지문 — 판정·메모·날짜가 그대로면 같다(올린 줄 표시 review_upload.js) */
+export function verdictSig(v) {
+  return `${v?.verdict || ''}|${v?.memo || ''}|${v?.at || ''}`;
+}
+
+/** CSV 한 줄 (칸 배열 → 따옴표 지킨 글) */
+export function csvLine(cells) {
+  return cells.map(csvCell).join(',');
+}
+
+/**
+ * 결과를 적은 줄 — [{key, sig, cells}] (결과 복사·검수 결과 올리기 공용)
+ * @param {Array<object>} rows @param {Record<string, {verdict?:string, memo?:string, at?:string}>} verdicts
+ */
+export function verdictEntries(rows, verdicts) {
+  const out = [];
+  for (const r of rows || []) {
+    const key = verdictKey(r);
+    const v = verdicts?.[key];
+    if (!v || (!v.verdict && !v.memo)) continue;
+    out.push({ key, sig: verdictSig(v), cells: [r.team_key, r.display_name, r.reason, r.reason_label, v.verdict || '', VERDICT_LABEL[v.verdict] || '',
+      v.memo || '', r.detail, v.at || '', r.key_hash || '', r.sub_keys || ''] });
+  }
+  return out;
+}
+
 /** 결과를 적은 줄만 CSV 로 (사용자가 그대로 넘길 수 있게) */
 export function verdictsCsv(rows, verdicts) {
-  const lines = [OUT_COLS.join(',')];
-  for (const r of rows || []) {
-    const v = verdicts[verdictKey(r)];
-    if (!v || (!v.verdict && !v.memo)) continue;
-    lines.push([r.team_key, r.display_name, r.reason, r.reason_label, v.verdict || '', VERDICT_LABEL[v.verdict] || '',
-      v.memo || '', r.detail, v.at || '', r.key_hash || '', r.sub_keys || ''].map(csvCell).join(','));
-  }
+  const lines = [OUT_HEADER, ...verdictEntries(rows, verdicts).map(e => csvLine(e.cells))];
   return `${lines.join('\n')}\n`;
 }
 

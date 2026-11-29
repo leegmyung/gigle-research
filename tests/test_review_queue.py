@@ -115,7 +115,7 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual(asked, {"new"})                      # 데뷔일을 사람이 확인해 적은 팀(debut_overrides)은 다시 묻지 않는다
 
     def test_optional_evidence_columns_are_written(self):
-        self.assertEqual(rq.COLUMNS[-7:], ["summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links"])
+        self.assertEqual(rq.COLUMNS[-8:], ["summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links", "auto_rule"])
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "today.csv"
             rq.write_csv([{**self.rows[0], "summary": "첫 포착 2024", "links": "[]", "today_order": "1", "today_group": "상위 50 팀"}],
@@ -173,6 +173,17 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual(n, 2)
         self.assertEqual(rq.upgrade_confirmed(new, rows), (new, 0))                     # 두 번째는 바꿀 것이 없다
         self.assertNotIn("key_hash", confirmed["a|newcomer_unverified"])                # 원본은 그대로
+
+    def test_learned_rules_resolve_rows_and_keep_audit_rows(self):
+        rule = {"id": "genre:confidence=inferred", "reason": "genre", "features": {"confidence": "inferred"}, "verdict": "right",
+                "n": 36, "rate": 1.0, "lower": 0.9, "status": "on", "label": "장르 추정·빈칸 · 장르 근거 짐작"}
+        rows = [{"team_key": f"t{i}", "reason": "genre", "detail": "장르 '록·밴드'는 짐작(같은 무대 팀·리뷰로 추정)"} for i in range(12)]
+        teams = {f"t{i}": {"genre_confidence": "inferred", "primary_genre": "록·밴드"} for i in range(12)}
+        kept, auto = rq.apply_learned_rules(rows, teams, [], rules={"rules": [rule]})
+        self.assertEqual((len(kept), len(auto["resolved"]), len(auto["audit"])), (2, 10, 2))
+        self.assertTrue(all("사람 판정 36건" in r["auto_rule"] for r in kept))
+        same, none = rq.apply_learned_rules(rows, teams, [], rules={})
+        self.assertEqual(len(same), 12)
 
     def test_write_csv_columns(self):
         with tempfile.TemporaryDirectory() as d:

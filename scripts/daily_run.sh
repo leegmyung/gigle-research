@@ -101,11 +101,12 @@ if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then "$PY" scripts/quality_scorecard.py 
 "$PY" scripts/daily_note.py "$DAY" || echo "⚠️ 일일 기록 실패"
 "$PY" scripts/outcome_calendar.py || echo "⚠️ 정답 발표 일정표 갱신 실패"   # 다음 발표 예상·늦음 표시 (홈 '곧 발표' 줄)
 "$PY" scripts/data_checks.py || echo "⚠️ 데이터 검사에서 실패 항목 발견 (docs/data_checks.md)"
+"$PY" scripts/review_inbox.py --count || echo "⚠️ 열린 검수 이슈 세기 실패"   # 세기만(반영은 코디네이터가 review_inbox.py — config 를 고치므로) → docs/data/review_inbox.json
 if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then bash scripts/e2e_check.sh > records/e2e_check.log 2>&1 || echo "⚠️ 앱 화면 점검 실패 (records/e2e_check.log)"; fi   # 월요일만 (약 5분, 크롬 필요)
 "$PY" scripts/prediction_log.py $( [ "$(TZ=Asia/Seoul date +%u)" = 1 ] && echo --freeze ) || echo "⚠️ 예측 명단 채점 실패"   # 매일 채점, 월요일만 새 명단 고정 (docs/predictions/)
 "$PY" scripts/build_status_report.py || echo "⚠️ 진행 점검표 실패"   # 일일 기록까지 끝난 뒤 (최근 기록 링크 포함)
 
-git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions docs/outcome_calendar.md docs/data/outcome_calendar.json
+git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions docs/outcome_calendar.md docs/data/outcome_calendar.json docs/data/review_inbox.json
 if git diff --cached --quiet; then
   echo "바뀐 내용 없음 → 커밋 안 함"
 else

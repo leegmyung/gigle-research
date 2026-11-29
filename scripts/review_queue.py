@@ -18,6 +18,8 @@
 사람에게 넘기기 전에 웹 검색으로 먼저 확인한다 — 그 기록(config/review_web_checks.json: 날짜·결과 한 줄·링크)을 줄마다
 web_checked·web_note·web_links 로 붙이고, '오늘 먼저 볼 20개'는 검색해도 못 푼(web_checked 가 있는) 줄만 올린다.
 사람이 '맞음'으로 확인한 줄(config/review_confirmed.json — scripts/apply_review.py)은 근거 문장이 그대로인 동안 다시 넣지 않는다.
+사람 판정에서 배운 규칙(config/review_rules.json — scripts/review_learn.py)에 맞는 줄은 자동으로 풀고(review_auto.json rule_auto),
+규칙마다 10%(최소 1줄)는 '점검용'(auto_rule 칸)으로 남겨 사람이 다시 본다.
 연결표 원본(data/raw/state/)이 없으면 그 이유들은 건너뛴다(공개 저장소엔 결과 CSV만 올라감).
 """
 from __future__ import annotations
@@ -49,7 +51,7 @@ REASONS: Dict[str, Tuple[str, int]] = {   # 이유 코드 → (이름, 우선순
 }
 VENUE_TYPE_TOP = 20      # #/review 에 올릴 공연장 수 (공연 밤 많은 순)
 COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url",
-           "summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
+           "summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links", "auto_rule"]   # auto_rule = 배운 규칙이 푼 점검용 줄(scripts/review_learn.py) · summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
 TODAY_COLUMNS = COLUMNS + ["today_order", "today_group"]
 TODAY_OUT = LAB / "review_today.csv"     # 오늘 먼저 볼 20개 (앱 #/review 맨 위)
 AUTO_OUT = LAB / "review_auto.json"      # 데이터로 먼저 푼 것·데뷔일 제안 후보
@@ -289,6 +291,14 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
                                                 int(r["rank"]) if r["rank"] else big, r["team_key"], r["reason"]))
 
 
+def apply_learned_rules(rows: Sequence[Mapping], teams: Mapping[str, Mapping], signals: Iterable[Mapping],
+                        rules: Optional[Mapping] = None) -> Tuple[List[dict], dict]:
+    """사람 판정에서 배운 규칙(config/review_rules.json — scripts/review_learn.py)에 맞는 줄을 자동으로 푼다.
+    규칙마다 10%(최소 1줄)는 점검용으로 남기고 auto_rule 칸에 이유를 적는다. (남길 줄, {resolved, audit})"""
+    import review_learn as rl
+    return rl.auto_resolve(rows, rl.load_rules() if rules is None else rules, teams, rl.team_context(signals))
+
+
 def write_csv(rows: Sequence[dict], path: Path = OUT, columns: Sequence[str] = COLUMNS) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
@@ -399,6 +409,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         won[o["team_key"]] = won.get(o["team_key"], 0) + 1
     rows = ra.annotate(rows, teams, link_map, counts, won)
     rows = ra.add_web_checks(rows, _json(WEB_CHECKS, {}).get("checks", {}))
+    rows, rule_auto = apply_learned_rules(rows, teams, _csv(LAB / "signals.csv"))   # 사람 판정에서 배운 규칙으로 자동 판정
     web_done = sum(1 for r in rows if r["web_checked"])
     write_csv(rows)
     today = ra.pick_today(rows, ra.annotate(sample, teams, link_map, counts, won))
@@ -409,9 +420,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                    "confirmed_by_human": by_human, "folded_profileless": folded, "newcomer_hints": hinted,
                                    "established": len(notes), "established_sure": len(candidates), "today": len(today),
                                    "web_checked": web_done, "web_unchecked": len(rows) - web_done,
+                                   "auto_by_rule": len(rule_auto["resolved"]), "auto_rule_audit": len(rule_auto["audit"]),
                                    "venue_type_need": vt_counts["need"], "venue_type_missing": vt_counts["type_missing"],
                                    "venue_size_missing": vt_counts["size_missing"], "venue_type_low": vt_counts["low_confidence"]},
         "debut_candidates": candidates,
+        # 사람 판정에서 배운 규칙이 푼 줄(resolved — 목록에서 뺌)·점검용으로 남긴 줄(audit) — 사람이 뒤집으면 review_learn 이 그 규칙을 끈다
+        "rule_auto": rule_auto,
         # 첫 발매가 빈 팀 중 press 급 출처 2곳이 같은 해를 말하는 데뷔 힌트 (scripts/debut_hints.py) — 적용은 사람이
         "debut_hint_candidates": ra.debut_hint_candidates(_csv(LAB / "debut_hints.csv"), teams, ranks)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     counts: Dict[str, int] = {}
@@ -420,6 +434,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"✅ 검수 목록 {len(rows)}줄 · 팀 {len({r['team_key'] for r in rows})} / 대상 {len(scope)} "
           f"({', '.join(f'{k} {v}' for k, v in counts.items())})"
           f" · 풀기 전 {before}줄 → 인스타 확인 {before - after_links} · 한 줄로 합침 {folded} · 사람이 확인 {by_human}"
+          f" · 배운 규칙으로 자동 판정 {len(rule_auto['resolved'])}(점검용 {len(rule_auto['audit'])})"
           f" · 기성 확실 {len(candidates)} · 웹 검색으로 먼저 확인 {web_done}줄(아직 {len(rows) - web_done}줄) · 오늘 먼저 볼 {len(today)}줄 → {OUT.relative_to(ROOT)}")
     return 0
 

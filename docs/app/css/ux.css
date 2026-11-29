@@ -374,6 +374,10 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .rv-v.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: var(--weight-bold); }
 .rv-memo { width: 100%; max-width: 320px; }
 .rv-table tr.is-done td { background: color-mix(in srgb, var(--surface-2) 50%, transparent); }
+.rv-upload-note { margin: calc(-1 * var(--space-2)) 0 var(--space-3); }
+.rv-upload-note #rvUpClear { margin-left: var(--space-1); }
+.rv-up-tag { display: inline-block; margin-left: var(--space-1); padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: var(--text-xs, 12px); color: var(--ink-muted); }
+.rv-auto { margin-top: var(--space-1); padding: 2px 6px; border-left: 3px solid var(--accent); background: var(--accent-soft); }
 
 @media (max-width: 640px) {
   .hb-row { grid-template-columns: 8px minmax(0, 1fr); }
