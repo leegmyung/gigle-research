@@ -58,6 +58,8 @@ AUTO_OUT = LAB / "review_auto.json"      # 데이터로 먼저 푼 것·데뷔�
 GUESSED_GENRE = {"inferred", "inferred_low", "review"}
 LINK_ORDER = ("melon", "spotify", "youtube", "instagram", "bugs", "genie")
 WEAK_DUP_KINDS = {"한 글자 차이", "짧은 이름 표기 흔들림"}   # 목록만 보는 낮음 등급 — 검수 목록엔 안 넣음
+# 사람이 보라고 일부러 남긴 쌍(config/artist_aliases.json review_pairs, scripts/cobill_name_pairs.py) — 순위 밖 팀이어도 넣는다
+ALWAYS_DUP_KINDS = {"같은 날·같은 공연장 한영 표기"}
 MAX_ALIASES_SHOWN = 6      # '연결 애매' 줄에 보여 줄 묶인 표기 수
 MELON_ARTIST = "https://www.melon.com/artist/detail.htm?artistId={}"
 
@@ -213,8 +215,8 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
 
     cores: Dict[Tuple[str, str], Set[str]] = {}
 
-    def add(key: str, reason: str, detail: str, evidence: str = "", core: str = "") -> None:
-        if key not in scope:
+    def add(key: str, reason: str, detail: str, evidence: str = "", core: str = "", any_scope: bool = False) -> None:
+        if key not in scope and not any_scope:
             return
         t = teams.get(key) or {}
         k = (key, reason)
@@ -277,7 +279,7 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
         for me, other in ((a, b), (b, a)):
             name = (teams.get(other) or {}).get("display_name") or other
             add(me, "duplicate", f"'{name}'({other})와 같은 팀일 수 있음 — {kind}{f' · {note}' if note else ''}",
-                core="|".join(sorted((a, b))))
+                core="|".join(sorted((a, b))), any_scope=kind in ALWAYS_DUP_KINDS)
     for key, note in old.items():          # 값 = 근거 문장, 또는 {detail, core(가장 이른 날짜|출처 종류)}
         if isinstance(note, Mapping):
             add(key, "established", str(note.get("detail") or ""), core=str(note.get("core") or ""))

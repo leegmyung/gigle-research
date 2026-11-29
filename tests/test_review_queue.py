@@ -97,6 +97,18 @@ class BuildQueueTest(unittest.TestCase):
         rows = rq.build_queue({"a": 1}, self.teams, set(), {}, [], [], [("x", "zz", "qq", "")], {"q": "old"}, key_of=str)
         self.assertEqual([r for r in rows if r["team_key"] not in ("a",)], [])
 
+    def test_cobill_review_pairs_queued_even_out_of_scope(self):
+        """같은 날·같은 공연장 한영 표기 쌍(artist_aliases review_pairs)은 사람이 보라고 남긴 것 — 순위 밖이어도 '중복 의심'으로 뜬다.
+        다른 검수 이유(장르 등)는 그 팀에 생기지 않는다."""
+        teams = {"뮤직만트라": {"display_name": "뮤직 만트라"}, "musicmantra": {"display_name": "Music Mantra"}}
+        dups = [("같은 날·같은 공연장 한영 표기", "musicmantra", "뮤직만트라", "2026-11-29 록집 등 1번 같은 무대")]
+        rows = rq.build_queue({"a": 1}, teams, set(), {}, [], [], dups, {}, key_of=str)
+        got = sorted((r["team_key"], r["reason"]) for r in rows if r["team_key"] != "a")
+        self.assertEqual(got, [("musicmantra", "duplicate"), ("뮤직만트라", "duplicate")])
+        row = next(r for r in rows if r["team_key"] == "뮤직만트라")
+        self.assertIn("Music Mantra", row["detail"])
+        self.assertEqual(row["rank"], "")
+
     def test_merged_spellings_are_listed_for_mid_confidence_teams(self):
         artists = [{"artist_key": "x", "display_name": "엑스", "confidence": "mid", "aliases": ["엑스", "X band", "EKS"], "instagram": []}]
         rows = rq.build_queue(self.scope, self.teams, set(), {}, artists, [], [], {}, key_of=str)
