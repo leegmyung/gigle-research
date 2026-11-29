@@ -181,7 +181,7 @@ def venue_type_rows(profiles: Mapping[str, Mapping], limit: int = VENUE_TYPE_TOP
     label, pri = REASONS["venue_type"]
     need = []
     for v, p in profiles.items():
-        if p.get("scene") != "indie" or str(v).startswith("@"):
+        if p.get("scene") != "indie" or str(v).startswith("@") or p.get("map_only"):   # map_only = 지도용 가벼운 프로필(venue_profiles)
             continue
         miss_type, miss_size, low = not p.get("type"), not p.get("tier"), bool(p.get("type")) and p.get("type_confidence") == "low"
         if miss_type or miss_size or low:

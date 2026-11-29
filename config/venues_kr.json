@@ -10743,7 +10743,7 @@
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
-   "status_note": "우리 공연 데이터 마지막 공연 2021-05-08 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
+   "status_note": "우리 공연 데이터 마지막 공연 2021-05-08 — 1년 넘게 기록 없음, 운영 여부 확인 필요 · 하루 뮤직바와 같은 곳(같은 건물, HAROO=하루) — config/venue_aliases.json 에서 하루 뮤직바로 묶음 (2026-11-29)",
    "type_basis": "",
    "geo_checked": "2026-11-29",
    "added_by": "scripts/add_missing_venues.py",
@@ -13912,7 +13912,9 @@
   },
   {
    "name": "하루 뮤직바",
-   "aliases": [],
+   "aliases": [
+    "HAROO SPACEBUS"
+   ],
    "province": "서울",
    "city": "서울",
    "district": "마포구",

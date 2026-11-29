@@ -259,3 +259,10 @@ class VenueTypeRowsTest(unittest.TestCase):
         self.assertIn("크기 모름", rows[1]["detail"])
         self.assertEqual(counts, {"need": 3, "type_missing": 1, "size_missing": 2, "low_confidence": 1, "shown": 2})
         self.assertIn("venue_type", rq.REASONS)
+
+    def test_map_only_profiles_not_counted(self):
+        """지도용 가벼운 프로필(venue_profiles map_only — 앞으로 공연만 있는 곳)은 검수 대상·남은 수에 안 섞는다."""
+        profiles = {**self.PROFILES, "새곳": {"nights": 0, "scene": "indie", "type": None, "tier": None, "map_only": "upcoming_only"}}
+        rows, counts = rq.venue_type_rows(profiles, limit=10)
+        self.assertNotIn("venue_type:새곳", [r["team_key"] for r in rows])
+        self.assertEqual(counts["need"], 3)

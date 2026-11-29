@@ -80,3 +80,26 @@
 ## 덤
 - HAROO SPACEBUS(동교동 166-3)와 하루 뮤직바(양화로 178-8)는 같은 건물(카카오 주소 검색 같은 좌표)이고 '하루'=HAROO — 이름이 바뀐 같은 곳 후보. 우리 기록은 2021·2022년 3건뿐이고 같은 날 겹침이 없어 묶지 않음.
 - 일러스타스테이지는 주소가 언플러그드 신촌점과 같음 — 사람 확인 필요(data/raw/state/kopis_venue_review.json), 그래서 따로 둠.
+
+---
+
+# 4차 — 메이저 공연장도 지도·목록에 (venue_profiles.py 지도용 가벼운 프로필, 2026-11-29 저녁)
+
+- **무엇을 고쳤나**: `scripts/venue_profiles.py` 에 `add_map_only` — 프로필이 없던 진짜 공연장에 지도·목록용 가벼운 프로필(`map_only`)을 더한다.
+  - `kopis_major` = KOPIS 대형 공연(후보·점수 계산에서 빼는 출처)만 있는 곳 → scene **mainstream**(도시 목록 '대형' 필터), KOPIS 공연 날짜는 `major_nights`·`major_upcoming_nights` 칸에만.
+  - `upcoming_only` = 기준일 뒤 공연만 있는 곳 → `upcoming_nights`, scene 은 기존 크기·종류 규칙.
+  - 인디 숫자(공연 날짜·팀·첫 출연·정답 전·후보 상위·전후 흐름·발굴 주목도)는 0·빈칸. 기존 프로필은 한 글자도 안 바뀜(테스트).
+- **인디 계산에 안 섞이는지(테스트 먼저)**: tests/test_venue_profiles.py `MapOnlyTest` 7개 — 기존 프로필·입력 그대로, 발굴 주목도 평균(discovery_priors)·점수 그대로, '@계정'·'공연장 미정'·공연장 아님은 안 넣음. 후보 점수는 lab SQL 이 signals 로 계산하고 venue_profiles 를 안 읽음, '앞으로 14일 우리 후보가 서는 무대'(venues_list.js)는 signals·후보 목록으로 고르고 프로필은 도시·크기 꼬리표에만 씀 → 영향 없음. 검수 목록의 '공연장 종류·크기 확인'(review_queue.venue_type_rows)은 map_only 를 빼도록 고침(테스트).
+- **숫자 (임시 폴더로 돌린 결과, docs/lab/data 는 안 씀)**
+
+| | 전 | 후 |
+|---|---|---|
+| 공연장 프로필 | 1,022 | **1,186** (지도용 164 = KOPIS 대형 140 · 앞으로 공연만 24) |
+| 좌표 있는 프로필 | 898 | **1,094** |
+| 발굴 주목도 점수 있는 곳 | 694 | 694 (그대로) |
+| 도시 지도 목록에서 빠지는 공연(앞 60일~뒤 30일) | 129곳 · 280건 | **60곳 · 152건** — 남은 건 모두 '@계정'(기획 크루·레이블·페스티벌 글, 공연장을 모름) |
+
+  - 지도용 164곳의 scene: KOPIS 대형 140 → mainstream, 앞으로 공연만 24 → indie 19 · mainstream 5. 좌표 없는 곳 1곳(아부다비 에티하드 아레나 — 해외 공연이라 지도엔 안 나옴).
+- **HAROO SPACEBUS = 하루 뮤직바** 로 묶음(config/venue_aliases.json): 같은 건물(양화로 178-8 = 동교동 166-3), 카카오맵에서 그 주소의 음악 공간은 하루 뮤직바(지하1층)뿐, HAROO = 하루, 2021 공연 공지 주소와 같음.
+- 좌표 못 찾은 2곳(공감 인천 · 남문로데오 청소년소극장)은 그대로 빈칸.
+- 반영하려면: 코디네이터가 `venue_profiles.py` → `venue_districts.py`·`venue_index.py` 순서로 docs/lab/data 를 다시 만들면 된다(21~23시 피하기).

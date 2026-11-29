@@ -11,6 +11,8 @@
 - 시점: 기준 날짜(meta.json data_end) 뒤의 공연은 '예정 공연'으로만 세고 나머지 숫자에는 넣지 않는다.
   '나중에 정답 받은 팀' = 센 정답(counted)의 첫 발표일보다 '엄격하게 앞서' 그 공연장에 선 팀.
 - 공개 데이터만: 팀 키·이름, 공연장 이름, 숫자 (주소·연락처 없음).
+- 지도용 가벼운 프로필(map_only, add_map_only — 2026-11-29): 프로필이 없던 KOPIS 대형 공연만 있는 곳(kopis_major, scene mainstream)·
+  앞으로 공연만 있는 곳(upcoming_only)도 도시 지도·공연장 목록에 나오게 넣는다. 인디 숫자는 0·빈칸이라 발굴 주목도·후보 계산에 안 섞인다.
 
 실행: .venv/bin/python scripts/venue_profiles.py [--data-dir 폴더] [--out 경로]   (21~23시엔 docs/lab/data 에 쓰지 말 것)
 """
@@ -355,6 +357,58 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
             for v, p in out.items()}
 
 
+MAP_ONLY_TEXT = {"kopis_major": "KOPIS 대형 공연만 있는 곳 — 후보·점수 계산에서 빼는 출처라 공연 날짜 수 0, 지도·목록용",
+                 "upcoming_only": "앞으로 공연만 있는 곳 — 기준일까지 공연이 없어 숫자는 0, 지도·목록용"}
+
+
+def load_map_rows(data_dir: Path = lab_sql.DATA_DIR) -> List[Tuple[str, date, str]]:
+    """signals.csv 의 모든 공연 줄(출처 분류 role 포함) → [(공연장, 날짜, role)] — 지도용 가벼운 프로필(add_map_only)의 입력."""
+    return sorted({(r["venue"].strip(), d, r.get("role") or "") for r in _read_csv(data_dir / "signals.csv")
+                   if r["branch"] == "공연" and r["venue"].strip() not in SKIP and (d := _day(r["signal_date"]))})
+
+
+def add_map_only(profiles: Dict[str, dict], rows: Iterable[Tuple[str, date, str]], cfg: dict, cities: Dict[str, str],
+                 as_of: date, geo: Optional[Dict[str, dict]] = None, meta: Optional[Dict[str, dict]] = None,
+                 alias_notes: Optional[Dict[str, dict]] = None, photos: Optional[Dict[str, dict]] = None) -> Dict[str, dict]:
+    """프로필이 없는 진짜 공연장에 지도·목록용 가벼운 프로필(map_only)을 더한 새 dict (기존 프로필·입력은 그대로).
+    - kopis_major: KOPIS '제외' 출처(대형 공연)만 있는 곳 → scene mainstream, 그 공연 날짜는 major_nights·major_upcoming_nights 로만
+    - upcoming_only: 기준일 뒤 공연만 있는 곳 → upcoming_nights, scene 은 기존 크기·종류 규칙(venue_scene)
+    인디 숫자(공연 날짜·팀·첫 출연·정답 전·후보·흐름·발굴 주목도)는 모두 0·빈칸 — discovery_priors 도 바뀌지 않는다.
+    '@계정'·'공연장 미정'·공연장 아님(not_venue)은 넣지 않는다."""
+    skip = vl.not_venues(cfg)
+    geo, meta, alias_notes = geo or {}, meta or {}, alias_notes or {}
+    by_venue: Dict[str, List[Tuple[date, str]]] = defaultdict(list)
+    for v, d, role in rows:
+        if v in profiles or v in skip or v in SKIP or v.startswith("@"):
+            continue
+        by_venue[v].append((d, role))
+    out = dict(profiles)
+    for v, items in sorted(by_venue.items()):
+        major = all(role == "excluded" for _, role in items)
+        past_major = sorted({d for d, role in items if role == "excluded" and d <= as_of})
+        g, cap = geo.get(v, {}), cfg["venues"].get(v, {})
+        prof = {"tier": cap.get("tier"), "capacity": cap.get("capacity"), "city": cities.get(v) or g.get("city", ""),
+                "nights": 0, "first_night": past_major[0].isoformat() if past_major else None,
+                "last_night": past_major[-1].isoformat() if past_major else None,
+                "upcoming_nights": len({d for d, role in items if role != "excluded" and d > as_of}),
+                "monthly": {}, "teams_1y": 0, "first_timers_1y": 0, "first_timer_share_1y": None,
+                "later_winners_total": 0, "later_winners": [], "top_candidates": [], "before": [], "after": [],
+                "debut_path": {"newcomers": 0, "newcomers_big": 0, "newcomers_won": 0, "unknown": 0, "unknown_big": 0,
+                               "unknown_won": 0, "established": 0, "examples": []},
+                "map_only": "kopis_major" if major else "upcoming_only",
+                "major_nights": len(past_major),
+                "major_upcoming_nights": len({d for d, role in items if role == "excluded" and d > as_of})}
+        scene, basis = (("mainstream", "KOPIS 대형 공연만 — 인디 공연 기록 없음") if major
+                        else venue_scene({**prof, "mainstream": meta.get(v, {}).get("mainstream")}))
+        out[v] = {**prof, "lat": g.get("lat"), "lon": g.get("lon"), "geo_confidence": g.get("geo_confidence"),
+                  **_extra_fields(v, cap, meta.get(v, {}), alias_notes.get(v, {})),
+                  "scene": scene, "scene_basis": basis, "photo": (photos or {}).get(v),
+                  "genres": [], "genre_basis": MAP_ONLY_TEXT[prof["map_only"]],
+                  "discovery": discovery_block({"nights_12m": 0, "teams_1y": 0, "first_timers_1y": 0,
+                                                "winner_base": 0, "winner_hits": 0}, 0.0, 0.0)}
+    return out
+
+
 def discovery_priors(profiles: Dict[str, dict]) -> Tuple[float, float]:
     """전체 평균(모든 공연장을 합친 비율): (첫 출연 신인 / 최근 1년 팀, 정답 전 출연 / 처음 선 지 1년 넘은 팀)."""
     teams = sum(p["teams_1y"] for p in profiles.values())
@@ -493,6 +547,9 @@ def payload(profiles: Dict[str, dict], as_of: date) -> dict:
                                          "설명·확실도(high·medium·low)·확인일",
                       "photo": "photo = config/venue_photos.json 위키미디어 공용 사진(file·thumb·artist 저작자·license·license_url·"
                                "url 원본 문서·checked 확인일·kind). 공용 주소·저작자·자유 라이선스가 다 있을 때만, 없으면 null",
+                      "map_only": "map_only = 지도·목록용 가벼운 프로필(kopis_major = KOPIS 대형 공연만 있는 곳, upcoming_only = 앞으로 "
+                                  "공연만 있는 곳). 인디 숫자(공연 날짜·팀·후보·발굴 주목도)는 0·빈칸이고 후보 점수·인디 계산에 안 씀. "
+                                  "major_nights·major_upcoming_nights = KOPIS 대형 공연 날짜 수(기준일까지·뒤). 일반 프로필엔 이 칸이 없음",
                       "geo": "lat·lon·geo_confidence = config/venues_kr.json 좌표(OpenStreetMap Nominatim, "
                              "high 건물 · medium 도로 · low 이름 검색). 없으면 null"},
             "venues": {v: profiles[v] for v in order}}
@@ -507,7 +564,8 @@ def summary(profiles: Dict[str, dict]) -> str:
     scored = sorted(((p["discovery"]["score"], v) for v, p in profiles.items() if p["discovery"]["score"] is not None),
                     reverse=True)
     top = sorted(profiles.items(), key=lambda kv: -kv[1]["later_winners_total"])[:5]
-    return (f"공연장 {n}곳 · 체급 있음 {with_tier} · 도시 있음 {with_city} · 좌표 있음 {with_geo} · "
+    light = sum(1 for p in profiles.values() if p.get("map_only"))
+    return (f"공연장 {n}곳(그중 지도용 가벼운 프로필 {light}) · 체급 있음 {with_tier} · 도시 있음 {with_city} · 좌표 있음 {with_geo} · "
             f"나중 정답 팀이 선 곳 {with_win}\n"
             "나중 정답 팀 많은 곳: " + ", ".join(f"{v} {p['later_winners_total']}" for v, p in top) + "\n"
             f"발굴 주목도 (점수 있는 곳 {len(scored)}) 상위: " + ", ".join(f"{v} {s}" for s, v in scored[:8]))
@@ -523,12 +581,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
     gigs, teams, outcomes, snap, as_of = load_lab(args.data_dir)
-    names = {v for _, _, v in gigs}
+    map_rows = load_map_rows(args.data_dir)
+    names = {v for _, _, v in gigs} | {v for v, _, _ in map_rows}
     geo = load_geo(names, args.cities)
-    prof = build_profiles(gigs, teams, outcomes, snap, vl.load_config(args.config), load_cities(args.cities), as_of,
-                          geo=geo, meta=load_master_meta(names, args.cities), alias_notes=load_alias_notes(args.aliases),
-                          team_meta=load_team_meta(args.data_dir), photos=load_photos(args.photos),
+    cfg, cities, meta, notes = (vl.load_config(args.config), load_cities(args.cities),
+                                load_master_meta(names, args.cities), load_alias_notes(args.aliases))
+    photos = load_photos(args.photos)
+    prof = build_profiles(gigs, teams, outcomes, snap, cfg, cities, as_of,
+                          geo=geo, meta=meta, alias_notes=notes,
+                          team_meta=load_team_meta(args.data_dir), photos=photos,
                           team_genre=load_team_genres(args.data_dir))
+    prof = add_map_only(prof, map_rows, cfg, cities, as_of, geo=geo, meta=meta, alias_notes=notes, photos=photos)
     args.out.write_text(json.dumps(payload(prof, as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
                         encoding="utf-8")
     print(summary(prof))

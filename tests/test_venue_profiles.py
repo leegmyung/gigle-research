@@ -396,3 +396,70 @@ class PhotoTest(unittest.TestCase):
         path = Path(__file__).resolve().parent.parent / "config" / "venue_photos.json"
         raw = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(len(vp.load_photos(path)), len(raw["photos"]), "config 의 사진은 모두 조건(공용·저작자·자유 라이선스)을 지켜야 함")
+
+
+class MapOnlyTest(unittest.TestCase):
+    """지도·목록용 가벼운 프로필(map_only) — KOPIS 제외 출처만 있는 대형 공연장 · 앞으로 공연만 있는 곳.
+    인디 계산(발굴 주목도·후보·첫 출연·흐름)에는 끼지 않는다 (2026-11-29 '메이저 공연장도 다 들어가 있나')."""
+    ROWS = [  # (공연장, 날짜, 출처 분류 role) — signals.csv 의 모든 공연 줄
+        ("체육관", date(2026, 5, 1), "excluded"), ("체육관", date(2026, 9, 1), "excluded"),
+        ("체육관", date(2026, 12, 20), "excluded"),
+        ("새클럽", date(2026, 12, 5), "pending"), ("새클럽", date(2026, 12, 6), "discovery"),
+        ("큰홀", date(2026, 5, 1), "excluded"),                      # 이미 프로필이 있는 곳 — 그대로
+        ("@기획크루", date(2026, 12, 1), "pending"), ("공연장 미정", date(2026, 12, 1), "pending"),
+        ("축제", date(2026, 12, 1), "pending"),
+    ]
+    META = {"체육관": {"mainstream": True, "type": "hall"}}
+    GEO = {"체육관": {"lat": 37.5, "lon": 127.0, "geo_confidence": "high", "city": "서울"},
+           "새클럽": {"lat": 37.55, "lon": 126.92, "geo_confidence": "high", "city": "서울"}}
+
+    def setUp(self):
+        self.base = vp.build_profiles(_gigs(), TEAMS, OUTCOMES, SNAPSHOT, CFG, {"큰홀": "서울"}, AS_OF)
+        self.base_copy = json.loads(json.dumps(self.base, default=str))
+        self.p = vp.add_map_only(self.base, self.ROWS, CFG, {}, AS_OF, geo=self.GEO, meta=self.META)
+
+    def test_only_missing_real_venues_added(self):
+        self.assertEqual(set(self.p) - set(self.base), {"체육관", "새클럽"})   # '@계정'·미정·공연장 아님은 빼고
+        self.assertTrue(all(not self.p[v].get("map_only") for v in self.base))
+
+    def test_existing_profiles_and_input_untouched(self):
+        self.assertEqual(json.loads(json.dumps({v: self.p[v] for v in self.base}, default=str)), self.base_copy)
+        self.assertEqual(json.loads(json.dumps(self.base, default=str)), self.base_copy)   # 입력을 바꾸지 않음
+
+    def test_major_only_venue_is_mainstream_with_coords_and_no_indie_numbers(self):
+        g = self.p["체육관"]
+        self.assertEqual((g["map_only"], g["scene"], g["city"], g["lat"]), ("kopis_major", "mainstream", "서울", 37.5))
+        self.assertEqual((g["nights"], g["teams_1y"], g["first_timers_1y"], g["later_winners_total"]), (0, 0, 0, 0))
+        self.assertEqual((g["top_candidates"], g["before"], g["after"], g["monthly"]), ([], [], [], {}))
+        self.assertIsNone(g["discovery"]["score"])
+        self.assertEqual(g["upcoming_nights"], 0)                       # 인디 '예정 공연' 수에는 안 섞임
+        self.assertEqual((g["major_nights"], g["major_upcoming_nights"]), (2, 1))   # KOPIS 대형 공연은 따로
+        self.assertEqual((g["first_night"], g["last_night"]), ("2026-05-01", "2026-09-01"))
+
+    def test_upcoming_only_venue_counts_upcoming_and_uses_size_rule(self):
+        n = self.p["새클럽"]
+        self.assertEqual((n["map_only"], n["upcoming_nights"], n["nights"]), ("upcoming_only", 2, 0))
+        self.assertEqual(n["scene"], "indie")                           # 크기 모름 → 기존 규칙대로 인디 쪽
+        self.assertIsNone(n["discovery"]["score"])
+        self.assertIsNone(n["first_night"])
+
+    def test_discovery_priors_and_scores_unchanged(self):
+        self.assertEqual(vp.discovery_priors(self.p), vp.discovery_priors(self.base))
+        scored = lambda ps: {v: p["discovery"]["score"] for v, p in ps.items() if p["discovery"]["score"] is not None}  # noqa: E731
+        self.assertEqual(scored(self.p), scored(self.base))
+
+    def test_payload_and_summary_accept_map_only(self):
+        out = vp.payload(self.p, AS_OF)
+        self.assertEqual(set(out["venues"]), set(self.p))
+        self.assertIn("map_only", out["notes"])
+        self.assertIn("지도용", vp.summary(self.p))
+
+    def test_load_map_rows_reads_all_roles(self):
+        d = Path(tempfile.mkdtemp())
+        (d / "signals.csv").write_text(
+            "team_key,branch,source,program,stage_rank,signal_date,venue,role\n"
+            "a,공연,kopis,,,2026-05-01,체육관,excluded\n"
+            "b,공연,indiego,,,2026-12-05,새클럽,pending\n"
+            "c,발매,melon,,,2026-05-01,,discovery\n", encoding="utf-8")
+        self.assertEqual(vp.load_map_rows(d), [("새클럽", date(2026, 12, 5), "pending"),
+                                               ("체육관", date(2026, 5, 1), "excluded")])
