@@ -97,5 +97,40 @@ class ArtistAliasesDataTest(unittest.TestCase):
             self.assertFalse(any(a in g and b in g for g in same_groups), f"{a} ↔ {b} 가 같은 팀으로도 묶여 있음")
 
 
+class UserReview20261129Test(unittest.TestCase):
+    """2026-11-29 사용자 검수 결과(앱 #/review '결과 복사')로 옮긴 항목이 설정에 들어 있는지."""
+
+    def setUp(self):
+        import json
+        self.cfg = json.loads(PATH.read_text(encoding="utf-8"))
+        self.roles = json.loads((ROOT / "config" / "source_roles.json").read_text(encoding="utf-8"))
+
+    def distinct_pairs(self):
+        return {tuple(e["names"]) for e in self.cfg["distinct"]}
+
+    def test_riff_and_miji_are_kept_apart_from_same_sounding_other_artists(self):
+        # 첫 이름 = 따로 둘 쪽(겹치는 별칭 '리프'·'미지'는 뒤 이름 쪽에 남는다 — artist_xref._apply_distinct)
+        self.assertIn(("Leaph", "리프"), self.distinct_pairs())
+        self.assertIn(("Meezi", "미지"), self.distinct_pairs())
+        for e in self.cfg["distinct"]:
+            if tuple(e["names"]) in (("Leaph", "리프"), ("Meezi", "미지")):
+                self.assertEqual(e["checked"], "2026-11-29")
+                self.assertTrue(e["evidence"])
+                self.assertIn("사용자 확인", e["reason"])
+
+    def test_the_godot_is_one_team_shown_with_the(self):
+        e = next(x for x in self.cfg["aliases"] if x["main"] == "The Godot")
+        self.assertIn("Godot", e["aliases"])
+        self.assertTrue(e.get("display"))
+        self.assertEqual(e["checked"], "2026-11-29")
+
+    def test_big_naughty_is_out_of_candidates_but_the_outcome_record_stays(self):
+        excluded = self.roles["candidate_rules"]["excluded_teams"]
+        for key in ("빅나티", "bignaughty"):
+            self.assertIn("메이저 아티스트 — 사용자 확인", excluded[key])
+        for key in ("빅나티", "bignaughty", "서동현"):
+            self.assertNotIn(key, self.roles["outcome_rules"]["excluded_teams"])   # 정답(한국힙합어워즈 2022 신인 후보)은 그대로
+
+
 if __name__ == "__main__":
     unittest.main()

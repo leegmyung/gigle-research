@@ -53,7 +53,7 @@ class VenueCapacityDataTest(unittest.TestCase):
 class VenueStatusDataTest(unittest.TestCase):
     """행정안전부 공연장 인허가(폐업)·KOPIS(폐관)로 확인한 폐업 — 마지막 공연이 폐업 시점보다 앞선 곳만."""
 
-    CLOSED = ("네스트나다", "코리아블루스씨어터", "폼텍 웍스홀", "플랫폼창동61", "맞배집")
+    CLOSED = ("네스트나다", "코리아블루스씨어터", "폼텍 웍스홀", "플랫폼창동61", "소리들")   # 소리들 = 옛 맞배집 (2026-11-29 사용자 확인: 이어서 한 곳)
 
     def test_closed_with_evidence(self):
         venues = {e["name"]: e for e in json.loads((ROOT / "config" / "venues_kr.json").read_text(encoding="utf-8"))["venues"]}
@@ -64,6 +64,35 @@ class VenueStatusDataTest(unittest.TestCase):
                 self.assertRegex(e.get("status_note", ""), r"폐업|폐관")
                 urls = " ".join(s["url"] for s in e.get("sources", []))
                 self.assertRegex(urls, r"data\.go\.kr|kopis\.or\.kr")
+
+
+class UserVenueReview20261129Test(unittest.TestCase):
+    """2026-11-29 사용자 검수: 대전 소리들 = 맞배집을 이어 한 같은 공연장, 나머지 세 쌍은 다른 공연장."""
+
+    def setUp(self):
+        self.venues = json.loads((ROOT / "config" / "venues_kr.json").read_text(encoding="utf-8"))["venues"]
+        self.rules = json.loads((ROOT / "config" / "venue_aliases.json").read_text(encoding="utf-8"))
+
+    def test_sorideul_is_the_current_name_and_matbaejip_the_old_one(self):
+        names = [e["name"] for e in self.venues]
+        self.assertNotIn("맞배집", names)                             # 따로 있던 항목은 합침
+        e = next(x for x in self.venues if x["name"] == "소리들")
+        self.assertIn("맞배집", e["aliases"])                         # 옛 이름
+        self.assertIn("맞배집", e["our_names"])                       # 우리 공연 데이터의 옛 표기도 이곳으로
+        self.assertIn("대전 소리들", e["our_names"])
+        self.assertIn("옛 이름 맞배집", e["status_note"])
+        self.assertNotEqual(e.get("added_by"), "kopis")               # kopis_venue_link --redo 가 지우지 않게
+        rule = next(r for r in self.rules["aliases"] if r["venue"] == "소리들")
+        self.assertEqual(set(rule["variants"]), {"맞배집", "대전 소리들"})
+        self.assertNotIn({"소리들", "맞배집"}, [set(x["names"]) for x in self.rules["_묶지_않음"]])
+
+    def test_three_same_address_pairs_stay_separate_with_a_human_check(self):
+        apart = {frozenset(x["names"]): x["reason"] for x in self.rules["_묶지_않음"]}
+        for a, b in (("광야아트센터", "일지아트홀"), ("오닉스 홍대", "재즈클럽 에반스"), ("더헨즈", "MODECi")):
+            self.assertIn("사용자 확인 2026-11-29", apart[frozenset((a, b))])
+            e = next(x for x in self.venues if x["name"] == a)
+            self.assertNotEqual(e.get("added_by"), "kopis")           # 사람이 확정한 항목 — --redo 가 지우지 않게
+            self.assertTrue(e.get("kopis_ids"))
 
 
 if __name__ == "__main__":

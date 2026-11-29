@@ -182,9 +182,15 @@
     {
      "url": "https://www.instagram.com/bender_hongdae/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://www.indiego.co.kr/venues",
+     "note": "인디고 공연장 소개 '벤더 (BENDER) — 마포구 와우산로14길 삼송빌딩 지하 1층 라이브하우스' — 우리 공연 데이터의 한글 표기 '벤더'가 같은 곳 (웹 검색 2026-11-29)"
     }
    ],
-   "our_names": [],
+   "our_names": [
+    "벤더"
+   ],
    "status_note": "우리 공연 데이터 마지막 공연 2026-11-14",
    "instagram": "bender_hongdae",
    "checked": "2026-11-27",
@@ -596,13 +602,15 @@
    "checked": "2026-11-27",
    "our_venue": "DGT아트센터",
    "in_our_data": true,
-   "type_basis": "이름 'DGT아트센터'에 '아트센터' → 홀·공연장",
+   "type_basis": "수동: 웹 검색 — KOPIS 공연시설 'DGT 아트센터' 시설 특성 '민간(대학로 외)', 공연장 1개·객석 60석 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003882, 2026-11-29 확인) → 작은 홀·공연장",
    "geo_checked": "2026-11-27",
    "lat": 37.543639,
    "lon": 126.946866,
    "geo_confidence": "high",
    "geo_method": "address",
-   "capacity_note": "KOPIS 등록 객석 수 60석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+   "capacity_note": "KOPIS 등록 객석 수 60석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "Deeper (이태원)",
@@ -1236,7 +1244,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울특별시 마포구 희우정로5길 29",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "open",
    "sources": [
@@ -1255,7 +1263,7 @@
    "checked": "2026-11-27",
    "our_venue": "SPACE SODA2002",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: 웹 검색 — KOPIS 공연시설 'SPACE SODA2002' 시설 특성 '민간(대학로 외)' 객석 70석 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003806) · 관람 후기 '카페로는 고슴도치 티라미수, 라이브 공연장으로는 Space soda 2002라는 이름으로 운영' (https://blog.naver.com/ju_wonaa/224120631363, 2026-11-29 확인)",
    "geo_checked": "2026-11-27",
    "lat": 37.549983,
    "lon": 126.90508,
@@ -1263,7 +1271,9 @@
    "geo_method": "address",
    "kopis_ids": [
     "FC003806"
-   ]
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "SPIN AND GRIND",
@@ -1644,7 +1654,7 @@
    "district": "마포구",
    "address": "서울 마포구 토정로 136 지하1층 (상수동)",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 130,
    "status": "open",
    "sources": [
     {
@@ -1945,7 +1955,10 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "type_checked": "2026-11-29",
-   "type_confidence": "mid"
+   "type_confidence": "mid",
+   "kopis_ids": [
+    "FC005192"
+   ]
   },
   {
    "name": "긱 라이브 하우스",
@@ -2663,7 +2676,8 @@
    "geo_method": "kopis",
    "kopis_ids": [
     "FC001628"
-   ]
+   ],
+   "instagram": "seoul.indie.platform"
   },
   {
    "name": "마포아트센터",
@@ -6854,7 +6868,7 @@
    "district": "팔달구",
    "address": "경기 수원시 팔달구 정조로 751-11",
    "type": "cafe",
-   "capacity": null,
+   "capacity": 70,
    "status": "open",
    "sources": [
     {
@@ -10268,7 +10282,8 @@
    "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
    "kopis_ids": [
     "FC004176"
-   ]
+   ],
+   "instagram": "muzit_cj"
   },
   {
    "name": "더뮤지션",
@@ -10468,7 +10483,8 @@
    "type_basis": "수동: 이름이 'Bar' — 바에서 연 앨범 리스닝 파티 (2026-11-28 확인)",
    "geo_checked": "2026-11-28",
    "our_venue": "Organ Bar",
-   "in_our_data": true
+   "in_our_data": true,
+   "instagram": "organbar_official"
   },
   {
    "name": "카세트 스튜디오",
@@ -10568,7 +10584,8 @@
    "added_by": "scripts/add_missing_venues.py",
    "kopis_ids": [
     "FC004680"
-   ]
+   ],
+   "instagram": "ebsspace"
   },
   {
    "name": "HAROO SPACEBUS",
@@ -11292,13 +11309,17 @@
    "added_by": "scripts/add_missing_venues.py"
   },
   {
-   "name": "맞배집",
-   "aliases": [],
+   "name": "소리들",
+   "aliases": [
+    "맞배집",
+    "대전 소리들",
+    "SORIDEUL"
+   ],
    "province": "대전",
    "city": "대전",
    "district": "중구",
    "address": "대전 중구 보문로260번길 17 2층",
-   "type": "",
+   "type": "cafe",
    "capacity": null,
    "status": "closed",
    "sources": [
@@ -11309,18 +11330,36 @@
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002919",
      "note": "KOPIS 공연시설 '구. 맞배집 (폐관)' (대전 중구 보문로260번길 17 2층)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004508",
+     "note": "KOPIS 공연시설 정보 — 소리들 [대전]: 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/sorideul/",
+     "note": "공연장 공식 인스타그램"
     }
    ],
-   "checked": "2026-11-28",
+   "checked": "2026-11-29",
    "in_our_data": true,
-   "status_note": "공연예술통합전산망(KOPIS) 공연시설 이름이 '구. 맞배집 (폐관)' — 우리 공연 데이터 마지막 공연 2022-04-22 (폐관 날짜는 공개 자료에서 확인 못 함) (2026-11-28 확인)",
-   "type_basis": "",
+   "status_note": "지금 이름 소리들 · 옛 이름 맞배집 — 맞배집을 이어서 한 곳(사용자 확인 2026-11-29). 공식 인스타 소개 '카페 영업 종료'(2026-11-29 확인). KOPIS 의 '구. 맞배집 (폐관)'은 옛 이름 시설 번호(FC002919)에 붙은 표시이고, 소리들은 FC004508 로 따로 등록돼 있음. 우리 공연 데이터: 맞배집 2021-05~2022-04, 소리들 2025-09",
+   "type_basis": "수동: KOPIS 공연시설 '소리들 [대전]'(2F, 기타·비공연장), 공식 인스타 @sorideul — 맞배집을 이어서 한 같은 자리의 같은 공연장 (사용자 확인 2026-11-29)",
    "lat": 36.32652,
    "lon": 127.424332,
    "geo_confidence": "medium",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "our_names": [
+    "맞배집",
+    "대전 소리들"
+   ],
+   "instagram": "sorideul",
+   "kopis_ids": [
+    "FC004508"
+   ],
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "모모",
@@ -14195,7 +14234,10 @@
    "geo_confidence": "medium",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
+   "kopis_ids": [
+    "FC005225"
+   ]
   },
   {
    "name": "강릉스톤",
@@ -18056,7 +18098,8 @@
    "lon": 126.987152,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "jazzclub_bluehour"
   },
   {
    "name": "경기아트센터(구. 경기도문화의전당) 소극장",
@@ -18905,6 +18948,7 @@
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
+    "FC004821-01",
     "FC004821-02"
    ],
    "lat": 37.576167,
@@ -23475,7 +23519,8 @@
    "lon": 127.059283,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "ximxim_seoul"
   },
   {
    "name": "언더그라운드 H",
@@ -24607,7 +24652,7 @@
    "address": "경기도 이천시 부악로 40",
    "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
+   "capacity": 451,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 2일, 마지막 2026-11-28 (2026-11-29 확인)",
    "sources": [
@@ -24619,13 +24664,15 @@
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC000824"
+    "FC000824",
+    "FC000824-02"
    ],
    "lat": 37.271192,
    "lon": 127.434349,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 451석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "영도문화예술회관 소공연장(절영홀)",
@@ -29773,7 +29820,7 @@
    "address": "경상북도 포항시 남구 희망대로 850",
    "type": "hall",
    "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
-   "capacity": null,
+   "capacity": 963,
    "status": "unknown",
    "status_note": "KOPIS 대중음악 공연 1일, 마지막 2024-12-15 (2026-11-29 확인)",
    "sources": [
@@ -29785,13 +29832,15 @@
    "checked": "2026-11-29",
    "added_by": "kopis",
    "kopis_ids": [
-    "FC001191"
+    "FC001191",
+    "FC001191-01"
    ],
    "lat": 36.009548,
    "lon": 129.365993,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "capacity_note": "KOPIS 등록 객석 수 963석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)"
   },
   {
    "name": "대구콘서트하우스 챔버홀 (소공연장)",
@@ -36152,7 +36201,8 @@
    "lon": 126.998167,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "allthatjazz_itaewon"
   },
   {
    "name": "서울남산국악당 크라운해태홀",
@@ -37160,7 +37210,8 @@
    "lon": 126.98844,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "chunnyun.jazz"
   },
   {
    "name": "국립부경대학교 대연캠퍼스",
@@ -37390,7 +37441,7 @@
    "type_basis": "수동: KOPIS 등록 3층 216석(2019년 개관, 기독 뮤지컬 전용관) — 같은 건물 지하2층 일지아트홀(KOPIS FC000226, 240석, 2011년 개관)과 층·시설 번호가 다른 별도 공연장 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002226)",
    "capacity": 216,
    "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인) · 같은 주소의 다른 공연장으로 사용자 확인(검수 2026-11-29)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002226",
@@ -37398,7 +37449,7 @@
     }
    ],
    "checked": "2026-11-29",
-   "added_by": "kopis",
+   "added_by": "사람 확인 2026-11-29",
    "kopis_ids": [
     "FC002226"
    ],
@@ -37426,7 +37477,7 @@
    "type_basis": "수동: KOPIS 공연시설 '오닉스 홍대'(공연장 이름 '오닉스', 누리집 칸이 클럽 인스타 club_onyx_hongdae — 2026-11-29 현재 계정 없음) — 같은 건물 2층 재즈클럽 에반스와 이름·운영 주체가 다른 클럽 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004265)",
    "capacity": null,
    "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인) · 같은 주소의 다른 공연장으로 사용자 확인(검수 2026-11-29)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004265",
@@ -37434,52 +37485,12 @@
     }
    ],
    "checked": "2026-11-29",
-   "added_by": "kopis",
+   "added_by": "사람 확인 2026-11-29",
    "kopis_ids": [
     "FC004265"
    ],
    "lat": 37.550273,
    "lon": 126.922879,
-   "geo_confidence": "high",
-   "geo_method": "kopis",
-   "geo_checked": "2026-11-29",
-   "type_checked": "2026-11-29",
-   "type_confidence": "mid"
-  },
-  {
-   "name": "소리들",
-   "aliases": [
-    "대전 소리들",
-    "SORIDEUL"
-   ],
-   "our_names": [],
-   "province": "대전",
-   "city": "대전",
-   "district": "중구",
-   "address": "대전광역시 중구 보문로260번길 17 (대흥동)",
-   "type": "cafe",
-   "type_basis": "수동: KOPIS 공연시설 '소리들 [대전]'(2F, 기타·비공연장), 공식 인스타 @sorideul 소개 '카페 영업 종료. 언젠가 다시 만나요!' (2026-11-29 확인) — 같은 자리에 있던 맞배집(KOPIS FC002919 '구. 맞배집 (폐관)')이 문 닫은 뒤 들어온 다른 가게 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004508)",
-   "capacity": null,
-   "status": "closed",
-   "status_note": "공식 인스타 소개 '카페 영업 종료' (2026-11-29 확인)",
-   "sources": [
-    {
-     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004508",
-     "note": "KOPIS 공연시설 정보 — 소리들 [대전]: 주소·좌표·객석"
-    },
-    {
-     "url": "https://www.instagram.com/sorideul/",
-     "note": "공연장 공식 인스타그램"
-    }
-   ],
-   "checked": "2026-11-29",
-   "added_by": "kopis",
-   "kopis_ids": [
-    "FC004508"
-   ],
-   "instagram": "sorideul",
-   "lat": 36.32613,
-   "lon": 127.423031,
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29",
@@ -37501,7 +37512,7 @@
    "type_basis": "수동: KOPIS 공연시설 '더헨즈(THE HENZ CLUB)' 공연장 '더헨즈(B1)', 공식 인스타 @thehenzclub 소개 'Wausan-ro, 64, Seoul · Table Reservation' (2026-11-29 확인) — 같은 건물 5층 MODECi와 층·계정이 다른 지하 1층 클럽 (https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004762)",
    "capacity": null,
    "status": "unknown",
-   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인)",
+   "status_note": "KOPIS 대중음악 공연 1일 — 운영 여부는 따로 확인 안 함 (2026-11-29 확인) · 같은 주소의 다른 공연장으로 사용자 확인(검수 2026-11-29)",
    "sources": [
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004762",
@@ -37513,7 +37524,7 @@
     }
    ],
    "checked": "2026-11-29",
-   "added_by": "kopis",
+   "added_by": "사람 확인 2026-11-29",
    "kopis_ids": [
     "FC004762"
    ],
@@ -38686,6 +38697,958 @@
    "lon": 129.36494,
    "geo_confidence": "medium",
    "geo_method": "address",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "성미산마을극장 향",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 월드컵로26길 39",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 101,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-05 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000138",
+     "note": "KOPIS 공연시설 정보 — 성미산마을극장 향: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000138"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 101석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.559424,
+   "lon": 126.909893,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "금정문화회관 소공연장(은빛샘홀)",
+   "aliases": [],
+   "our_names": [],
+   "province": "부산",
+   "city": "부산",
+   "district": "금정구",
+   "address": "부산광역시 금정구 체육공원로 7",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 394,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-29 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000160",
+     "note": "KOPIS 공연시설 정보 — 금정문화회관 · 소공연장(은빛샘홀): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000160-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 394석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.245908,
+   "lon": 129.094138,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "해남문화예술회관 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "전남",
+   "city": "해남군",
+   "district": "",
+   "address": "전남광주통합특별시 해남군 해남읍 군청길 4",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 698,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-22 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000166",
+     "note": "KOPIS 공연시설 정보 — 해남문화예술회관 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000166-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 698석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 34.573515,
+   "lon": 126.599492,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "과천시민회관 소극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "과천",
+   "district": "",
+   "address": "경기도 과천시 통영로 5",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 380,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-23 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000808",
+     "note": "KOPIS 공연시설 정보 — 과천시민회관 · 소극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000808-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 380석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.427909,
+   "lon": 126.989505,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "그랜드 워커힐 서울 (비스타 워커힐 서울) 빛의 시어터 (구.워커힐 시어터)",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "광진구",
+   "address": "서울특별시 광진구 워커힐로 177",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 720,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-21 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000839",
+     "note": "KOPIS 공연시설 정보 — 그랜드 워커힐 서울 (비스타 워커힐 서울) · 빛의 시어터 (구.워커힐 시어터): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000839-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 720석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.555774,
+   "lon": 127.110912,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "구리아트홀 유채꽃소극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "구리",
+   "district": "",
+   "address": "경기도 구리시 아차산로 453",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 280,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-06 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001196",
+     "note": "KOPIS 공연시설 정보 — 구리아트홀 · 유채꽃소극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001196-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 280석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.595436,
+   "lon": 127.129964,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "통진두레문화센터",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "김포",
+   "district": "",
+   "address": "경기도 김포시 통진읍 김포대로 2347-8",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 217,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-26 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001198",
+     "note": "KOPIS 공연시설 정보 — 통진두레문화센터: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001198"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 217석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.695302,
+   "lon": 126.587721,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "전주한벽문화관 한벽공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "전북",
+   "city": "전주",
+   "district": "완산구",
+   "address": "전라북도 전주시 완산구 전주천동로 20 - 0 전통문화센터",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(문예회관)'",
+   "capacity": 220,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-02 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001263",
+     "note": "KOPIS 공연시설 정보 — 전주한벽문화관 · 한벽공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001263-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 220석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.811987,
+   "lon": 127.158493,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "옵신 스페이스(구. 서촌공간 서로)",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "종로구",
+   "address": "서울특별시 종로구 필운대로7길 12",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 70,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-01 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001380",
+     "note": "KOPIS 공연시설 정보 — 옵신 스페이스(구. 서촌공간 서로): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001380"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 70석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.581553,
+   "lon": 126.967847,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "다리 소극장",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 월드컵북로2길 49",
+   "type": "theater",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 200,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-19 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002906",
+     "note": "KOPIS 공연시설 정보 — 다리 소극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC002906"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.557212,
+   "lon": 126.923029,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "서울여자대학교 대강당",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "노원구",
+   "address": "서울특별시 노원구 화랑로 621",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 1136,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-26 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003173",
+     "note": "KOPIS 공연시설 정보 — 서울여자대학교 · 대강당: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003173-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1136석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.628783,
+   "lon": 127.088992,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "울산광역시학생교육문화회관",
+   "aliases": [],
+   "our_names": [],
+   "province": "울산",
+   "city": "울산",
+   "district": "중구",
+   "address": "울산광역시 중구 곽남길 95",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 706,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-05 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003382",
+     "note": "KOPIS 공연시설 정보 — 울산광역시학생교육문화회관: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003382"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 706석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.573605,
+   "lon": 129.338272,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "쎄서미 뮤지엄",
+   "aliases": [],
+   "our_names": [],
+   "province": "인천",
+   "city": "인천",
+   "district": "연수구",
+   "address": "인천광역시 연수구 인천타워대로 253-25",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 100,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-06-13 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003513",
+     "note": "KOPIS 공연시설 정보 — 쎄서미 뮤지엄: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003513"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.410101,
+   "lon": 126.678275,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "대구MH컨벤션",
+   "aliases": [],
+   "our_names": [],
+   "province": "대구",
+   "city": "대구",
+   "district": "동구",
+   "address": "대구광역시 동구 동대구로 418",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 190,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-25 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003569",
+     "note": "KOPIS 공연시설 정보 — 대구MH컨벤션: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003569"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 190석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.867876,
+   "lon": 128.627202,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "LDK",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "용산구",
+   "address": "서울특별시 용산구 대사관로20길 8",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-29 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003927",
+     "note": "KOPIS 공연시설 정보 — LDK: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC003927"
+   ],
+   "lat": 37.533128,
+   "lon": 127.003509,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "바드챔버하우스",
+   "aliases": [],
+   "our_names": [],
+   "province": "충남",
+   "city": "공주",
+   "district": "",
+   "address": "충청남도 공주시 유구읍 중앙2길 92-32",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 80,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-10-17 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004250",
+     "note": "KOPIS 공연시설 정보 — 바드챔버하우스: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004250"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 80석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 36.553799,
+   "lon": 126.953945,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "연하루 커피",
+   "aliases": [],
+   "our_names": [],
+   "province": "경남",
+   "city": "진주",
+   "district": "",
+   "address": "경상남도 진주시 모덕로 22",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2025-12-02 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004629",
+     "note": "KOPIS 공연시설 정보 — 연하루 커피: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004629"
+   ],
+   "lat": 35.18168,
+   "lon": 128.100391,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "청주 오스코 전시홀2관",
+   "aliases": [],
+   "our_names": [],
+   "province": "충북",
+   "city": "청주",
+   "district": "흥덕구",
+   "address": "충청북도 청주시 흥덕구 오송읍 오송생명로 250",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 200,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-19 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004664",
+     "note": "KOPIS 공연시설 정보 — 청주 오스코 · 전시홀2관: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004664-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 36.6264,
+   "lon": 127.335534,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "더 블랙레이블 사옥 공연장 (2층)",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "용산구",
+   "address": "서울특별시 용산구 이태원로 214",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-02-26 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004793",
+     "note": "KOPIS 공연시설 정보 — 더 블랙레이블 사옥 · 공연장 (2층): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004793-01"
+   ],
+   "lat": 37.534468,
+   "lon": 126.997779,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "신촌르메이에르타운5",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "서대문구",
+   "address": "서울특별시 서대문구 신촌로 109",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-08-15 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004972",
+     "note": "KOPIS 공연시설 정보 — 신촌르메이에르타운5: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004972"
+   ],
+   "lat": 37.555794,
+   "lon": 126.93804,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "팝티스트 홀(POPTIST HALL)",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "종로구",
+   "address": "서울특별시 종로구 자하문로 307",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-20 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005044",
+     "note": "KOPIS 공연시설 정보 — 팝티스트 홀(POPTIST HALL): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005044"
+   ],
+   "lat": 37.599112,
+   "lon": 126.958848,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "시흥아트센터 대공연장",
+   "aliases": [],
+   "our_names": [],
+   "province": "경기",
+   "city": "시흥",
+   "district": "",
+   "address": "경기도 시흥시 서울대학로 255",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '공공(기타)'",
+   "capacity": 710,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-29 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005066",
+     "note": "KOPIS 공연시설 정보 — 시흥아트센터 · 대공연장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005066-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 710석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.369613,
+   "lon": 126.72345,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "부산 브릭홀",
+   "aliases": [],
+   "our_names": [],
+   "province": "부산",
+   "city": "부산",
+   "district": "남구",
+   "address": "부산광역시 남구 용소로19번길 10",
+   "type": "hall",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 200,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-12 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005131",
+     "note": "KOPIS 공연시설 정보 — 브릭홀 [부산]: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005131"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 200석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.135732,
+   "lon": 129.101365,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "실크테라카페",
+   "aliases": [],
+   "our_names": [],
+   "province": "경남",
+   "city": "진주",
+   "district": "",
+   "address": "경상남도 진주시 문산읍 월아산로996번길 40",
+   "type": "cafe",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": 100,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-02 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005150",
+     "note": "KOPIS 공연시설 정보 — 실크테라카페: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005150"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 100석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 35.160024,
+   "lon": 128.16853,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "라브리애",
+   "aliases": [],
+   "our_names": [],
+   "province": "경남",
+   "city": "진주",
+   "district": "",
+   "address": "경상남도 진주시 금산면 월아산로 1539-1",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-01 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005155",
+     "note": "KOPIS 공연시설 정보 — 라브리애: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005155"
+   ],
+   "lat": 35.197129,
+   "lon": 128.16464,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "인피니티뮤직",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "금천구",
+   "address": "서울특별시 금천구 가산디지털1로 19",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-11-29 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005156",
+     "note": "KOPIS 공연시설 정보 — 인피니티뮤직: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005156"
+   ],
+   "lat": 37.467608,
+   "lon": 126.886493,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "부전교회",
+   "aliases": [],
+   "our_names": [],
+   "province": "부산",
+   "city": "부산",
+   "district": "동래구",
+   "address": "부산광역시 동래구 중앙대로 1276",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-12 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005191",
+     "note": "KOPIS 공연시설 정보 — 부전교회: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005191"
+   ],
+   "lat": 35.200076,
+   "lon": 129.078527,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "더 윈드",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "마포구",
+   "address": "서울특별시 마포구 잔다리로6길 5",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 50,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-12 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005209",
+     "note": "KOPIS 공연시설 정보 — 더 윈드: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005209"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 50석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.552141,
+   "lon": 126.919435,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "디딤돌교회",
+   "aliases": [],
+   "our_names": [],
+   "province": "대전",
+   "city": "대전",
+   "district": "서구",
+   "address": "대전광역시 서구 도안동로 255",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": 1000,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-19 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005214",
+     "note": "KOPIS 공연시설 정보 — 디딤돌교회: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005214"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1000석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 36.327502,
+   "lon": 127.347334,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "카야스테이지",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "강남구",
+   "address": "서울특별시 강남구 논현로34길 11",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "capacity": null,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-13 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005216",
+     "note": "KOPIS 공연시설 정보 — 카야스테이지: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005216"
+   ],
+   "lat": 37.484652,
+   "lon": 127.042851,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "신촌 201P",
+   "aliases": [],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "서대문구",
+   "address": "서울특별시 서대문구 연세로7안길 17",
+   "type": "",
+   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '민간(대학로 외)'",
+   "capacity": 50,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2026-12-26 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC005223",
+     "note": "KOPIS 공연시설 정보 — 신촌 201P: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC005223"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 50석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.558024,
+   "lon": 126.935882,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
    "geo_checked": "2026-11-29"
   }
  ]

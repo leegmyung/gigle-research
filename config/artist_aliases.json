@@ -1748,6 +1748,14 @@
       "reason": "같은 팀 — 공식 인스타 프로필 이름 'FIRR 피어', 소개 'Face is Red, Right?' (공연 목록에 한글 '피어'로도 적힘)",
       "evidence": ["https://www.instagram.com/firr_official_/"],
       "checked": "2026-11-29"
+    },
+    {
+      "main": "The Godot",
+      "aliases": ["Godot"],
+      "reason": "같은 팀 — 앞의 The 유무만 다름. 사용자 확인 2026-11-29(검수 '중복 의심 · 맞음', 메모 '이름은 The Godot'): 대구 클럽헤비 공연 목록에 'Godot'로 적힌 팀이 The Godot(더 고도)",
+      "evidence": ["https://music.bugs.co.kr/artist/20217745", "https://indistreet.com/gigs/dbnwkn7h7doedhtz6w4aatdn"],
+      "checked": "2026-11-29",
+      "display": true
     }
   ],
   "distinct": [
@@ -1986,6 +1994,18 @@
       "names": ["아월", "홍다혜"],
       "reason": "다른 팀 — 아월(OurR)은 3인조 밴드(벅스: 그룹·멤버 이회원, 홍다혜, 박진규), 홍다혜는 그 멤버의 솔로 활동(멜론 번호도 따로 2243552). 'OurR' 표기가 두 쪽에 다 붙어 '연결 애매'로 뜸",
       "evidence": ["https://music.bugs.co.kr/artist/20063169", "https://www.melon.com/artist/detail.htm?artistId=2243552"],
+      "checked": "2026-11-29"
+    },
+    {
+      "names": ["Leaph", "리프"],
+      "reason": "다른 팀 — 사용자 확인 2026-11-29(검수 '연결 애매', 메모 'lif임'): 우리 팀 리프의 영문 표기는 LIF. Leaph(리프)는 벅스 아티스트 번호가 다른(20107511) 별개 아티스트라, '리프' 별칭은 LIF 쪽에 남기고 Leaph 는 따로 둔다",
+      "evidence": ["https://music.bugs.co.kr/artist/20199265", "https://music.bugs.co.kr/artist/20107511"],
+      "checked": "2026-11-29"
+    },
+    {
+      "names": ["Meezi", "미지"],
+      "reason": "다른 팀 — 사용자 확인 2026-11-29(검수 '연결 애매', 메모 'miji'): 우리 팀 미지의 영문 표기는 MIJI(멜론 4710959 'MIJI (미지)'). Meezi(미지)는 벅스 아티스트 번호가 다른(20179540) 별개 아티스트라, '미지' 별칭은 MIJI 쪽에 남기고 Meezi 는 따로 둔다",
+      "evidence": ["https://www.melon.com/artist/detail.htm?artistId=4710959", "https://music.bugs.co.kr/artist/20249137", "https://music.bugs.co.kr/artist/20179540"],
       "checked": "2026-11-29"
     }
   ],
