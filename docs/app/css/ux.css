@@ -672,3 +672,15 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
   .chart-table tbody tr.clickable > td.chart-score-col { display: block; width: auto; padding: 10px 12px; }
   .chart-table tbody tr.clickable > td.chart-score-col { font-weight: var(--weight-semi); }
 }
+/* 팀 페이지 정리 (2026-11-29): 출처는 맨 아래 한 줄에 작게(왼쪽) + 데이터 오류 신고(오른쪽) · 늦깎이 꼬리표는 옅은 색(강조색 아님) */
+.team-report-bar { justify-content: space-between; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.team-source-line { font-size: var(--text-xs); color: var(--ink-subtle); }
+.team-source-line a { color: inherit; text-decoration: underline; }
+.gig-base-chip.late-chip { border-color: var(--line-strong); background: transparent; color: var(--ink-muted); }
+.hb-empty { margin: 0; }
+/* '지금 확인할 것' 오른쪽 칸 줄 맞춤: 바로 가기 단추가 없는 줄(팀 이름이 링크인 줄)도 근거 링크가 같은 자리에 오게 두 칸 고정 (2026-11-29) */
+@media (min-width: 641px) {
+  .hb-links { display: grid; grid-template-columns: minmax(96px, auto) 112px; justify-items: end; column-gap: var(--space-3); }
+  .hb-links > .hb-ev { grid-column: 1; }
+  .hb-links > .hb-go { grid-column: 2; }
+}

@@ -29,11 +29,12 @@ function evidenceText(a) {
 /**
  * @param {{ alerts?: {alerts: object[]}, health?: object, review?: {teams:number, rows:number, byReason:[string, number][]}|null,
  *           releases?: {team_key:string, name?:string, date:string, rank?:number}[],
- *           calendar?: {lines?: string[], overdue?: object[]}|null, predictions?: {lists?: object[]}|null }} d
+ *           calendar?: {lines?: string[], overdue?: object[]}|null, predictions?: {lists?: object[]}|null, inbox?: {open:number}|null }} d
  *   releases = 이번 주 새로 발매한 상위 후보 · calendar = docs/data/outcome_calendar.json · predictions = docs/predictions/index.json
+ *   inbox = docs/data/review_inbox.json (웹에서 올린 검수 결과 중 아직 반영 안 된 수 open — 0이면 줄 없음)
  * @returns {{kind:string, tone:string, text:string, evidence:{href:string,label:string}, go:{href:string,label:string}}[]}
  */
-export function briefItems({ alerts = null, health = null, review = null, releases = [], calendar = null, predictions = null } = {}) {
+export function briefItems({ alerts = null, health = null, review = null, releases = [], calendar = null, predictions = null, inbox = null } = {}) {
   const list = Array.isArray(alerts?.alerts) ? alerts.alerts : [];
   const items = [];
 
@@ -86,12 +87,8 @@ export function briefItems({ alerts = null, health = null, review = null, releas
       text: `데이터 이상: ${msg}${issues.length > 1 ? ` 외 ${issues.length - 1}건` : ''}`,
       evidence: { href: '#/verify/quality', label: '수집 상태' },
       go: { href: '#/verify/quality', label: '데이터 품질' } });
-  } else {
-    items.push({ kind: 'data', tone: 'ok',
-      text: `데이터: ${health?.summaryLabel || '수집 정상'}`,
-      evidence: { href: '#/verify/quality', label: '수집 상태' },
-      go: { href: '#/verify/quality', label: '데이터 품질' } });
   }
+  // 이상이 없을 때 '데이터: 수집 정상' 줄은 두지 않음 — 위 머리줄과 맨 아래 근거 줄에 이미 있음 (2026-11-29 홈 정리)
 
   if (review && review.rows > 0) {
     const top = (review.byReason || []).slice(0, 2).map(([label, n]) => `${label} ${n}`).join(' · ');
@@ -99,6 +96,13 @@ export function briefItems({ alerts = null, health = null, review = null, releas
       text: `사람이 확인할 팀 ${review.teams}팀(${review.rows}건)${top ? ` — 먼저 ${top}` : ''}`,
       evidence: { href: '#/review', label: '검수 목록' },
       go: { href: '#/review', label: '검수하기' } });
+  }
+  const pending = Number(inbox?.open);
+  if (Number.isFinite(pending) && pending > 0) {
+    items.push({ kind: 'inbox', tone: 'warn',
+      text: `올린 검수 결과 ${pending}건 반영 대기 — 반영되면 규칙이 배워 비슷한 줄을 알아서 판정해요`,
+      evidence: { href: '#/review', label: '검수 목록' },
+      go: { href: '#/review', label: '검수 보기' } });
   }
   return items;
 }
@@ -183,7 +187,11 @@ function linkTeamNames(text, teams) {
   return html.replace(/\u0000(\d+)\u0000/g, (m, i) => links[Number(i)]);
 }
 
-export function briefHtml(items, { asOf = '' } = {}) {
+/**
+ * @param {object[]} items briefItems 결과
+ * @param {{asOf?:string, updated?:string}} [o] updated = venue_filters.updatedLine (발굴·공연장 탭과 같은 '최근 업데이트' 줄)
+ */
+export function briefHtml(items, { asOf = '', updated = '' } = {}) {
   const rows = (items || []).map(it => {
     // 팀 이름이 이미 링크면 그 팀으로 가는 '팀 보기' 단추는 두지 않는다 (사용자 지시 '이름 누르면 바로, 옆에 뭐 더 두지 말고')
     const goTeam = it.teams?.length && String(it.go?.href || '').startsWith('#/team/');
@@ -199,8 +207,8 @@ export function briefHtml(items, { asOf = '' } = {}) {
     <section class="block home-brief" aria-label="지금 확인할 것">
       <div class="block-head">
         <h1 class="home-brief-title">지금 확인할 것</h1>
-        <span class="block-meta">${asOf ? `기준 ${escapeHtml(asOf)} · ` : ''}이번 주 이슈와 확인할 데이터</span>
+        <span class="block-meta">${escapeHtml([updated, asOf ? `기준 ${asOf}` : ''].filter(Boolean).join(' · '))}</span>
       </div>
-      <ul class="hb-list">${rows}</ul>
+      ${rows ? `<ul class="hb-list">${rows}</ul>` : '<p class="small muted hb-empty">지금 확인할 일이 없어요.</p>'}
     </section>`;
 }

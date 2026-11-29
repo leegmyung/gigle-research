@@ -16,10 +16,11 @@ test('한 줄 이유: 💡 근거 + 후보 순위·점수 (점수·순위는 여
   assert.match(teamWhyHtml(SCORED, null), /7\.58점/);
 });
 
-test('사실 줄에서 단계 꼬리표·순위는 빼고(아래 상태 칸·숫자 칸에 있음) 지역·첫 발매·장르만', () => {
+test('사실 줄: 순위는 빼고(💡 한 줄 이유·숫자 칸에 있음) 발굴 단계·장르·첫 발매·지역 (2026-11-29 팀 정리 — 머리에 단계)', () => {
   const html = renderTeamFactsHtml({ teamKey: 'a', stageInfo: { stage: 2 }, rc: { rank: 1, week_change: 3 },
     homeCity: '서울', hasCityData: true, firstRelease: '2025-10-07', genre: '록·밴드' });
-  assert.doesNotMatch(html, /순위|stage-badge|여러 곳/);
+  assert.doesNotMatch(html, /순위/);
+  assert.match(html, /stage-badge/);
   assert.match(html, /서울/);
   assert.match(html, /2025/);
   assert.match(html, /록·밴드/);

@@ -19,7 +19,7 @@ import {
   routeBackLabel, STAGE_META,
 } from '../ui.js';
 import { mountTeamGraphBlock } from './graph.js';
-import { compareButtonHtml, renderKeyStatsHtml, renderTeamFactsHtml, teamHeadActionsHtml, teamWhyHtml } from './team_head.js';
+import { compareButtonHtml, isLateBloomer, renderKeyStatsHtml, renderTeamFactsHtml, teamHeadActionsHtml, teamWhyHtml } from './team_head.js';
 import { compareToggleHtml } from '../components/compare_tray.js';
 import { timelineAnomaly } from '../insight_text.js';
 import { renderSimilarHtml } from './team_similar.js';
@@ -241,7 +241,7 @@ export async function renderTeamView(root, teamKey) {
   // Concise 1-line identity subline (omit empty fields)
   const metaParts = [];
   if (profile?.agency) metaParts.push(`소속 ${profile.agency}`);
-  if (profile?.first_seen) metaParts.push(`첫 등장 ${profile.first_seen}`);
+  // '첫 등장'은 빼고(요약 둘째 줄·'지금까지'에 있음), 첫 발매·장르·단계는 아래 사실 줄 한 곳에 (2026-11-29 팀 정리)
   // 점수는 아래 '💡 한 줄 이유'에 한 번만 (docs/ux_simplify_2026-11-28.md ②)
 
   // Merge outcomes + signals into single chronological timeline
@@ -296,8 +296,7 @@ export async function renderTeamView(root, teamKey) {
   // Non-empty profile facts only (inline compact strip inside 요약)
   const profileFacts = [];
   if (profile?.agency) profileFacts.push(['소속사', profile.agency]);
-  if (profile?.primary_genre) profileFacts.push(['장르', profile.primary_genre]);
-  if (profile?.first_release) profileFacts.push(['첫 발매일', profile.first_release]);
+  // 장르·첫 발매는 머리 사실 줄에 있어 여기선 뺌 (같은 정보 두 번 → 한 번)
   if (profile?.fan_count !== null && profile?.fan_count !== undefined && profile?.fan_count !== '') {
     profileFacts.push(['멜론 팬', `${fmtInt(profile.fan_count)}명`]);
   }
@@ -345,11 +344,13 @@ export async function renderTeamView(root, teamKey) {
   const imgSrc = avatarSourceOf(teamKey);
   const spUrl = spotifyUrlOf(teamKey);
   const genre = scored?.primary_genre || profile?.primary_genre || '';
+  // 출처는 맨 아래 한 줄에 작게 모음 (사진 아래·숫자 칸마다 붙던 출처 꼬리표 → 한 곳, 2026-11-29 팀 정리)
   const photoCreditHtml = imgSrc === 'spotify'
     ? (spUrl
-        ? `<a class="avatar-credit" href="${escapeHtml(spUrl)}" target="_blank" rel="noopener noreferrer">사진 · Spotify ↗</a>`
-        : '<span class="avatar-credit">사진 · Spotify</span>')
+        ? ` · 사진 <a href="${escapeHtml(spUrl)}" target="_blank" rel="noopener noreferrer">Spotify ↗</a>`
+        : ' · 사진 Spotify')
     : '';
+  const sourceLineHtml = `<span class="team-source-line">출처: 점수·공연·매체는 공연장·매체·선정 기록 모음 · 영상 YouTube${photoCreditHtml}</span>`;
 
   const upcomingDedup = new Map();
   for (const s of timeline) {
@@ -676,6 +677,7 @@ export async function renderTeamView(root, teamKey) {
     hasCityData: appState.teamCitiesByTeam.size > 0,
     firstRelease: profile?.first_release || appState.firstReleaseByTeam.get(teamKey) || stageInfo?.first_release || '',
     genre,
+    lateBloomer: isLateBloomer(profile),   // teams.csv late_bloomer (config/debut_overrides.json 에서 내보냄 — 열이 없으면 표시 안 함)
   });
   const pulseCtx = { timeline, asOf, rc: rcRow };
   const activeTab = activeTeamTab();
@@ -691,7 +693,6 @@ export async function renderTeamView(root, teamKey) {
       <div class="team-head">
         <div class="team-avatar-col">
           ${avatarHtml(teamKey, displayName, 72, { shape: 'rounded', genre })}
-          ${photoCreditHtml}
         </div>
         <div>
           <div class="team-title-row">
@@ -700,7 +701,7 @@ export async function renderTeamView(root, teamKey) {
             ${newcomerUnverifiedBadgeHtml(teamKey, profile)}
             ${reviewBadgeHtml(teamKey)}
           </div>
-          <p class="team-subline">${escapeHtml(metaParts.join(' · ') || '기록된 활동 ' + fmtInt(mergedTimeline.length) + '건')}</p>
+          ${metaParts.length ? `<p class="team-subline">${escapeHtml(metaParts.join(' · '))}</p>` : ''}
           ${teamWhyHtml(scored, rcRow?.rank ?? null)}
           ${teamFactsHtml}
           ${teamAlertsLineHtml}
@@ -726,12 +727,12 @@ export async function renderTeamView(root, teamKey) {
     ${tabsHtml}
 
     ${teamPanelHtml('overview', activeTab, `
+      <div id="teamStoryHost">${teamStoryHtml()}</div>
       <section class="block team-pulse" id="teamPulseBlock" aria-label="상태와 변화">
         ${renderTeamStatusBarsHtml({ stageInfo, scored, timeline, sceneWinners, asOf })}
         ${anomalyHtml}
         ${renderChangeRowHtml(pulseCtx)}
       </section>
-      <div id="teamStoryHost">${teamStoryHtml()}</div>
       ${summarySectionHtml}
     `)}
 
@@ -765,6 +766,7 @@ export async function renderTeamView(root, teamKey) {
     ${teamPanelHtml('precedents', activeTab, '<section class="block" id="teamPrecedentsBlock"></section>')}
 
     <div class="team-report-bar">
+      ${sourceLineHtml}
       <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a>
     </div>
   `;

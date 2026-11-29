@@ -93,13 +93,31 @@ test('현황 브리핑 줄: 새 수상·선정(옛 기록 제외) · 오른 팀�
   }
 });
 
-test('현황 브리핑: 이상 없으면 데이터 줄은 "정상" 한 줄, 알림이 없으면 그 줄은 빠짐', () => {
+test('현황 브리핑: 이상 없으면 데이터 줄은 빠짐(위 머리줄·맨 아래 근거 줄에 이미 수집 정상), 알림이 없으면 그 줄도 빠짐 (2026-11-29 홈 정리)', () => {
   const items = briefItems({ alerts: { alerts: [] }, health: { ok: true, issues: [], summaryLabel: '수집 정상' }, review: null });
-  assert.deepEqual(items.map(i => i.kind), ['data']);
-  assert.match(items[0].text, /수집 정상/);
+  assert.deepEqual(items.map(i => i.kind), []);
   const html = briefHtml(items, { asOf: '2026-11-28' });
   assert.match(html, /<h1[^>]*>지금 확인할 것<\/h1>/);
   assert.match(html, /2026-11-28/);
+  assert.match(html, /지금 확인할 일이 없어요/, '줄이 하나도 없으면 빈 목록 대신 한 줄');
+});
+
+test("현황 브리핑 '반영 대기' 줄: 웹에서 올린 검수 결과(review_inbox.json open)가 있으면 'N건 반영 대기', 0이면 줄 없음", () => {
+  const healthy = { ok: true, issues: [], summaryLabel: '수집 정상' };
+  const on = briefItems({ health: healthy, review: REVIEW, inbox: { open: 3, ok: true } });
+  const row = on.find(i => i.kind === 'inbox');
+  assert.ok(row, '반영 대기 줄 있음');
+  assert.match(row.text, /올린 검수 결과 3건 반영 대기/);
+  assert.equal(row.go.href, '#/review');
+  assert.ok(on.findIndex(i => i.kind === 'inbox') === on.findIndex(i => i.kind === 'review') + 1, '검수 줄 바로 아래');
+  assert.equal(briefItems({ health: healthy, inbox: { open: 0, ok: true } }).some(i => i.kind === 'inbox'), false);
+  assert.equal(briefItems({ health: healthy, inbox: null }).some(i => i.kind === 'inbox'), false);
+  assert.equal(briefItems({ health: healthy, inbox: { open: 'x' } }).some(i => i.kind === 'inbox'), false, '숫자가 아니면 줄 없음');
+});
+
+test("현황 브리핑 머리: '최근 업데이트 … · N분 전' 줄을 받으면 기준일 옆에 (발굴·공연장 탭과 같은 줄)", () => {
+  const html = briefHtml([], { asOf: '2026-11-29', updated: '최근 업데이트 2026-11-29 14:14 · 1시간 전' });
+  assert.match(html, /최근 업데이트 2026-11-29 14:14 · 1시간 전 · 기준 2026-11-29/);
 });
 
 test('현황 브리핑 \'처음 큰 무대\' 줄: 큰 공연장 첫 출연과 큰 페스티벌 첫 출연을 함께 (옛 기록 추가는 뺌)', () => {

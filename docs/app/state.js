@@ -31,7 +31,8 @@ export const ROUTES = [
 
 // ---------- 정보 구조 v2 (docs/app_structure_v2.md) ----------
 // 안쪽 경로 이름(today·candidates·venues·watchlist …)은 그대로 두고, 주소(해시)만 새 이름으로 내보낸다.
-export const TEAM_TABS = ['overview', 'score', 'events', 'gigs', 'network', 'videos', 'precedents'];
+// 팀 탭 순서 (2026-11-29 팀 페이지 정리): 개요('지금까지') → 공연(지도) → 영상(바로 듣기·보기) → 사건 → 점수 → 관계 → 선례
+export const TEAM_TABS = ['overview', 'gigs', 'videos', 'events', 'score', 'network', 'precedents'];
 export const VENUE_TABS = ['overview', 'teams', 'gigs', 'flow'];
 export const CHART_KINDS = ['all', 'genre', 'city', 'rising', 'debut'];
 export const MINE_TABS = ['watch', 'venues', 'filters'];

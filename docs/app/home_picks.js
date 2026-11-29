@@ -37,14 +37,15 @@ export function pickWeeklyTeams(rows, alerts, asOf, n = WEEKLY_PICKS) {
 
 /**
  * @param {Array<object>} picks pickWeeklyTeams 결과
+ * @param {Map<string,string>} [whyByKey] team_key → 주목 이유 (why_rank.js, 발굴과 같은 '드문 이유 먼저') — 없으면 plainWhyLine
  * @returns {string}
  */
-export function weeklyPicksHtml(picks) {
+export function weeklyPicksHtml(picks, whyByKey = new Map()) {
   if (!picks?.length) return '';
   const rows = picks.map((r, i) => homeChartRowHtml(i, {
     team_key: r.team_key,
     name: r.display_name || r.team_key,
-    genre: plainWhyLine(r),
+    genre: whyByKey.get(r.team_key) || plainWhyLine(r),
     metric: Number.isFinite(Number(r.score)) ? `${fmtNum(Number(r.score), 2)}점` : '',
   })).join('');
   return `

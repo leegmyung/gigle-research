@@ -3,32 +3,53 @@
  * team.js 가 이미 커서 따로 둔다.
  */
 import {
-  escapeHtml, fmtInt, genreConfidenceBadgeHtml, infoTip, naCell, plainWhyLine,
+  escapeHtml, fmtInt, genreConfidenceBadgeHtml, infoTip, naCell, plainWhyLine, stageBadgeHtml,
 } from '../ui.js';
 import { keyStatTiles, platformLinks } from '../team_keystats.js';
 import { isLocalBase } from '../team_base.js';
 
+const LATE_TIP = '데뷔한 지 오래됐지만 우리 기록에는 최근에야 보이기 시작한 팀이에요 (데뷔와 첫 기록이 5년 넘게 차이). 신인 판정은 지금 활동하는 이름의 데뷔일 기준이에요.';
+
+/** 팀 표의 late_bloomer(사람이 확인한 데뷔일 — config/debut_overrides.json 에서 내보냄)가 참인가 */
+export function isLateBloomer(profile) {
+  const v = profile?.late_bloomer;
+  if (v === true || v === 1) return true;
+  return ['true', '1', 'yes'].includes(String(v ?? '').trim().toLowerCase());
+}
+
+function fact(label, valueHtml) {
+  return `<span class="team-fact"><span class="team-fact-lbl">${escapeHtml(label)}</span>${valueHtml}</span>`;
+}
+
+function releaseText(iso) {
+  const m = /^(\d{4})(?:-(\d{2}))?/.exec(String(iso || ''));
+  if (!m) return '';
+  return m[2] ? `${m[1]}년 ${Number(m[2])}월` : `${m[1]}년`;
+}
+
 /**
- * 머리 띠 사실 줄: 발굴 단계 · 순위(지난주 ▲▼) · 지역 · 첫 발매 연도 · 장르(추정 꼬리표)
+ * 머리 띠 사실 줄 (2026-11-29 정리): 발굴 단계 · 장르(추정 꼬리표) · 첫 발매 연·월(+늦깎이) · 지역(지방 기반).
+ * 모르는 단계·장르는 칸을 빼고, 첫 발매·지역만 '없어요'로 둔다. 순위·점수는 바로 위 '💡 한 줄 이유'에 한 번만.
  * @param {{ teamKey: string, stageInfo: object|null, rc: object|null, homeCity: string, cityInfo?: object|null,
- *           hasCityData: boolean, firstRelease: string, genre: string }} f
+ *           hasCityData: boolean, firstRelease: string, genre: string, lateBloomer?: boolean }} f
  */
 export function renderTeamFactsHtml(f) {
-  // 발굴 단계·순위는 여기서 빼고 한 곳씩만: 단계 = 아래 상태 칸, 순위·점수 = 한 줄 이유와 숫자 칸 (docs/ux_simplify_2026-11-28.md ②)
   const items = [];
+  const stage = f.stageInfo && f.stageInfo.stage !== null && f.stageInfo.stage !== undefined ? Number(f.stageInfo.stage) : null;
+  if (stage !== null && Number.isFinite(stage)) items.push(fact('발굴 단계', stageBadgeHtml(stage, { short: true })));
+
+  if (f.genre && f.genre !== '미분류') items.push(fact('장르', `${escapeHtml(f.genre)}${genreConfidenceBadgeHtml(f.teamKey)}`));
+
+  const rel = releaseText(f.firstRelease);
+  const late = f.lateBloomer ? ` <span class="gig-base-chip late-chip" title="${escapeHtml(LATE_TIP)}">늦깎이</span>` : '';
+  items.push(fact('첫 발매', rel ? `${escapeHtml(rel)}${late}` : naCell('첫 발매 기록이 없어요')));
+
   const localChip = isLocalBase(f.cityInfo)
     ? ' <span class="gig-base-chip is-local" title="최근 2년 공연 도시 분포로 정함 — 이 도시에서 꾸준히 공연">지방 기반</span>' : '';
   const cityHtml = f.homeCity
     ? `${escapeHtml(f.homeCity)}${localChip}`
     : naCell(f.hasCityData ? '이 팀의 공연 도시 기록이 없어요' : '팀별 활동 지역 자료가 아직 없어요');
-  items.push(`<span class="team-fact"><span class="team-fact-lbl">지역</span>${cityHtml}</span>`);
-
-  const yr = /^\d{4}/.test(String(f.firstRelease || '')) ? String(f.firstRelease).slice(0, 4) : '';
-  items.push(`<span class="team-fact"><span class="team-fact-lbl">첫 발매</span>${yr ? `${escapeHtml(yr)}년` : naCell('첫 발매 기록이 없어요')}</span>`);
-
-  if (f.genre && f.genre !== '미분류') {
-    items.push(`<span class="team-fact"><span class="team-fact-lbl">장르</span>${escapeHtml(f.genre)}${genreConfidenceBadgeHtml(f.teamKey)}</span>`);
-  }
+  items.push(fact('지역', cityHtml));
   return `<div class="team-facts" aria-label="팀 요약 정보">${items.join('')}</div>`;
 }
 
@@ -46,7 +67,7 @@ export function teamWhyHtml(scored, rank) {
 }
 
 /**
- * Chartmetric 아티스트 머리처럼 '핵심 숫자 4개 + 출처 아이콘' 줄.
+ * 핵심 숫자 4개 + 연결된 플랫폼 줄. 칸마다 붙던 색 출처 꼬리표(Gigle·공연·매체·YT)는 빼고 출처는 맨 아래 한 줄에 (2026-11-29).
  * @param {{ scored: object|null, rc: object|null, videos: object[], links: Map<string,string>|null, displayName: string }} p
  */
 export function renderKeyStatsHtml({ scored, rc, videos, links, displayName }) {
@@ -54,7 +75,7 @@ export function renderKeyStatsHtml({ scored, rc, videos, links, displayName }) {
   const plats = platformLinks(links);
   const tileHtml = tiles.map(t => `
     <div class="ks-tile" title="${escapeHtml(t.tip)}">
-      <span class="ks-label"><span class="ks-src ks-src-${escapeHtml(t.key)}" aria-hidden="true">${escapeHtml(t.src)}</span>${escapeHtml(t.label)}${infoTip(t.label, { what: t.tip }, { compact: true })}</span>
+      <span class="ks-label">${escapeHtml(t.label)}${infoTip(t.label, { what: t.tip }, { compact: true })}</span>
       <strong class="ks-value">${t.value === null ? naCell(t.tip, { label: '—' }) : escapeHtml(t.value)}</strong>
       <span class="ks-sub">${escapeHtml(t.sub)}</span>
     </div>`).join('');

@@ -32,3 +32,10 @@ test('블록: 사진·▶·한 줄 이유·발굴로 가는 링크, 팀이 없�
   assert.match(html, /href="#\/discover"/);
   assert.equal(weeklyPicksHtml([]), '');
 });
+
+test("볼 신인 줄 이유: 발굴과 같이 팀마다 드문 이유부터(whyByKey) — 없으면 예전 한 줄 (2026-11-29 홈 정리)", () => {
+  const picks = [{ team_key: 'a', display_name: 'A', score: 8, venues: 3, pts_venues: 1 }, { team_key: 'b', display_name: 'B', score: 7, venues: 3, pts_venues: 1 }];
+  const html = weeklyPicksHtml(picks, new Map([['a', '부산 기반 · 최근 2년 공연장 3곳']]));
+  assert.match(html, /부산 기반 · 최근 2년 공연장 3곳/);
+  assert.match(html, /최근 2년 공연장 3곳/);
+});
