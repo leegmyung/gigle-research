@@ -7,6 +7,14 @@
  */
 
 import { escapeHtml as esc } from '../util.js';
+import {
+  METRICS, biggestRing, colorLevel, fitViewBox, fmt, hasNum, levelFloor, pointInRings, project, r1, ringsPath, zoomBbox,
+} from './map_geo.js';
+import {
+  SIGUNGU_SOURCE, aggregateByDistrict, assignDistricts, assignSubs, districtLabelsHtml, districtPathsSvg, districtTipHtml, districtZoomBbox,
+} from './district_layer.js';
+
+export { METRICS, colorLevel, fitViewBox, pointInRings, project, ringsPath, zoomBbox };
 
 /** 공연장 목록의 도시 → 시·도 짧은 이름. 없는 도시는 좌표로 찾는다(sidoOfVenue). */
 export const CITY_TO_SIDO = Object.freeze({
@@ -21,17 +29,6 @@ export const CITY_TO_SIDO = Object.freeze({
   제주: '제주', 서귀포: '제주',
 });
 
-export const METRICS = Object.freeze({
-  venues: { label: '공연장 수', unit: '곳', desc: '공연 기록이 있는 공연장' },
-  nights: { label: '최근 12개월 공연 밤', unit: '일', desc: '최근 12개월 공연 날짜 수(같은 날·같은 공연장 = 1)' },
-  teams: { label: '활동 팀 수', unit: '팀', desc: '최근 1년 이 지역 무대에 선 팀(도시별 합이라 한 팀이 두 번 셀 수 있음)' },
-});
-
-const LON0 = 124.4;
-const LAT0 = 38.75;
-const SCALE = 100; // 1도 = 100 단위
-const KX = Math.cos((36 * Math.PI) / 180);
-const MIN_VIEW_W = 30; // 확대 최소 폭(단위) — 아주 작은 시·도도 너무 크게 키우지 않게
 const ZOOM_MS = 450;
 const DOT_PX = [4, 9]; // 점 반지름(화면 px) 최소·최대 — 최근 12개월 공연 밤으로 키운다
 const HEAT_PX = 28;
@@ -45,20 +42,6 @@ const LABEL_AT = Object.freeze({
 });
 /** 이음선 없이 자리만 옮기는 라벨(가운데가 다른 라벨과 겹치는 도) [경도, 위도] */
 const LABEL_POS = Object.freeze({ 경기: [127.48, 37.62], 충남: [126.72, 36.4], 경북: [128.75, 36.5] });
-
-const hasNum = v => v !== null && v !== undefined && v !== '' && Number.isFinite(Number(v));
-const r1 = n => Math.round(n * 10) / 10;
-const fmt = n => Number(n || 0).toLocaleString('ko-KR');
-
-/** [경도, 위도] → SVG 좌표 [x, y] (북쪽이 위) */
-export function project(lon, lat) {
-  return [(lon - LON0) * KX * SCALE, (LAT0 - lat) * SCALE];
-}
-
-/** 고리 목록 → SVG 경로 d (구멍은 fill-rule: evenodd 로) */
-export function ringsPath(rings) {
-  return rings.map(r => `M${r.map(([x, y]) => project(x, y).map(r1).join(',')).join('L')}Z`).join('');
-}
 
 const pathCache = new WeakMap();
 /** 시·도 경계 경로 [{ name, full, d }] — 같은 자료(geo)면 한 번만 계산 */
@@ -80,19 +63,6 @@ export function alignMatrix(toXY) {
   const a = (q2x - q1x) / (p2x - p1x);
   const d = (q2y - q1y) / (p2y - p1y);
   return [a, 0, 0, d, q1x - a * p1x, q1y - d * p1y];
-}
-
-/** 짝·홀 규칙 점-다각형 검사 (구멍 고리도 같이 넘기면 구멍 안은 false) */
-export function pointInRings(lon, lat, rings) {
-  let inside = false;
-  for (const ring of rings) {
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i];
-      const [xj, yj] = ring[j];
-      if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
-    }
-  }
-  return inside;
 }
 
 /** 도시 이름 → 시·도 짧은 이름 (끝의 '시'·'군'은 떼고도 찾는다). 모르면 null */
@@ -174,28 +144,6 @@ export function aggregateVenuesBySido(venues, asOf, { scene = '', teamsBySido = 
   return { bySido, unknown };
 }
 
-/** 색 단계 0(기록 없음)~5 — 로그 눈금(서울이 너무 커서 고른 눈금이면 지방이 다 옅어진다) */
-export function colorLevel(v, max) {
-  if (!(Number(v) > 0) || !(Number(max) > 0)) return 0;
-  return Math.min(5, 1 + Math.floor((4 * Math.log1p(v)) / Math.log1p(max) + 1e-9));
-}
-
-/** 단계 L 이 시작하는 값(범례용) */
-function levelFloor(level, max) {
-  return level <= 1 ? 1 : Math.ceil(Math.expm1(((level - 1) * Math.log1p(max)) / 4) - 1e-6);
-}
-
-/** 경위도 범위 → 틀 비율(가로/세로)에 맞춘 viewBox [x, y, w, h] */
-export function fitViewBox(bbox, aspect, pad = 0.08) {
-  const [x0, y0] = project(bbox[0], bbox[3]);
-  const [x1, y1] = project(bbox[2], bbox[1]);
-  let w = Math.max((x1 - x0) * (1 + 2 * pad), MIN_VIEW_W);
-  let h = (y1 - y0) * (1 + 2 * pad);
-  if (w / h < aspect) w = h * aspect;
-  else h = w / aspect;
-  return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h];
-}
-
 /** 시·도 안에 있고 좌표가 있는 공연장('@계정'은 공연장이 아니라 뺀다) */
 export function venuesInSido(venues, sido, geo) {
   return (venues || []).filter(v => !String(v.name || '').startsWith('@')
@@ -231,19 +179,8 @@ function ringCentroid(ring) {
   return a ? [cx / (3 * a), cy / (3 * a)] : ring[0];
 }
 
-const ringArea = r => Math.abs(r.reduce((s, [x1, y1], i) => (i ? s + r[i - 1][0] * y1 - x1 * r[i - 1][1] : s), 0));
-const biggestRing = region => [...region.rings].sort((p, q) => ringArea(q) - ringArea(p))[0];
-
 function anchorOf(region) {
   return ringCentroid(biggestRing(region));
-}
-
-/** 확대할 범위 [서, 남, 동, 북] — 가장 큰 땅 + 그 시·도 공연장 점. 멀리 떨어진 작은 섬(울릉도·독도)까지 넣으면 본토가 너무 작아진다 */
-export function zoomBbox(region, pts = []) {
-  const ring = biggestRing(region);
-  const xs = [...ring.map(([x]) => x), ...pts.map(p => Number(p.lon))];
-  const ys = [...ring.map(([, y]) => y), ...pts.map(p => Number(p.lat))];
-  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
 const metricValue = (bySido, sido, metric) => Number(bySido?.[sido]?.[metric]) || 0;
@@ -314,6 +251,9 @@ function legendHtml(bySido, metric, compact = null) {
 
 const COMPACT_DOT_LEGEND = '<span class="rm-legend-item"><span class="rm-legend-dot"></span>점 = 이 팀이 선 공연장(클수록 공연 많음)</span>';
 
+const ZOOM_DOT_LEGEND = '<span class="rm-legend-item"><span class="rm-legend-dot"></span>점 = 인디 공연장</span>'
+  + '<span class="rm-legend-item"><span class="rm-legend-dot is-main"></span>회색 = 대형·공공</span>';
+
 const ZOOM_LEGEND = '<span class="rm-legend-item"><span class="rm-legend-dot"></span>점 = 인디 공연장(클수록 최근 12개월 공연 많음)</span>'
   + '<span class="rm-legend-item"><span class="rm-legend-dot is-main"></span>회색 = 대형·공공 공연장(인디 공연 흔적 없음)</span>'
   + '<span class="rm-legend-item"><span class="rm-legend-heat"></span>번진 색 = 공연장이 몰린 곳</span>';
@@ -339,29 +279,32 @@ function metricButtons(metric) {
 export function regionMapHtml({ geo, bySido, metric = 'venues', uid = 'rm', compact = null }) {
   const vb = nationViewBox(geo);
   const max = maxOf(bySido, metric);
-  const paths = geo.regions.map(r => `<path class="rm-region lv-${colorLevel(metricValue(bySido, r.name, metric), max)}" data-sido="${esc(r.name)}"
+  const paths = geo.regions.map(r => `<path class="rm-region lv-${colorLevel(metricValue(bySido, r.name, metric), max)}" data-sido="${esc(r.name)}" id="${esc(`${uid}-s-${r.code || r.name}`)}"
     role="button" tabindex="0" aria-label="${esc(regionAria(r, bySido, metric, compact))}" d="${ringsPath(r.rings)}"/>`).join('');
   return `<div class="rm${compact ? ' is-compact' : ''}" data-region-map${compact ? ' data-compact' : ''}>
     <div class="rm-bar">
       ${compact ? '<span></span>' : `<div class="rm-segs" role="group" aria-label="색으로 볼 숫자">${metricButtons(metric)}</div>`}
       <button type="button" class="btn btn-sm rm-back" data-map-back hidden>← 전국으로</button>
     </div>
-    <p class="rm-crumb small muted" data-map-crumb aria-live="polite">${compact ? '시·도를 누르면 확대' : '전국 · 시·도를 누르면 확대돼 공연장이 보입니다'}</p>
+    <p class="rm-crumb small muted" data-map-crumb aria-live="polite">${compact ? '시·도를 누르면 확대' : '전국 · 시·도를 누르면 확대돼 시·군·구와 공연장이 보입니다'}</p>
     <div class="rm-stage" data-map-stage style="max-width:calc(${MAX_STAGE_VH}vh * ${(vb[2] / vb[3]).toFixed(3)})">
       <svg class="rm-svg" viewBox="${vb.map(r1).join(' ')}" role="group" aria-label="시·도별 ${esc(metricLabel(metric, compact))} 지도">
         <defs><filter id="${uid}-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur data-map-blur stdDeviation="4"/></filter></defs>
         <g class="rm-regions">${paths}</g>
+        <g class="rm-districts" data-map-districts></g>
         <g class="rm-leaders">${leadersSvg(geo, compact ? name => metricValue(bySido, name, metric) > 0 : null)}</g>
         <g class="rm-marks" data-map-marks>${marksSvg(geo, bySido, metric)}</g>
+        <g class="rm-hover" data-map-hover aria-hidden="true"></g>
         <g class="rm-heat" data-map-heat filter="url(#${uid}-blur)"></g>
         <g class="rm-dots" data-map-dots></g>
       </svg>
       <div class="rm-labels" data-map-labels>${labelsHtml(geo, bySido, metric, vb, Boolean(compact))}${compact ? '' : markLabelsHtml(geo, vb)}</div>
+      ${compact ? '' : '<div class="rm-labels rm-dlabels" data-map-dlabels hidden></div>'}
       <div class="rm-tip" data-map-tip role="tooltip" hidden></div>
     </div>
     <div class="rm-legend small" data-map-legend>${legendHtml(bySido, metric, compact)}${compact ? COMPACT_DOT_LEGEND : ''}</div>
     ${compact ? '' : `<div class="rm-venues" data-map-venues hidden></div>
-    <p class="rm-source small muted">경계: Natural Earth(퍼블릭 도메인) · 공연장 점 = 좌표가 있는 곳만 · 점 크기 = 최근 12개월 공연 밤</p>`}
+    <p class="rm-source small muted">시·도 경계: Natural Earth(퍼블릭 도메인) · ${esc(SIGUNGU_SOURCE)} · 공연장 점 = 좌표가 있는 곳만 · 점 크기 = 최근 12개월 공연 밤</p>`}
   </div>`;
 }
 
@@ -407,22 +350,33 @@ function regionTipHtml(region, bySido, compact = null) {
   return `<strong>${esc(region.full)}</strong>${lines.join('')}${s?.cities?.length ? `<span class="muted">도시: ${esc(s.cities.join('·'))}</span>` : '<span class="muted">우리 공연 기록 없음</span>'}`;
 }
 
+const MIN_DISTRICT_W = 5; // 구 확대 최소 폭(단위 ≈ 0.06°) — 서울 작은 구(중구)도 지도를 꽉 채우지 않게
+
 /**
- * 지도를 붙이고 누르기·확대·말풍선을 단다.
+ * 지도를 붙이고 누르기·확대·말풍선을 단다. 2단계 확대: 전국 → 시·도(그 안의 시·군·구 경계·색) → 시·군·구.
  * @param {HTMLElement} host
  * @param {{ geo: object, bySido: object, venues: Array<object>, metric?: string, initial?: string|null,
- *   highlightCity?: string|null, onMetric?: (m: string) => void, onZoom?: (sido: string|null) => void }} opts
- *   venues: [{ name, city, lat, lon, tier, nights12 }]
+ *   initialDistrict?: string|null, initialSub?: string|null, highlightCity?: string|null, onMetric?: (m: string) => void,
+ *   onZoom?: (sido: string|null) => void, onSelect?: (sel: {sido: string|null, district: string|null, sg: object|null,
+ *   byVenue: Map<string,string>|null}) => void, loadDistricts?: (code: string) => Promise<object|null> }} opts
+ *   venues: [{ name, city, lat, lon, tier, nights12, teams1y, scene }]
+ *   loadDistricts 를 주면 시·도를 누를 때 시·군·구 경계(components/district_layer.js)를 받아 깐다(작은 지도는 안 줌).
  */
 export function mountRegionMap(host, opts) {
-  const { geo, bySido, venues = [], highlightCity = null, onMetric, onZoom, compact = null } = opts;
+  const { geo, bySido, venues = [], highlightCity = null, onMetric, onZoom, onSelect, loadDistricts, compact = null } = opts;
   const uid = `rm${(mountSeq += 1)}`;
-  const st = { metric: METRICS[opts.metric] ? opts.metric : 'venues', sido: null, raf: 0 };
+  const st = {
+    metric: METRICS[opts.metric] ? opts.metric : 'venues', sido: null, district: null, raf: 0,
+    sg: null, byVenue: null, agg: null, sub: null, bySub: null, subAgg: null, target: null,
+    pending: opts.initialDistrict || null, pendingSub: opts.initialSub || null,
+  };
   host.innerHTML = regionMapHtml({ geo, bySido, metric: st.metric, uid, compact });
   const q = sel => host.querySelector(sel);
   const svg = q('.rm-svg');
   const stage = q('[data-map-stage]');
   const tip = q('[data-map-tip]');
+  const hoverG = q('[data-map-hover]');
+  const dlabels = q('[data-map-dlabels]');
   const nationVb = nationViewBox(geo);
   st.vb = nationVb;
   const aspect = nationVb[2] / nationVb[3];
@@ -435,6 +389,7 @@ export function mountRegionMap(host, opts) {
   };
   const animateTo = (target, done) => {
     cancelAnimationFrame(st.raf);
+    st.target = target;
     const from = st.vb;
     const dur = prefersReduced() ? 0 : ZOOM_MS;
     const t0 = performance.now();
@@ -448,15 +403,25 @@ export function mountRegionMap(host, opts) {
     st.raf = requestAnimationFrame(step);
   };
 
+  /** 지금 시·도 안 점: 시·군·구 경계가 있으면 그 다각형 안, 없으면 도시 이름 기준 */
+  const sidoVenues = sido => (st.sg ? venues.filter(v => st.byVenue.has(v.name) && !String(v.name || '').startsWith('@'))
+    : venuesInSido(venues, sido, geo));
+  const districtVenues = full => venues.filter(v => st.byVenue?.get(v.name) === full);
+  const subVenues = full => venues.filter(v => st.bySub?.get(v.name) === full);
+  const subsOf = full => (full && st.sg?.districts.find(x => x.full === full)?.subs) || null;
+  /** 점이 지금 고른 범위(일반구 > 시·군·구) 밖이면 true */
+  const outOfScope = v => (st.sub ? st.bySub?.get(v.name) !== st.sub : Boolean(st.district) && st.byVenue?.get(v.name) !== st.district);
+
   const drawVenues = (sido, targetVb) => {
     const upp = targetVb[2] / Math.max(200, svg.clientWidth || 600); // 화면 1px = 몇 단위
     // 작은 지도(compact)는 전국에서도 이 팀 공연장 점을 그린다
-    const list = sido ? venuesInSido(venues, sido, geo)
+    const list = sido ? sidoVenues(sido)
       : (compact ? venues.filter(v => Number.isFinite(Number(v.lat)) && Number.isFinite(Number(v.lon))) : []);
     const maxN = Math.max(1, ...list.map(v => Number(v.nights12) || 0));
     const sorted = [...list].sort((a, b) => (Number(a.nights12) || 0) - (Number(b.nights12) || 0));
     q('[data-map-blur]').setAttribute('stdDeviation', (BLUR_PX * upp).toFixed(3));
-    q('[data-map-heat]').innerHTML = sorted.filter(v => v.scene !== 'mainstream').map(v => {   // 번진 색 = 인디 공연장이 몰린 곳
+    // 번진 색 = 인디 공연장이 몰린 곳 — 시·군·구 색이 깔리면(st.sg) 그 색이 대신 말해 주니 뺀다
+    q('[data-map-heat]').innerHTML = st.sg ? '' : sorted.filter(v => v.scene !== 'mainstream').map(v => {
       const [x, y] = project(Number(v.lon), Number(v.lat));
       const w = Math.sqrt((Number(v.nights12) || 0) / maxN);
       return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(HEAT_PX * upp * (0.6 + 0.6 * w)).toFixed(3)}" fill-opacity="${(0.18 + 0.5 * w).toFixed(2)}"/>`;
@@ -465,7 +430,8 @@ export function mountRegionMap(host, opts) {
       const [x, y] = project(Number(v.lon), Number(v.lat));
       const w = Math.sqrt((Number(v.nights12) || 0) / maxN);
       const r = (DOT_PX[0] + (DOT_PX[1] - DOT_PX[0]) * w) * upp;
-      return `<a href="#/venue/${encodeURIComponent(v.name)}" class="rm-dot-link" data-venue="${esc(v.name)}" aria-label="${esc(`${v.name} — 최근 12개월 공연 ${fmt(v.nights12)}일${v.scene === 'mainstream' ? ' · 대형·공공' : ''}`)}"><circle class="${dotClass(v, highlightCity)}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(3)}"/></a>`;
+      const off = outOfScope(v) ? ' is-out' : '';
+      return `<a href="#/venue/${encodeURIComponent(v.name)}" class="rm-dot-link${off}" data-venue="${esc(v.name)}" aria-label="${esc(`${v.name} — 최근 12개월 공연 ${fmt(v.nights12)}일${v.scene === 'mainstream' ? ' · 대형·공공' : ''}`)}"><circle class="${dotClass(v, highlightCity)}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r.toFixed(3)}"/></a>`;
     }).join('');
     return list;
   };
@@ -477,34 +443,138 @@ export function mountRegionMap(host, opts) {
       <ol class="rm-venue-list">${top.map(v => `<li><a class="inline-venue-link" href="#/venue/${encodeURIComponent(v.name)}">${esc(v.name)}</a> <span class="small muted">${fmt(v.nights12)}일</span></li>`).join('')}</ol>`;
   };
 
-  const regionTarget = region => fitViewBox(zoomBbox(region, venuesInSido(venues, region.name, geo)), aspect, 0.06);
+  const regionTarget = region => fitViewBox(zoomBbox(region, sidoVenues(region.name)), aspect, 0.06);
+  /** 확대 범례: 일반구가 깔렸으면 그 구들 눈금, 아니면 시·군·구 눈금 */
+  const zoomLegend = () => {
+    if (!st.sg) return ZOOM_LEGEND;
+    return `${legendHtml(subsOf(st.district) ? st.subAgg : st.agg, st.metric)}${ZOOM_DOT_LEGEND}`;
+  };
+
+  const renderDistricts = () => {
+    const g = q('[data-map-districts]');
+    const subs = subsOf(st.district);
+    g.innerHTML = st.sg ? districtPathsSvg(st.sg, st.agg, st.metric, { uid, selected: st.district })
+      + (subs ? districtPathsSvg({ districts: subs }, st.subAgg, st.metric, { uid, selected: st.sub, attr: 'sub', idTag: 'u' }) : '') : '';
+    svg.classList.toggle('has-districts', Boolean(st.sg));
+    svg.classList.toggle('is-district', Boolean(st.district));
+    svg.classList.toggle('has-subs', Boolean(subs));
+  };
+  const renderDLabels = vb => {
+    if (!dlabels) return;
+    const subs = subsOf(st.district);
+    const w = stage.clientWidth || 800;
+    dlabels.innerHTML = !st.sg ? '' : (subs
+      ? districtLabelsHtml({ districts: subs }, st.subAgg, st.metric, vb, { stageWidth: w, selected: st.sub })
+      : districtLabelsHtml(st.sg, st.agg, st.metric, vb, { stageWidth: w, selected: st.district }));
+    dlabels.hidden = !st.sg;
+  };
+  const notify = () => {
+    if (onSelect) onSelect({ sido: st.sido, district: st.district, sub: st.sub, sg: st.sg, byVenue: st.byVenue, bySub: st.bySub });
+  };
+  const setHover = el => {
+    if (!hoverG) return;
+    const id = el?.id || '';
+    if (hoverG.dataset.on === id) return;
+    hoverG.dataset.on = id;
+    // <use> 는 원래 면의 색(fill)까지 따라와 덮어 버려서, 같은 모양(d)만 베낀 테두리 한 겹을 그린다
+    hoverG.innerHTML = id ? `<path class="rm-hover-path" d="${esc(el.getAttribute('d') || '')}"/>` : '';
+  };
+
+  const crumbText = (region, list) => {
+    const base = `${compact ? '' : '전국 › '}${region.full}`;
+    if (st.sub) return `${base} › ${st.district} › ${st.sub} · 점 ${fmt(list.length)}곳 — 점을 누르면 공연장 페이지로`;
+    if (st.district) return `${base} › ${st.district} · 점 ${fmt(list.length)}곳 — ${subsOf(st.district) ? '구를 누르면 더 확대, ' : ''}점을 누르면 공연장 페이지로`;
+    return `${base} · 점 ${fmt(list.length)}곳 — ${st.sg ? '구역을 누르면 더 확대, ' : ''}점을 누르면 공연장 페이지로`;
+  };
+
+  const zoomToDistrict = (full, { instant = false, sub = null } = {}) => {
+    const region = byName.get(st.sido);
+    const d = full && st.sg ? st.sg.districts.find(x => x.full === full) : null;
+    if (!region || (full && !d)) return;
+    const s = sub && d?.subs ? d.subs.find(x => x.full === sub) : null;
+    st.district = d ? d.full : null;
+    st.sub = s ? s.full : null;
+    hideTip();
+    setHover(null);
+    renderDistricts();
+    let target = regionTarget(region);
+    if (s) target = fitViewBox(districtZoomBbox(s, subVenues(s.full)), aspect, 0.1, MIN_DISTRICT_W);
+    else if (d) target = fitViewBox(districtZoomBbox(d, districtVenues(d.full)), aspect, 0.1, MIN_DISTRICT_W);
+    const list = drawVenues(st.sido, target);
+    q('[data-map-crumb]').textContent = crumbText(region, list.filter(v => !outOfScope(v)));
+    q('[data-map-legend]').innerHTML = zoomLegend();
+    const back = q('[data-map-back]');
+    back.textContent = st.sub ? `← ${st.district} 전체` : (st.district ? `← ${region.name} 전체` : '← 전국으로');
+    if (dlabels) dlabels.hidden = true;
+    if (instant) {
+      cancelAnimationFrame(st.raf);
+      st.target = target;
+      setVb(target);
+      renderDLabels(target);
+    } else animateTo(target, () => renderDLabels(target));
+    notify();
+  };
+
+  const attachDistricts = (region, sg) => {
+    if (st.sido !== region.name || !sg) return;
+    st.sg = sg;
+    st.byVenue = assignDistricts(venues, sg);
+    st.agg = aggregateByDistrict(venues, st.byVenue);
+    st.bySub = assignSubs(venues, st.byVenue, sg);
+    st.subAgg = aggregateByDistrict(venues, st.bySub);
+    q('[data-map-legend]').innerHTML = zoomLegend();
+    const [pending, pendingSub] = [st.pending, st.pendingSub];
+    st.pending = null;
+    st.pendingSub = null;
+    if (pending && sg.districts.some(x => x.full === pending)) { zoomToDistrict(pending, { instant: true, sub: pendingSub }); return; }
+    renderDistricts();
+    const target = st.target || regionTarget(region);
+    const list = drawVenues(st.sido, target);
+    q('[data-map-crumb]').textContent = crumbText(region, list);
+    if (st.vb === target || st.vb.every((v, i) => Math.abs(v - target[i]) < 1e-6)) renderDLabels(target);
+    notify();
+  };
 
   const zoomTo = sido => {
     const region = sido ? byName.get(sido) : null;
     st.sido = region ? region.name : null;
+    st.district = null;
+    st.sub = null;
+    st.sg = null;
+    st.byVenue = null;
+    st.agg = null;
+    st.bySub = null;
+    st.subAgg = null;
+    setHover(null);
+    renderDistricts();
+    renderDLabels(nationVb);
     const target = region ? regionTarget(region) : nationVb;
     svg.classList.toggle('is-zoomed', Boolean(region));
     host.querySelectorAll('.rm-region').forEach(p => p.classList.toggle('is-on', p.dataset.sido === st.sido));
     q('[data-map-labels]').hidden = Boolean(region);
-    q('[data-map-back]').hidden = !region;
+    const back = q('[data-map-back]');
+    back.hidden = !region;
+    back.textContent = '← 전국으로';
     const list = drawVenues(st.sido, target);
     const crumb = q('[data-map-crumb]');
     const box = q('[data-map-venues]');
     if (region) {
       const total = Number(bySido[region.name]?.venues) || list.length;
-      crumb.textContent = `${compact ? '' : '전국 › '}${region.full} · 점 ${fmt(list.length)}곳 — 점을 누르면 공연장 페이지로`;
+      crumb.textContent = crumbText(region, list);
       if (box) {
         box.innerHTML = venueListHtml(region.name, list, total);
-        box.hidden = false;
+        box.hidden = Boolean(onSelect);   // 옆 목록 패널(onSelect)이 있으면 지도 밑 짧은 목록은 숨김
       }
       q('[data-map-legend]').innerHTML = compact ? COMPACT_DOT_LEGEND : ZOOM_LEGEND;
     } else {
-      crumb.textContent = compact ? '시·도를 누르면 확대' : '전국 · 시·도를 누르면 확대돼 공연장이 보입니다';
+      crumb.textContent = compact ? '시·도를 누르면 확대' : '전국 · 시·도를 누르면 확대돼 시·군·구와 공연장이 보입니다';
       if (box) box.hidden = true;
       q('[data-map-legend]').innerHTML = legendHtml(bySido, st.metric, compact) + (compact ? COMPACT_DOT_LEGEND : '');
     }
-    animateTo(target);
+    animateTo(target, () => { if (st.sg && !st.district) renderDLabels(target); });
     if (onZoom) onZoom(st.sido);
+    notify();
+    if (region && loadDistricts && region.code) loadDistricts(region.code).then(sg => attachDistricts(region, sg)).catch(() => {});
   };
 
   const setMetric = metric => {
@@ -518,7 +588,8 @@ export function mountRegionMap(host, opts) {
     });
     q('[data-map-labels]').innerHTML = labelsHtml(geo, bySido, metric, nationVb) + markLabelsHtml(geo, nationVb);
     q('[data-map-marks]').innerHTML = marksSvg(geo, bySido, metric);
-    q('[data-map-legend]').innerHTML = st.sido ? ZOOM_LEGEND : legendHtml(bySido, metric);
+    q('[data-map-legend]').innerHTML = st.sido ? zoomLegend() : legendHtml(bySido, metric);
+    if (st.sg) { renderDistricts(); renderDLabels(st.target || st.vb); }
     host.querySelectorAll('[data-map-metric]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mapMetric === metric)));
     if (onMetric) onMetric(metric);
   };
@@ -534,41 +605,91 @@ export function mountRegionMap(host, opts) {
     tip.style.left = `${Math.max(4, Math.min(box.width - tw - 4, x + 12))}px`;
     tip.style.top = `${Math.max(4, y - tip.offsetHeight - 12)}px`;
   };
+  const back = () => {
+    if (st.sub) zoomToDistrict(st.district);
+    else if (st.district) zoomToDistrict(null);
+    else if (st.sido) zoomTo(null);
+  };
 
   host.addEventListener('click', e => {
     const m = e.target.closest('[data-map-metric]');
     if (m) { setMetric(m.dataset.mapMetric); return; }
-    if (e.target.closest('[data-map-back]')) { zoomTo(null); return; }
+    if (e.target.closest('[data-map-back]')) { back(); return; }
     if (e.target.closest('[data-venue]')) return; // 링크가 알아서 공연장 페이지로
+    const u = e.target.closest('[data-sub]');
+    if (u) { if (u.dataset.sub !== st.sub) zoomToDistrict(st.district, { sub: u.dataset.sub }); return; }
+    const d = e.target.closest('[data-district]');
+    if (d) { if (d.dataset.district !== st.district || st.sub) zoomToDistrict(d.dataset.district); return; }
     const r = e.target.closest('[data-sido]');
     if (r && r.dataset.sido !== st.sido) { hideTip(); zoomTo(r.dataset.sido); }
   });
   host.addEventListener('keydown', e => {
+    const u = e.target.closest('path[data-sub]');
+    if (u && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoomToDistrict(st.district, { sub: u.dataset.sub }); return; }
+    const d = e.target.closest('path[data-district]');
+    if (d && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoomToDistrict(d.dataset.district); return; }
     const r = e.target.closest('path[data-sido]');
     if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zoomTo(r.dataset.sido); }
-    if (e.key === 'Escape' && st.sido) zoomTo(null);
+    if (e.key === 'Escape' && st.sido) back();
   });
   stage.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
     const dot = e.target.closest('[data-venue]');
-    if (dot) { showTip(venueTipHtml(venueByName.get(dot.dataset.venue) || { name: dot.dataset.venue }), e); return; }
+    if (dot) { setHover(null); showTip(venueTipHtml(venueByName.get(dot.dataset.venue) || { name: dot.dataset.venue }), e); return; }
     const mark = e.target.closest('[data-mark]');
     if (mark && byName.get(mark.dataset.sido)) {
+      setHover(null);
       showTip(`<strong>${esc(mark.dataset.mark)}</strong><span>${esc(byName.get(mark.dataset.sido).full)} 울릉군</span><span class="muted">눌러서 ${esc(mark.dataset.sido)} 확대</span>`, e);
       return;
     }
+    const sp = e.target.closest('[data-sub]');
+    const ss = sp && subsOf(st.district)?.find(x => x.full === sp.dataset.sub);
+    if (ss) {
+      setHover(sp.dataset.sub === st.sub ? null : sp);
+      showTip(districtTipHtml(ss, st.subAgg?.[ss.full], st.district), e);
+      return;
+    }
+    const dist = e.target.closest('[data-district]');
+    const dd = dist && st.sg?.districts.find(x => x.full === dist.dataset.district);
+    if (dd) {
+      setHover(dist.dataset.district === st.district ? null : dist);
+      showTip(districtTipHtml(dd, st.agg?.[dd.full], st.sido), e);
+      return;
+    }
     const r = e.target.closest('[data-sido]');
-    if (r && byName.get(r.dataset.sido)) { showTip(regionTipHtml(byName.get(r.dataset.sido), bySido, compact), e); return; }
+    if (r && byName.get(r.dataset.sido)) {
+      setHover(r.dataset.sido === st.sido || r.tagName !== 'path' ? null : r);
+      showTip(regionTipHtml(byName.get(r.dataset.sido), bySido, compact), e);
+      return;
+    }
+    setHover(null);
     hideTip();
   });
-  stage.addEventListener('pointerleave', hideTip);
+  stage.addEventListener('pointerleave', () => { hideTip(); setHover(null); });
 
   if (compact && !opts.initial) drawVenues(null, nationVb);   // 작은 지도: 처음부터 이 팀 공연장 점
   if (opts.initial && byName.has(opts.initial)) {
     const target = regionTarget(byName.get(opts.initial));
     zoomTo(opts.initial);
     cancelAnimationFrame(st.raf);
+    st.target = target;
     setVb(target); // 처음 열 때는 움직이지 않고 바로 확대된 모습
   }
-  return { zoomTo, setMetric, get sido() { return st.sido; }, get metric() { return st.metric; } };
+  /** 목록 줄에 올리면 지도 점 강조 (null = 끔) */
+  const highlightVenue = name => {
+    host.querySelectorAll('.rm-dot-link.is-hot').forEach(a => a.classList.remove('is-hot'));
+    if (!name) return;
+    const a = [...host.querySelectorAll('.rm-dot-link')].find(x => x.dataset.venue === name);
+    if (a) { a.classList.add('is-hot'); a.parentNode.appendChild(a); }   // 맨 위로(다른 점에 가리지 않게)
+  };
+  return {
+    zoomTo, setMetric, highlightVenue,
+    selectDistrict: (full, sub = null) => {
+      if (st.sg) zoomToDistrict(full || null, { sub });
+      else { st.pending = full || null; st.pendingSub = sub; }
+    },
+    get sido() { return st.sido; }, get district() { return st.district; }, get sub() { return st.sub; },
+    get metric() { return st.metric; },
+    get sg() { return st.sg; }, get byVenue() { return st.byVenue; },
+  };
 }

@@ -307,7 +307,7 @@ export function verifyFirstPaint(root) {
   if (exp.shell || routeForHash(location.hash) !== exp.route) return [];   // 뼈대는 맞춰 볼 숫자가 없음
   const diff = diffSignatures(exp.signature, fpSignature(root, exp.route));
   lastCheck = { route: exp.route, diff };
-  if (diff.length) console.warn(`첫 화면 미리 계산과 엔진 결과가 달라 엔진 값으로 바꿨습니다 (${exp.route}: ${diff.join(', ')})`);
+  if (diff.length) console.warn(`첫 화면 미리 계산과 엔진 결과가 달라 엔진 값으로 바꿨어요 (${exp.route}: ${diff.join(', ')})`);
   return diff;
 }
 

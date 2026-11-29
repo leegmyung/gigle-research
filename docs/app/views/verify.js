@@ -87,8 +87,8 @@ function renderGradesView(subRoot, { sourceRoles, gradeRows }) {
 
   const bannerHtml = renderActionBanner({
     title: `${TERMS.outcomeWithTech} 등급 · 같은 집안 규칙`,
-    lead: `정답 프로그램별 가중치(S·A·B), 후보 등급 하향, '같은 집안' 적중 제외 짝 <strong>${fmtInt(appliedCount)}건</strong>(표시만 ${fmtInt(sameHouseRules.length - appliedCount)}건), 후보 제외 항목 <strong>${fmtInt(candExclEntries.length)}건</strong>을 한곳에 공개합니다.`,
-    todo: '검증 성적표와 백테스트는 이 규칙(docs/lab/data/source_roles.json · outcomes.csv)을 그대로 따릅니다.',
+    lead: `정답 프로그램별 가중치(S·A·B), 후보 등급 하향, '같은 집안' 적중 제외 짝 <strong>${fmtInt(appliedCount)}건</strong>(표시만 ${fmtInt(sameHouseRules.length - appliedCount)}건), 후보 제외 항목 <strong>${fmtInt(candExclEntries.length)}건</strong>을 한곳에 공개해요.`,
+    todo: '검증 성적표와 백테스트는 이 규칙(docs/lab/data/source_roles.json · outcomes.csv)을 그대로 따라요.',
     buttonsHtml: `
       <a class="btn btn-sm" href="#/verify/backtest">백테스트 →</a>
       <a class="btn btn-sm" href="#/verify/scorecard">출처 성적표 →</a>
@@ -127,7 +127,7 @@ function renderGradesView(subRoot, { sourceRoles, gradeRows }) {
         </table>
       </div>
     `
-    : '<p class="small muted" style="margin:0;">등록된 같은 집안 규칙이 없습니다.</p>';
+    : '<p class="small muted" style="margin:0;">등록된 같은 집안 규칙이 없어요.</p>';
 
   const candExclHtml = candExclEntries.length
     ? `
@@ -176,7 +176,7 @@ function renderGradesView(subRoot, { sourceRoles, gradeRows }) {
           <span class="block-meta">outcomes.csv · source_roles.json 기준</span>
         </div>
       </div>
-      ${gradeGuideHtml || '<p class="small muted" style="margin:0;">정답 등급 데이터를 불러오지 못했습니다.</p>'}
+      ${gradeGuideHtml || '<p class="small muted" style="margin:0;">정답 등급 데이터를 불러오지 못했어요.</p>'}
     </section>
 
     <section class="block verify-grades-section">

@@ -94,8 +94,8 @@ export async function renderVenuesView(root) {
   const bannerHtml = renderActionBanner({
     title: '이번 달',
     lead: topMonthV
-      ? `${escapeHtml(monthly.monthLabel)} 신인 후보가 가장 많이 선 공연장은 <a class="inline-venue-link" href="#/venue/${encodeURIComponent(topMonthV.venue)}"><strong>${escapeHtml(topMonthV.venue)}</strong></a>(후보 ${fmtInt(topMonthV.candidateCount)}팀 · 전체 ${fmtInt(topMonthV.totalTeams)}팀)이며, 예정된 후보 무대는 <strong>${fmtInt(candUpcomingEvents.length)}건</strong>입니다.`
-      : `${escapeHtml(monthly.monthLabel)} 기준 조건에 맞는 신인 후보 출연 공연장이 아직 없습니다.`,
+      ? `${escapeHtml(monthly.monthLabel)} 신인 후보가 가장 많이 선 공연장은 <a class="inline-venue-link" href="#/venue/${encodeURIComponent(topMonthV.venue)}"><strong>${escapeHtml(topMonthV.venue)}</strong></a>(후보 ${fmtInt(topMonthV.candidateCount)}팀 · 전체 ${fmtInt(topMonthV.totalTeams)}팀)이며, 예정된 후보 무대는 <strong>${fmtInt(candUpcomingEvents.length)}건</strong>이에요.`
+      : `${escapeHtml(monthly.monthLabel)} 기준 조건에 맞는 신인 후보 출연 공연장이 아직 없어요.`,
   });
 
   let venueLimit = 8;
@@ -172,7 +172,7 @@ export async function renderVenuesView(root) {
             </div>
             <div class="player-slot" id="venueExpandedPlayerSlot" data-player-slot></div>
             <div class="venue-acc-foot">
-              ${extraCands > 0 ? `<span class="small muted">외 후보 ${fmtInt(extraCands)}팀이 이번 달 이 무대에 섰습니다.</span>` : '<span></span>'}
+              ${extraCands > 0 ? `<span class="small muted">외 후보 ${fmtInt(extraCands)}팀이 이번 달 이 무대에 섰어요.</span>` : '<span></span>'}
               <a class="btn btn-sm" href="${venueHref}">공연장 상세 보기 →</a>
             </div>
           </div>
@@ -239,7 +239,7 @@ export async function renderVenuesView(root) {
             </ul>
           </div>
         `).join('')
-      : '<p class="muted small" style="margin:0;">예정된 공연 데이터가 없습니다.</p>';
+      : '<p class="muted small" style="margin:0;">예정된 공연 데이터가 없어요.</p>';
 
     return `
       <section class="block" id="upcomingCalendarBlock">
@@ -395,8 +395,8 @@ export async function renderVenuesView(root) {
     const winFrom = sceneMap?.raw?.window?.from || '';
     const winTo = sceneMap?.raw?.window?.to || '';
     const metaSub = winFrom && winTo
-      ? `${winFrom} ~ ${winTo} 같은 무대 기준 · 묶음을 누르면 상위 후보와 허브 팀이 펼쳐집니다`
-      : '최근 1년 같은 무대 기준 · 묶음을 누르면 상위 후보와 허브 팀이 펼쳐집니다';
+      ? `${winFrom} ~ ${winTo} 같은 무대 기준 · 묶음을 누르면 상위 후보와 허브 팀이 펼쳐져요`
+      : '최근 1년 같은 무대 기준 · 묶음을 누르면 상위 후보와 허브 팀이 펼쳐져요';
 
     return `
       <section class="block" id="sceneCommunitiesBlock">
@@ -461,7 +461,7 @@ export async function renderVenuesView(root) {
         <div class="block-head">
           <div>
             <h2>이번 달 신인이 많이 선 공연장 TOP</h2>
-            <span class="block-meta">${escapeHtml(monthly.monthLabel)} 기준 · 공연장을 누르면 출연한 상위 후보가 펼쳐집니다</span>
+            <span class="block-meta">${escapeHtml(monthly.monthLabel)} 기준 · 공연장을 누르면 출연한 상위 후보가 펼쳐져요</span>
           </div>
           <div class="block-head-actions">
             <span class="block-meta">${fmtInt(monthly.venues.length)}곳</span>
@@ -470,7 +470,7 @@ export async function renderVenuesView(root) {
         </div>
         ${visVenues.length
           ? `<ul class="venue-acc-list" id="venueAccList">${visVenues.map((v, i) => renderVenueRow(v, i)).join('')}</ul>`
-          : '<p class="muted small" style="margin:0;">이번 달 후보 출연 공연장이 없습니다.</p>'}
+          : '<p class="muted small" style="margin:0;">이번 달 후보 출연 공연장이 없어요.</p>'}
         ${remVenues > 0
           ? `<div class="more-row" style="margin-top:10px;">
                <span>상위 ${fmtInt(visVenues.length)} / ${fmtInt(monthly.venues.length)}곳</span>

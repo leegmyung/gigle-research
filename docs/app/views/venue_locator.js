@@ -90,7 +90,7 @@ function officialUrl(sources) {
 export function officialPhotoLinkHtml(sources) {
   const url = officialUrl(sources);
   if (!url) return '';
-  return `<a class="venue-photo-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="공연장 사진은 공연장(또는 사진가)의 저작물이라 옮겨 싣지 않고 공식 계정으로 보냅니다">공식 계정에서 사진 보기 ↗</a>`;
+  return `<a class="venue-photo-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="공연장 사진은 공연장(또는 사진가)의 저작물이라 옮겨 싣지 않고 공식 계정으로 보내요">공식 계정에서 사진 보기 ↗</a>`;
 }
 
 const IMG_HOST = /^https:\/\/(upload|thumb)\.wikimedia\.org\//;

@@ -11,7 +11,7 @@ const DEFAULT_SCORECARD_CUTOFFS = ['2024-07-01', '2025-01-01', '2025-07-01'];
 const DEFAULT_SINCE = '2024-01-01';
 
 const ROLE_ORDER = { discovery: 0, context: 1, excluded: 2, pending: 3 };
-const ROLE_LABEL_KO = { discovery: '발굴', context: '맥락', excluded: '제외', pending: '검증 대기' };
+const ROLE_LABEL_KO = { discovery: '발굴', context: '보조', excluded: '제외', pending: '검증 대기' };
 
 function sortScorecardRows(rows, col, dir, activeFilter) {
   const m = dir === 'asc' ? 1 : -1;
@@ -75,7 +75,7 @@ function detectRoleMismatch(r) {
     return { flag: true, reason: '발굴 분류지만 적중률이 기준선(1.0배) 미만' };
   }
   if (role === 'context' && teams >= 20 && lift !== null && lift >= 1.5) {
-    return { flag: true, reason: '맥락 분류지만 적중률이 기준선 1.5배 이상' };
+    return { flag: true, reason: '보조 분류지만 적중률이 기준선 1.5배 이상' };
   }
   if (role === 'excluded' && teams >= 20 && lift !== null && lift >= 1.5) {
     return { flag: true, reason: '제외 분류지만 적중률이 기준선 1.5배 이상' };
@@ -88,7 +88,7 @@ function detectRoleMismatch(r) {
 
 function buildConclusionHtml({ rows, totalWinners, since, baseRate, mismatches }) {
   if (!rows.length) {
-    return '출처 성적표 데이터를 불러오지 못했습니다.';
+    return '출처 성적표 데이터를 불러오지 못했어요.';
   }
   const sinceYear = String(since || DEFAULT_SINCE).slice(0, 4);
   const sortedByWin = [...rows]
@@ -115,18 +115,18 @@ function buildConclusionHtml({ rows, totalWinners, since, baseRate, mismatches }
 
   const baseTxt = baseRate !== null && baseRate !== undefined ? `(${fmtNum(baseRate, 2)}%)` : '';
   if (contextBelowBase.length > 0) {
-    parts.push(`기준선${baseTxt} 이하 출처 <strong>${fmtInt(contextBelowBase.length)}곳</strong>은 맥락으로 분류되어 있습니다.`);
+    parts.push(`기준선${baseTxt} 이하 출처 <strong>${fmtInt(contextBelowBase.length)}곳</strong>은 보조로 분류되어 있어요.`);
   } else if (contextRows.length > 0) {
-    parts.push(`참고용 매체 <strong>${fmtInt(contextRows.length)}곳</strong>은 맥락으로 분류되어 있습니다.`);
+    parts.push(`참고용 매체 <strong>${fmtInt(contextRows.length)}곳</strong>은 보조로 분류되어 있어요.`);
   } else {
-    parts.push(`전체 후보 기준 적중률은 <strong>${baseRate !== null ? fmtNum(baseRate, 2) + '%' : '-'}</strong>입니다.`);
+    parts.push(`전체 후보 기준 적중률은 <strong>${baseRate !== null ? fmtNum(baseRate, 2) + '%' : '-'}</strong>예요.`);
   }
 
   let sentence = parts.join(', ');
   if (mismatches.length > 0) {
-    sentence += ` <strong class="sc-warn-inline">재분류 검토 ${fmtInt(mismatches.length)}곳</strong>이 있습니다.`;
+    sentence += ` <strong class="sc-warn-inline">재분류 검토 ${fmtInt(mismatches.length)}곳</strong>이 있어요.`;
   } else if (pendingCount > 0) {
-    sentence += ` 검증 대기 ${fmtInt(pendingCount)}곳은 기록이 쌓이는 중입니다.`;
+    sentence += ` 검증 대기 ${fmtInt(pendingCount)}곳은 기록이 쌓이는 중이에요.`;
   }
   return sentence;
 }
@@ -208,7 +208,7 @@ export async function renderScorecardView(root) {
         <ul class="sc-review-list">
           ${reviewSuggestions.map(s => {
             const info = formatSourceKey(s.src);
-            const sugText = String(s.suggestion || '').replace(/discovery/g, '발굴').replace(/context/g, '맥락').replace(/excluded/g, '제외');
+            const sugText = String(s.suggestion || '').replace(/discovery/g, '발굴').replace(/context/g, '보조').replace(/excluded/g, '제외');
             return `
               <li>
                 <span class="sc-review-src">
@@ -229,7 +229,7 @@ export async function renderScorecardView(root) {
   const chips = [
     { id: 'all', label: `전체 ${counts.all}` },
     { id: 'discovery', label: `발굴 ${counts.discovery}` },
-    { id: 'context', label: `맥락 ${counts.context}` },
+    { id: 'context', label: `보조 ${counts.context}` },
     { id: 'excluded', label: `제외 ${counts.excluded}` },
     { id: 'pending', label: `검증 대기 ${counts.pending}` },
   ];
@@ -241,7 +241,7 @@ export async function renderScorecardView(root) {
     ${renderActionBanner({
       title: '출처 성적표',
       lead: conclusionHtml,
-      todo: '적중률(기준선 대비 배수)과 수상 팀 선행 포착 실적을 보고 발굴·맥락·제외 역할이 성적과 어긋나지 않는지 월 단위로 점검하세요.',
+      todo: '적중률(기준선 대비 배수)과 수상 팀 선행 포착 실적을 보고 발굴·보조·제외 역할이 성적과 어긋나지 않는지 월 단위로 점검하세요.',
     })}
 
     <div class="stat-row">
@@ -256,9 +256,9 @@ export async function renderScorecardView(root) {
         <div class="stat-sub">기준선 이상 검증된 출처</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">맥락 · 제외 출처</div>
+        <div class="stat-label">보조 · 제외 출처</div>
         <div class="stat-val">${fmtInt(counts.context)} · ${fmtInt(counts.excluded)}곳</div>
-        <div class="stat-sub">맥락은 약하게, 제외는 점수 미반영</div>
+        <div class="stat-sub">보조는 약하게, 제외는 점수 미반영</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">검증 대기 · 재분류 검토</div>
@@ -313,9 +313,9 @@ export async function renderScorecardView(root) {
         <summary>ⓘ 성적표 계산 · 재분류 검토 기준</summary>
         <div class="info-fold-body">
           <ul class="sc-info-list">
-            <li><strong>적중률 (배수)</strong>: 기준일(${escapeHtml(cutoffs.join(', '))}) 전 3년 안에 이 출처 신호가 있던 신인 후보 중, 기준일 뒤 ${horizonMonths}개월 안에 센 정답을 받은 비율과 전체 후보 기준 적중률(${baseRate !== null ? fmtNum(baseRate, 2) + '%' : '—'}) 대비 배수입니다.</li>
-            <li><strong>수상 팀 포착 · 가장 먼저 / 유일</strong>: ${escapeHtml(since)} 이후 첫 정답을 받은 팀(${fmtInt(totalWinners)}팀) 중 정답 전에 이 출처에 나온 팀 수, 모든 출처 가운데 가장 먼저 잡은 팀 수, 이 출처만 잡은 팀 수입니다.</li>
-            <li><strong>재분류 검토 표시</strong>: 후보 20팀 이상인 출처 중 <em>발굴</em>인데 1.0배 미만이거나, <em>맥락·제외</em>인데 1.5배 이상이거나, <em>검증 대기</em>에서 표본 30팀 이상·적중이 생기면 자동으로 표시합니다.</li>
+            <li><strong>적중률 (배수)</strong>: 기준일(${escapeHtml(cutoffs.join(', '))}) 전 3년 안에 이 출처 신호가 있던 신인 후보 중, 기준일 뒤 ${horizonMonths}개월 안에 센 정답을 받은 비율과 전체 후보 기준 적중률(${baseRate !== null ? fmtNum(baseRate, 2) + '%' : '—'}) 대비 배수예요.</li>
+            <li><strong>수상 팀 포착 · 가장 먼저 / 유일</strong>: ${escapeHtml(since)} 이후 첫 정답을 받은 팀(${fmtInt(totalWinners)}팀) 중 정답 전에 이 출처에 나온 팀 수, 모든 출처 가운데 가장 먼저 잡은 팀 수, 이 출처만 잡은 팀 수예요.</li>
+            <li><strong>재분류 검토 표시</strong>: 후보 20팀 이상인 출처 중 <em>발굴</em>인데 1.0배 미만이거나, <em>보조·제외</em>인데 1.5배 이상이거나, <em>검증 대기</em>에서 표본 30팀 이상·적중이 생기면 자동으로 표시해요.</li>
           </ul>
         </div>
       </details>
@@ -383,7 +383,7 @@ export async function renderScorecardView(root) {
 
     const tbody = root.querySelector('#scTbody');
     if (!sorted.length) {
-      tbody.innerHTML = `<tr><td colspan="8" class="muted small" style="text-align:center;padding:18px;">해당 조건의 출처가 없습니다.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" class="muted small" style="text-align:center;padding:18px;">해당 조건의 출처가 없어요.</td></tr>`;
       return;
     }
 

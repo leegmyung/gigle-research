@@ -246,7 +246,7 @@ export async function getSqlTemplate(name) {
 }
 
 export async function runRawSql(sql) {
-  if (!connInstance) throw new Error('DuckDB-WASM이 아직 초기화되지 않았습니다.');
+  if (!connInstance) throw new Error('DuckDB-WASM이 아직 초기화되지 않았어요.');
   try {
     const res = await connInstance.query(sql);
     return arrowToRows(res);
@@ -733,7 +733,7 @@ export function computeDataHealth(meta = appState.meta, collect = appState.colle
       const prev = Number(meta.prev_rows[k] || 0);
       const cur = Number(meta.rows[k] || 0);
       if (prev >= 50 && cur < prev * 0.8) {
-        pushIssue('warn', `${label} 행 수가 직전(${prev}) 대비 크게 줄었습니다(${cur})`);
+        pushIssue('warn', `${label} 행 수가 직전(${prev}) 대비 크게 줄었어요(${cur})`);
       }
     }
   }
@@ -772,13 +772,13 @@ export function computeDataHealth(meta = appState.meta, collect = appState.colle
     const nowMs = Date.now();
     const diffDays = Math.floor((nowMs - endMs) / 86400000);
     if (diffDays > 3) {
-      pushIssue('warn', `데이터 갱신이 ${diffDays}일째 멈춰 있습니다 (마지막 기준일 ${dataEndStr})`);
+      pushIssue('warn', `데이터 갱신이 ${diffDays}일째 멈춰 있어요 (마지막 기준일 ${dataEndStr})`);
     }
     if (lastCollectedDate && /^\d{4}-\d{2}-\d{2}$/.test(lastCollectedDate)) {
       const collMs = Date.parse(`${lastCollectedDate}T00:00:00Z`);
       const gap = Math.abs(Math.floor((endMs - collMs) / 86400000));
       if (gap > 3) {
-        pushIssue('warn', `수집일(${lastCollectedDate})과 분석 기준일(${dataEndStr}) 차이가 ${gap}일입니다`);
+        pushIssue('warn', `수집일(${lastCollectedDate})과 분석 기준일(${dataEndStr}) 차이가 ${gap}일이에요`);
       }
     }
   }
@@ -887,7 +887,7 @@ export function ensureFullData() {
   })().catch((err) => {
     fullDataPromise = null;
     appState.fullDataError = String(err?.message || err);
-    console.warn('나머지 데이터(rest)를 받지 못해 첫 화면 데이터로 계속합니다:', appState.fullDataError);
+    console.warn('나머지 데이터(rest)를 받지 못해 첫 화면 데이터로 계속해요:', appState.fullDataError);
     return false;
   });
   return fullDataPromise;

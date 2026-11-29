@@ -35,6 +35,7 @@ class BuildAppExtrasTest(unittest.TestCase):
         self.assertEqual(calls, ["scripts/export_venue_tiers.py",
                                  "scripts/venue_ladder.py --json-only", "scripts/venue_profiles.py",
                                  "scripts/venue_index.py",
+                                 "scripts/venue_districts.py",
                                  "scripts/city_profiles.py --data-only", "scripts/festival_profiles.py --no-doc",
                                  "scripts/lineup_roles.py --data-only",
                                  "scripts/event_stars.py", "scripts/build_alerts.py",
@@ -49,11 +50,11 @@ class BuildAppExtrasTest(unittest.TestCase):
     def test_with_export_runs_export_first(self):
         _, calls = _run(["--with-export"])
         self.assertEqual(calls[0], "scripts/export_lab_data.py")
-        self.assertEqual(len(calls), 16)   # 15단계 + export
+        self.assertEqual(len(calls), 17)   # 16단계 + export
 
     def test_failure_continues_and_exit_code_nonzero(self):
         proc, calls = _run(fail_on="venue_profiles")
-        self.assertEqual(len(calls), 15)                      # 실패한 뒤에도 끝까지
+        self.assertEqual(len(calls), 16)                      # 실패한 뒤에도 끝까지
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("⚠️ venue_profiles 실패", proc.stdout)
         self.assertIn("실패: venue_profiles", proc.stdout)

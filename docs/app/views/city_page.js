@@ -18,6 +18,7 @@ import { cityQuestions } from '../insight_text.js';
 import { placeQaHtml } from '../components/place_qa.js';
 import { aggregateBySido, mountRegionMap, sidoOfCity, sumRecentMonths } from '../components/region_map.js';
 import { kopisCreditHtml } from '../components/source_credit.js';
+import { loadSigungu } from '../components/district_layer.js';
 import { baseCandidates, cityTrend, venueLadder } from '../city_trend.js';
 
 const RECENT_DAYS = 90;
@@ -76,6 +77,9 @@ export function mapVenues(vp, asOf) {
     tier: v?.tier || '',
     nights12: v?.discovery?.nights_12m ?? sumRecentMonths(v?.monthly, asOf, 12),
     scene: v?.scene || '',   // indie·mainstream (지도 점 색 — region_map.dotClass)
+    teams1y: Number(v?.teams_1y) || 0,   // 시·군·구 '활동 팀 수'(공연장별 합)
+    type: v?.type_label || '',
+    capacity: v?.capacity ?? null,
   }));
 }
 
@@ -83,7 +87,9 @@ export function mapVenues(vp, asOf) {
  * 시·도 지도 붙이기 (도시 목록·도시 페이지 같이 씀). 경계 자료가 없으면 안내 문구만.
  * @returns {ReturnType<typeof mountRegionMap>|null}
  */
-export function mountCityRegionMap(el, { geo, cp, vp, asOf, initial = null, highlightCity = null, metric, onMetric, onZoom, bySido: given = null }) {
+export function mountCityRegionMap(el, {
+  geo, cp, vp, asOf, initial = null, initialDistrict = null, highlightCity = null, metric, onMetric, onZoom, onSelect, bySido: given = null,
+}) {
   if (!el) return null;
   if (!geo) {
     el.innerHTML = naCell('시·도 경계 자료(app/data/kr_sido.json)를 불러오지 못했습니다', { block: true });
@@ -91,7 +97,8 @@ export function mountCityRegionMap(el, { geo, cp, vp, asOf, initial = null, high
   }
   const bySido = given || aggregateBySido(cp?.cities || {}, asOf).bySido;   // given = 도시 목록의 '인디 공연장만' 숫자
   return mountRegionMap(el, {
-    geo, bySido, venues: mapVenues(vp, asOf), initial, highlightCity, metric, onMetric, onZoom,
+    geo, bySido, venues: mapVenues(vp, asOf), initial, initialDistrict, highlightCity, metric, onMetric, onZoom, onSelect,
+    loadDistricts: code => loadSigungu(code, url => fetchJson(url, true)),   // 시·도를 누르면 시·군·구 경계(누를 때만 받음)
   });
 }
 

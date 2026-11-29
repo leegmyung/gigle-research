@@ -35,7 +35,7 @@ function lineupSummary(teams, candByKey) {
 
 function lineupTableHtml(year, e, ctx) {
   const teams = Array.isArray(e.teams) ? e.teams : [];
-  if (!teams.length) return naCell('이 회차 라인업 기록이 없습니다', { block: true });
+  if (!teams.length) return naCell('이 회차 라인업 기록이 없어요', { block: true });
   const winnerByKey = new Map((e.later_winners || []).map(w => [w.team_key, w]));
   const sum = lineupSummary(teams, ctx.candByKey);
   const rows = teams
@@ -59,8 +59,8 @@ function lineupTableHtml(year, e, ctx) {
               title: r.name || r.team_key,
               actions: playButtonHtml(r.team_key, r.name || r.team_key, { variant: 'icon' }),
             })}</td>
-            <td class="num" data-label="후보 점수">${r.cand ? `${fmtNum(r.cand.score, 2)} <span class="small muted num-suffix">#${fmtInt(r.cand.rank)}</span>` : naCell('지금 후보 상위 300팀 밖이거나 신인이 아닙니다', { label: '—' })}</td>
-            <td class="col-fit" data-label="발굴 단계">${r.stage !== undefined && r.stage !== null ? stageBadgeHtml(r.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀입니다', { label: '—' })}</td>
+            <td class="num" data-label="후보 점수">${r.cand ? `${fmtNum(r.cand.score, 2)} <span class="small muted num-suffix">#${fmtInt(r.cand.rank)}</span>` : naCell('지금 후보 상위 300팀 밖이거나 신인이 아니에요', { label: '—' })}</td>
+            <td class="col-fit" data-label="발굴 단계">${r.stage !== undefined && r.stage !== null ? stageBadgeHtml(r.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀이에요', { label: '—' })}</td>
             <td data-label="그 뒤 수상·선정">${r.win ? `${gradeBadgeHtml(r.win.grade)} <span class="small">${escapeHtml(r.win.outcome || '')} · ${fmtInt(r.win.lead_months)}개월 뒤</span>` : (e.upcoming ? '<span class="small muted">아직 안 열림</span>' : '<span class="small muted">없음</span>')}</td>
           </tr>`).join('')}</tbody>
       </table>
@@ -80,13 +80,13 @@ export async function renderFestivalPage(host, name) {
   ]);
   const back = '<div class="team-topbar"><a class="btn btn-sm" href="#/festivals">← 페스티벌 목록</a></div>';
   if (!fp?.festivals) {
-    host.innerHTML = `${back}<section class="block">${naCell('페스티벌 프로필(festival_profiles.json)이 아직 없습니다', { block: true })}</section>`;
+    host.innerHTML = `${back}<section class="block">${naCell('페스티벌 프로필(festival_profiles.json)이 아직 없어요', { block: true })}</section>`;
     return;
   }
   const hit = findFestival(fp, name);
   if (!hit) {
     host.innerHTML = `${back}<section class="block"><h1 class="place-title">${escapeHtml(name)}</h1>
-      <p class="muted">이 페스티벌은 우리 기록에 없습니다. <a href="#/festivals">페스티벌 목록</a>에서 골라 주세요.</p></section>`;
+      <p class="muted">이 페스티벌은 우리 기록에 없어요. <a href="#/festivals">페스티벌 목록</a>에서 골라 주세요.</p></section>`;
     return;
   }
   const [key, f] = hit;
@@ -137,7 +137,7 @@ export async function renderFestivalPage(host, name) {
         <span class="place-badge">${festivalKindLabel(f.kind)}</span>
       </div>
       <p class="small muted">회차 ${fmtInt(eds.length)}개 · 누적 ${fmtInt(f.teams_total || 0)}팀${fp.as_of ? ` · 기준 ${escapeHtml(fp.as_of)}` : ''}</p>
-      ${sameHouse ? `<p class="fest-same-house">⚠️ 같은 주최 — ${escapeHtml(easyText(f.same_house?.note) || '수상·선정 프로그램과 같은 행사라 그 수상·선정은 \'그 뒤 수상·선정\'에서 뺐습니다')}</p>` : ''}
+      ${sameHouse ? `<p class="fest-same-house">⚠️ 같은 주최 — ${escapeHtml(easyText(f.same_house?.note) || '수상·선정 프로그램과 같은 행사라 그 수상·선정은 \'그 뒤 수상·선정\'에서 뺐어요')}</p>` : ''}
       ${qaHtml}
       ${kpiHtml}
     </section>
@@ -149,10 +149,10 @@ export async function renderFestivalPage(host, name) {
     </section>
     <div class="city-grid">
       <section class="block"><div class="block-head"><h3>다른 페스티벌과 겹친 팀</h3><span class="block-meta">어느 쪽에 먼저 섰나</span></div>
-        ${overlaps.length ? `<ul class="city-list">${overlaps.map(o => `<li><a href="#/festival/${encodeURIComponent(o.festival)}">${escapeHtml(o.label || labels[o.festival] || o.festival)}</a> <strong>${fmtInt(o.teams)}팀</strong> <span class="small muted">· 여기 먼저 ${fmtInt(o.this_first)} · 거기 먼저 ${fmtInt(o.other_first)}${o.same_day ? ` · 같은 날 ${fmtInt(o.same_day)}` : ''}</span></li>`).join('')}</ul>` : '<p class="small muted" style="margin:0;">겹친 팀이 없습니다.</p>'}
+        ${overlaps.length ? `<ul class="city-list">${overlaps.map(o => `<li><a href="#/festival/${encodeURIComponent(o.festival)}">${escapeHtml(o.label || labels[o.festival] || o.festival)}</a> <strong>${fmtInt(o.teams)}팀</strong> <span class="small muted">· 여기 먼저 ${fmtInt(o.this_first)} · 거기 먼저 ${fmtInt(o.other_first)}${o.same_day ? ` · 같은 날 ${fmtInt(o.same_day)}` : ''}</span></li>`).join('')}</ul>` : '<p class="small muted" style="margin:0;">겹친 팀이 없어요.</p>'}
       </section>
       <section class="block"><div class="block-head"><h3>페스티벌 사이 이동</h3><span class="block-meta">팀 수 · 걸린 기간 중앙값</span></div>
-        ${flows.length ? `<ul class="city-list">${flows.map(fl => `<li>${escapeHtml(labels[fl.from] || fl.from)} → ${escapeHtml(labels[fl.to] || fl.to)} <strong>${fmtInt(fl.teams)}팀</strong>${fl.median_months !== null && fl.median_months !== undefined ? ` <span class="small muted">· ${fl.median_months}개월</span>` : ''}</li>`).join('')}</ul>` : '<p class="small muted" style="margin:0;">이 페스티벌이 들어간 이동 기록이 없습니다.</p>'}
+        ${flows.length ? `<ul class="city-list">${flows.map(fl => `<li>${escapeHtml(labels[fl.from] || fl.from)} → ${escapeHtml(labels[fl.to] || fl.to)} <strong>${fmtInt(fl.teams)}팀</strong>${fl.median_months !== null && fl.median_months !== undefined ? ` <span class="small muted">· ${fl.median_months}개월</span>` : ''}</li>`).join('')}</ul>` : '<p class="small muted" style="margin:0;">이 페스티벌이 들어간 이동 기록이 없어요.</p>'}
       </section>
     </div>
     <p class="small muted place-evidence">근거: 그 뒤 수상·선정 = 회차 날짜보다 뒤·기준일 이하의 큰 수상·선정(같은 주최가 주는 상은 뺌) · 등급 규칙은 <a href="#/verify/grades">검증 › 정답 등급</a></p>`;

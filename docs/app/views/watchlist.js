@@ -201,7 +201,7 @@ export async function renderWatchlistView(root) {
       // ⑦ 빈 내 목록 = 할 일: 추천 5팀을 바로 담거나, 발굴 프리셋으로 찾기
       return `${renderEmptyState({
         title: '아직 담은 팀이 없어요',
-        message: '팀·공연장·발굴 조건 어디서든 ☆ 담기를 누르면 여기와 홈·알림에 모입니다. 아래 추천 팀을 바로 담아 보세요.',
+        message: '팀·공연장·발굴 조건 어디서든 ☆ 담기를 누르면 여기와 홈·알림에 모여요. 아래 추천 팀을 바로 담아 보세요.',
         showReset: false,
         actionLabel: '발굴 프리셋으로 찾기',
         actionHref: '#/discover',
@@ -237,14 +237,14 @@ export async function renderWatchlistView(root) {
                           ${avatarHtml(r.team_key, r.display_name, 36, { shape: 'rounded', genre: r.primary_genre })}
                           <div class="row-team-text">
                             <strong>${escapeHtml(r.display_name)}</strong>
-                            <div class="small muted">${r.score !== null && r.score !== undefined ? `${fmtNum(r.score, 2)}점` : naCell('현재 점수 후보군에 포함되지 않았습니다')}${r.primary_genre ? ` · ${escapeHtml(r.primary_genre)}` : ''}</div>
+                            <div class="small muted">${r.score !== null && r.score !== undefined ? `${fmtNum(r.score, 2)}점` : naCell('현재 점수 후보군에 포함되지 않았어요')}${r.primary_genre ? ` · ${escapeHtml(r.primary_genre)}` : ''}</div>
                           </div>
                         </a>
                         ${renderListenQuick(r, '', 'watchBoardPlayerSlot')}
                       </div>
                       <div class="watch-card-meta">
                         ${r.recent_7d > 0 ? `<span class="badge-new">7일 +${fmtInt(r.recent_7d)}건</span>` : '<span class="small muted">7일 0건</span>'}
-                        <span class="small muted mono">${r.rank_now !== null ? escapeHtml(renderDeltaStr(r)) : naCell('상위 300 스냅샷 밖입니다')}</span>
+                        <span class="small muted mono">${r.rank_now !== null ? escapeHtml(renderDeltaStr(r)) : naCell('상위 300 스냅샷 밖이에요')}</span>
                       </div>
                       <div class="watch-card-foot">
                         <div class="watch-move-btns">
@@ -253,7 +253,7 @@ export async function renderWatchlistView(root) {
                         <button type="button" class="btn btn-sm" data-remove-watch="${escapeHtml(r.team_key)}">제거</button>
                       </div>
                     </article>
-                  `).join('') : renderNoRecordLine(`${col.label} 상태의 관심 팀이 아직 없습니다`)}
+                  `).join('') : renderNoRecordLine(`${col.label} 상태의 관심 팀이 아직 없어요`)}
                 </div>
               </section>
             `;
@@ -299,10 +299,10 @@ export async function renderWatchlistView(root) {
                     </td>
                     <td class="nowrap">${renderListenQuick(r, 'table-row', '')}</td>
                     <td class="nowrap">${statusSelectHtml(r.team_key, r.status || 'watching')}</td>
-                    <td class="num">${r.score !== null && r.score !== undefined ? `<strong>${fmtNum(r.score, 2)}</strong>` : naCell('현재 점수 후보군에 포함되지 않았습니다')}</td>
-                    <td class="num nowrap">${r.rank_now !== null ? escapeHtml(renderDeltaStr(r)) : naCell('상위 300 스냅샷 밖입니다')}</td>
+                    <td class="num">${r.score !== null && r.score !== undefined ? `<strong>${fmtNum(r.score, 2)}</strong>` : naCell('현재 점수 후보군에 포함되지 않았어요')}</td>
+                    <td class="num nowrap">${r.rank_now !== null ? escapeHtml(renderDeltaStr(r)) : naCell('상위 300 스냅샷 밖이에요')}</td>
                     <td class="num">${r.recent_7d > 0 ? `<span class="badge-new">${fmtInt(r.recent_7d)}건</span>` : '<span class="muted">0건</span>'}</td>
-                    <td class="nowrap mono muted">${r.last_seen ? escapeHtml(clampDateDisplay(r.last_seen)) : naCell('수집된 신호 기록이 없습니다')}</td>
+                    <td class="nowrap mono muted">${r.last_seen ? escapeHtml(clampDateDisplay(r.last_seen)) : naCell('수집된 신호 기록이 없어요')}</td>
                     <td class="nowrap">
                       <button type="button" class="btn btn-sm" data-remove-watch="${escapeHtml(r.team_key)}">제거</button>
                     </td>
@@ -332,8 +332,8 @@ export async function renderWatchlistView(root) {
     let buttonsHtml = '';
     if (activeTab === 'watch') {
       leadHtml = rows.length
-        ? `관심 팀 <strong>${fmtInt(rows.length)}팀</strong> 중 최근 7일 새 신호가 들어온 팀은 <strong>${fmtInt(recentActive)}팀</strong>입니다.`
-        : '☆ 담기로 담은 팀(관심 팀)·공연장(구독)·발굴 조건(저장한 필터)을 한곳에 모읍니다.';
+        ? `관심 팀 <strong>${fmtInt(rows.length)}팀</strong> 중 최근 7일 새 신호가 들어온 팀은 <strong>${fmtInt(recentActive)}팀</strong>이에요.`
+        : '☆ 담기로 담은 팀(관심 팀)·공연장(구독)·발굴 조건(저장한 필터)을 한곳에 모아요.';
       buttonsHtml = rows.length
         ? `<div class="view-mode-switch" role="group" aria-label="보기 방식">
             <button type="button" class="btn btn-sm ${viewMode === 'table' ? 'btn-active' : ''}" data-wmode="table">표</button>
@@ -342,13 +342,13 @@ export async function renderWatchlistView(root) {
         : '<a class="btn btn-sm" href="#/alerts">알림 센터 →</a>';
     } else if (activeTab === 'venues') {
       leadHtml = venueCount
-        ? `구독 중인 공연장 <strong>${fmtInt(venueCount)}곳</strong>의 신인·새 공연 소식을 모아 봅니다.`
-        : '관심 공연장을 구독해 두면 새 공연과 첫 무대 신인 소식을 받아 봅니다.';
+        ? `구독 중인 공연장 <strong>${fmtInt(venueCount)}곳</strong>의 신인·새 공연 소식을 모아 봐요.`
+        : '관심 공연장을 구독해 두면 새 공연과 첫 무대 신인 소식을 받아 봐요.';
       buttonsHtml = '<a class="btn btn-sm" href="#/venues">공연장 목록 →</a>';
     } else {
       leadHtml = filterCount
-        ? `저장한 필터 <strong>${fmtInt(filterCount)}개</strong> — 매주 기준일 대비 새로 맞는 팀을 계산합니다.`
-        : '발굴 조건을 저장해 두면 매주 조건에 새로 들어온 팀을 자동으로 확인합니다.';
+        ? `저장한 필터 <strong>${fmtInt(filterCount)}개</strong> — 매주 기준일 대비 새로 맞는 팀을 계산해요.`
+        : '발굴 조건을 저장해 두면 매주 조건에 새로 들어온 팀을 자동으로 확인해요.';
       buttonsHtml = '<a class="btn btn-sm" href="#/discover">발굴 열기 →</a>';
     }
 

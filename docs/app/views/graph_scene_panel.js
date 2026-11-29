@@ -42,7 +42,7 @@ export function sceneTooltipHtml(n) {
 
 /** 검색 결과 목록 */
 export function searchMenuHtml(hits, total, colorOf) {
-  if (!hits.length) return `<div class="scene-search-empty">지금 그림(${fmtInt(total)}팀)에 맞는 팀이 없습니다</div>`;
+  if (!hits.length) return `<div class="scene-search-empty">지금 그림(${fmtInt(total)}팀)에 맞는 팀이 없어요</div>`;
   return hits.map(n => `
     <button type="button" class="scene-search-opt" data-sn-pick="${escapeHtml(n.id)}">
       <span class="scene-search-opt-left"><i class="rg-dot" style="--c:${escapeHtml(colorOf(n))}" aria-hidden="true"></i><strong>${escapeHtml(n.display_name)}</strong></span>
@@ -136,7 +136,7 @@ function teamHtml({ node, neighbors, colorOf, nextGig }) {
       <a class="btn btn-sm btn-primary" href="#/team/${encodeURIComponent(node.team_key)}">팀 페이지 →</a>
     </div>
     <div class="rg-p-nbs"><h4>같은 무대에 선 팀 <span>${fmtInt(neighbors.length)}</span></h4>
-      ${rows ? `<ul class="rg-nb-list">${rows}${more}</ul>` : '<p class="rg-p-empty">지금 고른 팀 수 안에서는 같은 무대 연결이 없습니다.</p>'}
+      ${rows ? `<ul class="rg-nb-list">${rows}${more}</ul>` : '<p class="rg-p-empty">지금 고른 팀 수 안에서는 같은 무대 연결이 없어요.</p>'}
     </div>`;
 }
 

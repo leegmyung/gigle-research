@@ -31,7 +31,7 @@ export function renderSavedCardShellHtml() {
 
 function itemHtml(it, res) {
   if (!res) {
-    return `<li class="today-saved-item"><span class="today-saved-name">${escapeHtml(it.name)}</span> <span class="small muted">계산하지 못했습니다</span></li>`;
+    return `<li class="today-saved-item"><span class="today-saved-name">${escapeHtml(it.name)}</span> <span class="small muted">계산하지 못했어요</span></li>`;
   }
   const n = res.added.length;
   const names = res.added.slice(0, NAMES_SHOWN)

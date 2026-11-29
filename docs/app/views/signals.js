@@ -43,15 +43,15 @@ export async function renderSignalsView(root) {
 
   const leadParts = [];
   if (baselineRow) {
-    leadParts.push(`기준일 ${cutoff} 후보 ${fmtInt(baselineRow.teams)}팀의 기본 정답 비율은 <strong>${fmtNum(baselineRow.rate, 1)}%</strong>(${fmtInt(baselineRow.hits)}팀)입니다.`);
+    leadParts.push(`기준일 ${cutoff} 후보 ${fmtInt(baselineRow.teams)}팀의 기본 정답 비율은 <strong>${fmtNum(baselineRow.rate, 1)}%</strong>(${fmtInt(baselineRow.hits)}팀)이에요.`);
   }
   if (bestProg) {
-    leadParts.push(`표본 10팀 이상 중 가장 높은 프로그램은 <strong>${escapeHtml(bestProg.label)}</strong>(${fmtNum(bestProg.rate, 1)}%, ${fmtNum(bestProg.lift, 1)}배)입니다.`);
+    leadParts.push(`표본 10팀 이상 중 가장 높은 프로그램은 <strong>${escapeHtml(bestProg.label)}</strong>(${fmtNum(bestProg.rate, 1)}%, ${fmtNum(bestProg.lift, 1)}배)예요.`);
   }
 
   const bannerHtml = renderActionBanner({
     title: '신호별 적중률',
-    lead: leadParts.join(' ') || '조건에 해당하는 신호 적중률 데이터가 없습니다.',
+    lead: leadParts.join(' ') || '조건에 해당하는 신호 적중률 데이터가 없어요.',
     todo: '신뢰구간 폭이 넓거나 표본이 10팀 미만(흐린 줄)인 프로그램은 아직 참고용으로만 보고, 기준일을 바꿔 일관성을 확인하세요.',
     buttonsHtml: '<a class="btn" href="#/verify/evidence">리드타임·중간→최종 근거 보기</a>',
   });
@@ -111,7 +111,7 @@ export async function renderSignalsView(root) {
           </table>
         </div>
       ` : renderEmptyState({
-          title: '표시할 프로그램 데이터가 없습니다',
+          title: '표시할 프로그램 데이터가 없어요',
           message: '필터 조건을 줄여 보거나 초기화해 보세요.',
           showReset: true,
         })}

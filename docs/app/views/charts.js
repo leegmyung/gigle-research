@@ -29,7 +29,7 @@ const DEFINITIONS = {
   all: "전체 = 신인 후보 점수(v2) 순위 — 기준일 전 3년 신호 · 신인 3년 이내 · 유명 팀과 이미 수상·선정된 팀 제외 · 기본 가중치(공연장 수는 최근 2년). 내 필터·가중치와 상관없이 고정.",
   genre: "장르별 = '전체'와 같은 정의에서 대표 장르가 이 장르인 팀(추정 장르 포함 — 이름 옆 '추정' 꼬리표).",
   city: "도시별 = '전체' 정의의 상위 300팀 중 활동 도시(공연 날짜가 가장 많은 도시)가 이 도시인 팀.",
-  rising: '떠오르는 = 유명 제외 · 공연장 크기 M 이하 · 멜론 팬 1만 이하 · 최근 30일 남의 언급이 그 전 30일보다 많은 팀, 증가 폭 순.',
+  rising: '떠오르는 = 유명 제외 · 중형 이하 공연장 · 멜론 팬 1만 이하 · 최근 30일 남의 언급이 그 전 30일보다 많은 팀, 증가 폭 순.',
   debut: '갓 데뷔 = 기준일 전 12개월 안에 첫 발매했고 그 전 신호가 없던 신인만 따로 매긴 순위.',
 };
 const TAB_LABELS = { all: '전체', genre: '장르별', city: '도시별', rising: '떠오르는', debut: '갓 데뷔' };
@@ -115,7 +115,7 @@ function rowHtml(r, i, prevPos, stageByTeam, kind) {
         sub: genre,
         actions: `${playButtonHtml(r.team_key, name, { variant: 'icon' })}${compareToggleHtml(r.team_key, name, { variant: 'icon' })}`,
       })}</td>
-      <td class="col-fit" data-label="단계">${stage !== undefined ? stageBadgeHtml(stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀입니다', { label: '—' })}</td>
+      <td class="col-fit" data-label="단계">${stage !== undefined ? stageBadgeHtml(stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀이에요', { label: '—' })}</td>
       <td class="num" data-label="점수">${r.score !== null && r.score !== undefined ? fmtNum(Number(r.score), 2) : '—'}</td>
       ${nums}
       <td class="chart-why col-clip" data-label="근거" title="${escapeHtml(why || '')}">${escapeHtml(why || '')}</td>
@@ -159,9 +159,9 @@ export async function renderChartsView(root) {
             <thead><tr><th class="num col-fit">#</th><th class="col-fit center">지난주</th><th>팀</th><th class="col-fit">단계${infoTip('발굴 단계', INFO_TIPS.status_stage, { compact: true })}</th><th class="num">점수${infoTip('종합 점수', INFO_TIPS.score, { compact: true })}</th>${numHeads}<th class="col-clip">근거</th></tr></thead>
             <tbody>${top.map((r, i) => rowHtml(r, i, prevPos.get(r.team_key), stageByTeam, kind)).join('')}</tbody>
           </table>
-        </div>` : `<div style="padding:16px;">${naCell(kind === 'city' && !appState.teamCitiesByTeam.size ? '팀별 활동 도시 자료(team_cities.csv)가 아직 없습니다' : '이 정의에 맞는 팀이 없습니다', { block: true })}</div>`}
+        </div>` : `<div style="padding:16px;">${naCell(kind === 'city' && !appState.teamCitiesByTeam.size ? '팀별 활동 도시 자료(team_cities.csv)가 아직 없어요' : '이 정의에 맞는 팀이 없어요', { block: true })}</div>`}
     </section>
-    <p class="small muted place-evidence">근거: 점수 정의는 <a href="#/verify/backtest">검증 › 점수 신뢰도</a> · 차트는 정의가 고정돼 필터를 바꿀 수 없습니다 — 바꾸려면 위 '발굴에서 바꿔 보기'</p>`;
+    <p class="small muted place-evidence">근거: 점수 정의는 <a href="#/verify/backtest">검증 › 점수 신뢰도</a> · 차트는 정의가 고정돼 필터를 바꿀 수 없어요 — 바꾸려면 위 '발굴에서 바꿔 보기'</p>`;
 
   wireAvatarFallbacks(root);
   collapseRows(root.querySelector('.chart-table tbody'));   // 처음 20줄 + '더 보기' (docs/ux_simplify_2026-11-28.md ⑧)

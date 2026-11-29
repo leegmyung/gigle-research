@@ -5,6 +5,7 @@ data_checks.run_all / pg_checks 가 이 모듈을 불러 쓴다 (이 모듈은 d
 """
 from __future__ import annotations
 
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -216,4 +217,27 @@ def _pg_own_release(text: str) -> Check:
                  "앞당겨졌던 팀(뷰가 본인 음반 기준으로 바로잡음)")
 
 
-PG_EXTRA = {"pg_own_release": (OWN_RELEASE_SQL, _pg_own_release)}   # data_checks.pg_checks 가 기존 쿼리 뒤에 돌림
+DEBUT_SYNC_SQL = "-- dc:debut_sync\nSELECT team_key, debut FROM ref.debut_overrides ORDER BY team_key"
+DEBUT_OVERRIDES = Path(__file__).resolve().parent.parent / "config" / "debut_overrides.json"
+
+
+def debut_sync_check(text: str, config: Dict[str, dict]) -> Check:
+    """config/debut_overrides.json 과 DB ref.debut_overrides 가 다르면 경고 — load_pg 뒤에 config 를 고치면 팀 표(export 는 DB 판을 씀)와
+    정답 counted 에 새 데뷔일이 안 들어간다(2026-11-29 13:38 '셈 판정' 실패 원인)."""
+    db = {r["team_key"]: str(r.get("debut") or "")[:10] for r in _rows(text)}
+    pending = sorted(k for k, e in config.items() if db.get(k) != str((e or {}).get("debut") or "")[:10])
+    return Check("pg_debut_sync", "데뷔일 덮어쓰기 DB 반영", "config/debut_overrides.json 의 데뷔일이 모두 DB ref.debut_overrides 에 같은 날짜로 있음",
+                 f"config {len(config)}팀 · DB {len(db)}팀 · 아직 안 들어간 {len(pending)}팀" + (f": {_examples(pending)}" if pending else ""),
+                 "warn" if pending else "pass", "load_pg.py 를 다시 돌린 뒤 export_lab_data.py (새 데뷔일이 팀 표·정답 셈에 함께 들어감)")
+
+
+def _pg_debut_sync(text: str) -> Check:
+    try:
+        config = (json.loads(DEBUT_OVERRIDES.read_text(encoding="utf-8")).get("teams") or {})
+    except (OSError, ValueError):
+        config = {}
+    return debut_sync_check(text, config)
+
+
+PG_EXTRA = {"pg_own_release": (OWN_RELEASE_SQL, _pg_own_release),
+            "pg_debut_sync": (DEBUT_SYNC_SQL, _pg_debut_sync)}   # data_checks.pg_checks 가 기존 쿼리 뒤에 돌림

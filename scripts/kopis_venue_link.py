@@ -168,6 +168,9 @@ GENERIC_PARTS = ("복합문화공간", "문화공간", "아트센터", "아트�
                  "극장", "센터", "클럽", "카페", "라이브", "아트", "홀", "livehouse", "livehall", "studio", "center",
                  "theater", "club", "cafe", "hall", "live", "art", "the")
 HANGUL = re.compile(r"[가-힣]")
+# 곁 홀 증거에서 빼는 흔한 낱말 — '티켓링크 라이브 아레나'의 '라이브'가 '뮤즈라이브' 안에 있다고 붙던 일 (2026-11-29).
+# '대극장'·'소극장'처럼 홀을 가르는 낱말은 남긴다(서강대 메리홀 대극장).
+HALL_GENERIC = frozenset({"라이브", "아레나", "홀", "스테이지", "아트", "live", "arena", "hall", "stage", "art"})
 AREA_WORDS = {"홍대", "마포", "합정", "신촌", "이태원", "망원", "상수", "연남", "서교", "강남", "을지로", "성수", "대학로"}
 
 
@@ -219,7 +222,7 @@ def _main_name(name: str) -> str:
 def _hall_evidence(s: Site, entry_names: Iterable[str], e: dict) -> bool:
     """곁 홀의 '홀만의 낱말'(시설 이름·지역 낱말을 뺀 것, 2글자 이상)이 우리 항목 이름에 그대로 들어 있는가."""
     area = AREA_WORDS | set(vk.SIDO) | {_squash(e.get("city", ""))}
-    own = _tokens(str(s["hall"]), area) - _tokens(str(s["facility"]), area)
+    own = _tokens(str(s["hall"]), area) - _tokens(str(s["facility"]), area) - HALL_GENERIC
     names = [_squash(n) for n in entry_names if n]
     return any(len(w) >= 2 and any(w in n for n in names) for w in own)
 

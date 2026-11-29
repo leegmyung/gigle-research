@@ -33,7 +33,7 @@ function teamRow({ t, rank, st, lastSeen }) {
 }
 
 function venueRow({ v }) {
-  const tier = v.tier ? `${v.tier}(${TIER_KO[v.tier] || v.tier})` : '크기 모름';
+  const tier = v.tier ? (TIER_KO[v.tier] || '크기 모름') : '크기 모름';   // 'M(중형)' → '중형' (2026-11-29 용어 통일)
   return `
     <li class="sr-row">
       <a class="sr-link" href="#/venue/${encodeURIComponent(v.name)}">

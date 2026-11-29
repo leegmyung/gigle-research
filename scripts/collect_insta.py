@@ -23,6 +23,7 @@ from pathlib import Path
 
 from collect_gigs import run_repl
 from csv_schema import TABLES
+import insta_lineup
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "insta_accounts.json"
@@ -106,23 +107,29 @@ def is_sponsored(caption):
 LINEUP_ROLES = ("venue_showcase", "promoter_showcase", "label_showcase", "event_showcase")
 
 
-def to_rows(account, post, collected_at, role="magazine"):
+def to_rows(account, post, collected_at, role="magazine", venue_handles=frozenset()):
     """게시물 1개 → (행 목록, 검수 대기 항목 또는 None)
 
     role 이 LINEUP_ROLES(공연장·기획·레이블·행사 계정)면 글이 평론 픽이 아니라 라인업 공지라서
     is_pick=0, pick_label=venue_lineup 으로 남긴다. 갈래 겹침에서 '공연'으로 센다 (이중 가점 방지).
     """
     parsed = parse_og(post.get("og", ""))
+    venue = role in LINEUP_ROLES
     found = mentions(parsed["caption"], own_handle=account)
+    tagged = [h for _, h in found]
+    if venue:   # 본문에 태그된 공연장 계정은 팀이 아니라 공연장 (insta_lineup.py)
+        found = [(n, h) for n, h in found if not insta_lineup.is_venue_handle(h, venue_handles)]
     if not parsed["date"] or not found:
         return [], {"account": account, "url": post.get("url", ""), "date": parsed["date"], "caption": parsed["caption"][:1500]}
-    venue = role in LINEUP_ROLES
+    gig = (insta_lineup.lineup_fields(parsed["caption"], parsed["date"], role == insta_lineup.VENUE_ROLE, tagged,
+                                      venue_handles) if venue else {"event_date": "", "venue_text": ""})
     base = {
         "collected_at": collected_at, "source": "instagram", "collector": "aside",
         "outlet": "@" + account, "published_at": parsed["date"],
         "title": re.sub(r"\s+", " ", parsed["caption"])[:80], "url": post["url"],
         "release_title": "", "is_pick": "0" if venue else "1", "pick_label": "venue_lineup" if venue else "",
         "is_sponsored": "1" if is_sponsored(parsed["caption"]) else "0",
+        **gig,
     }
     return [dict(base, artist_text=name, artist_handle=handle) for name, handle in found], None
 
@@ -229,14 +236,17 @@ def collected_post_ids(raw_dir):
     return ids
 
 
-def _collect_account(handle, seen, collected_at, oldest, role="magazine", max_new=MAX_NEW_POSTS):
+def _collect_account(handle, seen, collected_at, oldest, role="magazine", max_new=MAX_NEW_POSTS,
+                     venue_handles=None):
     res = run_repl(PROFILE_JS % {"handle": handle, "seen": json.dumps(seen), "max_new": max_new})
     if res.get("gone"):
         return None
+    if venue_handles is None:
+        venue_handles = insta_lineup.cached_venue_handles()   # 공연장 계정 목록 (마스터 instagram 칸 ∪ venue_showcase)
     rows, review, ids = [], [], []
     for post in res.get("posts", []):
         ids.append(_post_id(post["url"]))
-        got, unparsed = to_rows(handle, post, collected_at, role)
+        got, unparsed = to_rows(handle, post, collected_at, role, venue_handles)
         if got and got[0]["published_at"] >= oldest:   # 오래된 고정 게시물은 건너뜀
             rows.extend(got)
         if unparsed and (not unparsed["date"] or unparsed["date"] >= oldest):

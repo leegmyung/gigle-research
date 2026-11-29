@@ -49,6 +49,7 @@ COLLECT_FAIL_DAYS = 7        # 일주일보다 오래되면 실패 (출처가 �
 RECENCY_WARN_DAYS = 14       # 매일 받는 갈래(공연·발매·큐레이션)의 가장 최근 신호가 2주보다 오래되면 경고
 RECENCY_FAIL_DAYS = 45
 RECENCY_SKIP_BRANCHES = {"선정·지원"}   # 선정 명단은 1년에 몇 번만 나와서 신선도 검사 안 함
+RECENCY_SKIP_SOURCES = {"the_edit"}   # 연 1편 나오는 '주목할 뮤지션' 기사 — 드물게 올리는 출처라 신선도 검사 안 함
 ROW_MIN_PREV = 20            # 어제 20행 미만인 작은 표는 급변 검사 안 함
 ROW_DROP_RATIO = 0.7         # 어제보다 30% 넘게 줄면 실패
 ROW_JUMP_RATIO = 1.5         # 어제보다 50% 넘게 늘면 경고 (중복 적재 의심)
@@ -156,7 +157,7 @@ def check_signal_recency(signals: List[dict], today: str) -> Check:
     fix = "그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다"
     last: Dict[str, str] = {}
     for s in signals:
-        if s.get("branch") in RECENCY_SKIP_BRANCHES:
+        if s.get("branch") in RECENCY_SKIP_BRANCHES or s.get("source") in RECENCY_SKIP_SOURCES:
             continue
         k = f"{s.get('branch')}:{s.get('source')}"
         d = (s.get("signal_date") or "")[:10]
@@ -469,18 +470,25 @@ def _expected_counted(outcome: dict, teams: Dict[str, dict], filtered: Set[str],
     return age is not None and age / 365.25 <= years
 
 
-def check_counted(outcomes: List[dict], teams: Dict[str, dict], filtered: Set[str], years: int) -> Check:
+def check_counted(outcomes: List[dict], teams: Dict[str, dict], filtered: Set[str], years: int,
+                  excluded: Optional[Set[str]] = None) -> Check:
     name = "정답 '셈' 판정 일관성"
     rule = f"기성 팀이 섞인 정답({', '.join(sorted(filtered))})은 첫 발매 {years}년 이내만 셈, 나머지는 모두 셈 — 다르면 실패"
-    fix = "sql/kr/00_core_views.sql의 v_outcome·v_team_profile과 export_lab_data.py의 팀 표 첫 발매 규칙이 같은지 확인"
-    wrong, unknown = [], 0
+    fix = ("흔한 원인: config/debut_overrides.json 을 고친 뒤 load_pg 를 다시 안 돌림(DB ref.debut_overrides 가 옛 판) → load_pg → export. "
+           "아니면 sql/kr/00_core_views.sql의 v_outcome·v_team_profile과 export_lab_data.py의 팀 표 첫 발매 규칙이 같은지 확인")
+    excluded = excluded or set()
+    wrong, skipped, no_signal = [], 0, 0
     for o in outcomes:
         exp = _expected_counted(o, teams, filtered, years)
         if exp is None:
-            unknown += 1
+            if o.get("team_key") in excluded:
+                skipped += 1        # candidate_rules.excluded_teams — 팀 표에서 일부러 뺀 팀(팀 아님·해외·기성 확인)
+            else:
+                no_signal += 1      # 팀 표는 신호가 있는 팀만 — 정답만 있고 신호가 없는 팀
         elif exp != (str(o.get("counted")).lower() == "true"):
             wrong.append(f"{o.get('team_key')}({o.get('program')})")
-    value = f"불일치 {len(wrong)}건 · 확인 못 함 {unknown}건(팀 표에 없음) / 정답 {len(outcomes)}행"
+    value = (f"불일치 {len(wrong)}건 · 확인 못 함 {skipped + no_signal}건(팀 표에서 뺀 팀 {skipped} · 신호 없는 정답 팀 {no_signal} — "
+             f"둘 다 첫 발매일로 다시 셀 수 없어 정상) / 정답 {len(outcomes)}행")
     if wrong:
         value += " — " + _examples(wrong)
     return Check("counted", name, rule, value, "fail" if wrong else "pass", fix)
@@ -722,7 +730,7 @@ def run_all(root: Path, today: str, run: Optional[Run]) -> List[Check]:
         check_orphan_side({n: tables[n] for n in ("links", "images", "videos", "collabs")}, keys, excluded),
         check_duplicate_names(keys, tables["links"], _read_json(root / "config" / "artist_aliases.json"),
                               catalog_only_keys(tables["signals"], tables["outcomes"])),
-        check_counted(tables["outcomes"], teams, set(CAREER_FILTERED), CAREER_FILTER_YEARS),
+        check_counted(tables["outcomes"], teams, set(CAREER_FILTERED), CAREER_FILTER_YEARS, excluded),
         check_b_grade_rule(roles, set(CAREER_FILTERED)),
         check_same_house(tables["outcomes"], roles),
         check_genre(tables["teams"]),

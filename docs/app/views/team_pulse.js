@@ -90,7 +90,7 @@ export function renderTeamStatusBarsHtml({ stageInfo, scored, timeline, sceneWin
       lowLabel: '언급 전',
       highLabel: '졸업',
       infoTipHtml: tip('발굴 단계', 'status_stage'),
-      naReason: '발굴 단계를 계산할 신호가 없습니다',
+      naReason: '발굴 단계를 계산할 신호가 없어요',
     }),
     statusBar({
       title: '최근 활동 (6개월)',
@@ -99,7 +99,7 @@ export function renderTeamStatusBarsHtml({ stageInfo, scored, timeline, sceneWin
       lowLabel: '조용함',
       highLabel: '활발',
       infoTipHtml: tip('최근 활동', 'status_activity'),
-      naReason: '활동 기록이 없습니다',
+      naReason: '활동 기록이 없어요',
     }),
     statusBar({
       title: '신호 종류',
@@ -108,7 +108,7 @@ export function renderTeamStatusBarsHtml({ stageInfo, scored, timeline, sceneWin
       lowLabel: '1종류',
       highLabel: '4종류',
       infoTipHtml: tip('신호 종류', 'status_branches'),
-      naReason: '신호 기록이 없습니다',
+      naReason: '신호 기록이 없어요',
     }),
     statusBar({
       title: '씬 연결',
@@ -117,7 +117,7 @@ export function renderTeamStatusBarsHtml({ stageInfo, scored, timeline, sceneWin
       lowLabel: '연결 없음',
       highLabel: '수상 팀 10+',
       infoTipHtml: tip('씬 연결', 'status_scene'),
-      naReason: '같은 무대 기록을 계산하지 못했습니다',
+      naReason: '같은 무대 기록을 계산하지 못했어요',
     }),
   ];
   const nextTxt = stageMeta?.next ? `<p class="team-pulse-next small muted">다음 단계: ${escapeHtml(stageMeta.next)}</p>` : '';
@@ -146,11 +146,11 @@ function rankTile(rc, days) {
   const refDate = rc ? (useMonth ? rc.month_date : rc.week_date) : null;
   const refWord = useMonth ? '지난달' : '지난주';
   if (!rc || rc.rank === null || rc.rank === undefined) {
-    return tile('순위 변화', naCell('상위 300 스냅샷에 들지 않은 팀입니다', { label: '자료 없음' }), '', '상위 300 스냅샷 기준');
+    return tile('순위 변화', naCell('상위 300 스냅샷에 들지 않은 팀이에요', { label: '자료 없음' }), '', '상위 300 스냅샷 기준');
   }
   const big = `#${fmtInt(rc.rank)}`;
   if (!refDate) {
-    return tile('순위 변화', big, naCell(`${refWord} 스냅샷이 아직 없습니다`, { label: '비교 자료 없음' }), `${refWord} 대비`);
+    return tile('순위 변화', big, naCell(`${refWord} 스냅샷이 아직 없어요`, { label: '비교 자료 없음' }), `${refWord} 대비`);
   }
   const ch = useMonth ? rc.month_change : rc.week_change;
   const label = useMonth ? rc.month_label : rc.week_label;
@@ -164,12 +164,12 @@ function rankTile(rc, days) {
 
 function renderChangeTilesHtml({ timeline, asOf, rc }, days) {
   const w = windowCounts(timeline, asOf, days);
-  if (!w) return naCell('기준일을 알 수 없어 변화를 계산하지 못했습니다', { block: true });
+  if (!w) return naCell('기준일을 알 수 없어 변화를 계산하지 못했어요', { block: true });
   const base = `${w.from} ~ ${w.to}`;
   return [
     tile('새 신호', fmtInt(w.cur.signals), deltaHtml(w.cur.signals, w.prev.signals, days), base),
     tile('새 공연', fmtInt(w.cur.gigs), deltaHtml(w.cur.gigs, w.prev.gigs, days), base),
-    tile('인스타 팔로워', naCell('인스타 팔로워는 이 팀에 아직 쌓인 기록이 없습니다', { label: '자료 없음' }), '', '수집이 쌓인 팀만 표시'),
+    tile('인스타 팔로워', naCell('인스타 팔로워는 이 팀에 아직 쌓인 기록이 없어요', { label: '자료 없음' }), '', '수집이 쌓인 팀만 표시'),
     rankTile(rc, days),
   ].join('');
 }

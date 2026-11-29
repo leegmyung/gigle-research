@@ -255,10 +255,10 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
   function updateEmptyNote() {
     if (nodesMap.size <= 1 && !loading) {
       showEmpty(period === '1y'
-        ? '최근 1년 안에 이어진 기록이 없습니다. 위에서 "전체"를 눌러 보세요.'
-        : '이어진 공연·선정·매체 기록이 아직 없습니다.');
+        ? '최근 1년 안에 이어진 기록이 없어요. 위에서 "전체"를 눌러 보세요.'
+        : '이어진 공연·선정·매체 기록이 아직 없어요.');
     } else if (shown.nodes.length <= 1 && nodesMap.size > 1) {
-      showEmpty('모든 종류를 숨겼습니다. 위 칩을 눌러 다시 켜 보세요.');
+      showEmpty('모든 종류를 숨겼어요. 위 칩을 눌러 다시 켜 보세요.');
     } else {
       emptyEl.hidden = true;
     }
@@ -313,7 +313,7 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
   function renderGraph({ autoFit = false, reheat = 0.5 } = {}) {
     if (destroyed) return;
     if (!window.d3) {
-      showEmpty('그래프 라이브러리(D3)를 불러오지 못했습니다.');
+      showEmpty('그래프 라이브러리(D3)를 불러오지 못했어요.');
       return;
     }
     ensureSvg();
@@ -501,7 +501,7 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
     if (!node || destroyed) return;
     if (selectedId !== id) select(id);
     if (expandedIds.has(id) || loadingIds.has(id) || node.node_type === 'agency') {
-      statusNote = node.node_type === 'agency' ? '소속사는 더 펼칠 연결이 없습니다.' : '이미 펼친 노드입니다.';
+      statusNote = node.node_type === 'agency' ? '소속사는 더 펼칠 연결이 없어요.' : '이미 펼친 노드예요.';
       renderPanel();
       return;
     }
@@ -515,9 +515,9 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
       if (rows.length) renderGraph({ reheat: 0.45 });
       if (addedNodes > 0) statusNote = `새로 ${fmtInt(addedNodes)}곳 펼침`;
       else if (capped > 0) statusNote = `한 번에 ${fmtInt(nodeCap)}개까지 — 아래 '더 보기'로 늘리세요`;
-      else statusNote = '더 이어진 곳이 없습니다.';
+      else statusNote = '더 이어진 곳이 없어요.';
     } catch (_) {
-      statusNote = '연결을 불러오지 못했습니다. 잠시 뒤 다시 눌러 보세요.';
+      statusNote = '연결을 불러오지 못했어요. 잠시 뒤 다시 눌러 보세요.';
     } finally {
       loadingIds.delete(id);
       if (!destroyed) {
@@ -671,7 +671,7 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
       if (destroyed) return;
       addRows(ego, rows);
     } catch (_) {
-      statusNote = '관계망을 불러오지 못했습니다.';
+      statusNote = '관계망을 불러오지 못했어요.';
     } finally {
       loading = false;
       if (!destroyed) renderGraph({ autoFit: true });

@@ -1057,7 +1057,9 @@
   {
    "name": "NOL 씨어터 합정",
    "aliases": [
-    "NOL 씨어터 합정 동양생명홀"
+    "NOL 씨어터 합정 동양생명홀",
+    "신한pLay 스퀘어 라이브홀",
+    "신한카드 SOL페이 스퀘어"
    ],
    "province": "서울",
    "city": "서울",
@@ -1078,6 +1080,10 @@
     {
      "url": "https://www.indiego.co.kr/venues/137-nol-%EC%94%A8%EC%96%B4%ED%84%B0-%ED%95%A9%EC%A0%95-%EB%8F%99%EC%96%91%EC%83%9D%EB%AA%85%ED%99%80",
      "note": "인디고 공연장 페이지"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000847",
+     "note": "KOPIS 공연시설 'NOL 씨어터 합정(구, 신한카드 SOL페이 스퀘어)' — 같은 자리(양화로 45 메세나폴리스)의 옛 이름 신한pLay 스퀘어 (2026-11-29 메이저 공연장 점검에서 겹친 항목 합침)"
     }
    ],
    "our_names": [],
@@ -4321,12 +4327,14 @@
    "checked": "2026-11-27",
    "our_venue": "신도시",
    "in_our_data": true,
-   "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
+   "type_basis": "수동: 웹 검색 — 방문 후기 '을지로11길 31 4층 라이브 공연장 / 5층 칵테일바, 공연 소식은 @seendosi' (https://blog.naver.com/babaambaa/224347291476, 2026-11-29 확인) → 바와 공연장을 같이 하는 곳(카페·바)",
    "geo_checked": "2026-11-27",
    "lat": 37.565651,
    "lon": 126.991264,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "씨스퀘어",
@@ -4478,7 +4486,7 @@
    "district": "성동구",
    "address": "서울특별시 성동구 성수이로22길 61",
    "type": "live_club",
-   "capacity": null,
+   "capacity": 400,
    "status": "open",
    "sources": [
     {
@@ -7059,7 +7067,7 @@
    "district": "북구",
    "address": "경북 포항시 북구 두호동 217-3 2층",
    "type": "cafe",
-   "capacity": null,
+   "capacity": 150,
    "status": "open",
    "sources": [
     {
@@ -10868,7 +10876,7 @@
    "city": "서울",
    "district": "마포구",
    "address": "서울 마포구 와우산로29길 66 지하 1층",
-   "type": "",
+   "type": "live_club",
    "capacity": null,
    "status": "unknown",
    "sources": [
@@ -10880,13 +10888,15 @@
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-06-26 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
-   "type_basis": "",
+   "type_basis": "수동: 웹 검색 — 인디스트릿 공연장 소개 '홍대 복합문화공간 Music | Mask | Carrot 고인물', 지하 1층에서 밴드 공연이 꾸준히 열림(우리 데이터 공연 125밤) (https://indistreet.com/venues/hippytokki, 2026-11-29 확인) — 공식 소개에 '라이브클럽'이라는 말은 없어 확신 보통",
    "lat": 37.556292,
    "lon": 126.926691,
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "added_by": "scripts/add_missing_venues.py",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "골방팩토리",
@@ -12116,35 +12126,6 @@
    "type_checked": "2026-11-29",
    "type_confidence": "high",
    "instagram": "space_hong0"
-  },
-  {
-   "name": "신한pLay 스퀘어 라이브홀",
-   "aliases": [],
-   "province": "서울",
-   "city": "서울",
-   "district": "마포구",
-   "address": "서울 마포구 양화로 45 메세나폴리스 2층",
-   "type": "hall",
-   "capacity": null,
-   "status": "unknown",
-   "sources": [
-    {
-     "url": "https://indistreet.com/gigs/evg68yzuxr890pmuuluvdm2q",
-     "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
-    }
-   ],
-   "checked": "2026-11-28",
-   "in_our_data": true,
-   "status_note": "우리 공연 데이터 마지막 공연 2022-03-05 — 1년 넘게 기록 없음, 운영 여부 확인 필요 · 같은 주소에 'NOL 씨어터 합정'가 있음(이름이 바뀌었거나 문을 닫았을 수 있음)",
-   "type_basis": "이름 '신한pLay 스퀘어 라이브홀'에 '라이브홀' → 홀·공연장",
-   "lat": 37.55024,
-   "lon": 126.913962,
-   "geo_confidence": "high",
-   "geo_method": "address",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py",
-   "type_checked": "2026-11-29",
-   "type_confidence": "mid"
   },
   {
    "name": "썬더그라운드",
@@ -15436,8 +15417,8 @@
    "city": "서울",
    "district": "영등포구",
    "address": "서울특별시 영등포구 도림로 481",
-   "type": "",
-   "type_basis": "자동: 이름 규칙 · KOPIS 시설 특성 '기타(비공연장)'",
+   "type": "live_club",
+   "type_basis": "수동: 웹 검색 — 재즈피플 공간 소개 '문래레코드 오픈스튜디오 Open Record Night' 정기 재즈 공연(도림로 481 지하, 웰컴 드링크·비지정석) (https://jazzpeople.co.kr/companies/23?date=2026-09-18, 2026-11-29 확인) — 스튜디오 겸 작은 공연 공간이라 확신 보통",
    "capacity": null,
    "status": "open",
    "status_note": "KOPIS 대중음악 공연 16일, 마지막 2026-11-21 (2026-11-29 확인)",
@@ -15456,7 +15437,9 @@
    "lon": 126.8901,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "type_checked": "2026-11-29",
+   "type_confidence": "mid"
   },
   {
    "name": "안산문화예술의전당 해돋이극장",

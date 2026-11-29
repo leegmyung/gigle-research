@@ -14,8 +14,9 @@ import { alertsForSubscribedVenues, isVenueSubscribed, toggleVenueSub } from '..
 import { venueQuestions, venueSubForecastText } from '../insight_text.js';
 import { placeQaHtml } from '../components/place_qa.js';
 import { firstTimerCardHtml, headKpiHtml } from '../venue_overview.js';
-import { easyNotes } from '../easy_terms.js';
+import { easyNotes, venueSizeLabel, venueSizeTip } from '../easy_terms.js';
 import { confidenceLabel, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
+import { venueGenreTags } from '../components/venue_genre.js';
 import {
   avatarHtml, emitToast, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml,
   DATA_REPORT_LABEL, DATA_REPORT_TITLE, recentMonths, renderActionBanner, spotifyButtonHtml,
@@ -23,18 +24,12 @@ import {
   routeBackLabel,
 } from '../ui.js';
 
-const TIER_META = {
-  S: { label: '소형 (~150명)', title: '크기 S · 소형 클럽 · 소규모 무대' },
-  M: { label: '중형 (~400명)', title: '크기 M · 중소형 공연장' },
-  L: { label: '대형 (~1,000명)', title: '크기 L · 중대형 홀' },
-  XL: { label: '특대형 (1,000명+)', title: '크기 XL · 대형 홀·아레나' },
-};
+// 공연장 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일 — 'S급' 대신 '소형', 숫자는 말풍선)
 
 function renderTierBadge(tier) {
   const key = String(tier || '').trim().toUpperCase();
   if (!key) return '';
-  const meta = TIER_META[key] || { label: `크기 ${key}`, title: `공연장 크기 ${key}` };
-  return `<span class="venue-tier-badge is-tier-${escapeHtml(key.toLowerCase())}" title="${escapeHtml(meta.title)}">${escapeHtml(meta.label)}</span>`;
+  return `<span class="venue-tier-badge is-tier-${escapeHtml(key.toLowerCase())}" title="${escapeHtml(venueSizeTip(key))}">${escapeHtml(venueSizeLabel(key))}</span>`;
 }
 
 function buildMonthlyWindow(monthlyObj, anchorDate) {
@@ -97,7 +92,7 @@ function renderVenueMonthlyBarsHtml(monthlyObj, anchorDate, noteText = '') {
             `;
           }).join('')}
         </div>
-      ` : '<p class="muted small" style="margin:8px 0 0 0;">월별 공연 날짜 기록이 아직 없습니다.</p>'}
+      ` : '<p class="muted small" style="margin:8px 0 0 0;">월별 공연 날짜 기록이 아직 없어요.</p>'}
       ${noteText ? `<p class="venue-card-note">${escapeHtml(noteText)}</p>` : ''}
     </div>
   `;
@@ -163,8 +158,8 @@ export async function renderVenueView(root, venueName) {
   if (!cleanVenue) {
     root.innerHTML = renderActionBanner({
       title: '공연장 상세',
-      lead: '선택된 공연장이 없습니다.',
-      todo: '공연장 목록에서 공연장을 고르면 크기·출연 팀·공연·전후 흐름을 탭으로 볼 수 있습니다.',
+      lead: '선택된 공연장이 없어요.',
+      todo: '공연장 목록에서 공연장을 고르면 크기·출연 팀·공연·전후 흐름을 탭으로 볼 수 있어요.',
       buttonsHtml: '<a class="btn" href="#/venues">공연장 목록으로</a>',
     });
     return;
@@ -268,9 +263,9 @@ export async function renderVenueView(root, venueName) {
                <button type="button" class="btn btn-sm" id="btnMoreVenueWinners">${fmtInt(remaining)}팀 더 보기</button>
              </div>`
           : (total > winners.length
-              ? `<p class="small muted" style="margin:8px 0 0 0;">전체 ${fmtInt(total)}팀 중 주요 ${fmtInt(winners.length)}팀을 표시합니다.</p>`
+              ? `<p class="small muted" style="margin:8px 0 0 0;">전체 ${fmtInt(total)}팀 중 주요 ${fmtInt(winners.length)}팀을 표시해요.</p>`
               : '')}
-      ` : '<p class="muted small" style="margin:0;">이 공연장을 거친 뒤 주요 수상·선정에 오른 기록이 아직 없습니다.</p>'}
+      ` : '<p class="muted small" style="margin:0;">이 공연장을 거친 뒤 주요 수상·선정에 오른 기록이 아직 없어요.</p>'}
     `;
   }
 
@@ -306,7 +301,7 @@ export async function renderVenueView(root, venueName) {
           `).join('')}
         </ul>
         <div class="player-slot" id="venueCandPlayerSlot" data-player-slot></div>
-      ` : '<p class="muted small" style="margin:0;">최근 3년 이 공연장에 선 현재 후보 순위권 팀이 없습니다.</p>'}
+      ` : '<p class="muted small" style="margin:0;">최근 3년 이 공연장에 선 현재 후보 순위권 팀이 없어요.</p>'}
     `;
   }
 
@@ -318,7 +313,7 @@ export async function renderVenueView(root, venueName) {
   const subOn = isVenueSubscribed(cleanVenue);
   const actionsHtml = `
     <div class="venue-hero-actions">
-      <button type="button" class="btn btn-sm${subOn ? ' btn-active' : ''}" id="btnVenueSub" aria-pressed="${subOn}" title="내 목록에 담기 — 여기 처음 선 신인·큰 공연장 첫 무대·새 공연을 홈·알림에 모아 줍니다">${subOn ? '★ 담음' : '☆ 담기'}</button>
+      <button type="button" class="btn btn-sm${subOn ? ' btn-active' : ''}" id="btnVenueSub" aria-pressed="${subOn}" title="내 목록에 담기 — 여기 처음 선 신인·큰 공연장 첫 무대·새 공연을 홈·알림에 모아 줘요">${subOn ? '★ 담음' : '☆ 담기'}</button>
       <span class="small muted venue-sub-preview" id="venueSubPreview" aria-live="polite"></span>
       <a class="team-report-link" href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a>
     </div>`;
@@ -399,9 +394,10 @@ export async function renderVenueView(root, venueName) {
   const headHtml = `
     <div class="venue-sticky">
       <div class="venue-sticky-row">
-        <h1 class="venue-name">${escapeHtml(cleanVenue)}</h1>
+        <h1 class="venue-name">${escapeHtml(profile?.display_name || cleanVenue)}</h1>
         ${profile ? renderTierBadge(profile.tier) : '<span class="venue-prep-pill">프로필 준비 중</span>'}
         ${profile ? `<span class="venue-type-chip${profile.type ? '' : ' is-unknown'}" title="${escapeHtml(profile.type_basis ? `${profile.type_basis} (${typeTag})` : '종류 근거 없음')}">${escapeHtml(venueTypeLabel(profile))}</span>` : ''}
+        ${profile ? venueGenreTags(profile, escapeHtml) : ''}
         ${profile ? venueStatusBadge(profile, escapeHtml) : ''}
         ${Number(profile?.upcoming_nights || 0) > 0 ? `<span class="venue-upcoming-pill">예정 ${fmtInt(profile.upcoming_nights)}일</span>` : ''}
       </div>
@@ -413,7 +409,7 @@ export async function renderVenueView(root, venueName) {
       </div>
       ${profile ? `
 ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
-        <p class="venue-hero-meta">${showGroups.length ? `수집된 공연 날짜 ${fmtInt(showGroups.length)}일 · 마지막 기록 ${escapeHtml(showGroups[0].date)}` : '이 공연장의 공연 기록이 아직 없습니다.'}</p>`}
+        <p class="venue-hero-meta">${showGroups.length ? `수집된 공연 날짜 ${fmtInt(showGroups.length)}일 · 마지막 기록 ${escapeHtml(showGroups[0].date)}` : '이 공연장의 공연 기록이 아직 없어요.'}</p>`}
       ${actionsHtml}
       ${profile ? `
         <details class="venue-meta-fold">
@@ -430,8 +426,8 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
       <div class="venue-prep-body">
         <strong>${escapeHtml(hasProfilesFile ? '공연장 프로필 미집계' : '공연장 프로필 준비 중')}</strong>
         <p class="small muted" style="margin:4px 0 0 0;">${escapeHtml(hasProfilesFile
-          ? `기준일(${effectiveAsOf})까지 집계된 프로필 목록에 '${cleanVenue}' 항목이 아직 없습니다. 출연 팀·공연 탭은 공연 기록으로 볼 수 있습니다.`
-          : '공연장 프로필 파일이 아직 없습니다. 출연 팀·공연 탭은 공연 기록으로 볼 수 있습니다.')}</p>
+          ? `기준일(${effectiveAsOf})까지 집계된 프로필 목록에 '${cleanVenue}' 항목이 아직 없어요. 출연 팀·공연 탭은 공연 기록으로 볼 수 있어요.`
+          : '공연장 프로필 파일이 아직 없어요. 출연 팀·공연 탭은 공연 기록으로 볼 수 있어요.')}</p>
       </div>
     </section>`;
 
@@ -441,7 +437,7 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
       <div class="block-head"><h2>다가오는 공연</h2><span class="block-meta">${fmtInt(showGroups.filter(g => g.isUpcoming).length)}일</span></div>
       ${upcoming.length ? `<ul class="venue-upcoming-list">${upcoming.map(g => `
         <li><span class="mono">${escapeHtml(g.date)}</span> ${g.teams.map(t => `<span class="team-cell-inline">${avatarHtml(t.team_key, t.display_name, 18, { shape: 'circle' })}<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.display_name)}</a></span>`).join(' · ')}</li>`).join('')}</ul>`
-        : '<p class="muted small" style="margin:0;">잡힌 공연 기록이 없습니다.</p>'}
+        : '<p class="muted small" style="margin:0;">잡힌 공연 기록이 없어요.</p>'}
     </section>`;
 
   const flowHtml = profile ? `
@@ -453,14 +449,14 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
         </div>
       </div>
       ${flow ? `<div class="vf-wrap vf-${flow.kind}">${flow.html}</div>
-      <p class="small muted vf-note">왼쪽 = 이곳 전에 선 곳, 오른쪽 = 이곳 뒤에 처음 선 곳, 굵기 = 팀 수, 색 = 이곳보다 큰 무대인지 · 공연장 크기 상승은 점수에 넣지 않는 참고 자료입니다</p>` : ''}
+      <p class="small muted vf-note">왼쪽 = 이곳 전에 선 곳, 오른쪽 = 이곳 뒤에 처음 선 곳, 굵기 = 팀 수, 색 = 이곳보다 큰 무대인지 · 공연장 크기 상승은 점수에 넣지 않는 참고 자료예요</p>` : ''}
       <details class="vf-list-fold"><summary class="small">목록으로 보기</summary>
       <div class="venue-flow-grid">
-        ${renderFlowColumnHtml('이곳 전에 많이 선 곳', profile.before, '이전 1년 사이 함께 집계된 선행 공연장이 없습니다.')}
-        ${renderFlowColumnHtml('이곳 뒤에 많이 선 곳', profile.after, '이후 1년 사이 함께 집계된 다음 공연장이 없습니다.')}
+        ${renderFlowColumnHtml('이곳 전에 많이 선 곳', profile.before, '이전 1년 사이 함께 집계된 선행 공연장이 없어요.')}
+        ${renderFlowColumnHtml('이곳 뒤에 많이 선 곳', profile.after, '이후 1년 사이 함께 집계된 다음 공연장이 없어요.')}
       </div>
       </details>
-    </section>` : '<section class="block"><p class="muted small" style="margin:0;">공연장 프로필이 없어 전후 흐름을 그릴 수 없습니다.</p></section>';
+    </section>` : '<section class="block"><p class="muted small" style="margin:0;">공연장 프로필이 없어 전후 흐름을 그릴 수 없어요.</p></section>';
 
   const bodyByTab = {
     overview: profile ? `
@@ -484,8 +480,8 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
       ${basisFoldHtml}
       ${venueSourcesHtml(profile?.sources)}
       <p class="small muted">크기·수용 인원·종류는 공개 자료 확인값(출처·확인 날짜·확신도는 '기본 정보'와 '근거' 접기에) · 데이터 수집 상태는 <a href="#/verify/quality">검증 › 데이터 품질</a> ·
-        후보 점수의 '서로 다른 공연장'은 <strong>최근 2년</strong> 공연만 세고, 이 화면의 첫 무대 신인·흐름·발굴 주목도는 점수에 넣지 않는 참고 자료입니다 ·
-        외부 서비스의 공연장 페이지와 달리 수상·선정 전에 선 팀을 따로 셉니다 ·
+        후보 점수의 '서로 다른 공연장'은 <strong>최근 2년</strong> 공연만 세고, 이 화면의 첫 무대 신인·흐름·발굴 주목도는 점수에 넣지 않는 참고 자료예요 ·
+        외부 서비스의 공연장 페이지와 달리 수상·선정 전에 선 팀을 따로 세어요 ·
         <a href="${escapeHtml(reportUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(DATA_REPORT_TITLE)}">${escapeHtml(DATA_REPORT_LABEL)}</a></p>
     </section>`;
 
@@ -532,7 +528,7 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
     btn.classList.toggle('btn-active', res.subscribed);
     btn.setAttribute('aria-pressed', String(res.subscribed));
     btn.textContent = res.subscribed ? '★ 담음' : '☆ 담기';
-    if (!res.persisted) btn.title = '브라우저 저장이 막혀 이 탭을 닫으면 담은 공연장이 사라집니다';
+    if (!res.persisted) btn.title = '브라우저 저장이 막혀 이 탭을 닫으면 담은 공연장이 사라져요';
     if (res.subscribed) emitToast('내 목록에 담았어요 · 이 공연장 새 소식이 홈·알림에 모여요');
   });
   wireAvatarFallbacks(root);

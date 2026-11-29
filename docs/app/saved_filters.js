@@ -26,7 +26,7 @@ function persist(list) {
 /** @returns {{ ok: boolean, persisted: boolean, item?: object, reason?: string }} */
 export function addSavedFilter({ name, hash, spec }) {
   const list = listSavedFilters();
-  if (list.length >= SAVED_MAX) return { ok: false, persisted: false, reason: `저장 필터는 ${SAVED_MAX}개까지입니다` };
+  if (list.length >= SAVED_MAX) return { ok: false, persisted: false, reason: `저장 필터는 ${SAVED_MAX}개까지예요` };
   const item = {
     id: `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     name: String(name || '').trim() || '이름 없는 필터',

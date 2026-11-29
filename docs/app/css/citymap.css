@@ -1,0 +1,160 @@
+/* 도시 지도 2·3단계 확대 (2026-11-29) — 시·도 → 시·군·구 → 일반구 경계 · 올린 곳만 얇은 빛 테두리 · 목록 패널
+   지도: components/region_map.js · components/district_layer.js · 목록: components/place_panel.js
+   그림 규칙(docs/layout_rules.md 7절): 면 색 = 진하기 사다리(--ramp-1~5), 공연장 점 = --viz-focus.
+   올린 구역 표시 = --map-hover(파랑 — 사용자 요청 2026-11-29 '커서 올린 지역에만 파랗게 얇게'). 주황 면 위에서도 구분되는 색. */
+
+:root {
+  --map-hover: #2f6fde;   /* 밝은 테마: 흰 바탕·주황 면 위 대비 3:1 넘음 */
+}
+
+[data-theme="dark"] {
+  --map-hover: #7aa7ff;   /* 어두운 테마: 짙은 바탕 위에서 보이게 밝힌 파랑 */
+}
+
+/* ---------- 브라우저 기본 파란 윤곽 없애기 (누를 때 크게 뜨던 것) ---------- */
+.rm-stage,
+.rm-stage * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rm-svg,
+.rm-svg *,
+.rm-svg:focus,
+.rm-svg :focus {
+  outline: none;   /* 크롬·사파리가 경로 둘레 상자 모양으로 크게 그리던 윤곽 */
+}
+
+/* 키보드로 옮길 때만 같은 얇은 파란 선 (접근성) */
+.rm-svg .rm-region:focus-visible,
+.rm-svg .rm-district:focus-visible {
+  stroke: var(--map-hover);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- 올린 구역: 그 구역만 얇은 파란 테두리 + 아주 약한 빛 (나머지는 그대로) ---------- */
+.rm-hover {
+  pointer-events: none;
+}
+
+.rm-hover-path {
+  fill: none;
+  fill-rule: evenodd;
+  stroke: var(--map-hover);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--map-hover) 35%, transparent));   /* 아주 약한 빛 */
+}
+
+/* ---------- 시·군·구 면 ---------- */
+.rm-district {
+  fill-rule: evenodd;
+  stroke: var(--surface);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity 0.2s ease, fill 0.2s ease;
+}
+
+.rm-district.lv-0 { fill: var(--surface-2); }
+.rm-district.lv-1 { fill: var(--ramp-1); }
+.rm-district.lv-2 { fill: var(--ramp-2); }
+.rm-district.lv-3 { fill: var(--ramp-3); }
+.rm-district.lv-4 { fill: var(--ramp-4); }
+.rm-district.lv-5 { fill: var(--ramp-5); }
+
+/* 고른 구역 밖은 흐리게 — 고른 곳이 주인공 */
+.rm-district.is-dim {
+  opacity: 0.35;
+}
+
+.rm-district.is-sel {
+  cursor: default;
+}
+
+/* 일반구가 깔리면(창원시 → 의창구 …) 시 면은 바탕으로만 */
+.rm-svg.has-subs .rm-district.is-sel:not(.is-sub) {
+  fill: none;
+  stroke: none;
+}
+
+.rm-district.is-sub {
+  stroke-width: 0.9;
+}
+
+/* 시·군·구가 깔리면 시·도(Natural Earth) 면은 옅은 바탕만 — 두 경계가 겹쳐 보이지 않게 */
+.rm-svg.has-districts .rm-region.is-on {
+  fill: var(--surface-2);
+  stroke: none;
+  opacity: 0.5;
+}
+
+/* 고른 범위 밖 공연장 점은 흐리게 */
+.rm-dot-link.is-out .rm-dot {
+  fill: var(--ink-subtle);
+  fill-opacity: 0.45;
+}
+
+/* 목록 줄에 올린 공연장 = 지도 점 강조 */
+.rm-dot-link.is-hot .rm-dot {
+  fill: var(--viz-focus);
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+/* ---------- 시·군·구 이름표 (SVG 위 HTML — 글자는 화면 px 고정) ---------- */
+.rm-dlabels {
+  pointer-events: none;
+}
+
+.rm-dlabel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--surface), 0 0 2px var(--surface);
+}
+
+.rm-dlabel-name {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.rm-dlabel-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-dlabel.on-dark,
+.rm-dlabel.on-dark .rm-dlabel-name {
+  color: var(--accent-ink);
+  text-shadow: 0 0 3px var(--ramp-5);
+}
+
+.rm-dlabel.is-zero .rm-dlabel-num {
+  color: var(--ink-subtle);
+  font-weight: 400;
+}
+
+.rm-dlabel.is-dim {
+  opacity: 0.45;
+}
+
+/* ---------- 어두운 테마 ---------- */
+[data-theme="dark"] .rm-district { stroke: var(--line-strong); }
+[data-theme="dark"] .rm-district.lv-0 { fill: color-mix(in srgb, var(--ink) 9%, var(--surface-alt)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-district {
+    transition: none;
+  }
+}

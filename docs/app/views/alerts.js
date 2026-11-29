@@ -181,7 +181,7 @@ export async function renderAlertsView(root) {
       title: '알림 센터',
       lead: alertsData
         ? `기준 <strong>${escapeHtml(periodText)}</strong> · 보인 <strong>${fmtInt(allAlerts.length)}건</strong> (찾은 ${fmtInt(foundTotal)}건)${mineTotal > 0 ? ` · 내 관심·구독 관련 <strong>${fmtInt(mineTotal)}건</strong>` : ''}`
-        : '알림 자료(alerts.json)를 불러오지 못했습니다.',
+        : '알림 자료(alerts.json)를 불러오지 못했어요.',
       buttonsHtml: '<a class="btn btn-sm" href="#/mine?tab=watch">내 목록 보기 →</a>',
     });
 
@@ -202,7 +202,7 @@ export async function renderAlertsView(root) {
     if (state.tab === 'feed') {
       if (!alertsData) {
         panelHtml = renderEmptyState({
-          title: '알림 자료를 불러오지 못했습니다',
+          title: '알림 자료를 불러오지 못했어요',
           message: '잠시 뒤 다시 시도하거나 데이터 품질 화면에서 수집 상태를 확인해 보세요.',
           showReset: false,
           actionLabel: '데이터 품질 보기',
@@ -246,7 +246,7 @@ export async function renderAlertsView(root) {
               </div>
             </div>
             <div class="alerts-type-chips" role="group" aria-label="알림 종류">${typeButtons}</div>
-            ${state.period !== 'all' ? `<p class="small muted alerts-period-note">사건일 기준 ${escapeHtml(isoMinusDays(asOf, periodObj.days))} 이후 알림만 표시합니다.</p>` : ''}
+            ${state.period !== 'all' ? `<p class="small muted alerts-period-note">사건일 기준 ${escapeHtml(isoMinusDays(asOf, periodObj.days))} 이후 알림만 표시해요.</p>` : ''}
           </section>
         `;
 
@@ -254,15 +254,15 @@ export async function renderAlertsView(root) {
         if (!sorted.length) {
           if (state.mineOnly && watchKeys.size === 0 && subVenues.size === 0) {
             feedBodyHtml = renderEmptyState({
-              title: '아직 관심 팀이나 구독 공연장이 없습니다',
-              message: '발굴 화면에서 팀에 ☆ 관심을 누르거나 공연장을 구독하면 관련 알림만 모아 볼 수 있습니다.',
+              title: '아직 관심 팀이나 구독 공연장이 없어요',
+              message: '발굴 화면에서 팀에 ☆ 관심을 누르거나 공연장을 구독하면 관련 알림만 모아 볼 수 있어요.',
               showReset: false,
               actionLabel: '발굴에서 팀 둘러보기',
               actionHref: '#/discover',
             });
           } else {
             feedBodyHtml = renderEmptyState({
-              title: '조건에 맞는 알림이 없습니다',
+              title: '조건에 맞는 알림이 없어요',
               message: '종류·기간·관심만 필터를 넓히거나 초기화해 전체 알림을 확인해 보세요.',
               showReset: false,
               actionLabel: '알림 필터 초기화',
@@ -314,7 +314,7 @@ export async function renderAlertsView(root) {
                 <span class="block-meta">${fmtInt(sorted.length)}건 · 별 많은 순</span>
               </div>
               <div class="alert-groups">${groupsHtml}</div>
-              <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·공연장·출처)가 펼쳐집니다${baselineNote ? ` · ${escapeHtml(baselineNote)}` : ''}</p>
+              <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·공연장·출처)가 펼쳐져요${baselineNote ? ` · ${escapeHtml(baselineNote)}` : ''}</p>
             </section>
           `;
         } else {
@@ -344,7 +344,7 @@ export async function renderAlertsView(root) {
                   <button type="button" class="btn btn-sm" id="btnMoreAlertsFeed">${fmtInt(Math.min(PAGE_SIZE, remaining))}건 더 보기</button>
                 </div>
               ` : ''}
-              <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·공연장·출처)가 펼쳐집니다${baselineNote ? ` · ${escapeHtml(baselineNote)}` : ''}</p>
+              <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·공연장·출처)가 펼쳐져요${baselineNote ? ` · ${escapeHtml(baselineNote)}` : ''}</p>
             </section>
           `;
         }
@@ -379,8 +379,8 @@ export async function renderAlertsView(root) {
           </ul>
         `
         : renderEmptyState({
-            title: '저장한 필터 알림이 없습니다',
-            message: '발굴 화면에서 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 알려 줍니다.',
+            title: '저장한 필터 알림이 없어요',
+            message: '발굴 화면에서 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 알려 줘요.',
             showReset: false,
             actionLabel: '발굴에서 필터 저장',
             actionHref: '#/discover',
@@ -398,7 +398,7 @@ export async function renderAlertsView(root) {
                       <a class="inline-venue-link" href="#/venue/${encodeURIComponent(v)}"><strong>${escapeHtml(v)}</strong></a>
                       <span class="small muted">${list.length ? `이번 주 소식 ${fmtInt(list.length)}건` : '이번 주 소식 없음'}</span>
                     </div>
-                    <p class="small muted" style="margin:2px 0 0;">큰 공연장 첫 출연 · 새 공연 · 언급 전 신인 첫 언급 · 같은 무대 수상 팀 알림을 모읍니다.</p>
+                    <p class="small muted" style="margin:2px 0 0;">큰 공연장 첫 출연 · 새 공연 · 언급 전 신인 첫 언급 · 같은 무대 수상 팀 알림을 모아요.</p>
                   </div>
                   <div class="alerts-rule-actions">
                     <button type="button" class="btn btn-sm" data-rule-unsub="${escapeHtml(v)}">구독 해제</button>
@@ -409,8 +409,8 @@ export async function renderAlertsView(root) {
           </ul>
         `
         : renderEmptyState({
-            title: '구독 중인 공연장이 없습니다',
-            message: '공연장 페이지에서 구독을 켜면 해당 무대의 신인·새 공연 알림을 받아 봅니다.',
+            title: '구독 중인 공연장이 없어요',
+            message: '공연장 페이지에서 구독을 켜면 해당 무대의 신인·새 공연 알림을 받아 봐요.',
             showReset: false,
             actionLabel: '공연장 둘러보기',
             actionHref: '#/venues',
@@ -448,8 +448,8 @@ export async function renderAlertsView(root) {
             <a class="home-more-link" href="#/mine?tab=watch">관심 팀 관리 →</a>
           </div>
           <p class="small muted" style="margin:0;">
-            관심 팀(☆)으로 담아 둔 팀의 새 수상·선정·단계 상승·공연 알림은 별도 규칙 없이 자동으로 모입니다.
-            팀별 개별 조건 알림은 준비 중입니다.
+            관심 팀(☆)으로 담아 둔 팀의 새 수상·선정·단계 상승·공연 알림은 별도 규칙 없이 자동으로 모여요.
+            팀별 개별 조건 알림은 준비 중이에요.
           </p>
           ${watchKeys.size > 0 ? `<div style="margin-top:10px;"><button type="button" class="btn btn-sm" id="btnJumpMineAlerts">내 관심·구독 알림만 보기 (${fmtInt(mineTotal)}건)</button></div>` : ''}
         </section>

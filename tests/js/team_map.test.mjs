@@ -25,7 +25,7 @@ test('한 줄 요약: 지방 공연이 있으면 도시별 + 활동 기반, 서�
   assert.equal(seoul.seoulOnly, true);
   assert.equal(spreadLine(seoul, { home_city: '서울', base: 'seoul' }), '최근 2년 공연 2회 모두 서울 — 서울 기반');
   const none = teamCitySpread([], '2026-11-29', CITIES);
-  assert.equal(spreadLine(none, null), '최근 2년 도시를 아는 공연이 없습니다');
+  assert.equal(spreadLine(none, null), '최근 2년 도시를 아는 공연이 없어요');
   const many = teamCitySpread(['홍대A', '부산C', '대구D', '거제E', '홍대B'].map((v, i) => gig(`2026-0${i + 1}-01`, v)), '2026-11-29', CITIES);
   assert.equal(spreadLine(many, { home_city: '부산', base: 'mixed', away_cities_2y: 3 }), '서울 2 · 거제 1 · 대구 1 · 부산 1 — 여러 도시 (4곳)');
 });

@@ -89,7 +89,7 @@ function renderVideosInnerHtml(videos, showAll) {
         if (v.channel_title) subParts.push(escapeHtml(v.channel_title));
         if (v.published_at) subParts.push(escapeHtml(String(v.published_at).slice(0, 10)));
         const searchNote = v.kind === 'search'
-          ? '<span class="video-search-tag" title="유튜브 검색 결과로 공식 영상이 아닐 수 있습니다">검색 결과</span>'
+          ? '<span class="video-search-tag" title="유튜브 검색 결과로 공식 영상이 아닐 수 있어요">검색 결과</span>'
           : '';
         return `
           <article class="video-card">
@@ -189,7 +189,7 @@ let eventStarsCache;          // undefined = 아직, null = 파일 없음, Map =
 export async function renderTeamView(root, teamKey) {
   if (!teamKey) {
     root.innerHTML = renderEmptyState({
-      message: '선택된 팀이 없습니다. 위 검색창에서 찾거나 발굴·차트에서 팀을 골라 주세요.',
+      message: '선택된 팀이 없어요. 위 검색창에서 찾거나 발굴·차트에서 팀을 골라 주세요.',
       showReset: false,
       actionLabel: '발굴에서 고르기',
       actionHref: '#/discover',
@@ -220,7 +220,7 @@ export async function renderTeamView(root, teamKey) {
 
   if (!profile && !scored && !timeline.length) {
     root.innerHTML = renderEmptyState({
-      message: `'${teamKey}' 팀의 기록을 찾지 못했습니다. 위 검색창에서 다른 이름으로 찾거나 발굴·차트를 확인해 주세요.`,
+      message: `'${teamKey}' 팀의 기록을 찾지 못했어요. 위 검색창에서 다른 이름으로 찾거나 발굴·차트를 확인해 주세요.`,
       showReset: false,
       actionLabel: '발굴에서 고르기',
       actionHref: '#/discover',
@@ -475,9 +475,9 @@ export async function renderTeamView(root, teamKey) {
       ${scored ? `
         <div style="margin-bottom:10px;">${renderScoreBar(scored, Math.max(10, Number(scored.score) || 1))}</div>
         <div id="teamScoreBody">${renderScoreBodyHtml(scoreCtx)}</div>
-      ` : renderNoRecordLine('현재 필터·기간 조건 안의 점수가 없습니다')}
+      ` : renderNoRecordLine('현재 필터·기간 조건 안의 점수가 없어요')}
       <p class="score-role-note">
-        점수에는 발굴 출처만, 큰 매거진은 약하게 반영합니다. 검증 대기·제외 출처는 아래 활동 기록에서 참고용으로만 보여 줍니다.
+        점수에는 발굴 출처만, 큰 매거진은 약하게 반영해요. 검증 대기·제외 출처는 아래 활동 기록에서 참고용으로만 보여 줘요.
         <a href="#/verify/scorecard">출처 성적표 보기 ↗</a>
       </p>
     </section>
@@ -561,8 +561,8 @@ export async function renderTeamView(root, teamKey) {
     const visibleTl = showAllTimeline ? mergedTimeline : mergedTimeline.slice(0, 8);
     const moreTl = mergedTimeline.length - visibleTl.length;
     const legendText = hasUnscored
-      ? `표시: <strong>발굴</strong> 점수 반영 · <strong>맥락</strong> 약하게 반영 · <strong>${escapeHtml(TERMS.unscored)}</strong> 점수에 안 쓰는 출처(검증 대기·제외, 흐리게 표시)`
-      : '표시: <strong>발굴</strong> 점수 반영 · <strong>맥락</strong> 약하게 반영';
+      ? `표시: <strong>발굴</strong> 점수 반영 · <strong>보조</strong> 약하게 반영 · <strong>${escapeHtml(TERMS.unscored)}</strong> 점수에 안 쓰는 출처(검증 대기·제외, 흐리게 표시)`
+      : '표시: <strong>발굴</strong> 점수 반영 · <strong>보조</strong> 약하게 반영';
 
     return `
       <div class="block-head">
@@ -594,7 +594,7 @@ export async function renderTeamView(root, teamKey) {
           `).join('')}
         </ul>
         ${moreTl > 0 ? `<div class="more-row" style="margin-top:8px;"><span>최근 ${fmtInt(visibleTl.length)} / ${fmtInt(mergedTimeline.length)}건</span><button type="button" class="btn btn-sm" id="btnMoreTimeline">${fmtInt(moreTl)}건 더 보기</button></div>` : ''}
-      ` : renderNoRecordLine('기록된 활동 신호가 없습니다')}
+      ` : renderNoRecordLine('기록된 활동 신호가 없어요')}
       ${extLinks.length ? `
         <details class="info-fold" style="margin:12px 0 0 0;">
           <summary>관련 기사 · 출처 링크 (${fmtInt(extLinks.length)}건)</summary>
@@ -652,7 +652,7 @@ export async function renderTeamView(root, teamKey) {
         ${morePrec > 0 ? `<div class="more-row"><span>${fmtInt(visiblePrec.length)} / ${fmtInt(precedents.length)}팀 표시</span><button type="button" class="btn btn-sm" id="btnMorePrec">${fmtInt(morePrec)}팀 더 보기</button></div>` : ''}
         <details class="info-fold" style="margin:8px 0 0 0;">
           <summary>ⓘ 선례 · 등급 해석</summary>
-          <div class="info-fold-body">선례는 수상·선정 전에 같은 선정·공연장·매체를 거쳤다는 참고 경로일 뿐이며, 수상을 예측하지 않습니다.${(() => { const s = renderCompactGradeSummary({ sourceRoles }); return s ? ` ${s}` : ''; })()}</div>
+          <div class="info-fold-body">선례는 수상·선정 전에 같은 선정·공연장·매체를 거쳤다는 참고 경로일 뿐이며, 수상을 예측하지 않아요.${(() => { const s = renderCompactGradeSummary({ sourceRoles }); return s ? ` ${s}` : ''; })()}</div>
         </details>
       ` : renderNoRecordLine('겹치는 경로를 가진 과거 수상 팀 선례 없음')}
     `;

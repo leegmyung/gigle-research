@@ -39,7 +39,7 @@ export function fairnessLine(audit) {
   const fairCv = num(fair?.auc_cv);
   const both = baseCv !== null && fairCv !== null;
   return `같은 기준 판 ${pair(fairV2, both ? fairCv : null)} · 지금 판 ${pair(baseV2, both ? baseCv : null)}`
-    + ' — 지금 판은 신인 확인을 정답 팀 위주로 받은 멜론 프로필로 해서 나이 많은 정답 팀만 빠져 높게 나옵니다.';
+    + ' — 지금 판은 신인 확인을 정답 팀 위주로 받은 멜론 프로필로 해서 나이 많은 정답 팀만 빠져 높게 나와요.';
 }
 
 /**
@@ -59,7 +59,7 @@ export function festivalLine(fv) {
   const gigs = num(fv?.festival?.auc_gigs);
   return `수상·선정 판 ${pair(awV2, both ? awCv : null)} · 페스티벌 판 ${pair(feV2, both ? feCv : null)}`
     + (gigs === null ? '' : ` — 페스티벌 판 기준선 공연 수만 ${gigs.toFixed(3)}`)
-    + '. 페스티벌 판은 큰 페스티벌 본무대 첫 출연만 정답으로 채점한 두 번째 검증 지표입니다(정답에는 섞지 않음).';
+    + '. 페스티벌 판은 큰 페스티벌 본무대 첫 출연만 정답으로 채점한 두 번째 검증 지표예요(정답에는 섞지 않음).';
 }
 
 /**

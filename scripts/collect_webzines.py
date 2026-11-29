@@ -384,7 +384,8 @@ def to_rows(source, outlet, art, collected_at):
     base = {"collected_at": collected_at, "source": source, "collector": "script", "outlet": outlet,
             "published_at": art["published_at"], "title": art["title"][:200], "url": art["url"],
             "release_title": art.get("release_title", ""), "is_pick": art["is_pick"], "pick_label": art.get("pick_label", ""),
-            "artist_handle": "", "is_sponsored": "1" if sponsored else "0", "genre": art.get("genre", "")}
+            "artist_handle": "", "is_sponsored": "1" if sponsored else "0", "genre": art.get("genre", ""),
+            "event_date": "", "venue_text": ""}   # 인스타 라인업 공지 전용 칸 (scripts/insta_lineup.py) — 기사엔 빈칸
     names = list(dict.fromkeys(a["artist"].strip() for a in art["artists"] if a.get("artist", "").strip()))
     return [dict(base, artist_text=n) for n in names]
 

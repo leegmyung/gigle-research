@@ -92,7 +92,12 @@ const MEASURE_EXPR = `(() => {
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
       const pe = n.parentElement; if (!n.textContent.trim() || !pe || pe.getBoundingClientRect().width <= 1 || !shown(pe)) continue;
       const rg = document.createRange(); rg.selectNodeContents(n);
-      for (const q of rg.getClientRects()) { lo = Math.min(lo, q.left); hi = Math.max(hi, q.right); }
+      // 말줄임(overflow hidden) 상자 안 글자는 그 상자 끝까지만 보임 — 잘린 뒷부분까지 재면 긴 팀 이름이 '넘침'으로 잘못 잡힘 (2026-11-29)
+      let clipR = Infinity; let clipL = -Infinity;
+      for (let a = pe; a && a !== e; a = a.parentElement) {
+        if (getComputedStyle(a).overflowX !== 'visible') { const ar = a.getBoundingClientRect(); clipR = Math.min(clipR, ar.right); clipL = Math.max(clipL, ar.left); }
+      }
+      for (const q of rg.getClientRects()) { lo = Math.min(lo, Math.max(q.left, clipL)); hi = Math.max(hi, Math.min(q.right, clipR)); }
     }
     return { sel: sel(e), text: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 24), boxW: r.width, contentW: hi - lo }; });
   // 화면 아래쪽 고정 띠: 각 띠 윗변에서 화면 아래까지 = 가리는 높이 (비교 띠는 플레이어 위에 떠 있음). 잠깐 뜨는 알림(toast)은 뺌

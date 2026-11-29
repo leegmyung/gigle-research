@@ -68,7 +68,7 @@ function svgToPng(svg, filename) {
     ctx.drawImage(img, 0, 0, size.width, size.height);
     canvas.toBlob(b => { if (b) downloadBlob(b, filename); }, 'image/png');
   };
-  img.onerror = () => emitToast('PNG로 바꾸지 못했습니다');
+  img.onerror = () => emitToast('PNG로 바꾸지 못했어요');
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
 }
 

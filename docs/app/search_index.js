@@ -4,6 +4,7 @@
  * 공연장 별칭·이름 맞추기 규칙은 6-4 전역 검색에서 옮겨 온 것(동작 같음).
  */
 import { appState } from './state.js';
+import { venueSizeLabel } from './easy_terms.js';
 import { loadVenueProfiles, queryDiscoveryStages, queryTeamLastSeenMap } from './db.js';
 import { loadCityProfiles, loadFestivalProfiles } from './db_venue.js';
 
@@ -46,7 +47,8 @@ const VENUE_ALIAS_PAIRS = [
   ['몽향라이브홀', ['monghyang']],
 ];
 
-export const TIER_KO = { S: '소형', M: '중형', L: '대형', XL: '초대형' };
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일)
+export const TIER_KO = Object.fromEntries(['S', 'M', 'L', 'XL'].map(k => [k, venueSizeLabel(k)]));
 
 export function norm(s) {
   return String(s || '').toLowerCase().replace(/[\s._\-·()[\]]+/g, '');

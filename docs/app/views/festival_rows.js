@@ -36,7 +36,7 @@ export function editionRowHtml(year, e) {
       <td class="num" data-label="라인업">${fmtInt(e.lineup)}팀${e.official_lineup ? ` <span class="small muted num-suffix is-wide" title="공식 라인업 전체(해외 팀 포함) — 라인업 칸은 그중 국내 팀">/ 공식 ${fmtInt(e.official_lineup)}</span>` : ' <span class="num-suffix is-wide" aria-hidden="true"></span>'}</td>
       <td class="num" data-label="새 팀">${pctText(e.new_to_festival_share)}</td>
       <td class="num" data-label="첫 페스티벌">${pctText(e.first_festival_share)}</td>
-      <td data-label="그 뒤 수상·선정">${e.upcoming ? naCell('아직 열리지 않은 회차라 세지 않습니다', { label: '—' }) : `<span><strong>${fmtInt(e.later_winners_total || 0)}팀</strong>${names ? ` <span class="small">${names}</span>` : ''}${winners.length > 4 ? ` <span class="small muted">외 ${fmtInt(winners.length - 4)}</span>` : ''}</span>`}</td>
+      <td data-label="그 뒤 수상·선정">${e.upcoming ? naCell('아직 열리지 않은 회차라 세지 않아요', { label: '—' }) : `<span><strong>${fmtInt(e.later_winners_total || 0)}팀</strong>${names ? ` <span class="small">${names}</span>` : ''}${winners.length > 4 ? ` <span class="small muted">외 ${fmtInt(winners.length - 4)}</span>` : ''}</span>`}</td>
     </tr>`;
 }
 
@@ -136,7 +136,7 @@ export function upcomingHtml(items, candByKey = new Map()) {
     const src = it.url ? ` <a class="small" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" title="근거 글(페스티벌라이프)">근거</a>` : '';
     let cands;
     if (!it.teams.length) {
-      cands = '<span class="small muted">라인업 아직 없음 — 포스터가 나오면 채웁니다</span>';
+      cands = '<span class="small muted">라인업 아직 없음 — 포스터가 나오면 채워요</span>';
     } else {
       const hits = it.teams.map(t => ({ ...t, c: candByKey.get(t.team_key) })).filter(t => t.c).sort((a, b) => a.c.rank - b.c.rank);
       const shown = hits.slice(0, 6).map(t => `<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.name || t.team_key)}</a> <span class="small muted">#${fmtInt(t.c.rank)}</span>`).join(' · ');

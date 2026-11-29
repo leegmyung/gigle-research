@@ -108,7 +108,7 @@ function renderRowListenControl(r) {
   if (yt && yt.kind === 'video') {
     return `<a class="btn btn-icon btn-yt-mini" href="#/team/${encodeURIComponent(r.team_key)}" title="최근 무대 영상 ${yt.count}개" aria-label="${escapeHtml(r.display_name || r.team_key)} 무대 영상">영상</a>`;
   }
-  return naCell('연결된 스포티파이·유튜브 링크가 없습니다');
+  return naCell('연결된 스포티파이·유튜브 링크가 없어요');
 }
 
 function sortDebutRows(rows, col, dir) {
@@ -159,9 +159,9 @@ function renderDebutMentionChip(m, debutScorecard) {
     const metricTxt = `${rate !== null ? fmtNum(rate, 1) + '%' : '-'}${lift !== null ? ` · ${fmtNum(lift, 1)}배` : ''}`;
     relHtml = `<span class="debut-mention-rel${thin ? ' is-thin' : liftCls}">${escapeHtml(metricTxt)}${thin ? ' (표본 부족)' : ''}</span>`;
     const medTxt = sc.median_days !== null && sc.median_days !== undefined ? `, 중앙 ${fmtNum(sc.median_days, 0)}일` : '';
-    tipParts.push(`데뷔 코호트 ${fmtInt(hits)}/${fmtInt(teams)}팀 (${metricTxt}${medTxt})${thin ? ' — 표본 부족' : ''}`);
+    tipParts.push(`데뷔 같은 해 팀 ${fmtInt(hits)}/${fmtInt(teams)}팀 (${metricTxt}${medTxt})${thin ? ' — 표본 부족' : ''}`);
   } else {
-    tipParts.push('데뷔 코호트 기록 없음 (표본 부족)');
+    tipParts.push('같은 해 데뷔 팀 기록 없음 (표본 부족)');
   }
 
   return `
@@ -194,8 +194,8 @@ async function renderDebutCandidatesView(root) {
   const bannerHtml = renderActionBanner({
     title: '갓 데뷔',
     lead: debutData.total
-      ? `기준일(${escapeHtml(asOf)}) 전 12개월 내 첫 발매·그 전 신호 없는 갓 데뷔 신인 <strong>${fmtInt(debutData.total)}팀</strong>(언급 있음 ${fmtInt(debutData.mentioned.length)}팀 · 아직 언급 없음 ${fmtInt(debutData.unmentioned.length)}팀)입니다.`
-      : `기준일(${escapeHtml(asOf)}) 전 12개월 내 조건에 맞는 갓 데뷔 신인이 없습니다.`,
+      ? `기준일(${escapeHtml(asOf)}) 전 12개월 내 첫 발매·그 전 신호 없는 갓 데뷔 신인 <strong>${fmtInt(debutData.total)}팀</strong>(언급 있음 ${fmtInt(debutData.mentioned.length)}팀 · 아직 언급 없음 ${fmtInt(debutData.unmentioned.length)}팀)이에요.`
+      : `기준일(${escapeHtml(asOf)}) 전 12개월 내 조건에 맞는 갓 데뷔 신인이 없어요.`,
   });
 
   const genreOpts = ['<option value="">전체 장르</option>']
@@ -211,19 +211,19 @@ async function renderDebutCandidatesView(root) {
         const rateTxt = r.rate !== null && r.rate !== undefined ? `${fmtNum(r.rate, 1)}%` : '—';
         const liftTxt = r.lift !== null && r.lift !== undefined ? `${fmtNum(r.lift, 1)}배` : '—';
         const medTxt = r.median_days !== null && r.median_days !== undefined ? ` · 중앙 ${fmtNum(r.median_days, 0)}일` : '';
-        const tip = `${info.label}: 코호트 ${fmtInt(hits)}/${fmtInt(teams)}팀 (적중률 ${rateTxt}, 배수 ${liftTxt}${medTxt})`;
+        const tip = `${info.label}: 같은 해 팀 ${fmtInt(hits)}/${fmtInt(teams)}팀 (적중률 ${rateTxt}, 배수 ${liftTxt}${medTxt})`;
         return `<span class="debut-cohort-pill${thin ? ' is-thin' : ''}" title="${escapeHtml(tip)}"><strong>${escapeHtml(info.label)}</strong> <span class="mono">${escapeHtml(rateTxt)} · ${escapeHtml(liftTxt)}</span>${thin ? ' <span class="small">(표본 부족)</span>' : ''}</span>`;
       }).join('')
-    : '<span class="muted small">데뷔 코호트 출처 데이터 없음</span>';
+    : '<span class="muted small">같은 해 데뷔 팀 출처 데이터 없음</span>';
 
   const cohortMetaHtml = debutScorecard.cohortTeams > 0
-    ? `데뷔 코호트 신뢰도 (${fmtInt(debutScorecard.mentionMonths)}개월 창 · ${fmtInt(debutScorecard.cohortTeams)}팀, 기준율 ${fmtNum(debutScorecard.baseRate, 1)}%):`
-    : '데뷔 코호트 신뢰도:';
+    ? `같은 해 데뷔 팀 기준 신뢰도 (${fmtInt(debutScorecard.mentionMonths)}개월 창 · ${fmtInt(debutScorecard.cohortTeams)}팀, 기준율 ${fmtNum(debutScorecard.baseRate, 1)}%):`
+    : '같은 해 데뷔 팀 기준 신뢰도:';
 
   const unm = debutScorecard.unmentioned;
   const unmOpportunityHtml = unm && debutScorecard.cohortTeams > 0
-    ? `데뷔 코호트 검증 기준 첫 발매 뒤 ${fmtInt(debutScorecard.mentionMonths)}개월 안에 어느 출처에도 안 나온 언급 전 신인이 <strong>${fmtInt(debutScorecard.unmentionedPct)}%</strong>(${fmtInt(unm.teams)}/${fmtInt(debutScorecard.cohortTeams)}팀, 그중 ${escapeHtml(TERMS.outcome)} ${fmtInt(unm.hits)}팀)입니다 — 아직 언급이 없는 팀이 가장 큰 발굴 기회입니다.`
-    : '아직 어느 출처에도 언급되지 않은 언급 전 신인은 선행 발굴 후보로 따로 모아 둡니다.';
+    ? `같은 해 데뷔 팀 검증 기준 첫 발매 뒤 ${fmtInt(debutScorecard.mentionMonths)}개월 안에 어느 출처에도 안 나온 언급 전 신인이 <strong>${fmtInt(debutScorecard.unmentionedPct)}%</strong>(${fmtInt(unm.teams)}/${fmtInt(debutScorecard.cohortTeams)}팀, 그중 ${escapeHtml(TERMS.outcome)} ${fmtInt(unm.hits)}팀)이에요 — 아직 언급이 없는 팀이 가장 큰 발굴 기회예요.`
+    : '아직 어느 출처에도 언급되지 않은 언급 전 신인은 선행 발굴 후보로 따로 모아 둬요.';
 
   root.innerHTML = `
     ${renderChartTabsHtml('debut')}
@@ -249,19 +249,19 @@ async function renderDebutCandidatesView(root) {
             </label>
           </div>
           <p class="small muted" style="margin:8px 0 0 0;">
-            기준일(${escapeHtml(asOf)}) 전 12개월 안에 첫 발매가 있고 첫 발매 이전 외부 신호가 0건인 팀만 모았습니다. 자기 발매(발매 신호)는 언급으로 세지 않습니다.
+            기준일(${escapeHtml(asOf)}) 전 12개월 안에 첫 발매가 있고 첫 발매 이전 외부 신호가 0건인 팀만 모았어요. 자기 발매(발매 신호)는 언급으로 세지 않아요.
           </p>
         </div>
       </details>
     </section>
 
-    <section class="debut-cohort-strip" id="debutCohortStrip" aria-label="데뷔 코호트 신뢰도 기준">
+    <section class="debut-cohort-strip" id="debutCohortStrip" aria-label="같은 해 데뷔 팀 기준 신뢰도 기준">
       <div class="debut-cohort-row">
         <span class="debut-cohort-label">${cohortMetaHtml}</span>
         <div class="debut-cohort-pills">${cohortPillsHtml}</div>
         <a class="debut-doc-link" href="${DEBUT_DOC_URL}" target="_blank" rel="noopener noreferrer">분석 문서 ↗</a>
       </div>
-      <p class="debut-limit-note">한계: 첫 발매일은 멜론·스포티파이 프로필이 있는 팀에만 있어 전체 갓 데뷔 신인의 일부만 보입니다.</p>
+      <p class="debut-limit-note">한계: 첫 발매일은 멜론·스포티파이 프로필이 있는 팀에만 있어 전체 갓 데뷔 신인의 일부만 보여요.</p>
     </section>
 
     <div class="block" style="padding:0;overflow:hidden;">
@@ -330,7 +330,7 @@ async function renderDebutCandidatesView(root) {
       const sc = debutScorecard?.bySrc?.get(m.src);
       const daysTxt = m.days_to_mention !== null && m.days_to_mention !== undefined ? `+${fmtInt(m.days_to_mention)}일` : '—';
       const scTxt = sc && sc.rate !== null && sc.rate !== undefined
-        ? ` (코호트 ${fmtNum(sc.rate, 1)}% · ${fmtNum(sc.lift, 1)}배)`
+        ? ` (같은 해 데뷔 팀 중 ${fmtNum(sc.rate, 1)}% · ${fmtNum(sc.lift, 1)}배)`
         : '';
       return `${info.label} ${daysTxt}${scTxt}`;
     }).join(' · ');
@@ -414,7 +414,7 @@ async function renderDebutCandidatesView(root) {
     const tbody = root.querySelector('#debutTbody');
     if (!filteredMentioned.length) {
       tbody.innerHTML = `<tr><td colspan="7" style="padding:0;border:none;">${renderEmptyState({
-        title: '조건에 맞는 첫 발매 뒤 언급 팀이 없습니다',
+        title: '조건에 맞는 첫 발매 뒤 언급 팀이 없어요',
         message: `검색어 또는 장르·${TERMS.priorOutcome} 제외 조건을 완화해 보세요.`,
         showReset: false,
       })}</td></tr>`;
@@ -485,7 +485,7 @@ async function renderDebutCandidatesView(root) {
       `;
       wireAvatarFallbacks(unmBody);
     } else {
-      unmBody.innerHTML = `<p class="small muted" style="margin:6px 0 0 0;">현재 기준일(${escapeHtml(asOf)}) 프로필 보유 갓 데뷔 신인 중 첫 발매 뒤 언급이 0건인 팀은 없습니다.</p>`;
+      unmBody.innerHTML = `<p class="small muted" style="margin:6px 0 0 0;">현재 기준일(${escapeHtml(asOf)}) 프로필 보유 갓 데뷔 신인 중 첫 발매 뒤 언급이 0건인 팀은 없어요.</p>`;
     }
 
     const hasAnyImg = [...filteredMentioned, ...filteredUnmentioned].some(r => appState.imagesByTeam.has(r.team_key));
@@ -873,7 +873,7 @@ export async function renderCandidatesView(root) {
   // 예전 '요약' 상자 → 머리 아래 한 줄 (세로 공간을 표에 양보)
   const summaryLineHtml = defaultRows.length
     ? `후보 상위 <strong>${fmtInt(defaultRows.length)}팀</strong> · 1위 <strong>${escapeHtml(topName)}</strong> · 예정 공연 잡힌 팀 <strong>${fmtInt(upcomingCount)}팀</strong>`
-    : '현재 조건에 맞는 신인 후보가 없습니다.';
+    : '현재 조건에 맞는 신인 후보가 없어요.';
 
   const deltaRefLabel = rankChangeData?.monthDate
     ? `지난달(${rankChangeData.monthDate})`
@@ -989,7 +989,7 @@ export async function renderCandidatesView(root) {
     heatHost.innerHTML = list.length
       ? renderHeatmapHtml(heatRows, { sort: heatSort, limit, loading: peerLoading, error: peerData?.error || '' })
       : renderEmptyState({
-        title: '조건에 맞는 후보 팀이 없습니다',
+        title: '조건에 맞는 후보 팀이 없어요',
         message: '검색어 또는 적용된 필터 꼬리표를 지우거나 조건을 초기화해 보세요.',
         showReset: true,
       });
@@ -1127,10 +1127,10 @@ export async function renderCandidatesView(root) {
     const tbody = root.querySelector('#candTbody');
     if (!shown.length) {
       const emptyMsg = (regionFilter === 'non_seoul' && !hasCityData)
-        ? '아직 팀별 지역(도시) 데이터가 수집되지 않아 지방 씬 팀을 가를 수 없습니다. 지역 필터를 지우면 전체 후보를 볼 수 있습니다.'
+        ? '아직 팀별 지역(도시) 데이터가 수집되지 않아 지방 씬 팀을 가를 수 없어요. 지역 필터를 지우면 전체 후보를 볼 수 있어요.'
         : '검색어 또는 적용된 필터 꼬리표를 지우거나 조건을 초기화해 보세요.';
       tbody.innerHTML = `<tr><td colspan="9" style="padding:0;border:none;">${renderEmptyState({
-        title: (regionFilter === 'non_seoul' && !hasCityData) ? '지방 씬 데이터 준비 중' : '조건에 맞는 후보 팀이 없습니다',
+        title: (regionFilter === 'non_seoul' && !hasCityData) ? '지방 씬 데이터 준비 중' : '조건에 맞는 후보 팀이 없어요',
         message: emptyMsg,
         showReset: true,
       })}</td></tr>`;
@@ -1157,20 +1157,20 @@ export async function renderCandidatesView(root) {
 
       const nextGigCell = r.next_gig_text
         ? `<span class="next-gig-chip" title="${escapeHtml(r.next_gig_text)}">${escapeHtml(r.next_gig_text)}${r.next_gig.count > 1 ? ` 외 ${r.next_gig.count - 1}` : ''}</span>`
-        : naCell('예정된 공연 기록이 없습니다');
+        : naCell('예정된 공연 기록이 없어요');
 
       const genreRankCell = (r.genre_rank !== null && r.genre_rank !== undefined && isKnownGenre(r.primary_genre))
         ? `<span class="genre-rank-cell" title="${escapeHtml(`${r.primary_genre} 장르 ${r.genre_n}팀 중 ${r.genre_rank}위`)}"><span class="genre-rank-name">${escapeHtml(r.primary_genre)}</span> <strong class="genre-rank-num">${fmtInt(r.genre_rank)}</strong><span class="muted">/${fmtInt(r.genre_n)}</span></span>`
-        : naCell('장르가 아직 분류되지 않은 팀입니다', { label: '장르 미정' });
+        : naCell('장르가 아직 분류되지 않은 팀이에요', { label: '장르 미정' });
 
       const whyTxt = r.why_line || '';
       const whyCellHtml = whyTxt
         ? escapeHtml(whyTxt)
-        : naCell('점수 근거 문구가 없습니다');
+        : naCell('점수 근거 문구가 없어요');
 
       const scoreCellHtml = (r.score !== null && r.score !== undefined)
         ? `<strong>${fmtNum(r.score, 2)}</strong>`
-        : naCell('점수가 아직 계산되지 않았습니다');
+        : naCell('점수가 아직 계산되지 않았어요');
 
       const rankDeltaHtml = formatRankDeltaHtml(r.rank_change, idx + 1);
       const isExpanded = expandedTeamKey === r.team_key;

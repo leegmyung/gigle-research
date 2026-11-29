@@ -143,6 +143,7 @@ PostgreSQL(17)과 `.env`(유튜브·스포티파이 키, 커밋 안 됨)는 수�
 | 6. 기록 | `daily_note` · `build_status_report` → 커밋·push | `docs/log/<날짜>.md`, 진행 점검표 |
 
 사진·바로 듣기 보강 ([규칙](docs/media_coverage.md)): `coverage_targets`(후보 상위 500 → 정답 팀 대상·커버리지, .venv) · `collect_musicbrainz`(공식 유튜브·스포티파이·인스타 링크) · `collect_yt_channels`(공식 채널 아바타·최신 영상) · `yt_channel_search`(하루 20번 채널 검색) · `en_names`(검색 전용 영문 활동명) · `collect_itunes`(30초 미리듣기, 확인된 것만) → `export_lab_data`가 `images.csv`(스포티파이 → 유튜브 아바타)·`players.csv`(팀별 스포티파이 + 대표 유튜브 영상)를 만든다.
+지도 경계 (손으로 가끔): `build_kr_map`(시·도, Natural Earth 퍼블릭 도메인 → `docs/app/data/kr_sido.json`) · `build_kr_sigungu`(시·군·구·일반구·맞닿은 이웃, 통계청 SGIS 행정구역 경계 **공공누리 제1유형(출처표시)** · [admdongkor](https://github.com/vuski/admdongkor) 가공 CC BY 4.0 → `docs/app/data/kr_sigungu_KR-<시·도>.json` 17개, 합계 약 460KB, 시·도를 누를 때만 받음) · `venue_districts`(공연장 좌표 → 시·군·구, 주소의 구와 다르면 표시 → `docs/lab/data/venue_districts.csv`). 지도 아래에도 출처를 적는다.
 틀리거나 애매한 연결은 [`config/link_blocklist.json`](config/link_blocklist.json)에 팀 키·플랫폼·계정(또는 주소)·이유·확인 날짜를 적기만 하면 다음 내보내기부터 링크·사진에서 빠진다 (틀린 연결보다 빈칸 — [점검](docs/link_audit_2026-11-28.md)).
 
 ### 손으로 가끔 돌리는 수집기 · 보강 · 분석

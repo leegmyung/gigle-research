@@ -59,7 +59,7 @@ export function renderSavedRowHtml() {
   return `
     <section class="saved-row is-compact" aria-label="지금 조건 담기">
       ${renaming.length ? `<div class="saved-list">${renaming.map(it => chipHtml(it, currentHash)).join('')}</div>` : ''}
-      ${ui.saving ? newFormHtml() : `<button type="button" class="btn btn-sm" data-saved-new="1" title="지금 조건을 내 목록에 담기 — 새로 맞는 팀이 홈·알림에 모여요"${full ? ` disabled title="담은 조건은 ${SAVED_MAX}개까지입니다"` : ''}>☆ 이 조건 담기</button>`}
+      ${ui.saving ? newFormHtml() : `<button type="button" class="btn btn-sm" data-saved-new="1" title="지금 조건을 내 목록에 담기 — 새로 맞는 팀이 홈·알림에 모여요"${full ? ` disabled title="담은 조건은 ${SAVED_MAX}개까지예요"` : ''}>☆ 이 조건 담기</button>`}
       ${ui.notice ? `<p class="saved-notice small muted" role="status">${escapeHtml(ui.notice)}</p>` : ''}
     </section>`;
 }
@@ -72,7 +72,7 @@ async function loadPreview(host) {
     const cap = Number(specFromState(appState)?.cfg?.limit) || Number(appState.cfg.limit) || 0;
     ui.preview = `${alertForecastText({ ...res, cap })}${ex ? ` · 지난주 예: ${ex}${res.lastWeek.length > EXAMPLE_NAMES ? ' 등' : ''}` : ''}`;
   } catch (_) {
-    ui.preview = '미리보기를 계산하지 못했습니다';
+    ui.preview = '미리보기를 계산하지 못했어요';
   }
   const el = host.querySelector('.saved-preview');
   if (el && ui.saving) el.textContent = ui.preview;
@@ -108,7 +108,7 @@ export function wireSavedRow(host, { onChange = () => {} } = {}) {
     if (d.savedRemove) {
       const it = listSavedFilters().find(x => x.id === d.savedRemove);
       const ok = removeSavedFilter(d.savedRemove);
-      ui.notice = `'${it?.name || ''}' 필터를 지웠습니다${ok ? '' : ' (브라우저 저장이 막혀 이 탭에서만 반영)'}`;
+      ui.notice = `'${it?.name || ''}' 필터를 지웠어요${ok ? '' : ' (브라우저 저장이 막혀 이 탭에서만 반영)'}`;
       repaint();
       onChange();
       return;
@@ -126,11 +126,11 @@ export function wireSavedRow(host, { onChange = () => {} } = {}) {
       const res = addSavedFilter({ name, hash: buildHashUrl('candidates', ''), spec: specFromState(appState) });
       ui.notice = !res.ok ? res.reason
         : (res.persisted ? `'${res.item.name}' 내 목록에 담았어요 — 새로 맞는 팀이 홈·알림에 모여요`
-          : `'${res.item.name}' 담음 — 브라우저 저장이 막혀 이 탭을 닫으면 사라집니다`);
+          : `'${res.item.name}' 담음 — 브라우저 저장이 막혀 이 탭을 닫으면 사라져요`);
       ui.saving = false;
     } else if (form.dataset.savedRenameForm) {
       const ok = renameSavedFilter(form.dataset.savedRenameForm, name);
-      ui.notice = ok ? '이름을 바꿨습니다' : '이름을 바꿨습니다 (브라우저 저장이 막혀 이 탭에서만 반영)';
+      ui.notice = ok ? '이름을 바꿨어요' : '이름을 바꿨어요 (브라우저 저장이 막혀 이 탭에서만 반영)';
       ui.renamingId = '';
     }
     repaint();

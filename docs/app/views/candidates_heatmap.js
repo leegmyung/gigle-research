@@ -91,8 +91,8 @@ function cellTitle(col, cell, peer) {
 function renderCell(col, cell, peer) {
   if (cell.level === null) {
     const reason = col.key === 'cities'
-      ? '팀별 활동 지역 자료가 아직 없습니다'
-      : `${col.label} 기록이 없습니다`;
+      ? '팀별 활동 지역 자료가 아직 없어요'
+      : `${col.label} 기록이 없어요`;
     return `<td class="heat-cell is-na">${naCell(reason)}</td>`;
   }
   const txt = col.fmt ? col.fmt(cell.raw) : fmtInt(cell.raw);
@@ -127,7 +127,7 @@ function renderHead(allRows, sort) {
 export function renderHeatmapHtml(allRows, { sort, limit, loading = false, error = '' }) {
   const status = loading
     ? '<span class="small muted">이웃 비교 계산 중…</span>'
-    : (error ? '<span class="small muted">이웃 비교를 못 불러와 표 안 비교로 보여 줍니다</span>' : '');
+    : (error ? '<span class="small muted">이웃 비교를 못 불러와 표 안 비교로 보여 줘요</span>' : '');
   const legend = `
     <div class="heat-legend">
       <span class="heat-legend-lbl">진하기 = 같은 발굴 단계 이웃 안 위치${infoTip('색 지도 읽는 법', INFO_TIPS.heatmap, { compact: true })}</span>
@@ -136,7 +136,7 @@ export function renderHeatmapHtml(allRows, { sort, limit, loading = false, error
         ${[1, 2, 3, 4, 5].map(l => `<span class="heat-chip lv${l}">${l}</span>`).join('')}
         <span class="heat-scale-end">높음</span>
       </span>
-      <span class="heat-legend-na">${naCell('자료 없음은 0이 아니라 기록이 없다는 뜻입니다')} 자료 없음</span>
+      <span class="heat-legend-na">${naCell('자료 없음은 0이 아니라 기록이 없다는 뜻이에요')} 자료 없음</span>
       ${status}
     </div>`;
   const sorted = sortHeatRows(allRows, sort).slice(0, limit);

@@ -288,7 +288,7 @@ def collect_counts(raw_dir: Path = RAW_DIR) -> Counter:
         with open(path, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 if r.get("pick_label") == "venue_lineup":
-                    counts[_unescape(r.get("outlet", "")).strip()] += 1
+                    counts[_unescape(r.get("venue_text") or r.get("outlet", "")).strip()] += 1   # 태그된 공연장 계정 우선
     return counts
 
 

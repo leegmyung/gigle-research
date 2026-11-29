@@ -88,7 +88,7 @@ export function renderEventLogHtml(events, asOf, showAll = false) {
   if (!events) return '';
   const past = events.filter(e => e.date <= asOf).sort((a, b) => b.date.localeCompare(a.date));
   if (!past.length) {
-    return `<div class="event-log">${renderNoRecordLine('별점을 매길 사건이 아직 없습니다')}</div>`;
+    return `<div class="event-log">${renderNoRecordLine('별점을 매길 사건이 아직 없어요')}</div>`;
   }
   const shown = showAll ? past : past.slice(0, FIRST_SHOWN);
   const more = past.length - shown.length;

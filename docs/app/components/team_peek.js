@@ -141,12 +141,12 @@ async function render(key) {
   try {
     d = await load(key);
   } catch (_) {
-    if (token === state.token) body.innerHTML = '<p class="small muted" style="padding:16px;">이 팀을 불러오지 못했습니다.</p>';
+    if (token === state.token) body.innerHTML = '<p class="small muted" style="padding:16px;">이 팀을 불러오지 못했어요.</p>';
     return;
   }
   if (token !== state.token || !body.isConnected) return;
   if (!d.profile && !d.scored && !(d.timeline || []).length) {
-    body.innerHTML = `${headHtml(key, d)}<p class="small muted peek-section">현재 데이터에 이 팀 기록이 없습니다.</p>`;
+    body.innerHTML = `${headHtml(key, d)}<p class="small muted peek-section">현재 데이터에 이 팀 기록이 없어요.</p>`;
     return;
   }
   const lines = scoreLines(d.scored);
@@ -158,11 +158,11 @@ async function render(key) {
       <section class="peek-section">${renderTeamStatusBarsHtml({ stageInfo: d.stageInfo, scored: d.scored, timeline: d.timeline, sceneWinners: d.sceneWinners, asOf: d.asOf })}</section>
       <section class="peek-section">
         <h3 class="peek-h">점수 근거${d.scored ? ` <span class="small muted">합계 ${fmtNum(Number(d.scored.score), 2)}점</span>` : ''}</h3>
-        ${lines.length ? `<ol class="peek-lines">${lines.map(([lbl, v]) => `<li><span>${escapeHtml(lbl)}</span><span class="mono">+${fmtNum(Number(v), 2)}</span></li>`).join('')}</ol>` : '<p class="small muted">지금 조건의 점수 후보가 아닙니다.</p>'}
+        ${lines.length ? `<ol class="peek-lines">${lines.map(([lbl, v]) => `<li><span>${escapeHtml(lbl)}</span><span class="mono">+${fmtNum(Number(v), 2)}</span></li>`).join('')}</ol>` : '<p class="small muted">지금 조건의 점수 후보가 아니에요.</p>'}
       </section>
       <section class="peek-section">
         <h3 class="peek-h">다음 공연</h3>
-        ${gig ? `<p>${gig.venue !== '공연장 미정' ? `<a href="#/venue/${encodeURIComponent(gig.venue)}">${escapeHtml(formatNextGigText(gig))}</a>` : escapeHtml(formatNextGigText(gig))}</p>` : '<p class="small muted">잡힌 공연 기록이 없습니다.</p>'}
+        ${gig ? `<p>${gig.venue !== '공연장 미정' ? `<a href="#/venue/${encodeURIComponent(gig.venue)}">${escapeHtml(formatNextGigText(gig))}</a>` : escapeHtml(formatNextGigText(gig))}</p>` : '<p class="small muted">잡힌 공연 기록이 없어요.</p>'}
       </section>
     </div>
     <div class="peek-actions">

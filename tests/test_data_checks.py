@@ -49,6 +49,11 @@ class FreshnessTest(unittest.TestCase):
         self.assertIn("weiv", c.value)
         self.assertEqual(dc.check_signal_recency([sig("b", date="2026-11-26")], TODAY).status, "pass")
 
+    def test_signal_recency_skips_yearly_sources(self):
+        # 연 1편 나오는 '주목할 뮤지션' 기사(디에디트)는 신선도 검사에서 뺀다
+        signals = [sig("a", "큐레이션", "the_edit", "2026-01-27"), sig("b", "공연", "indistreet", "2026-11-26")]
+        self.assertEqual(dc.check_signal_recency(signals, TODAY).status, "pass")
+
 
 class RowCountTest(unittest.TestCase):
     def test_row_change_fails_on_big_drop_and_warns_on_big_jump(self):
@@ -278,6 +283,14 @@ class CoverageTest(unittest.TestCase):
 
 
 class PgTest(unittest.TestCase):
+    def setUp(self):
+        # 데뷔일 덮어쓰기 DB 반영 검사(data_checks_extra.pg_debut_sync)가 실제 config 를 읽지 않게 — 빈 config = 반영됨
+        self._debut_path = dx.DEBUT_OVERRIDES
+        dx.DEBUT_OVERRIDES = Path(tempfile.gettempdir()) / "no_such_debut_overrides.json"
+
+    def tearDown(self):
+        dx.DEBUT_OVERRIDES = self._debut_path
+
     def fake_run(self, answers):
         def run(sql):
             for marker, text in answers.items():
@@ -290,7 +303,8 @@ class PgTest(unittest.TestCase):
         base = {"dc:sync": "n\n100\n", "dc:unknown_programs": "program,n\n",
                 "dc:no_artist": "total,no_artist,no_date\n1000,2,0\n",
                 "dc:career": "program\nmucon\n",
-                "dc:own_release": "n,has_all,has_own,diff3y,own_earlier\n100,98,90,2,0\n"}
+                "dc:own_release": "n,has_all,has_own,diff3y,own_earlier\n100,98,90,2,0\n",
+                "dc:debut_sync": "team_key,debut\n"}
         base.update(over)
         return base
 

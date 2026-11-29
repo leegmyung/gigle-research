@@ -120,7 +120,7 @@ function actionsHtml(node, { isEgo, expandState }) {
 }
 
 function neighborsHtml(neighbors) {
-  if (!neighbors.length) return '<p class="rg-p-empty">지금 그림 안에서 이어진 곳이 없습니다.</p>';
+  if (!neighbors.length) return '<p class="rg-p-empty">지금 그림 안에서 이어진 곳이 없어요.</p>';
   const rows = neighbors.slice(0, NEIGHBOR_LIST_MAX).map(({ node, link }) => `
     <li><button type="button" class="rg-nb" data-rg-jump="${escapeHtml(node.id)}">
       <i class="rg-dot t-${escapeHtml(node.node_type)}" aria-hidden="true"></i>

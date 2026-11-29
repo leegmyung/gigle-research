@@ -525,7 +525,7 @@ export function mountSceneNetworkBlock(hostEl, { initialGenre = '', initialLimit
   async function loadNetwork() {
     const seq = ++loadSeq;
     if (!window.d3) {
-      showEmpty('그래프 라이브러리(D3)를 불러오지 못했습니다.');
+      showEmpty('그래프 라이브러리(D3)를 불러오지 못했어요.');
       return;
     }
     metaEl.textContent = '불러오는 중...';
@@ -552,12 +552,12 @@ export function mountSceneNetworkBlock(hostEl, { initialGenre = '', initialLimit
       hoveredId = null;
       pal = readPalette();
       if (nodes.length) emptyEl.hidden = true;
-      else showEmpty(currentGenre ? `'${currentGenre}' 장르에 보일 팀이 없습니다.` : '보일 팀 데이터가 없습니다.');
+      else showEmpty(currentGenre ? `'${currentGenre}' 장르에 보일 팀이 없어요.` : '보일 팀 데이터가 없어요.');
       refreshAll();
       startSimulation();
     } catch (err) {
       if (destroyed || seq !== loadSeq) return;
-      showEmpty(`씬 네트워크를 불러오지 못했습니다: ${err?.message || err}`);
+      showEmpty(`씬 네트워크를 불러오지 못했어요: ${err?.message || err}`);
       metaEl.textContent = '불러오기 실패';
     }
   }

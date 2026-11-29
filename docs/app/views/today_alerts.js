@@ -130,7 +130,7 @@ export function alertRowHtml({ a, stars }, { isWatch = false, isSubVenue = false
           <span class="today-alert-meta mono">${escapeHtml(alertDateText(a))}</span>
         </summary>
         <div class="alert-evidence">
-          ${ev ? `<ul>${ev}</ul>` : '<p class="small muted">근거 목록이 없습니다.</p>'}
+          ${ev ? `<ul>${ev}</ul>` : '<p class="small muted">근거 목록이 없어요.</p>'}
           ${a.found_on ? `<p class="small muted">발견일 ${escapeHtml(a.found_on)}</p>` : ''}
         </div>
       </details>
@@ -164,7 +164,7 @@ export function renderSpikeSentencesHtml(spikes, opts = {}) {
       <li class="spike-row">
         <details>
           <summary><span class="spike-text">${escapeHtml(spikeSentence(a))}</span> <a class="inline-team-link" href="${alertTeamHref(a)}">팀 사건 보기 →</a></summary>
-          <div class="alert-evidence">${evidenceItems(a) ? `<ul>${evidenceItems(a)}</ul>` : '<p class="small muted">근거 목록이 없습니다.</p>'}</div>
+          <div class="alert-evidence">${evidenceItems(a) ? `<ul>${evidenceItems(a)}</ul>` : '<p class="small muted">근거 목록이 없어요.</p>'}</div>
         </details>
       </li>`).join('');
   return `<ul class="spike-list">${items}</ul>`;
@@ -183,12 +183,12 @@ export function renderWatchWeeklySummaryHtml(alertsData, watchKeys, eventStarsMa
       <span class="block-meta">${escapeHtml(meta)}</span>
     </div>`;
   if (!alertsData || !Array.isArray(alertsData.alerts)) {
-    return `<section class="block watch-weekly-block">${head('')}<p class="small muted" style="margin:0;">알림 자료(alerts.json)를 불러오지 못했습니다.</p></section>`;
+    return `<section class="block watch-weekly-block">${head('')}<p class="small muted" style="margin:0;">알림 자료(alerts.json)를 불러오지 못했어요.</p></section>`;
   }
   const mine = alertsData.alerts.filter(a => watchKeys.has(a.team_key));
   const period = alertsData.snapshots?.before && alertsData.as_of ? `${alertsData.snapshots.before} → ${alertsData.as_of}` : (alertsData.as_of || '');
   if (!mine.length) {
-    return `<section class="block watch-weekly-block">${head(period)}<p class="small muted" style="margin:0;">이번 주 관심 팀에 새 알림이 없습니다.</p></section>`;
+    return `<section class="block watch-weekly-block">${head(period)}<p class="small muted" style="margin:0;">이번 주 관심 팀에 새 알림이 없어요.</p></section>`;
   }
   const types = alertsData.types || {};
   const counts = new Map();
@@ -239,7 +239,7 @@ export function renderHomeAlertsSummaryHtml(alertsData, {
       <a class="home-more-link" href="#/alerts">모두 보기 →</a>
     </div>`;
   if (!all.length) {
-    return `<section class="block home-alerts-block" id="todayAlertsBlock" aria-label="알림 요약">${head}<p class="muted small" style="margin:0;">이번 주 새 알림이 없습니다.</p></section>`;
+    return `<section class="block home-alerts-block" id="todayAlertsBlock" aria-label="알림 요약">${head}<p class="muted small" style="margin:0;">이번 주 새 알림이 없어요.</p></section>`;
   }
 
   const types = alertsData.types && typeof alertsData.types === 'object' ? alertsData.types : {};
@@ -251,7 +251,7 @@ export function renderHomeAlertsSummaryHtml(alertsData, {
   return `
     <section class="block home-alerts-block" id="todayAlertsBlock" aria-label="알림 요약">
       ${head}
-      ${watchCount > 0 ? `<p class="home-alerts-mine-note small">관심 팀·구독 공연장 관련 알림 <strong>${fmtInt(watchCount)}건</strong>이 포함되어 있습니다 · <a href="#/alerts">알림 센터에서 모아 보기 →</a></p>` : ''}
+      ${watchCount > 0 ? `<p class="home-alerts-mine-note small">관심 팀·구독 공연장 관련 알림 <strong>${fmtInt(watchCount)}건</strong>이 포함되어 있어요 · <a href="#/alerts">알림 센터에서 모아 보기 →</a></p>` : ''}
       <ul class="today-alerts-list">
         ${top.map(item => alertRowHtml(item, {
           isWatch: watchKeys.has(item.a.team_key),
@@ -259,7 +259,7 @@ export function renderHomeAlertsSummaryHtml(alertsData, {
           typeLabel: types[item.a.type] || item.a.type_label || item.a.type,
         })).join('')}
       </ul>
-      <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·출처)가 펼쳐집니다 · 별 많은 순 → 중요도 순${note ? ` · ${escapeHtml(note)}` : ''}</p>
+      <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·출처)가 펼쳐져요 · 별 많은 순 → 중요도 순${note ? ` · ${escapeHtml(note)}` : ''}</p>
     </section>`;
 }
 

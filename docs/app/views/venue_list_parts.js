@@ -3,6 +3,7 @@
  * 브라우저 전용 모듈(DuckDB)을 불러오지 않아 node 테스트로 검사한다 (tests/js/venue_list_parts.test.mjs).
  */
 import { escapeHtml, fmtInt } from '../ui.js';
+import { venueSizeLabel } from '../easy_terms.js';
 import { sidoOfCity } from '../components/region_map.js';
 
 export const REGION_UNKNOWN = '지역 모름';
@@ -63,7 +64,7 @@ export function soonStagesHtml(items, { profiles = {}, limit = 12 } = {}) {
     const region = sidoOfCity(p.city);
     const regional = region && region !== '서울';                       // 지방 공연은 지역 꼬리표를 강조
     const regionTag = regional ? ` <span class="vl-region-tag is-regional" title="서울 밖 무대">${escapeHtml(region)}</span>` : '';
-    const sub = [regional ? '' : p.city, p.tier ? `크기 ${p.tier}` : ''].filter(Boolean).join(' · ');
+    const sub = [regional ? '' : p.city, p.tier ? venueSizeLabel(p.tier) : ''].filter(Boolean).join(' · ');
     const cands = e.candidateTeams.slice(0, 4).map(c => `<a href="#/team/${encodeURIComponent(c.team_key)}">${escapeHtml(c.display_name || c.team_key)}</a> <span class="small muted">#${fmtInt(c.rank)}</span>`).join(' · ');
     const more = e.candidateTeams.length > 4 ? ` <span class="small muted">외 ${fmtInt(e.candidateTeams.length - 4)}</span>` : '';
     return `

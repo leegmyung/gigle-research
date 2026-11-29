@@ -6,12 +6,11 @@
  */
 
 import { escapeHtml as esc } from '../util.js';
+import { venueSizeLong } from '../easy_terms.js';
 
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 — 칸 머리는 범위까지 ('중형 (151~400명)') (2026-11-29 용어 통일)
 export const TIER_COLUMNS = [
-  { key: 'S', label: 'S ~150명' },
-  { key: 'M', label: 'M ~400명' },
-  { key: 'L', label: 'L ~1,000명' },
-  { key: 'XL', label: 'XL 1,000명+' },
+  ...['S', 'M', 'L', 'XL'].map(key => ({ key, label: venueSizeLong(key) })),
   { key: '?', label: '크기 모름' },
 ];
 
@@ -164,7 +163,7 @@ function sentence(venue, before, after, sample) {
   const parts = [];
   if (before.length) parts.push(`이곳 전에는 ${fmt(before)}`);
   if (after.length) parts.push(`이곳 뒤에는 ${fmt(after)}`);
-  const body = parts.length ? `${parts.join(', ')}에 많이 섰습니다.` : '앞뒤로 함께 집계된 공연장이 없습니다.';
+  const body = parts.length ? `${parts.join(', ')}에 많이 섰어요.` : '앞뒤로 함께 집계된 공연장이 없어요.';
   const note = sample !== null && sample < MIN_SAMPLE ? ` (처음 선 팀 ${sample}팀뿐이라 그림 대신 문장으로)` : '';
   return `<p class="vf-sentence">${esc(venue)} — ${body}${note}</p>`;
 }

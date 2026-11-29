@@ -11,8 +11,8 @@ import { escapeHtml as esc } from '../util.js';
  * @param {string} [reason='수집된 기록이 없습니다']
  * @param {{ label?: string, block?: boolean }} [opts]
  */
-export function naCell(reason = '수집된 기록이 없습니다', opts = {}) {
-  const cleanReason = String(reason || '수집된 기록이 없습니다').trim();
+export function naCell(reason = '수집된 기록이 없어요', opts = {}) {
+  const cleanReason = String(reason || '수집된 기록이 없어요').trim();
   const text = opts.label ?? (opts.block ? '자료 없음' : '—');
   const cls = opts.block ? 'cd-na-cell is-block' : 'cd-na-cell';
   return `<span class="${cls}" tabindex="0" role="note" data-na-reason="${esc(cleanReason)}" aria-label="${esc(`자료 없음: ${cleanReason}`)}">${esc(text)}</span>`;

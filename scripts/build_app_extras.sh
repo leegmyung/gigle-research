@@ -22,6 +22,7 @@ STEPS=(   # signals_parquet(scripts/export_signals_parquet.py)는 보류 — 브
        "venue_ladder|scripts/venue_ladder.py --json-only"
        "venue_profiles|scripts/venue_profiles.py"
        "venue_index|scripts/venue_index.py"   # 공연장 이름 → 도시·크기만 (앱 팀 '공연' 탭, 프로필 600KB 대신 약 18KB)
+       "venue_districts|scripts/venue_districts.py"   # 공연장 → 시·군·구 (도시 지도 시·군·구 단계)
        "city_profiles|scripts/city_profiles.py --data-only"
        "festival_profiles|scripts/festival_profiles.py --no-doc"
        "lineup_roles|scripts/lineup_roles.py --data-only"

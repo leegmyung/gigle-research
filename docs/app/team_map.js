@@ -54,7 +54,7 @@ export function teamCitySpread(gigActs, asOf, cities) {
 
 /** 한 줄 요약 — '서울 12 · 부산 3 · 대구 1 — 서울 기반' / 서울뿐이면 '최근 2년 공연 12회 모두 서울 — 서울 기반' */
 export function spreadLine(spread, teamCity) {
-  if (!spread?.total) return '최근 2년 도시를 아는 공연이 없습니다';
+  if (!spread?.total) return '최근 2년 도시를 아는 공연이 없어요';
   const label = baseLabel(teamCity);
   const tail = label ? ` — ${label}` : '';
   if (spread.seoulOnly) return `최근 2년 공연 ${spread.total}회 모두 서울${tail}`;

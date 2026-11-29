@@ -74,7 +74,7 @@ test('알림 규칙 미리보기: 주별 새 팀 수 → 평균과 지금 맞는
     '지금 이 조건에 맞는 팀 37팀 · 최근 4주 새로 걸린 팀 2·0·1·3 (오래된 주 → 지난주) → 이 규칙이면 한 주 평균 1.5건 알림');
   assert.equal(alertForecastText({ total: 5, weekly: [0, 0, 0, 0] }),
     '지금 이 조건에 맞는 팀 5팀 · 최근 4주 새로 걸린 팀 없음 → 알림이 거의 안 올 조건 (조건을 넓혀 보세요)');
-  assert.equal(alertForecastText({ total: 0, weekly: [] }), '지금 이 조건에 맞는 팀이 없습니다 — 저장해도 알림이 오지 않아요');
+  assert.equal(alertForecastText({ total: 0, weekly: [] }), '지금 이 조건에 맞는 팀이 없어요 — 저장해도 알림이 오지 않아요');
 });
 
 test('알림 규칙 미리보기: 표 한도(limit)에 닿으면 "n팀 이상"', () => {

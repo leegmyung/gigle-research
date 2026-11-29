@@ -18,6 +18,15 @@ const REPLACEMENTS = [
   [/정답/g, '수상·선정'],
   [/갈래/g, '신호 종류'],
   [/체급/g, '공연장 크기'],
+  // 등급·크기 옛 표기 (docs/terms_audit_2026-11-29.md) — 자료 파일 글(알림·사건)의 '(L급)'·'S등급'
+  [/\bXL급/g, '초대형'],
+  [/\bL급/g, '대형'],
+  [/\bM급/g, '중형'],
+  [/\bS급/g, '소형'],
+  [/S·A등급/g, '최상위·주요 상'],
+  [/S등급/g, '최상위 상'],
+  [/A등급/g, '주요 상'],
+  [/B등급/g, '일반 상'],
 ];
 
 /** @param {unknown} text @returns {string} */
@@ -65,5 +74,58 @@ export function easyNotes(notes) {
  * @param {Record<string,string>} [sourceLabels] ui.js SOURCE_LABELS
  */
 export function easyEventText(text, sourceLabels = {}) {
-  return easyText(text).replace(/\b[a-z][a-z_]+\b/g, w => sourceLabels[w] || w);
+  return easyText(text)
+    .replace(/\b[a-z][a-z_]+\b/g, w => sourceLabels[w] || w)
+    .replace(/\(([SAB])\)/g, (m, g) => `(${OUTCOME_GRADE[g].label})`);   // 'CJ 튠업 (S)' — 수상·선정 등급 코드
+}
+
+
+/**
+ * 공연장 크기 — 앱 전체에서 이 한 가지 말만 (2026-11-29 용어 통일, docs/terms_audit_2026-11-29.md).
+ * 데이터 코드(S·M·L·XL)는 그대로 두고 화면 글자만 이 표에서. 숫자(수용 인원)는 말풍선·설명에.
+ */
+export const VENUE_SIZE = Object.freeze({
+  S: { label: '소형', range: '150명 이하', tip: '수용 150명 이하' },
+  M: { label: '중형', range: '151~400명', tip: '수용 151~400명' },
+  L: { label: '대형', range: '401~1,000명', tip: '수용 401~1,000명' },
+  XL: { label: '초대형', range: '1,001명 이상', tip: '수용 1,001명 이상' },
+});
+const sizeOf = code => VENUE_SIZE[String(code || '').trim().toUpperCase()] || null;
+
+/** '소형' (모르면 '크기 모름') */
+export function venueSizeLabel(code) {
+  return sizeOf(code)?.label || '크기 모름';
+}
+/** 말풍선 — '소형 공연장 — 수용 150명 이하' */
+export function venueSizeTip(code) {
+  const s = sizeOf(code);
+  return s ? `${s.label} 공연장 — ${s.tip}` : '공연장 크기 자료 없음';
+}
+/** 사다리·범례처럼 범위를 같이 보여 줄 때 — '중형 (151~400명)' */
+export function venueSizeLong(code) {
+  const s = sizeOf(code);
+  return s ? `${s.label} (${s.range})` : '크기 모름';
+}
+/** 거르기 — '소형만' · '중형 이하' */
+export function venueSizeUpTo(code) {
+  const s = sizeOf(code);
+  if (!s) return '';
+  return String(code).toUpperCase() === 'S' ? `${s.label}만` : `${s.label} 이하`;
+}
+
+/**
+ * 수상·선정 등급 — 화면은 말로, 검증 화면만 코드(S·A·B)를 같이 (config/source_roles.json outcomes 의 grade).
+ */
+export const OUTCOME_GRADE = Object.freeze({
+  S: { label: '최상위 상', tip: '전국 단위 최종 수상·선정 (예: 한대음 올해의 신인 · 올해의 헬로루키 · CJ 튠업) — 가중치 3' },
+  A: { label: '주요 상', tip: '주요 신인 프로그램 결선·최종 (예: 펜타포트 슈퍼루키 · 뮤즈온 · 인디스땅스) — 가중치 2' },
+  B: { label: '일반 상', tip: '단계가 낮거나 기성 팀이 섞인 수상·선정 (예: 한대음 장르 부문 · 부산록페 본무대) — 가중치 1' },
+});
+
+/** '최상위 상' · withCode → '최상위 상 (S)' (검증 화면) · 모르는 코드는 '' */
+export function gradeLabel(code, { withCode = false } = {}) {
+  const k = String(code || '').trim().toUpperCase();
+  const g = OUTCOME_GRADE[k];
+  if (!g) return '';
+  return withCode ? `${g.label} (${k})` : g.label;
 }

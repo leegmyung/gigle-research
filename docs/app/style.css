@@ -7331,6 +7331,26 @@ table.event-window {
   color: var(--ink-subtle);
 }
 
+/* 공연장 대표 장르 꼬리표 (venue_profiles.genres, 2026-11-29) — 네모 꼬리표, 근거는 title */
+.venue-genre-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+}
+
+.cell-entity-sub .venue-genre-tag + .venue-genre-tag,
+.vl-card-genres .venue-genre-tag + .venue-genre-tag,
+.venue-sticky-row .venue-genre-tag + .venue-genre-tag { margin-left: 4px; }
+.cell-entity-sub .venue-genre-tag { margin-left: 4px; }
+.cell-entity-sub .venue-genre-tag:first-child { margin-left: 0; }
+.vl-card-genres { margin: 4px 0 2px; }
+
 .venue-hero-cap,
 .venue-hero-alias {
   margin: 2px 0 0;

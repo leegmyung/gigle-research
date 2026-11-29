@@ -34,7 +34,8 @@ FROM raw.raw_kr_release r
 UNION   -- 같은 날 다시 돌린 파일의 똑같은 줄은 하나로 (UNION = 중복 제거)
 SELECT p.artist_key, p.alias_key, p.artist_text,
        CASE WHEN p.pick_label = 'venue_lineup' THEN '공연' ELSE '큐레이션' END, p.source, p.outlet, NULL, NULL,
-       left(p.published_at, 10)::date, p.outlet
+       -- 라인업 공지: 본문의 공연 날짜·태그된 공연장 계정이 있으면 그것 (scripts/insta_lineup.py, 2026-11-29~)
+       coalesce(p.event_date, left(p.published_at, 10)::date), coalesce(nullif(p.venue_text, ''), p.outlet)
 FROM raw.raw_press p
 WHERE coalesce(p.is_sponsored, 0) = 0;          -- 협찬 글은 신호에서 뺀다
 

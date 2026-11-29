@@ -29,6 +29,8 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab_sql  # noqa: E402
+import venue_display as vdisp  # noqa: E402
+import venue_genres as vgen  # noqa: E402
 import venue_ladder as vl  # noqa: E402
 import venues_kr as vk  # noqa: E402
 
@@ -174,6 +176,8 @@ def load_master_meta(names: Iterable[str], path: Path = CITIES) -> Dict[str, dic
                   "status": status, "status_label": status_labels.get(status) if status else None,
                   "status_note": e.get("status_note") or None, "moved_to": e.get("moved_to") or None,
                   "mainstream": bool(e.get("mainstream")), **type_tags(e),
+                  "genre_manual": vgen.parse_manual(e.get("genre_manual")),
+                  "genre_manual_note": e.get("genre_manual_note") or "",
                   "status_checked": e.get("status_checked") or e.get("checked") or None,
                   "sources": [{"url": x.get("url"), "note": x.get("note") or ""} for x in (e.get("sources") or [])
                               if isinstance(x, dict) and str(x.get("url") or "").startswith("http")][:SOURCES_MAX]}
@@ -227,9 +231,12 @@ def load_alias_notes(path: Path = ALIASES) -> Dict[str, dict]:
 
 
 def _extra_fields(v: str, cap: dict, meta: dict, notes: dict) -> dict:
-    """종류·별칭·'묶지 않음'·수용 인원 출처 칸 (없으면 None·빈 목록)."""
-    aliases = sorted((set(meta.get("aliases", [])) | set(notes.get("variants", []))) - {v})
-    return {"type": meta.get("type"), "type_label": meta.get("type_label"), "type_basis": meta.get("type_basis"),
+    """종류·별칭·'묶지 않음'·수용 인원 출처 칸 (없으면 None·빈 목록). display_name = 화면 이름(venue_display — 키는 그대로,
+    떼어 낸 옛 이름·다른 글자 이름과 원래 표기는 별칭으로)."""
+    display, extra = vdisp.display_name(v)
+    extra_aliases = set(extra) | ({v} if display != v else set())
+    aliases = sorted((set(meta.get("aliases", [])) | set(notes.get("variants", [])) | extra_aliases) - {display})
+    return {"display_name": display, "type": meta.get("type"), "type_label": meta.get("type_label"), "type_basis": meta.get("type_basis"),
             "status": meta.get("status"), "status_label": meta.get("status_label"),
             "status_note": meta.get("status_note"), "moved_to": meta.get("moved_to"),
             "type_checked": meta.get("type_checked"), "type_confidence": meta.get("type_confidence"),
@@ -254,6 +261,14 @@ def load_team_meta(data_dir: Path = lab_sql.DATA_DIR) -> Dict[str, dict]:
         return {}
     return {r["team_key"]: {"first_release": _day(r.get("first_release") or ""),
                             "kopis_only": (r.get("newcomer_check") or "") == "kopis_only"} for r in rows}
+
+
+def load_team_genres(data_dir: Path = lab_sql.DATA_DIR) -> Dict[str, str]:
+    """팀 → 확인된 장르 (teams.csv profile·press 만, venue_genres.confirmed_genres)."""
+    try:
+        return vgen.confirmed_genres(_read_csv(data_dir / "teams.csv"))
+    except OSError:
+        return {}
 
 
 def _established(meta: Optional[dict], first_day: date) -> Optional[bool]:
@@ -286,13 +301,15 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
                    as_of: date, geo: Optional[Dict[str, dict]] = None,
                    meta: Optional[Dict[str, dict]] = None, alias_notes: Optional[Dict[str, dict]] = None,
                    team_meta: Optional[Dict[str, dict]] = None,
-                   photos: Optional[Dict[str, dict]] = None) -> Dict[str, dict]:
+                   photos: Optional[Dict[str, dict]] = None,
+                   team_genre: Optional[Dict[str, str]] = None) -> Dict[str, dict]:
     """team_meta(load_team_meta): KOPIS 에만 나오는 이름은 팀 수·첫 출연·흐름에서 빼고(공연 날짜 수에는 남김),
-    첫 무대 신인에서 기성 팀(첫 발매 5년 넘음)을 뺀다."""
+    첫 무대 신인에서 기성 팀(첫 발매 5년 넘음)을 뺀다. team_genre(load_team_genres): 확인된 장르 → 대표 장르(venue_genres)."""
     skip = vl.not_venues(cfg)
     team_meta = team_meta or {}
     kopis_only = {t for t, m in team_meta.items() if m.get("kopis_only")}
-    all_rows = [g for g in gigs if g[2] not in skip and g[2] not in SKIP]
+    # '@계정' = 기획·레이블·행사 계정 글이라 어느 공연장인지 모름 → 공연장 목록에 넣지 않음 (2026-11-29 표시 정돈)
+    all_rows = [g for g in gigs if g[2] not in skip and g[2] not in SKIP and not g[2].startswith("@")]
     rows = [g for g in all_rows if g[0] not in kopis_only]
     past = [g for g in rows if g[1] <= as_of]
     first_gig: Dict[str, Tuple[date, str]] = {}
@@ -316,6 +333,9 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
     geo = geo or {}
     meta = meta or {}
     alias_notes = alias_notes or {}
+    manual = {v: {"genres": m.get("genre_manual"), "note": m.get("genre_manual_note")}
+              for v, m in meta.items() if m.get("genre_manual")}
+    genres = vgen.venue_genres(past, team_genre or {}, as_of, manual)
     out = {}
     for v in set(by_venue) | set(nights_by_venue):
         items = by_venue.get(v, [])
@@ -327,7 +347,9 @@ def build_profiles(gigs: Sequence[Gig], teams: Dict[str, str], outcomes: Sequenc
         scene, basis = venue_scene({**prof, "mainstream": meta.get(v, {}).get("mainstream")})
         out[v] = {**prof, "lat": g.get("lat"), "lon": g.get("lon"), "geo_confidence": g.get("geo_confidence"),
                   **_extra_fields(v, caps.get(v, {}), meta.get(v, {}), alias_notes.get(v, {})),
-                  "scene": scene, "scene_basis": basis, "photo": (photos or {}).get(v)}
+                  "scene": scene, "scene_basis": basis, "photo": (photos or {}).get(v),
+                  "genres": genres.get(v, {}).get("genres", []),
+                  "genre_basis": genres.get(v, {}).get("genre_basis") or "최근 2년 공연 없음 — 장르 정하지 않음"}
     prior_new, prior_win = discovery_priors(out)
     return {v: {**p, "discovery": discovery_block({**p, **p["discovery"]}, prior_new, prior_win)}
             for v, p in out.items()}
@@ -449,6 +471,11 @@ def payload(profiles: Dict[str, dict], as_of: date) -> dict:
                       "scene": "indie = 인디 공연이 있었던 곳(후보 상위·수상 전 팀 공연, 또는 소형·중형·크기 모름) / "
                                "mainstream = 그런 흔적 없는 체급 L·XL 또는 대형·공공 공연장 — 앱 목록 기본 보기는 indie, "
                                "scene_basis = 근거",
+                      "display_name": "display_name = 화면 이름(scripts/venue_display.py — '[폐관]'·'(재)'·'(구. 옛 이름)'·"
+                                      "한영 병기 끝 괄호를 뗌, 떼어 낸 이름·원래 표기는 aliases). 키(주소·연결)는 원래 이름 그대로",
+                      "genres": "genres = 대표 장르 1~2개(최근 2년 이 공연장에 선 팀 중 멜론 프로필·기사로 장르가 확인된 팀의 "
+                                "가장 많은 장르 + 25% 넘는 두 번째, 확인된 팀 5팀 미만이면 빈 목록). config/venues_kr.json "
+                                "genre_manual 이 있으면 그것. genre_basis = 근거(팀 수·비율 또는 '사람이 정함')",
                       "first_timers_1y": "최근 1년 이 공연장에 선 팀 중 우리 데이터의 첫 공연이 여기였던 팀",
                       "top_candidates": f"최근 {CANDIDATE_LOOKBACK_YEARS}년 이 공연장에 선 팀 중 최신 점수 순위 상위",
                       "before_after": "이 공연장에 처음 선 팀들이 그 전 1년에 선 곳 / 그 뒤 1년에 처음 선 곳 (팀 수, 페스티벌 제외)",
@@ -500,7 +527,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     geo = load_geo(names, args.cities)
     prof = build_profiles(gigs, teams, outcomes, snap, vl.load_config(args.config), load_cities(args.cities), as_of,
                           geo=geo, meta=load_master_meta(names, args.cities), alias_notes=load_alias_notes(args.aliases),
-                          team_meta=load_team_meta(args.data_dir), photos=load_photos(args.photos))
+                          team_meta=load_team_meta(args.data_dir), photos=load_photos(args.photos),
+                          team_genre=load_team_genres(args.data_dir))
     args.out.write_text(json.dumps(payload(prof, as_of), ensure_ascii=False, separators=(",", ":")) + "\n",
                         encoding="utf-8")
     print(summary(prof))

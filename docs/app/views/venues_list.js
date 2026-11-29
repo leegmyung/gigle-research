@@ -1,5 +1,5 @@
 /**
- * 4-4 공연장 목록 탭 — 검색 · 도시 · 체급 막대(눌러서 고르기) · 유형 · 예정 공연 있음 · 정렬(발굴 주목도 기본),
+ * 4-4 공연장 목록 탭 — 검색 · 도시 · 체급 막대(눌러서 고르기) · 유형 · 대표 장르 · 예정 공연 있음 · 정렬(발굴 주목도 기본),
  * 좌표가 있는 곳은 SVG 점 지도(외부 지도 타일 없음), 카드마다 최근 12개월 월별 공연 막대 12개.
  * 자료: venue_profiles.json (scripts/venue_profiles.py)
  */
@@ -8,6 +8,7 @@ import { isInstaAccountName, matchesVenueQuery, UNKNOWN_TYPE, venueTypeLabel, ve
 import { groupUpcomingEvents, loadVenueProfiles, queryCandidates, queryUpcomingGigs } from '../db.js';
 import { isClosedVenue, regionChipsHtml, regionCounts, regionOfVenue, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
 import { entityCellHtml } from '../components/entity_cell.js';
+import { matchesVenueGenre, venueGenreOptions, venueGenreTags } from '../components/venue_genre.js';
 import { alignMatrix, boundaryPaths } from '../components/region_map.js';
 import { loadKrMap } from './city_page.js';
 import {
@@ -15,9 +16,11 @@ import {
 } from '../ui.js';
 import { monthBarsHtml } from '../viz_bars.js';
 import { nextPage } from '../list_more.js';
+import { venueSizeLabel, venueSizeTip } from '../easy_terms.js';
 
 const TIERS = ['S', 'M', 'L', 'XL', '?'];
-const TIER_LABEL = { S: 'S', M: 'M', L: 'L', XL: 'XL', '?': '모름' };
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일)
+const TIER_LABEL = { S: venueSizeLabel('S'), M: venueSizeLabel('M'), L: venueSizeLabel('L'), XL: venueSizeLabel('XL'), '?': '크기 모름' };
 const CARDS_FIRST = 24;
 const MONTH_SCALE_MIN = 8; // 월별 막대 눈금 최소(공연일)
 const SORTS = {
@@ -25,9 +28,9 @@ const SORTS = {
   nights12: { label: '최근 12개월 공연', fn: v => v.discovery?.nights_12m ?? sumLast12(v) },
   share: { label: '첫 출연 비율', fn: v => v.first_timer_share_1y ?? -1 },
   winners: { label: '나중에 상 받은 팀', fn: v => v.later_winners_total ?? 0 },
-  name: { label: '이름', fn: v => v.name },
+  name: { label: '이름', fn: v => shownName(v) },
 };
-const st = { q: '', city: '', region: '', type: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, showClosed: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
+const st = { q: '', city: '', region: '', type: '', genre: '', tiers: new Set(), upcoming: false, showAccounts: false, showBig: false, showClosed: false, sort: 'discovery', limit: CARDS_FIRST, mode: 'table' };
 const SOON_DAYS = 14;   // '앞으로 14일 우리 후보가 서는 무대'
 
 /** 보기 전환 [표 | 지도 | 씬] — 표·지도는 이 화면 안에서, 씬은 #/venues/network (정보 구조 v2 묶음 D) */
@@ -57,6 +60,9 @@ export function wireVenueViewSwitch(container, onLocalChange = null) {
     }
   });
 }
+
+/** 화면 이름 (venue_profiles.display_name — '[폐관]'·'(구. …)'·한영 병기를 뗀 이름, 키는 v.name 그대로) */
+const shownName = v => v.display_name || v.name;
 
 function tierKey(v) {
   const t = String(v.tier || '').toUpperCase();
@@ -94,6 +100,7 @@ function filtered(all) {
     && (!st.region || regionOfVenue(v) === st.region)
     && matchesVenueQuery(v, st.q)
     && matchesType(v)
+    && matchesVenueGenre(v, st.genre)
     && (!st.city || v.city === st.city)
     && (!st.tiers.size || st.tiers.has(tierKey(v)))
     && (!st.upcoming || Number(v.upcoming_nights) > 0));
@@ -106,7 +113,7 @@ function tierBarsHtml(list) {
   return `<div class="vl-tier-bars" role="group" aria-label="공연장 크기로 고르기">
     ${TIERS.map(t => `
       <button type="button" class="vl-tier-btn${st.tiers.has(t) ? ' is-active' : ''}" data-vl-tier="${t}" aria-pressed="${st.tiers.has(t)}">
-        <span class="vl-tier-name"><i class="vl-tier-swatch tier-${t === '?' ? 'u' : t.toLowerCase()}" aria-hidden="true"></i>${TIER_LABEL[t]}</span>
+        <span class="vl-tier-name"><i class="vl-tier-swatch tier-${t === '?' ? 'u' : t.toLowerCase()}" aria-hidden="true"></i><span title="${escapeHtml(t === '?' ? '공연장 크기 자료 없음' : venueSizeTip(t))}">${TIER_LABEL[t]}</span></span>
         <span class="vl-tier-track"><span class="vl-tier-fill" style="width:${((counts[t] / max) * 100).toFixed(0)}%"></span></span>
         <span class="vl-tier-cnt">${fmtInt(counts[t])}</span>
       </button>`).join('')}
@@ -134,6 +141,10 @@ function filtersHtml(all) {
         <option value="">모든 종류</option>
         ${venueTypeOptions(venues).map(o => `<option value="${escapeHtml(o.value)}"${st.type === o.value ? ' selected' : ''}>${escapeHtml(o.label)} (${fmtInt(o.n)})</option>`).join('')}
       </select>
+      <select class="select" data-vl-genre aria-label="대표 장르">
+        <option value="">모든 장르</option>
+        ${venueGenreOptions(venues).map(o => `<option value="${escapeHtml(o.value)}"${st.genre === o.value ? ' selected' : ''}>${escapeHtml(o.label)} (${fmtInt(o.n)})</option>`).join('')}
+      </select>
       <label class="vl-check"><input type="checkbox" data-vl-upcoming${st.upcoming ? ' checked' : ''}> 예정 공연 있음</label>
       ${big ? `<label class="vl-check" title="후보·수상 팀 공연 없이 401명 넘는 큰 공연장이거나 대형·공공 공연장 — 기본으로 숨김"><input type="checkbox" data-vl-big${st.showBig ? ' checked' : ''}> 대형·대중 공연장 ${fmtInt(big)}곳 보기</label>` : ''}
       ${closed ? `<label class="vl-check" title="공연장 목록에 폐업·휴업으로 표시된 곳 — 기본으로 숨김"><input type="checkbox" data-vl-closed${st.showClosed ? ' checked' : ''}> 폐업·휴업 ${fmtInt(closed)}곳 보기</label>` : ''}
@@ -152,7 +163,7 @@ let vlMapSeq = 0;
 function mapHtml(list) {
   const hasNum = x => x !== null && x !== undefined && x !== '' && Number.isFinite(Number(x)); // Number(null) 은 0 이라 따로 거름
   const pts = list.filter(v => hasNum(v.lat) && hasNum(v.lon));
-  if (!pts.length) return '<p class="small muted vl-map-empty">좌표가 있는 공연장이 없습니다.</p>';
+  if (!pts.length) return '<p class="small muted vl-map-empty">좌표가 있는 공연장이 없어요.</p>';
   const W = 320;
   const H = 360;
   const PAD = 18;
@@ -179,7 +190,7 @@ function mapHtml(list) {
     .sort((a, b) => (a.discovery?.score ?? 0) - (b.discovery?.score ?? 0))
     .map(v => {
       const r = 3 + Math.min(6, Math.sqrt(Number(v.discovery?.nights_12m) || 0) / 2.2);
-      return `<a href="#/venue/${encodeURIComponent(v.name)}" aria-label="${escapeHtml(v.name)}"><circle class="vl-dot tier-${tierKey(v) === '?' ? 'u' : tierKey(v).toLowerCase()}" cx="${px(v).toFixed(1)}" cy="${py(v).toFixed(1)}" r="${r.toFixed(1)}"><title>${escapeHtml(`${v.name} · ${v.city || ''} · 크기 ${TIER_LABEL[tierKey(v)]}${v.discovery?.score !== undefined ? ` · 주목도 ${fmtNum(v.discovery.score, 1)}` : ''}`)}</title></circle></a>`;
+      return `<a href="#/venue/${encodeURIComponent(v.name)}" aria-label="${escapeHtml(shownName(v))}"><circle class="vl-dot tier-${tierKey(v) === '?' ? 'u' : tierKey(v).toLowerCase()}" cx="${px(v).toFixed(1)}" cy="${py(v).toFixed(1)}" r="${r.toFixed(1)}"><title>${escapeHtml(`${shownName(v)} · ${v.city || ''} · ${TIER_LABEL[tierKey(v)]}${v.discovery?.score !== undefined ? ` · 주목도 ${fmtNum(v.discovery.score, 1)}` : ''}`)}</title></circle></a>`;
     }).join('');
   const noGeo = list.length - pts.length;
   return `
@@ -201,13 +212,14 @@ function cardHtml(v, months) {
   return `
     <li class="vl-card">
       <div class="vl-card-head">
-        <a class="vl-card-name" href="#/venue/${encodeURIComponent(v.name)}">${escapeHtml(v.name)}</a>${venueStatusBadge(v, escapeHtml)}
+        <a class="vl-card-name" href="#/venue/${encodeURIComponent(v.name)}">${escapeHtml(shownName(v))}</a>${venueStatusBadge(v, escapeHtml)}
         <span class="vl-card-disc" title="발굴 주목도 0~100">${disc !== undefined && disc !== null ? fmtNum(disc, 1) : '—'}</span>
       </div>
       <div class="vl-card-meta small muted">
-        ${escapeHtml(v.city || '도시 모름')} · 크기 ${TIER_LABEL[tierKey(v)]}${v.capacity ? ` (~${fmtInt(v.capacity)}명)` : ''} · <span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span>
+        ${escapeHtml(v.city || '도시 모름')} · ${TIER_LABEL[tierKey(v)]}${v.capacity ? ` (수용 약 ${fmtInt(v.capacity)}명)` : ''} · <span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span>
         ${Number(v.upcoming_nights) > 0 ? `<span class="venue-upcoming-pill">예정 ${fmtInt(v.upcoming_nights)}일</span>` : ''}
       </div>
+      ${v.genres?.length ? `<div class="vl-card-genres">${venueGenreTags(v, escapeHtml)}</div>` : ''}
       ${venueMonthBarsHtml(v, months)}
       <div class="vl-card-kpis small">
         <span>12개월 <strong>${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}</strong>일</span>
@@ -223,14 +235,14 @@ function rowHtml(v, months) {
   return `
     <tr>
       <td data-label="공연장" class="col-name">${entityCellHtml({
-        name: `<a href="#/venue/${encodeURIComponent(v.name)}"><strong>${escapeHtml(v.name)}</strong></a>`,
-        title: v.name,
-        sub: venueStatusBadge(v, escapeHtml),
+        name: `<a href="#/venue/${encodeURIComponent(v.name)}"><strong>${escapeHtml(shownName(v))}</strong></a>`,
+        title: shownName(v),
+        sub: `${venueStatusBadge(v, escapeHtml)}${venueGenreTags(v, escapeHtml)}`,
       })}</td>
       <td class="num col-fit" data-label="예정">${Number(v.upcoming_nights) > 0 ? `<span class="venue-upcoming-pill">${fmtInt(v.upcoming_nights)}일</span>` : '<span class="muted">—</span>'}</td>
-      <td class="col-fit" data-label="도시">${escapeHtml(v.city || '모름')}</td>
+      <td class="col-fit" data-label="도시">${escapeHtml(v.city || '도시 모름')}</td>
       <td class="col-fit" data-label="종류"><span title="${escapeHtml(v.type_basis || '종류 근거 없음')}">${escapeHtml(venueTypeLabel(v))}</span></td>
-      <td class="col-fit" data-label="크기">${TIER_LABEL[tierKey(v)]}${v.capacity ? ` <span class="small muted">~${fmtInt(v.capacity)}명</span>` : ''}</td>
+      <td class="col-fit" data-label="크기" title="${escapeHtml(tierKey(v) === '?' ? '공연장 크기 자료 없음' : venueSizeTip(tierKey(v)))}">${TIER_LABEL[tierKey(v)]}${v.capacity ? ` <span class="small muted">약 ${fmtInt(v.capacity)}명</span>` : ''}</td>
       <td data-label="최근 12개월" class="col-fit"><div class="vl-row-months">${venueMonthBarsHtml(v, months)}<span class="small muted vl-row-nights">${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}일</span></div></td>
       <td class="num" data-label="첫 무대 신인">${share !== null && share !== undefined ? `${Math.round(share * 100)}%` : '—'}</td>
       <td class="num" data-label="수상·선정 전">${fmtInt(v.later_winners_total || 0)}팀</td>
@@ -254,7 +266,7 @@ export async function renderVenueListPage(root) {
 export async function renderVenueListTab(host) {
   const vp = await loadVenueProfiles();
   if (!vp?.venues) {
-    host.innerHTML = `<section class="block">${naCell('공연장 프로필(venue_profiles.json)이 아직 없습니다', { block: true })}</section>`;
+    host.innerHTML = `<section class="block">${naCell('공연장 프로필(venue_profiles.json)이 아직 없어요', { block: true })}</section>`;
     return;
   }
   const all = Object.entries(vp.venues).map(([name, v]) => ({ name, ...v }));
@@ -273,11 +285,11 @@ export async function renderVenueListTab(host) {
       const rankMap = new Map(cands.map((r, i) => [r.team_key, { rank: i + 1, score: r.score, display_name: r.display_name || r.team_key, primary_genre: r.primary_genre || '' }]));
       const items = soonCandidateStages(groupUpcomingEvents(gigs, rankMap), asOf, SOON_DAYS);
       soonInner = items.length ? soonStagesHtml(items, { profiles: vp.venues })
-        : naCell(`앞으로 ${SOON_DAYS}일 안에 지금 후보가 서는 예정 공연이 아직 없습니다`, { block: true });
+        : naCell(`앞으로 ${SOON_DAYS}일 안에 지금 후보가 서는 예정 공연이 아직 없어요`, { block: true });
       const el = host.querySelector('#vlSoonBlock');
       if (el) el.outerHTML = soonBlock();
     }).catch(() => {
-      soonInner = naCell('예정 공연을 불러오지 못했습니다', { block: true });
+      soonInner = naCell('예정 공연을 불러오지 못했어요', { block: true });
       const el = host.querySelector('#vlSoonBlock');
       if (el) el.outerHTML = soonBlock();
     });
@@ -289,12 +301,12 @@ export async function renderVenueListTab(host) {
       const fn = SORTS[st.sort]?.fn || SORTS.discovery.fn;
       const va = fn(a);
       const vb = fn(b);
-      return st.sort === 'name' ? String(va).localeCompare(String(vb)) : (vb - va) || a.name.localeCompare(b.name);
+      return st.sort === 'name' ? String(va).localeCompare(String(vb)) : (vb - va) || shownName(a).localeCompare(shownName(b));
     });
     lastList = list;
     const shown = list.slice(0, st.limit);
     const more = moreRowHtml(shown.length, list.length);
-    const empty = '<p class="small muted">조건에 맞는 공연장이 없습니다.</p>';
+    const empty = '<p class="small muted">조건에 맞는 공연장이 없어요.</p>';
     const tableHtml = shown.length ? `
       <div class="table-wrap">
         <table class="data-table stack-table vl-table">
@@ -362,6 +374,7 @@ export async function renderVenueListTab(host) {
     const el = e.target;
     if (el.matches('[data-vl-city]')) st.city = el.value;
     else if (el.matches('[data-vl-type]')) st.type = el.value;
+    else if (el.matches('[data-vl-genre]')) st.genre = el.value;
     else if (el.matches('[data-vl-accounts]')) st.showAccounts = el.checked;
     else if (el.matches('[data-vl-big]')) st.showBig = el.checked;
     else if (el.matches('[data-vl-closed]')) st.showClosed = el.checked;

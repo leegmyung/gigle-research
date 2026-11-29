@@ -201,10 +201,12 @@ def venue_type_rows(profiles: Mapping[str, Mapping], limit: int = VENUE_TYPE_TOP
 def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping], outcomes: Set[str],
                 links: Mapping[str, str], artists: Iterable[Mapping], review: Iterable[Mapping],
                 dups: Iterable[Tuple[str, str, str, str]], old: Mapping[str, object],
-                key_of: Callable[[str], str], ig_confirmed: Iterable[Tuple[str, str]] = ()) -> List[dict]:
+                key_of: Callable[[str], str], ig_confirmed: Iterable[Tuple[str, str]] = (),
+                debut_known: Iterable[str] = ()) -> List[dict]:
     """scope = {팀 키: 상위 순위 또는 None(정답 팀만)}. 같은 팀·같은 이유는 한 줄로(근거 문장을 ' · '로 잇는다).
     ig_confirmed = 두 번째 출처가 같은 계정을 적은 (팀, 인스타 계정 소문자) — 그 연결은 확인된 것으로 보고 넣지 않는다."""
     ig_ok = set(ig_confirmed)
+    debut_ok = set(debut_known)      # 데뷔일을 사람이 근거와 함께 적은 팀(config/debut_overrides.json) — 프로필이 없어도 다시 묻지 않는다
     rows: Dict[Tuple[str, str], dict] = {}
 
     cores: Dict[Tuple[str, str], Set[str]] = {}
@@ -236,7 +238,7 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
                         default="(날짜 없음)")
         if t.get("newcomer_check") == "unverified":
             add(key, "newcomer_unverified", "신인 확인 안 됨 — 첫 발매·데뷔 날짜 근거가 부족", core=first_day)
-        elif t.get("profile_status") == "unknown":
+        elif t.get("profile_status") == "unknown" and key not in debut_ok:
             add(key, "newcomer_unverified", "멜론·스포티파이 프로필 없음 — 신인인지 확인 못 함", core=first_day)
         genre = (t.get("primary_genre") or "").strip()
         if not genre:
@@ -369,7 +371,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                    _json(STATE / "musicbrainz.json", {}))
     args = (scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
     before = len(build_queue(*args))                       # 데이터로 풀기 전 줄 수 (비교용)
-    rows = build_queue(*args, ig_confirmed=ig_ok)
+    debut_known = set((_json(ROOT / "config" / "debut_overrides.json", {}).get("teams") or {}))
+    rows = build_queue(*args, ig_confirmed=ig_ok, debut_known=debut_known)
     after_links = len(rows)
     rows += venue_rows(_json(VENUE_REVIEW, []))   # 공연장 짝 확인 (팀이 아니라 공연장 — 앱은 공연장으로 연결)
     vt_rows, vt_counts = venue_type_rows((_json(LAB / "venue_profiles.json", {}) or {}).get("venues", {}))

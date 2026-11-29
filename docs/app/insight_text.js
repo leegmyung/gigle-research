@@ -2,6 +2,7 @@
  * 자동 문장 — Chartmetric '이벤트 분석기 요약'·'주목할 만한 통찰력'·'알림 예측'을 우리 데이터로.
  * 순수 함수 (tests/js/insight_text.test.mjs). 그리기는 views/team_events.js · views/team.js · views/cand_saved.js.
  */
+import { venueSizeLabel } from './easy_terms.js';
 
 const WINDOW_DAYS = 28;
 /** 전후 28일을 세는 사건 (event_stars.py 와 같은 묶음) */
@@ -99,7 +100,7 @@ export function timelineAnomaly(timeline, asOf) {
  *   cap = 후보 표 한도(limit) — total 이 여기 닿으면 실제로는 더 많을 수 있어 '이상'으로 적음
  */
 export function alertForecastText({ total, weekly, cap = 0 }) {
-  if (!total) return '지금 이 조건에 맞는 팀이 없습니다 — 저장해도 알림이 오지 않아요';
+  if (!total) return '지금 이 조건에 맞는 팀이 없어요 — 저장해도 알림이 오지 않아요';
   const w = (weekly || []).filter(isNum);
   const capped = cap > 0 && total >= cap;
   const head = `지금 이 조건에 맞는 팀 ${total}팀${capped ? ' 이상(후보 표 한도)' : ''}`;
@@ -124,7 +125,7 @@ export function venueSubForecastText(counts, labels = {}) {
 
 // ---------- 공연장 질문형 요약 (docs/ux_simplify_2026-11-28.md ⑩) ----------
 const TIER_RANK = { S: 1, M: 2, L: 3, XL: 4 };
-const TIER_WORD = { S: '소형', M: '중형', L: '대형', XL: '초대형' };
+const TIER_WORD = Object.fromEntries(['S', 'M', 'L', 'XL'].map(k => [k, venueSizeLabel(k)]));   // easy_terms.VENUE_SIZE 한 곳에서
 const SHARE_OFTEN = 0.25;   // 첫 무대 신인 비율 이 이상 → '신인을 자주 세우는 곳'
 const SHARE_RARE = 0.10;    // 이 미만 → '경력 팀이 주로'
 const AFTER_SHOWN = 2;

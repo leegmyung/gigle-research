@@ -80,7 +80,7 @@ function ensureGenreSeenTable() {
 export async function queryPeerCompare(overrides = {}) {
   const empty = { rows: [], byTeam: new Map(), error: '' };
   const tpl = await getSqlTemplate('peer_compare');
-  if (!tpl) return { ...empty, error: 'peer_compare.sql 을 불러오지 못했습니다' };
+  if (!tpl) return { ...empty, error: 'peer_compare.sql 을 불러오지 못했어요' };
   try {
     await ensureGenreSeenTable();
   } catch (err) {
@@ -94,7 +94,7 @@ export async function queryPeerCompare(overrides = {}) {
   });
   const scopeLine = SCOPE_LINES[overrides.scope];
   if (scopeLine) {
-    if (!sql.includes(CHOSEN_LINE)) return { ...empty, error: 'peer_compare.sql 형식이 바뀌어 비교 기준을 고를 수 없습니다' };
+    if (!sql.includes(CHOSEN_LINE)) return { ...empty, error: 'peer_compare.sql 형식이 바뀌어 비교 기준을 고를 수 없어요' };
     sql = sql.replace(CHOSEN_LINE, scopeLine);
   }
   appState.lastSql.peer_compare = sql;

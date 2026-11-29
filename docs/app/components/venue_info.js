@@ -4,10 +4,10 @@
  */
 
 export const UNKNOWN_TYPE = '__unknown__';
-const UNKNOWN_LABEL = '유형 미정';
+const UNKNOWN_LABEL = '종류 모름';   // 빈 값 낱말은 '…모름' 하나로 (도시 모름·크기 모름과 같게, 2026-11-29)
 const CONFIDENCE = { high: '높음', mid: '보통', medium: '보통', low: '낮음' };
 
-/** 공연장 종류 이름표(없으면 '유형 미정') */
+/** 공연장 종류 이름표(없으면 '종류 모름') */
 export function venueTypeLabel(v) {
   if (!v || !v.type) return UNKNOWN_LABEL;
   return v.type_label || String(v.type);
@@ -32,7 +32,7 @@ export function venueStatusBadge(v, esc) {
   return '';
 }
 
-/** 목록 '유형' 필터 선택지 — 많은 순, '유형 미정'은 맨 뒤 */
+/** 목록 '종류' 필터 선택지 — 많은 순, '종류 모름'은 맨 뒤 */
 export function venueTypeOptions(list) {
   const counts = new Map();
   let unknown = 0;
@@ -54,7 +54,7 @@ const squash = s => String(s || '').toLowerCase().replace(/\s+/g, '');
 export function matchesVenueQuery(v, query) {
   const q = squash(query);
   if (!q) return true;
-  return [v?.name, ...(Array.isArray(v?.aliases) ? v.aliases : [])].some(n => squash(n).includes(q));
+  return [v?.name, v?.display_name, ...(Array.isArray(v?.aliases) ? v.aliases : [])].some(n => squash(n).includes(q));
 }
 
 /** 수용 인원 확실도 낱말 */

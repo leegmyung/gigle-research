@@ -31,14 +31,14 @@ export function headKpiHtml(profile, { asOf = '' } = {}) {
 function shareKind(pctNum) {
   if (pctNum >= HIGH_SHARE) {
     return { cls: 'is-high', label: '신인 첫 무대 비중 높음',
-      desc: '데이터상 처음 포착된 무대가 이 공연장인 팀이 많습니다. 극초기 신인을 가장 먼저 만날 수 있는 등용문 성격의 무대입니다.' };
+      desc: '데이터상 처음 포착된 무대가 이 공연장인 팀이 많아요. 극초기 신인을 가장 먼저 만날 수 있는 등용문 성격의 무대예요.' };
   }
   if (pctNum >= MID_SHARE) {
     return { cls: 'is-mid', label: '신인·기성 혼합 무대',
-      desc: '처음 무대에 오르는 신인과 이미 다른 무대를 거친 팀이 고르게 섞여 출연하는 공연장입니다.' };
+      desc: '처음 무대에 오르는 신인과 이미 다른 무대를 거친 팀이 고르게 섞여 출연하는 공연장이에요.' };
   }
   return { cls: 'is-low', label: '경험 팀 중심 무대',
-    desc: '대부분 다른 공연장에서 활동한 뒤 오르는 무대입니다. 신인의 첫 데뷔보다는 다음 단계로 올라서는 구간에 가깝습니다.' };
+    desc: '대부분 다른 공연장에서 활동한 뒤 오르는 무대예요. 신인의 첫 데뷔보다는 다음 단계로 올라서는 구간에 가까워요.' };
 }
 
 /** 첫 출연 비율 블록 — 막대·성격 꼬리표·설명 (비율 숫자와 팀 수는 위 질문 상자에) */
@@ -50,7 +50,7 @@ export function firstTimerCardHtml(profile, noteText = '') {
     : null;
   const has = pctNum !== null && teams1y > 0;
   const kind = has ? shareKind(pctNum)
-    : { cls: 'is-neutral', label: '기록 없음', desc: '최근 1년 출연 팀이 없어 첫 출연 비율을 계산하지 않았습니다.' };
+    : { cls: 'is-neutral', label: '기록 없음', desc: '최근 1년 출연 팀이 없어 첫 출연 비율을 계산하지 않았어요.' };
   return `
     <div class="venue-first-timer-wrap">
       <div class="venue-card-head">

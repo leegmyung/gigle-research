@@ -87,18 +87,18 @@ function headCell(t) {
 }
 
 function eventsCell(t) {
-  if (!t.topEvents.length) return naCell('별점을 매길 사건이 아직 없습니다', { label: '—' });
+  if (!t.topEvents.length) return naCell('별점을 매길 사건이 아직 없어요', { label: '—' });
   const items = t.topEvents.map(e => `<li><span class="cmp-stars" aria-label="별 ${e.stars}개">${'★'.repeat(e.stars)}</span> ${escapeHtml(e.kind_label)} <span class="muted small">${escapeHtml(e.date)}</span></li>`).join('');
   return `<ul class="cmp-events">${items}</ul>${t.eventsLine ? `<p class="small muted cmp-note">${escapeHtml(t.eventsLine)}</p>` : ''}`;
 }
 
-const NO_SCORE = () => naCell('후보 점수 계산에 들지 않은 팀입니다', { label: '—' });
+const NO_SCORE = () => naCell('후보 점수 계산에 들지 않은 팀이에요', { label: '—' });
 
 function tableHtml(teams) {
   const ok = teams.filter(t => !t.missing);
   const cells = fn => teams.map(t => (t.missing ? '' : fn(t)));
   const rows = [
-    rowHtml('발굴 단계', cells(x => (x.stage ? stageBadgeHtml(x.stage.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀입니다', { label: '—' })))),
+    rowHtml('발굴 단계', cells(x => (x.stage ? stageBadgeHtml(x.stage.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀이에요', { label: '—' })))),
   ];
   (ok[0]?.tiles || []).forEach((tile0, ti) => {
     rows.push(rowHtml(tile0.label, cells(x => {
@@ -116,15 +116,15 @@ function tableHtml(teams) {
   rows.push(rowHtml('큰 사건 (별 많은 순)', cells(eventsCell)));
   rows.push(rowHtml('첫 발매', cells(x => {
     const fr = x.d.profile?.first_release || appState.firstReleaseByTeam.get(x.key) || x.stage?.first_release || '';
-    return /^\d{4}/.test(String(fr)) ? escapeHtml(String(fr).slice(0, 10)) : naCell('첫 발매 기록이 없습니다', { label: '—' });
+    return /^\d{4}/.test(String(fr)) ? escapeHtml(String(fr).slice(0, 10)) : naCell('첫 발매 기록이 없어요', { label: '—' });
   })));
   rows.push(rowHtml('장르', cells(x => {
     const g = x.d.scored?.primary_genre || x.d.profile?.primary_genre || '';
-    return g && g !== '미분류' ? `${escapeHtml(g)}${genreConfidenceBadgeHtml(x.key)}` : naCell('장르를 아직 모릅니다', { label: '—' });
+    return g && g !== '미분류' ? `${escapeHtml(g)}${genreConfidenceBadgeHtml(x.key)}` : naCell('장르를 아직 몰라요', { label: '—' });
   })));
   rows.push(rowHtml('활동 지역', cells(x => (x.city
     ? `<span class="cmp-city-chip${isLocalBase(x.cityInfo) ? ' is-local' : ''}">${escapeHtml(x.city)}</span>${cityChipNote(x.cityInfo) ? ` <span class="small muted">${escapeHtml(cityChipNote(x.cityInfo))}</span>` : ''}`
-    : naCell('공연 도시 기록이 없습니다', { label: '—' })))));
+    : naCell('공연 도시 기록이 없어요', { label: '—' })))));
   return `
     <div class="table-wrap cmp-wrap">
       <table class="data-table cmp-table" aria-label="팀 나란히 비교">
@@ -189,7 +189,7 @@ export async function renderCompareView(root) {
   const header = `
     <div class="page-head">
       <h1 class="discover-title">팀 나란히 비교</h1>
-      <p class="muted small">최대 ${COMPARE_MAX}팀을 같은 줄끼리 봅니다 · 숫자 줄은 가장 큰 값에 ■ · 기준 ${escapeHtml(asOf)} · 정의는 팀 페이지 머리 숫자·상태 카드와 같음</p>
+      <p class="muted small">최대 ${COMPARE_MAX}팀을 같은 줄끼리 봐요 · 숫자 줄은 가장 큰 값에 ■ · 기준 ${escapeHtml(asOf)} · 정의는 팀 페이지 머리 숫자·상태 카드와 같음</p>
     </div>`;
 
   if (!keys.length) {
@@ -218,7 +218,7 @@ export async function renderCompareView(root) {
       ${pickerHtml(keys)}
       <button type="button" class="btn btn-sm" data-cmp-clear>모두 비우기</button>
     </div>
-    ${teams.length < 2 ? '<p class="notice">한 팀만 담겼어요 — 한 팀 더 담으면 나란히 보입니다.</p>' : ''}
+    ${teams.length < 2 ? '<p class="notice">한 팀만 담겼어요 — 한 팀 더 담으면 나란히 보여요.</p>' : ''}
     ${tableHtml(teams)}
     <p class="small muted place-evidence">근거: 핵심 숫자는 후보 점수·공연·매체·영상 기록, 큰 사건은 사건 별점, 최근 4주 움직임은 신호 수를 지난 24주의 4주 평균과 비교한 것.</p>`;
   wireAvatarFallbacks(root);

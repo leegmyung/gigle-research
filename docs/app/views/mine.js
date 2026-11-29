@@ -81,8 +81,8 @@ export function renderMineVenuesPanelHtml(alertsData) {
   const subs = listVenueSubs();
   if (!subs.length) {
     return renderEmptyState({
-      title: '구독 중인 공연장이 없습니다',
-      message: '공연장 페이지에서 구독을 누르면 처음 선 신인과 새 공연 소식을 모아 봅니다.',
+      title: '구독 중인 공연장이 없어요',
+      message: '공연장 페이지에서 구독을 누르면 처음 선 신인과 새 공연 소식을 모아 봐요.',
       showReset: false,
       actionLabel: '공연장 둘러보기',
       actionHref: '#/venues',
@@ -106,8 +106,8 @@ export function renderMineFiltersPanelHtml({ renamingId = '', notice = '' } = {}
   const list = listSavedFilters();
   if (!list.length) {
     return renderEmptyState({
-      title: '저장한 필터가 없습니다',
-      message: '발굴 화면에서 원하는 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 이곳과 홈에서 모아 봅니다.',
+      title: '저장한 필터가 없어요',
+      message: '발굴 화면에서 원하는 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 이곳과 홈에서 모아 봐요.',
       showReset: false,
       actionLabel: '발굴에서 필터 만들기',
       actionHref: '#/discover',
@@ -187,7 +187,7 @@ export async function fillMineFiltersMatches(root) {
     if (!slot) return;
     const res = results[idx];
     if (!res) {
-      slot.innerHTML = '<span class="small muted">매칭 수를 계산하지 못했습니다.</span>';
+      slot.innerHTML = '<span class="small muted">매칭 수를 계산하지 못했어요.</span>';
       return;
     }
     const n = res.added.length;
@@ -229,7 +229,7 @@ export function wireMineFiltersPanel(root, uiState, onRepaint) {
       const it = listSavedFilters().find(x => x.id === d.mineRemove);
       const ok = removeSavedFilter(d.mineRemove);
       uiState.renamingId = '';
-      uiState.notice = `'${it?.name || ''}' 필터를 지웠습니다${ok ? '' : ' (이 탭에서만 반영)'}`;
+      uiState.notice = `'${it?.name || ''}' 필터를 지웠어요${ok ? '' : ' (이 탭에서만 반영)'}`;
       onRepaint();
       return;
     }
@@ -247,7 +247,7 @@ export function wireMineFiltersPanel(root, uiState, onRepaint) {
     const name = form.querySelector('input[name="name"]')?.value || '';
     const ok = renameSavedFilter(id, name);
     uiState.renamingId = '';
-    uiState.notice = ok ? '필터 이름을 바꿨습니다.' : '필터 이름을 바꿨습니다 (이 탭에서만 반영).';
+    uiState.notice = ok ? '필터 이름을 바꿨어요.' : '필터 이름을 바꿨어요 (이 탭에서만 반영).';
     onRepaint();
   });
 }

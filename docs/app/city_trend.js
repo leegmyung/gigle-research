@@ -3,12 +3,12 @@
  * 다른 앱 모듈은 team_base.js 만 부른다 (node 검사: tests/js/city_trend.test.mjs).
  */
 import { isLocalBase } from './team_base.js';
+import { venueSizeLong } from './easy_terms.js';
 
 const SEOUL = '서울';
 const TIER_ORDER = ['S', 'M', 'L', 'XL', ''];
-const TIER_LABEL = {
-  S: '작은 곳 (~150명)', M: '중간 (151~400명)', L: '큰 곳 (401~1,000명)', XL: '아주 큰 곳 (1,001명~)', '': '크기 모름',
-};
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 — 사다리 칸 이름은 범위까지 (2026-11-29 용어 통일)
+const TIER_LABEL = { ...Object.fromEntries(['S', 'M', 'L', 'XL'].map(k => [k, venueSizeLong(k)])), '': '크기 모름' };
 
 function monthsBack(asOf, n, skip = 0) {
   const [y, m] = String(asOf).split('-').map(Number);

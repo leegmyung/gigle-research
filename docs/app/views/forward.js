@@ -81,14 +81,14 @@ export async function renderForwardView(root) {
   const bannerHtml = renderActionBanner({
     title: '앞으로 검증 (예측 명단)',
     lead: latest
-      ? `매주 월요일 점수 상위 100팀을 고정해 둡니다. 지금 명단 <strong>${fmtInt(lists.length)}개</strong>, 가장 최근 명단은 고정한 지 <strong>${fmtInt(latest.days)}일</strong> 지났습니다.`
-      : '아직 고정한 명단이 없습니다.',
-    todo: '고정한 뒤에 새로 발표된 정답과 큰 페스티벌(펜타포트·GMF·뷰민라) 본무대 첫 출연만 적중으로 셉니다. 정답은 1년에 몇 번 몰려서 나오므로 6~12개월은 지나야 판단할 수 있습니다.',
+      ? `매주 월요일 점수 상위 100팀을 고정해 둬요. 지금 명단 <strong>${fmtInt(lists.length)}개</strong>, 가장 최근 명단은 고정한 지 <strong>${fmtInt(latest.days)}일</strong> 지났어요.`
+      : '아직 고정한 명단이 없어요.',
+    todo: '고정한 뒤에 새로 발표된 정답과 큰 페스티벌(펜타포트·GMF·뷰민라) 본무대 첫 출연만 적중으로 세어요. 정답은 1년에 몇 번 몰려서 나오므로 6~12개월은 지나야 판단할 수 있어요.',
     buttonsHtml: '<a class="btn btn-sm" href="#/verify/backtest">과거 기준 검증 →</a>',
   });
 
   if (!latest) {
-    root.innerHTML = `${bannerHtml}<div class="notice">docs/predictions/index.json 이 없습니다 (scripts/prediction_log.py --freeze 로 만듭니다).</div>`;
+    root.innerHTML = `${bannerHtml}<div class="notice">docs/predictions/index.json 이 없어요 (scripts/prediction_log.py --freeze 로 만들어요).</div>`;
     return;
   }
 

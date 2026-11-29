@@ -23,7 +23,7 @@ export async function renderFestivalsList(host) {
     queryCandidates({ limit: 300 }).catch(() => []),
   ]);
   if (!fp?.festivals) {
-    host.innerHTML = `<section class="block">${naCell('페스티벌 프로필(festival_profiles.json)이 아직 없습니다', { block: true })}</section>`;
+    host.innerHTML = `<section class="block">${naCell('페스티벌 프로필(festival_profiles.json)이 아직 없어요', { block: true })}</section>`;
     return;
   }
   const asOf = fp.as_of || appState.dataEnd || appState.cfg?.as_of || '';
@@ -42,7 +42,7 @@ export async function renderFestivalsList(host) {
       <div class="block-head"><h2>다가오는 페스티벌</h2><span class="block-meta">앞으로 ${fmtInt(UPCOMING_DAYS)}일 · ${fmtInt(upcoming.length)}곳 · 날짜 순</span></div>
       ${upcoming.length
         ? `<p class="small muted">라인업이 나온 곳은 그 안의 지금 후보(상위 300)를 후보 순위 순으로 보여 줘요. 후보 = 아직 크게 알려지지 않은 신인 중 점수가 높은 팀.</p>${upcomingHtml(upcoming, candByKey)}`
-        : naCell(`앞으로 ${UPCOMING_DAYS}일 안에 열리는 페스티벌 기록이 없습니다`, { block: true })}
+        : naCell(`앞으로 ${UPCOMING_DAYS}일 안에 열리는 페스티벌 기록이 없어요`, { block: true })}
     </section>
     <section class="block fest-matrix">
       <div class="block-head"><h2>라인업 있는 페스티벌</h2><span class="block-meta">${fmtInt(nLineup)}곳 · 누적 출연 팀 많은 순 · 칸 = 국내 팀 / 공식 전체(해외 포함)</span></div>

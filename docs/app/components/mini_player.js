@@ -37,7 +37,7 @@ function tabLabel(opt, all) {
 /** iTunes 30초 미리듣기: 스트리밍만(<audio>, 내려받기 버튼 없음) + Apple 조건의 출처 표기·Apple Music 링크. */
 function audioHtml(opt) {
   const src = audioSrc(opt);
-  if (!src) return '<p class="mp-empty">재생할 수 없는 항목입니다.</p>';
+  if (!src) return '<p class="mp-empty">재생할 수 없는 항목이에요.</p>';
   const link = opt.pageUrl
     ? ` · <a href="${escapeHtml(opt.pageUrl)}" target="_blank" rel="noopener noreferrer">Apple Music에서 듣기</a>`
     : '';
@@ -49,7 +49,7 @@ function audioHtml(opt) {
 function frameHtml(opt) {
   if (opt.kind === 'itunes') return audioHtml(opt);
   const src = embedSrc(opt, { autoplay: true });
-  if (!src) return '<p class="mp-empty">재생할 수 없는 항목입니다.</p>';
+  if (!src) return '<p class="mp-empty">재생할 수 없는 항목이에요.</p>';
   const cls = opt.kind === 'youtube' ? 'mp-frame mp-frame-video' : 'mp-frame mp-frame-audio';
   return `<iframe class="${cls}" src="${escapeHtml(src)}" title="${escapeHtml(`${current.name} ${KIND_LABEL[opt.kind] || ''} 플레이어`)}"
     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;

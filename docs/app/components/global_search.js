@@ -114,7 +114,7 @@ export function initGlobalSearch() {
     const totalHits = res.teams.total + res.venues.total + res.cities.total + res.festivals.total;
 
     if (!totalHits) {
-      drop.innerHTML = `<div class="f-search-empty">아직 우리 기록에 없는 이름입니다.
+      drop.innerHTML = `<div class="f-search-empty">아직 우리 기록에 없는 이름이에요.
         <a href="${escapeHtml(searchPageHash(rawQ))}">검색 결과 화면에서 다시 보기</a></div>`;
       drop.hidden = false;
       return;
@@ -153,7 +153,7 @@ export function initGlobalSearch() {
       const itemsHtml = venueHits.map(({ v }) => {
         const id = `gsOpt${optSeq++}`;
         const mono = (v.city || v.name || '공').slice(0, 2);
-        const tagParts = [v.tier ? `${v.tier}(${TIER_KO[v.tier] || v.tier})` : '', v.city].filter(Boolean).join(' · ');
+        const tagParts = [v.tier ? (TIER_KO[v.tier] || '') : '', v.city].filter(Boolean).join(' · ');
         return `
           <button type="button" id="${id}" class="f-search-opt" role="option" aria-selected="false" data-pick-venue="${escapeHtml(v.name)}">
             <span class="f-search-opt-left">

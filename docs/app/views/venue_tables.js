@@ -58,7 +58,7 @@ export function venueSourcesHtml(sources) {
 }
 
 function outcomeCell(r) {
-  if (!r.grade) return naCell('수상·선정 기록이 없습니다', { label: '없음' });
+  if (!r.grade) return naCell('수상·선정 기록이 없어요', { label: '없음' });
   const after = r.first_outcome && r.first_here && r.first_outcome > r.first_here;
   return `<span class="venue-team-outcome">${gradeBadgeHtml(r.grade)}<span class="small muted">${escapeHtml(r.first_outcome || '')}${after ? ' · 이 무대 뒤' : ''}</span></span>`;
 }
@@ -78,8 +78,8 @@ export function venueTeamRowHtml(r) {
       <td class="num" data-label="공연 수">${fmtInt(r.gigs)}회${r.upcoming ? ` <span class="small muted">+예정 ${fmtInt(r.upcoming)}</span>` : ''}</td>
       <td class="mono col-fit" data-label="첫 출연">${escapeHtml(r.first_here || '—')}</td>
       <td class="mono col-fit" data-label="마지막">${escapeHtml(r.last_here || '—')}</td>
-      <td class="num" data-label="후보 점수">${r.score !== null && r.score !== undefined ? `${fmtNum(r.score, 2)} <span class="small muted num-suffix">#${fmtInt(r.rank)}</span>` : naCell('지금 후보 상위 300팀 밖입니다', { label: '—' })}</td>
-      <td class="col-fit" data-label="발굴 단계">${r.stage !== null && r.stage !== undefined ? stageBadgeHtml(r.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀입니다', { label: '—' })}</td>
+      <td class="num" data-label="후보 점수">${r.score !== null && r.score !== undefined ? `${fmtNum(r.score, 2)} <span class="small muted num-suffix">#${fmtInt(r.rank)}</span>` : naCell('지금 후보 상위 300팀 밖이에요', { label: '—' })}</td>
+      <td class="col-fit" data-label="발굴 단계">${r.stage !== null && r.stage !== undefined ? stageBadgeHtml(r.stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀이에요', { label: '—' })}</td>
       <td data-label="수상·선정">${outcomeCell(r)}</td>
     </tr>`;
 }
@@ -148,7 +148,7 @@ export function mountVenueTables(root, ctx) {
           </table>
         </div>
         ${sorted.length > shown.length ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(sorted.length)}팀</span><button type="button" class="btn btn-sm" data-vt-more="1">${fmtInt(Math.min(20, sorted.length - shown.length))}팀 더 보기</button><button type="button" class="btn btn-sm" data-vt-all="1">모두 보기</button></div>` : ''}
-      ` : '<p class="muted small" style="margin:0;">이 공연장의 출연 기록이 없습니다.</p>'}`;
+      ` : '<p class="muted small" style="margin:0;">이 공연장의 출연 기록이 없어요.</p>'}`;
     updateSortHeaders(el.querySelector('#venueTeamsTable'), teamSort.col, teamSort.dir, 'vtSort');
     wireAvatarFallbacks(el);
   }
@@ -172,7 +172,7 @@ export function mountVenueTables(root, ctx) {
         </div>
         ${sorted.length > shown.length ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(sorted.length)}일</span><button type="button" class="btn btn-sm" data-vs-more="1">20일 더 보기</button></div>` : ''}
         ${kopisCreditHtml(showGroupSources(ctx.showGroups))}
-      ` : '<p class="muted small" style="margin:0;">현재 데이터에 이 공연장의 공연 기록이 없습니다.</p>'}`;
+      ` : '<p class="muted small" style="margin:0;">현재 데이터에 이 공연장의 공연 기록이 없어요.</p>'}`;
     updateSortHeaders(el.querySelector('#venueShowsTable'), 'date', showDir, 'vsSort');
   }
 

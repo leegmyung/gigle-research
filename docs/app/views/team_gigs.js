@@ -8,12 +8,14 @@ import {
   escapeHtml, fmtInt, formatNextGigText, INFO_TIPS, infoTip, naCell, renderNoRecordLine,
 } from '../ui.js';
 import { recentGigRows, recentGigsHtml } from '../team_story.js';
+import { venueSizeLabel } from '../easy_terms.js';
 import { baseLabel, isLocalBase } from '../team_base.js';
 import { spreadLine, teamCitySpread, teamMapVenues, teamSidoCounts } from '../team_map.js';
 import { mountRegionMap } from '../components/region_map.js';
 
 const UPCOMING_MAX = 5;
-const TIER_ORDER = [['S', 'S'], ['M', 'M'], ['L', 'L'], ['XL', 'XL'], ['unknown', '모름']];
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일)
+const TIER_ORDER = [...['S', 'M', 'L', 'XL'].map(k => [k, venueSizeLabel(k)]), ['unknown', '모름']];
 
 function pct(n, total) {
   return total > 0 ? Math.round((n / total) * 100) : 0;
@@ -37,7 +39,7 @@ function countCell(s) {
 }
 
 function tierCell(s) {
-  if (!s.tierCounts) return cellHtml('공연장 크기', naCell('공연장 크기 자료(venue_tiers.csv)가 아직 없습니다', { block: true }));
+  if (!s.tierCounts) return cellHtml('공연장 크기', naCell('공연장 크기 자료(venue_tiers.csv)가 아직 없어요', { block: true }));
   if (!s.total12) return cellHtml('공연장 크기', renderNoRecordLine('최근 12개월 공연 없음'));
   const parts = TIER_ORDER.map(([k, label], i) => ({
     label, n: s.tierCounts[k], cls: k === 'unknown' ? 'is-unknown' : `lv${i + 1}`,
@@ -67,7 +69,7 @@ function cityCell(s, teamCity) {
     const unk = s.cityUnknown ? `<span class="small muted">도시 모름 ${fmtInt(s.cityUnknown)}</span>` : '';
     lines.push(`<div class="gig-city-chips">${chips}${unk}</div>`);
   }
-  if (!lines.length) return cellHtml('지역 분포', naCell('팀별 활동 지역 자료(team_cities.csv)가 아직 없습니다', { block: true }));
+  if (!lines.length) return cellHtml('지역 분포', naCell('팀별 활동 지역 자료(team_cities.csv)가 아직 없어요', { block: true }));
   return cellHtml('지역 분포', lines.join(''));
 }
 
@@ -106,7 +108,7 @@ export async function mountTeamGigMap(host, ctx, loadGeo) {
 }
 
 function lineupCell(lineupMap, teamKey) {
-  if (!lineupMap) return cellHtml('라인업 역할', naCell('라인업 역할 자료(lineup_roles.csv)가 아직 없습니다', { block: true }));
+  if (!lineupMap) return cellHtml('라인업 역할', naCell('라인업 역할 자료(lineup_roles.csv)가 아직 없어요', { block: true }));
   const sp = lineupSplit(lineupMap.get(teamKey));
   if (!sp) return cellHtml('라인업 역할', renderNoRecordLine('역할을 가릴 공연 기록 없음'));
   const parts = [
@@ -158,7 +160,7 @@ export function renderGigBlockHtml(ctx) {
       <h2>공연${infoTip('공연 블록', INFO_TIPS.gig_block)}</h2>
       <span class="block-meta">기준일 전 12개월</span>
     </div>`;
-  if (!s) return `${head}${naCell('기준일을 알 수 없어 공연을 집계하지 못했습니다', { block: true })}`;
+  if (!s) return `${head}${naCell('기준일을 알 수 없어 공연을 집계하지 못했어요', { block: true })}`;
   return `${head}
     <div class="gig-grid">
       ${countCell(s)}

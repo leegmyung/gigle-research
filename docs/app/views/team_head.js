@@ -20,11 +20,11 @@ export function renderTeamFactsHtml(f) {
     ? ' <span class="gig-base-chip is-local" title="최근 2년 공연 도시 분포로 정함 — 이 도시에서 꾸준히 공연">지방 기반</span>' : '';
   const cityHtml = f.homeCity
     ? `${escapeHtml(f.homeCity)}${localChip}`
-    : naCell(f.hasCityData ? '이 팀의 공연 도시 기록이 없습니다' : '팀별 활동 지역 자료가 아직 없습니다');
+    : naCell(f.hasCityData ? '이 팀의 공연 도시 기록이 없어요' : '팀별 활동 지역 자료가 아직 없어요');
   items.push(`<span class="team-fact"><span class="team-fact-lbl">지역</span>${cityHtml}</span>`);
 
   const yr = /^\d{4}/.test(String(f.firstRelease || '')) ? String(f.firstRelease).slice(0, 4) : '';
-  items.push(`<span class="team-fact"><span class="team-fact-lbl">첫 발매</span>${yr ? `${escapeHtml(yr)}년` : naCell('첫 발매 기록이 없습니다')}</span>`);
+  items.push(`<span class="team-fact"><span class="team-fact-lbl">첫 발매</span>${yr ? `${escapeHtml(yr)}년` : naCell('첫 발매 기록이 없어요')}</span>`);
 
   if (f.genre && f.genre !== '미분류') {
     items.push(`<span class="team-fact"><span class="team-fact-lbl">장르</span>${escapeHtml(f.genre)}${genreConfidenceBadgeHtml(f.teamKey)}</span>`);

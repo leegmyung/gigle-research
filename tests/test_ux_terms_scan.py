@@ -23,6 +23,19 @@ TERMS = {
     "정답": "수상·선정 (검증 화면에서만)",
 }
 
+# 등급·크기 옛 표기 (docs/terms_audit_2026-11-29.md) — 같은 개념은 한 가지 말: 소형·중형·대형·초대형 / 최상위 상·주요 상·일반 상
+GRADE_TERMS = {
+    r"\b(?:S|M|L|XL)급": "소형·중형·대형·초대형",
+    r"[SAB]등급": "최상위 상·주요 상·일반 상",
+    r"크기 (?:S|M|L|XL)\b|크기 \$\{[a-zA-Z_.?]*tier": "소형·중형·대형·초대형",
+    r"특대형|아주 큰 곳|작은 곳 \(": "초대형·소형",
+    r"\b(S|M|L|XL): '\1'|\['(S|M|L|XL)', '\2'\]|'(?:S|M|L|XL) ~\d": "소형·중형·대형·초대형 (easy_terms.VENUE_SIZE)",
+    r"'맥락'": "'보조'",
+    r"S만 \(|M 이하|L 이하": "소형만·중형 이하·대형 이하",
+}
+# 지금 다른 작업자가 고치는 도시 화면 문장(라벨 상수는 easy_terms 로 옮김) — 등급 옛 표기 검사에서만 뺌
+GRADE_SKIP_PREFIX = ("views/city", "components/place_panel")
+
 # 검증 화면 · 데이터 품질 라벨 · 다른 작업자 파일(관계망·지도)
 SKIP_FILES = {
     "views/verify.js", "views/backtest.js", "views/scorecard.js", "views/quality.js", "views/sql.js",
@@ -76,6 +89,19 @@ class UxTermsScanTest(unittest.TestCase):
         self.assertEqual(TRAIL_COMMENT.sub("", "candTier: '', // 가장 큰 무대 체급"), "candTier: '',")
         self.assertEqual(TRAIL_COMMENT.sub("", "'https://x.y/정답'"), "'https://x.y/정답'")
 
+
+    def test_no_old_grade_terms_on_screen(self):
+        """S급·M급·S등급·'맥락' 같은 옛 등급 표기가 화면 글자에 다시 나오지 않게 (2026-11-29 용어 통일)"""
+        found = []
+        for path in sorted(APP.rglob("*.js")):
+            rel = path.relative_to(APP).as_posix()
+            if rel in SKIP_FILES or rel.startswith(SKIP_PREFIX) or rel.startswith(GRADE_SKIP_PREFIX):
+                continue
+            for no, line in visible_lines(path):
+                for pat, easy in GRADE_TERMS.items():
+                    if re.search(pat, line):
+                        found.append(f"{rel}:{no} /{pat}/ → '{easy}': {line.strip()[:120]}")
+        self.assertEqual(found, [], "\n" + "\n".join(found))
 
 if __name__ == "__main__":
     unittest.main()

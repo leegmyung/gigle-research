@@ -18,7 +18,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 from collections import defaultdict
-from typing import Callable, Dict, Iterable, List
+from typing import Callable, Dict, Iterable, List, Tuple
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -219,6 +219,24 @@ def load_team_overrides(path: Path, kind: str) -> Dict[str, dict]:
     if problems:
         raise ValueError(f"{path} 항목 오류 — " + " · ".join(problems))
     return teams
+
+
+DEBUT_DB_SQL = "-- lab:debut_overrides\nSELECT team_key, debut FROM ref.debut_overrides ORDER BY team_key"
+
+
+def loaded_debut_overrides(config: Dict[str, dict], run: Run) -> Tuple[Dict[str, dict], List[str]]:
+    """팀 표에 쓸 데뷔일 덮어쓰기 = DB 의 ref.debut_overrides(load_pg 가 넣은 것 — core.v_outcome 의 counted 가 쓴 값)와 같은 판.
+    config 만 보고 쓰면 load_pg 뒤에 config 가 바뀐 경우(2026-11-29 13:36 추가 → 13:38 내보내기) 팀 표의 첫 발매일과 정답 counted 가
+    서로 다른 데뷔일로 계산돼 data_checks '정답 셈 판정 일관성'이 실패한다. → (쓸 항목, 다음 load_pg 까지 보류할 config 키).
+    DB 를 못 읽으면(시험·DB 없음) config 를 그대로 쓴다."""
+    try:
+        rows = _records(run(DEBUT_DB_SQL))
+    except Exception:   # 시험용 가짜 DB·표 없음 → 예전처럼 config
+        return config, []
+    db = {r["team_key"]: str(r.get("debut") or "")[:10] for r in rows if r.get("team_key") and r.get("debut")}
+    used = {k: {**config.get(k, {}), "debut": d} for k, d in db.items()}
+    pending = sorted(k for k, e in config.items() if db.get(k) != str(e.get("debut") or "")[:10])
+    return used, pending
 
 
 def press_genres_by_team(rows: List[dict], reference: Dict[str, str]) -> Dict[str, str]:
@@ -809,8 +827,12 @@ def export(out_dir: Path = OUT_DIR, run: Run = psql_csv, today: str | None = Non
     signals = [{**r, "role": signal_role(r, roles)} for r in _records(run(q["signals"]))]
     press = press_genres_by_team(_records(run(q["press_genres"])), press_genre_ref() if press_genre_ref else {})
     team_raw = [{**r, "press_genres": press.get(r.get("team_key") or "", "")} for r in _records(run(q["teams"]))]
+    debut_used, debut_pending = loaded_debut_overrides(load_team_overrides(DEBUT_OVERRIDES_FILE, "debut"), run)
+    if debut_pending:
+        print(f"ℹ️ 데뷔일 덮어쓰기 {len(debut_pending)}팀은 DB에 아직 없어 이번 팀 표에 안 씀 (load_pg 를 다시 돌리면 반영): "
+              + ", ".join(debut_pending[:10]) + (" …" if len(debut_pending) > 10 else ""))
     teams = team_rows(team_raw, roles,
-                      debut_overrides=load_team_overrides(DEBUT_OVERRIDES_FILE, "debut"),
+                      debut_overrides=debut_used,
                       genre_overrides=load_team_overrides(GENRE_OVERRIDES_FILE, "genre"))
     teams = first_seen_without_pending(teams, signals, today or date.today().isoformat())
     teams = with_newcomer_check(teams, signals)

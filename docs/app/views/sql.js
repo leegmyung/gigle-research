@@ -12,7 +12,7 @@ export async function renderSqlView(root) {
   await ensureAuxDuckDbTables();
   const bannerHtml = renderActionBanner({
     title: 'SQL 직접 실행',
-    lead: '브라우저 안 DuckDB-WASM에 올라온 표(<code>signals</code>, <code>teams</code>, <code>outcomes</code>, <code>programs</code>, <code>links</code>, <code>videos</code>, <code>images</code>)를 SQL로 직접 조회할 수 있습니다.',
+    lead: '브라우저 안 DuckDB-WASM에 올라온 표(<code>signals</code>, <code>teams</code>, <code>outcomes</code>, <code>programs</code>, <code>links</code>, <code>videos</code>, <code>images</code>)를 SQL로 직접 조회할 수 있어요.',
     todo: '아래 선택 창에서 방금 돌아간 SQL을 불러와 조건을 고친 뒤 실행(Ctrl+Enter)해 보세요.',
   });
 

@@ -60,7 +60,7 @@ export async function renderBacktestView(root) {
   const bannerHtml = renderActionBanner({
     title: '점수 검증 (백테스트)',
     lead: leadText,
-    todo: '아래 가중치 슬라이더를 바꾸면 백테스트와 홈·발굴·차트·팀 페이지 점수가 함께 다시 계산됩니다.',
+    todo: '아래 가중치 슬라이더를 바꾸면 백테스트와 홈·발굴·차트·팀 페이지 점수가 함께 다시 계산돼요.',
     buttonsHtml: '<button type="button" class="btn" id="btResetWeights">가중치·조건 기본값</button>',
   });
 
@@ -68,18 +68,18 @@ export async function renderBacktestView(root) {
   const warnings = [];
   const outOfRange = c.cutoffs.filter(d => d < '2022-01-01' || d > '2025-12-31');
   if (outOfRange.length) {
-    warnings.push(`의미 있는 검증 범위(2022-01 ~ 2025-12) 밖의 기준일이 포함되어 있습니다: ${outOfRange.join(', ')}. (집계 정답 범위: ${appState.outcomeRange.min || '-'} ~ ${appState.outcomeRange.max || '-'})`);
+    warnings.push(`의미 있는 검증 범위(2022-01 ~ 2025-12) 밖의 기준일이 포함되어 있어요: ${outOfRange.join(', ')}. (집계 정답 범위: ${appState.outcomeRange.min || '-'} ~ ${appState.outcomeRange.max || '-'})`);
   }
   const thinCutoffs = summaryRows.filter(r => r.cutoff <= '2023-12-31' || (r.poolN > 0 && r.poolN < 300));
   if (thinCutoffs.length) {
-    warnings.push(`2023년 이전 구간(${thinCutoffs.map(r => `${r.cutoff}: 후보 ${fmtInt(r.poolN)}팀`).join(', ')})은 그 시점 신호 데이터가 얇아 변동 폭이 큽니다.`);
+    warnings.push(`2023년 이전 구간(${thinCutoffs.map(r => `${r.cutoff}: 후보 ${fmtInt(r.poolN)}팀`).join(', ')})은 그 시점 신호 데이터가 얇아 변동 폭이 커요.`);
   }
   if (blocks.length && (totScoreHits < 5 || summaryRows.some(r => r.scoreHits < 5))) {
-    warnings.push('표본 적음 — 기준일별 맞힌 팀이 5팀 미만인 구간이 있어 단일 기준일 결과는 우연일 수 있습니다. 합계 줄과 다른 K 구간을 함께 보세요.');
+    warnings.push('표본 적음 — 기준일별 맞힌 팀이 5팀 미만인 구간이 있어 단일 기준일 결과는 우연일 수 있어요. 합계 줄과 다른 K 구간을 함께 보세요.');
   }
 
   const slidersHtml = WEIGHT_FIELDS.map(f => `
-    <div class="slider-row${f.muted ? ' slider-row-muted' : ''}"${f.muted ? ' title="협업 데이터가 쌓이면 점수에 반영됩니다"' : ''}>
+    <div class="slider-row${f.muted ? ' slider-row-muted' : ''}"${f.muted ? ' title="협업 데이터가 쌓이면 점수에 반영돼요"' : ''}>
       <div class="slider-label">
         <label for="bt_${f.key}">${f.label}</label>
         <span class="mono" id="btval_${f.key}">${f.isInt ? c[f.key] : Number(c[f.key]).toFixed(1)}</span>
@@ -218,7 +218,7 @@ export async function renderBacktestView(root) {
           <span class="block-meta">후보 ${fmtInt(poolN)}팀 · 이후 정답 ${fmtInt(poolHits)}팀 · 기준율 ${baseRate.toFixed(2)}%</span>
         </div>
         ${poolN === 0
-          ? '<p class="muted small" style="margin:0;">현재 필터 조건에 해당하는 후보 팀이 없습니다.</p>'
+          ? '<p class="muted small" style="margin:0;">현재 필터 조건에 해당하는 후보 팀이 없어요.</p>'
           : `
             <div class="chart-box"><canvas id="btDetailChart_${idx}"></canvas></div>
             <div class="table-wrap">
@@ -273,7 +273,7 @@ export async function renderBacktestView(root) {
             <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v0' ? 'btn-active' : ''}" data-weight-preset="v0">v0</button>
           </div>
           <p class="preset-note">
-            기본값 v2는 출처 정제 뒤 기준일 빼기 교차 검증으로 고른 가중치입니다${tuningSummary?.aucLine ? ` (${escapeHtml(tuningSummary.aucLine)})` : ' (교차 검증 결과는 문서 참고)'}.
+            기본값 v2는 출처 정제 뒤 기준일 빼기 교차 검증으로 고른 가중치예요${tuningSummary?.aucLine ? ` (${escapeHtml(tuningSummary.aucLine)})` : ' (교차 검증 결과는 문서 참고)'}.
             고정 v2를 전체 기준일에 다시 채점한 수치는 고를 때 본 기준일이 섞여 과장되므로, 고를 때 뺀 기준일 교차 검증 수치를 기준으로 보세요.
             ${tuningSummary?.fairLine ? `<br><strong>AUC 같은 기준 판:</strong> ${escapeHtml(tuningSummary.fairLine)}` : ''}
             ${tuningSummary?.festLine ? `<br><strong>두 번째 검증 지표:</strong> ${escapeHtml(tuningSummary.festLine)}` : ''}

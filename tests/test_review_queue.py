@@ -108,6 +108,12 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual([r for r in rows if r["team_key"] == "a"], [])        # 두 번째 출처가 같은 계정을 적음 → 자동 확인
         self.assertEqual([r["reason"] for r in rows if r["team_key"] == "x"], ["link_mid"])
 
+    def test_profileless_team_with_a_human_checked_debut_is_not_asked_again(self):
+        teams = {"old": team("old", profile="unknown"), "new": team("new", profile="unknown")}
+        rows = rq.build_queue({"old": 1, "new": 2}, teams, set(), {}, [], [], [], {}, key_of=str, debut_known={"old"})
+        asked = {r["team_key"] for r in rows if r["reason"] == "newcomer_unverified"}
+        self.assertEqual(asked, {"new"})                      # 데뷔일을 사람이 확인해 적은 팀(debut_overrides)은 다시 묻지 않는다
+
     def test_optional_evidence_columns_are_written(self):
         self.assertEqual(rq.COLUMNS[-7:], ["summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links"])
         with tempfile.TemporaryDirectory() as d:

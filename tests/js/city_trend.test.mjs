@@ -30,7 +30,7 @@ test('공연장 사다리: 이 도시 공연장을 작은 곳→큰 곳, 칸마�
   const ladder = venueLadder(venues, '부산');
   assert.deepEqual(ladder.map(s => s.tier), ['S', 'L', '']);
   assert.deepEqual(ladder[0].venues.map(v => v.name), ['작은바', '작은클럽']);
-  assert.match(ladder[0].label, /작은 곳/);
+  assert.match(ladder[0].label, /소형/);   // 2026-11-29 용어 통일 (easy_terms.VENUE_SIZE)
   assert.equal(ladder[2].label, '크기 모름');
 });
 

@@ -56,7 +56,7 @@ function buildWeeklyOneLineHtml(alertsData, diff) {
     parts.push(`<span>새 후보 <strong>${fmtInt(diff.newEntrants.length)}</strong>팀</span>`);
   }
   if (!parts.length) {
-    return '<span class="muted">이번 주 집계된 주요 변동 알림이 없습니다.</span>';
+    return '<span class="muted">이번 주 집계된 주요 변동 알림이 없어요.</span>';
   }
   return parts.join('<span class="home-dot" aria-hidden="true">·</span>');
 }
@@ -79,7 +79,7 @@ function buildSnapshotSublineHtml(diff, extras) {
 function renderRisingPreviewHtml(rows) {
   const top = (rows || []).slice(0, 5);
   if (!top.length) {
-    return '<p class="small muted" style="margin:0;">최근 30일 상승 조건에 맞는 팀이 아직 없습니다.</p>';
+    return '<p class="small muted" style="margin:0;">최근 30일 상승 조건에 맞는 팀이 아직 없어요.</p>';
   }
   return `
     <ol class="home-chart-list">
@@ -103,7 +103,7 @@ function renderDebutPreviewHtml(debutData) {
   const unmentioned = Array.isArray(debutData?.unmentioned) ? debutData.unmentioned : [];
   const top = [...mentioned, ...unmentioned].slice(0, 5);
   if (!top.length) {
-    return '<p class="small muted" style="margin:0;">최근 12개월 첫 발매 신인 기록이 아직 없습니다.</p>';
+    return '<p class="small muted" style="margin:0;">최근 12개월 첫 발매 신인 기록이 아직 없어요.</p>';
   }
   return `
     <ol class="home-chart-list">

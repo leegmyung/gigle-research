@@ -296,7 +296,7 @@ function initExportMenu() {
       syncHash(true);
       try {
         await navigator.clipboard.writeText(window.location.href);
-        showToast('현재 화면 링크를 복사했습니다.');
+        showToast('현재 화면 링크를 복사했어요.');
       } catch (_) {
         window.prompt('아래 링크를 복사하세요:', window.location.href);
       }
@@ -325,7 +325,7 @@ function initExportMenu() {
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        showToast('주간 브리핑 문장을 복사했습니다.');
+        showToast('주간 브리핑 문장을 복사했어요.');
       } catch (_) {
         window.prompt('주간 브리핑 문장:', text);
       }
@@ -336,7 +336,7 @@ function initExportMenu() {
       const ctx = appState.exportCtx;
       if (ctx.csvHeaders.length && ctx.csvRows.length) {
         exportTableToCsv(ctx.csvFilename || `crate_digger_${appState.dataEnd}.csv`, ctx.csvHeaders, ctx.csvRows);
-        showToast('CSV 파일을 내려받았습니다.');
+        showToast('CSV 파일을 내려받았어요.');
       } else if (appState.ready) {
         const candRows = await queryCandidates({ limit: 100 });
         exportTableToCsv(
@@ -344,7 +344,7 @@ function initExportMenu() {
           ['rank', 'team_key', 'display_name', 'genre', 'score', 'n_branch', 'last_seen'],
           candRows.map((r, i) => [i + 1, r.team_key, r.display_name || r.team_key, r.primary_genre || '', r.score ?? '', r.n_branch ?? 0, r.last_seen || ''])
         );
-        showToast('상위 후보 100팀 CSV를 내려받았습니다.');
+        showToast('상위 후보 100팀 CSV를 내려받았어요.');
       }
     }
   });
@@ -480,7 +480,7 @@ async function renderCurrentView() {
     delete root.dataset.skelPending;
     if (seq !== renderSeq) return;
     console.error(err);
-    setGlobalError(`화면을 불러오는 중 오류가 발생했습니다. ${friendlySqlError(err)}`, err);
+    setGlobalError(`화면을 불러오는 중 오류가 발생했어요. ${friendlySqlError(err)}`, err);
     setStatus('오류 발생', false);
   }
 }
@@ -662,7 +662,7 @@ async function boot() {
   } catch (err) {
     console.error(err);
     setStatus('초기화 실패', false);
-    setGlobalError(`앱을 초기화하지 못했습니다. ${friendlySqlError(err)}`, err);
+    setGlobalError(`앱을 초기화하지 못했어요. ${friendlySqlError(err)}`, err);
   }
 }
 

@@ -43,7 +43,7 @@ function todayHtml(today, verdicts, todoOnly) {
       ${rows.length ? `<div class="table-wrap"><table class="data-table stack-table rv-table">
         <thead><tr><th class="num col-fit">순서</th><th class="col-name">팀</th><th>확인할 것</th><th>근거</th><th>검수</th></tr></thead>
         <tbody>${rows.map(r => todayRowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>`
-        : '<p class="small muted">남은 것이 없습니다.</p>'}
+        : '<p class="small muted">남은 것이 없어요.</p>'}
     </section>`;
 }
 
@@ -79,7 +79,7 @@ export async function renderReviewView(root) {
             <thead><tr><th class="col-name">팀</th><th>확인할 것</th><th>근거</th><th>검수</th></tr></thead>
             <tbody>${shown.map(r => rowHtml(r, verdicts[verdictKey(r)])).join('')}</tbody></table></div>
             ${hidden > 0 ? `<div class="more-row"><span>${fmtInt(shown.length)} / ${fmtInt(rows.length)}건</span><button type="button" class="btn btn-sm" data-rv-more="${escapeHtml(g.reason)}">${fmtInt(hidden)}건 더 보기</button></div>` : ''}`
-            : '<p class="small muted">남은 것이 없습니다.</p>'}
+            : '<p class="small muted">남은 것이 없어요.</p>'}
         </section>`;
     }).join('');
     page.innerHTML = `
@@ -97,7 +97,7 @@ export async function renderReviewView(root) {
       </div>
       <div class="alerts-type-chips rv-chips" role="group" aria-label="이유">${chips}</div>
       ${!team && !ui.reason ? todayHtml(today, verdicts, ui.todoOnly) : ''}
-      ${all.length ? body : '<section class="block"><p class="muted">검수 목록(review_queue.csv)이 아직 없습니다 — scripts/review_queue.py 를 돌리면 생깁니다.</p></section>'}
+      ${all.length ? body : '<section class="block"><p class="muted">검수 목록(review_queue.csv)이 아직 없어요 — scripts/review_queue.py 를 돌리면 생겨요.</p></section>'}
       <p class="small muted place-evidence">근거: 검수 목록 = scripts/review_queue.py (기성 의심 · 동명 위험 · 중복 의심 · 연결 애매 · 신인 미확인 · 표시 이름 이상 · 장르 추정·빈칸) · 표본 = scripts/quality_sample.py (달마다 항목별 30개, 고정 씨앗) · 결과는 이 브라우저에만 저장돼요</p>`;
   };
 

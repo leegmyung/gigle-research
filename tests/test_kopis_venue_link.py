@@ -110,6 +110,18 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(i, 0)
         self.assertIn("홀", why)
 
+    def test_generic_hall_word_is_not_evidence(self):
+        """'티켓링크 라이브 아레나 (핸드볼경기장)' 의 '라이브' 가 '뮤즈라이브' 안에 있다고 핸드볼경기장 공연이 뮤즈라이브(237석)로
+        붙던 일 (2026-11-29 메이저 공연장 점검 — 뮤즈라이브 객석이 5003석으로 잘못 들어감)."""
+        f = fac(fcltynm="올림픽공원", adres="서울특별시 송파구 올림픽로 424 올림픽공원 (방이동)", mt13cnt=3, la=37.52, lo=127.12,
+                halls=[{"name": "티켓링크 라이브 아레나 (핸드볼경기장)", "id": "FC1-02", "seats": 5003},
+                       {"name": "올림픽홀", "id": "FC1-03", "seats": 2452}, {"name": "뮤즈라이브", "id": "FC1-04", "seats": 237}])
+        e = entry(name="뮤즈라이브", address="서울 송파구 올림픽로 424 (올림픽공원 올림픽홀)", district="송파구", lat=None, lon=None)
+        i, _ = kl.link(kl.site(f, "티켓링크 라이브 아레나 (핸드볼경기장)"), [e])
+        self.assertIsNone(i)
+        i, _ = kl.link(kl.site(f, "뮤즈라이브"), [e])
+        self.assertEqual(i, 0)
+
     def test_side_hall_does_not_link_to_other_hall_at_same_address(self):
         f = fac(fcltynm="부평아트센터", adres="인천광역시 부평구 부평대로 166", mt13cnt=4, la=37.5, lo=126.7, province="인천",
                 halls=[{"name": "해누리극장", "id": "FC1-01", "seats": 900}, {"name": "달누리극장", "id": "FC1-02", "seats": 300},

@@ -4,6 +4,7 @@
  * 2-4: 순위 옆 지난달/지난주 대비 ▲▼ 텍스트 및 300위 밖 구간 포맷
  */
 import { ALL_BRANCHES } from '../state.js';
+import { venueSizeUpTo } from '../easy_terms.js';
 import {
   escapeHtml, fmtInt, INFO_TIPS, infoTip, STAGE_META, STAGE_ORDER, TERMS,
 } from '../ui.js';
@@ -68,8 +69,8 @@ export function presetChartNoteHtml(presetId) {
   const c = PRESET_CHART[presetId];
   if (!c) return '';
   const rel = c.same
-    ? `차트의 '${c.label}'과 같은 조건입니다 — 여기선 다른 조건을 더 걸 수 있고, 차트는 순위와 지난주 대비를 보여 줍니다`
-    : `차트의 '${c.label}'은 아직 언급 없는 신인만 따로 매긴 순위입니다 — 여기선 첫 발매 1년 안의 모든 후보를 조건으로 거릅니다`;
+    ? `차트의 '${c.label}'과 같은 조건이에요 — 여기선 다른 조건을 더 걸 수 있고, 차트는 순위와 지난주 대비를 보여 줘요`
+    : `차트의 '${c.label}'은 아직 언급 없는 신인만 따로 매긴 순위예요 — 여기선 첫 발매 1년 안의 모든 후보를 조건으로 걸러요`;
   return `<p class="disc-preset-note small" role="note">${escapeHtml(rel)} · <a href="${c.href}">차트에서 순위로 보기 →</a></p>`;
 }
 
@@ -161,7 +162,8 @@ export function buildActiveFilterChips(appState) {
   return chips;
 }
 
-const TIER_OPTIONS = [['S', 'S만 (~150명)'], ['M', 'M 이하 (~400명)'], ['L', 'L 이하 (~1,000명)']];
+// 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일)
+const TIER_OPTIONS = ['S', 'M', 'L'].map(k => [k, venueSizeUpTo(k)]);
 
 export function activePresetOf(appState) {
   return appState.candPreset
@@ -196,7 +198,7 @@ export function renderCandPanelHtml({ appState, counts }) {
   const cityOpts = [...(counts.cities || new Map()).entries()].sort((a, b) => b[1] - a[1]);
   const citySel = counts.hasCityData
     ? `<select id="candCitySel" class="select dp-select" aria-label="활동 도시"><option value="">모든 도시</option>${cityOpts.map(([n, k]) => `<option value="${escapeHtml(n)}"${appState.candCity === n ? ' selected' : ''}>${escapeHtml(n)} (${fmtInt(k)})</option>`).join('')}</select>`
-    : '<p class="small muted dp-sub">팀별 활동 도시 자료(team_cities.csv)가 아직 없습니다.</p>';
+    : '<p class="small muted dp-sub">팀별 활동 도시 자료(team_cities.csv)가 아직 없어요.</p>';
   const teamBody = `
     <div class="dp-label">장르</div><div class="cf-pop-opts cf-pop-scroll">${genres}</div>${genreInf}
     <div class="dp-label">지역</div><div class="cf-pop-opts">${optBtn('data-set-region', regionActive ? '' : 'non_seoul', '지방 씬 (서울 외)', counts.hasCityData ? counts.nonSeoul : '준비 중', regionActive)}</div>
@@ -212,10 +214,10 @@ export function renderCandPanelHtml({ appState, counts }) {
   const tiers = counts.hasLadder
     ? [optBtn('data-set-tier', '', '크기 상관없음', counts.total, !appState.candTier),
       ...TIER_OPTIONS.map(([t, lbl]) => optBtn('data-set-tier', t, lbl, counts.tiers?.[t] ?? 0, appState.candTier === t))].join('')
-    : '<p class="small muted">공연장 크기 사다리 자료(venue_ladder.json)가 아직 없습니다.</p>';
+    : '<p class="small muted">공연장 크기 사다리 자료(venue_ladder.json)가 아직 없어요.</p>';
   const signalBody = `<div class="dp-label">신호 종류</div><div class="cf-pop-opts">${branches}</div>
     <div class="dp-label">가장 큰 무대 크기</div><div class="cf-pop-opts">${tiers}</div>
-    <p class="small muted dp-sub">크기를 모르는 공연장만 선 팀은 크기를 고르면 빠집니다</p>`;
+    <p class="small muted dp-sub">크기를 모르는 공연장만 선 팀은 크기를 고르면 빠져요</p>`;
 
   const moves = [['new', '새로 들어옴'], ['riser', '상승'], ['upcoming', '예정 공연']]
     .map(([k, lbl]) => optBtn('data-move-chip', k, lbl, counts.moves[k] || 0, appState.candMove === k)).join('');
@@ -224,7 +226,7 @@ export function renderCandPanelHtml({ appState, counts }) {
     </select>`;
   const changeBody = `<div class="dp-label">최근 활동 (마지막 신호)</div>${periodSel}
     <div class="dp-label">변화</div><div class="cf-pop-opts">${moves}</div>
-    <p class="small muted dp-sub">'떠오르는 팀'은 위 프리셋 줄에 있습니다</p>`;
+    <p class="small muted dp-sub">'떠오르는 팀'은 위 프리셋 줄에 있어요</p>`;
 
   const criteriaBody = `<div class="cf-pop-criteria">
       <label class="cf-crit-row"><span>신인 기준(년)</span><input type="number" id="candNewcomerInp" class="input input-num" min="1" max="15" value="${c.newcomer_years}"></label>
@@ -239,7 +241,7 @@ export function renderCandPanelHtml({ appState, counts }) {
     ${group('신호', signalBody)}
     ${group('변화', changeBody)}
     ${group('세부 기준', criteriaBody, false)}
-    <p class="small muted dp-foot">조건은 주소에 남습니다 · 발굴 단계 4(졸업)는 기본 숨김</p>`;
+    <p class="small muted dp-foot">조건은 주소에 남아요 · 발굴 단계 4(졸업)는 기본 숨김</p>`;
 }
 
 /** 발굴 결과 위 줄 — [+ 필터 추가](패널 여닫기) · 검색 · 보기 [표 | 색 지도] · 조건 꼬리표(ⓧ) · 모두 지우기 */
@@ -259,7 +261,7 @@ export function renderCandResultsBarHtml({ appState, panelOpen = false, regionCi
   const isHeat = appState.candView === 'heat';
   const chipsHtml = activeChips.map(ch => (ch.removable
     ? `<span class="cf-chip" data-chip-key="${escapeHtml(ch.key)}"><span>${escapeHtml(ch.label)}</span><button type="button" class="cf-chip-x" data-remove-filter="${escapeHtml(ch.key)}" aria-label="${escapeHtml(ch.label)} 필터 지우기">×</button></span>`
-    : `<span class="cf-chip is-derived" title="프리셋에 포함된 조건입니다">${escapeHtml(ch.label)}</span>`)).join('');
+    : `<span class="cf-chip is-derived" title="프리셋에 포함된 조건이에요">${escapeHtml(ch.label)}</span>`)).join('');
   return `
     <div class="dr-bar">
       <button type="button" class="btn btn-sm dr-filter-toggle${panelOpen ? ' is-active' : ''}" id="candMobileFilterToggle" aria-controls="candPanel" aria-expanded="${panelOpen ? 'true' : 'false'}">${panelOpen ? '필터 닫기 ▴' : '+ 필터 추가 ▾'}${removableCount ? ` <span class="cf-count-num">${removableCount}</span>` : ''}</button>

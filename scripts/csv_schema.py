@@ -21,7 +21,7 @@ RELEASE_SOURCES = {
 }
 GIG_SOURCES = {"indiego", "indistreet", "sangsangmadang", "manual", "regional", "festival", "kopis"}   # regional: 지역 음악창작소·지역 페스티벌 (collect_regional_gigs) · festival: 큰 페스티벌 본무대 라인업(collect_festival_lineups — 화면 정보만, 점수·검증에 안 씀) · kopis: 공연예술통합전산망 대중음악 공연(collect_kopis)
 PRESS_SOURCES = {"musicy", "rhythmer", "liak", "izm", "weiv", "youtube", "rss", "manual",
-                 "visla", "overtone", "instagram", "hiphople", "trackzero"}
+                 "visla", "overtone", "instagram", "hiphople", "trackzero", "the_edit"}   # the_edit: 디에디트 주목할 뮤지션 (collect_article_picks.py)
 OUTCOME_SOURCES = {"manual", "aside", "musicy", "izm", "khha", "busanrock"}   # musicy·izm: 연말 결산 올해의 신인 (collect_year_end_rookies.py) · khha·busanrock: 공식 페이지 (collect_outcome_pages.py)
 
 RELEASE_TYPES = {"single", "EP", "LP", "OST", "compilation"}
@@ -198,6 +198,8 @@ TABLES = {
             F("artist_handle", "handle"),      # 태그된 아티스트 인스타 계정 (이름 맞추기의 핵심 열쇠)
             F("is_sponsored", "flag01"),       # 협찬·광고 글이면 1 → 신호에서 제외
             F("genre"),                        # 매체가 붙인 장르 글자(음악취향Y '장르'·overtone 'Genre'·VISLA 장르 태그, 2026-11-28~)
+            F("event_date", "date"),           # 인스타 라인업 공지 본문의 공연 날짜(scripts/insta_lineup.py, 2026-11-29~) — 빈칸이면 글 올린 날
+            F("venue_text"),                   # 공연장이 아닌 계정 글에 태그된 공연장 계정 '@계정' (빈칸이면 outlet)
         ],
         "key": ("url", "artist_text"),
     },

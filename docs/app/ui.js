@@ -1,6 +1,7 @@
 import { appState, exportTableToCsv, isWatched } from './state.js';
 import { downloadBlob, emitToast, escapeHtml, recentMonths, toNumOrNull } from './util.js';
 import { WATCH_LABELS } from './watch_labels.js';
+import { gradeLabel, OUTCOME_GRADE } from './easy_terms.js';
 export { downloadBlob, emitToast, escapeHtml, recentMonths, toNumOrNull };
 import { INFO_TIPS, infoTip, wireInfoTips, closeInfoTip } from './components/infotip.js';
 export { INFO_TIPS, infoTip, wireInfoTips, closeInfoTip };
@@ -68,35 +69,32 @@ export const ROLE_META = {
     label: '발굴',
     fullLabel: '발굴 (점수 반영)',
     timelineLabel: '발굴',
-    title: '발굴 출처: 후보 점수 계산에 반영됩니다.',
+    title: '발굴 출처: 후보 점수 계산에 반영돼요.',
   },
   context: {
-    label: '맥락',
-    fullLabel: '맥락 (약하게)',
-    timelineLabel: '맥락',
-    title: '큰 매거진: 팀 참고용이며 후보 점수에는 약하게만 반영됩니다.',
+    label: '보조',
+    fullLabel: '보조 (약하게)',
+    timelineLabel: '보조',
+    title: '큰 매거진: 팀 참고용이며 후보 점수에는 약하게만 반영돼요.',
   },
   pending: {
     label: '검증 대기',
     fullLabel: '검증 대기',
     timelineLabel: '참고',
     unscoredTitle: '점수에 안 쓰는 출처 — 검증 대기',
-    title: '점수에 안 쓰는 출처 — 검증 대기: 수집 기간이 짧거나 검토 중이라 점수에 반영하지 않습니다.',
+    title: '점수에 안 쓰는 출처 — 검증 대기: 수집 기간이 짧거나 검토 중이라 점수에 반영하지 않아요.',
   },
   excluded: {
     label: '제외',
     fullLabel: '제외',
     timelineLabel: '참고',
     unscoredTitle: '점수에 안 쓰는 출처 — 제외',
-    title: '점수에 안 쓰는 출처 — 제외: 과거 검증에서 변별력이 없어 점수에서 제외됩니다.',
+    title: '점수에 안 쓰는 출처 — 제외: 과거 검증에서 변별력이 없어 점수에서 제외돼요.',
   },
 };
 
-export const GRADE_META = {
-  S: { label: 'S', title: `S등급 ${TERMS.outcome}` },
-  A: { label: 'A', title: `A등급 ${TERMS.outcome}` },
-  B: { label: 'B', title: `B등급 ${TERMS.outcome}` },
-};
+// 수상·선정 등급 화면 글자 — easy_terms.OUTCOME_GRADE 한 곳에서 (2026-11-29 용어 통일)
+export const GRADE_META = Object.fromEntries(Object.entries(OUTCOME_GRADE).map(([k, g]) => [k, { label: g.label, title: g.tip }]));
 
 export function isLoweredOutcomeResult(result, sourceRoles = null) {
   const val = String(result || '').trim().toLowerCase();
@@ -147,7 +145,8 @@ export function gradeBadgeHtml(grade, opts = {}) {
   const nomineeTag = opts.isNominee
     ? '<span class="outcome-nominee-tag" title="상 후보·최종 후보 — 프로그램 기본 등급보다 한 단계 낮춰 집계">후보</span>'
     : '';
-  return `<span class="grade-badge grade-${g}" title="${escapeHtml(tip)}">${g}</span>${nomineeTag}`;
+  const text = opts.withCode ? gradeLabel(g, { withCode: true }) : m.label;   // 검증 화면은 코드(S·A·B) 같이
+  return `<span class="grade-badge grade-${g}" title="${escapeHtml(tip)}">${escapeHtml(text)}</span>${nomineeTag}`;
 }
 
 /** '공연:indistreet' / '선정·지원:band_discovery' → { branch, code, label } */
@@ -500,7 +499,7 @@ export function summarizeWhyTeam({ scored, profile, timeline, precedents }) {
       `${name}의 점수 근거: ${scorePartsLine(scored) || '점수 구성 자료 없음'}.`
     );
   } else {
-    lines.push(`${josa(name, '은', '는')} 현재 필터·신호 기간 기준 점수 산정 대상 밖이지만 기록된 신호 ${timeline.length}건이 있습니다.`);
+    lines.push(`${josa(name, '은', '는')} 현재 필터·신호 기간 기준 점수 산정 대상 밖이지만 기록된 신호 ${timeline.length}건이 있어요.`);
   }
 
   if (timeline.length) {
@@ -509,10 +508,10 @@ export function summarizeWhyTeam({ scored, profile, timeline, precedents }) {
     const latestDate = formatSignalDate(latest.signal_date, latest.branch);
     const latestWhere = latest.program_label || latest.venue || SOURCE_LABELS[latest.source] || latest.source || '';
     lines.push(
-      `우리 데이터 첫 등장은 ${first}이며, 총 ${timeline.length}건의 신호 중 가장 최근 기록은 ${latestDate} ${latest.branch}(${latestWhere})입니다.`
+      `우리 데이터 첫 등장은 ${first}이며, 총 ${timeline.length}건의 신호 중 가장 최근 기록은 ${latestDate} ${latest.branch}(${latestWhere})예요.`
     );
   } else {
-    lines.push('현재 기록된 세부 신호가 없습니다.');
+    lines.push('현재 기록된 세부 신호가 없어요.');
   }
 
   if (precedents && precedents.length) {
@@ -521,10 +520,10 @@ export function summarizeWhyTeam({ scored, profile, timeline, precedents }) {
       ? ` (첫 신호 후 약 ${top.months_signal_to_outcome}개월)`
       : '';
     lines.push(
-      `비슷한 경로(${top.shared_list})를 밟은 과거 수상 팀으로 ${top.display_name}(${top.outcome_label}${mTxt}) 등 ${precedents.length}팀이 있습니다.`
+      `비슷한 경로(${top.shared_list})를 밟은 과거 수상 팀으로 ${top.display_name}(${top.outcome_label}${mTxt}) 등 ${precedents.length}팀이 있어요.`
     );
   } else {
-    lines.push('아직 겹치는 선정·공연장·매체 경로를 가진 과거 수상 팀 선례는 충분하지 않습니다.');
+    lines.push('아직 겹치는 선정·공연장·매체 경로를 가진 과거 수상 팀 선례는 충분하지 않아요.');
   }
 
   return lines;
@@ -533,13 +532,13 @@ export function summarizeWhyTeam({ scored, profile, timeline, precedents }) {
 export function friendlySqlError(err) {
   const raw = String(err?.message || err || '알 수 없는 오류');
   if (raw.includes('Parser Error') || raw.includes('syntax error')) {
-    return `SQL 문법 오류입니다. 쉼표·괄호·따옴표를 확인해 주세요. (${raw})`;
+    return `SQL 문법 오류예요. 쉼표·괄호·따옴표를 확인해 주세요. (${raw})`;
   }
   if (raw.includes('does not exist') || raw.includes('Catalog Error')) {
-    return `표나 열 이름을 찾을 수 없습니다. 사용 가능한 표는 signals, teams, outcomes, programs, links, videos, images 입니다. (${raw})`;
+    return `표나 열 이름을 찾을 수 없어요. 사용 가능한 표는 signals, teams, outcomes, programs, links, videos, images예요. (${raw})`;
   }
   if (raw.includes('Binder Error')) {
-    return `열 이름이나 자료형이 맞지 않습니다. (${raw})`;
+    return `열 이름이나 자료형이 맞지 않아요. (${raw})`;
   }
   return raw;
 }
@@ -594,7 +593,7 @@ export function routeBackLabel(route) {
 
 export function renderEmptyState({
   title = '',
-  message = '조건에 맞는 결과가 없습니다. 필터 조건을 줄여 보거나 초기화해 확인해 보세요.',
+  message = '조건에 맞는 결과가 없어요. 필터 조건을 줄여 보거나 초기화해 확인해 보세요.',
   showReset = true,
   actionLabel = '',
   actionHref = '',
@@ -602,7 +601,7 @@ export function renderEmptyState({
 } = {}) {
   const bodyText = title && message && title !== message
     ? `${title}. ${message}`
-    : (message || title || '표시할 항목이 없습니다.');
+    : (message || title || '표시할 항목이 없어요.');
   let actionHtml = '';
   if (actionLabel && actionHref) {
     actionHtml = `<a class="btn btn-primary" href="${escapeHtml(actionHref)}"${actionAttrs ? ` ${actionAttrs}` : ''}>${escapeHtml(actionLabel)}</a>`;
@@ -746,7 +745,7 @@ export function renderOutcomeGradeGuideHtml({ sourceRoles = null, gradeRows = []
       : '—';
     return `
       <tr>
-        <td class="nowrap">${gradeBadgeHtml(g.grade, { weight: g.weight })}</td>
+        <td class="nowrap">${gradeBadgeHtml(g.grade, { weight: g.weight, withCode: true })}</td>
         <td class="num nowrap mono">${fmtInt(g.weight)}</td>
         <td>${progs.length ? escapeHtml(progs.join(' · ')) : '<span class="muted">—</span>'}</td>
         <td class="num nowrap">${countTxt}</td>
@@ -757,7 +756,7 @@ export function renderOutcomeGradeGuideHtml({ sourceRoles = null, gradeRows = []
   const rulesLines = [];
   if (lowerResults.length) {
     rulesLines.push(
-      `<li><strong>후보 등급 하향</strong>: 결과가 <strong>${escapeHtml(lowerLabels.join('·'))}</strong>(<code>${escapeHtml(lowerResults.join(', '))}</code>)인 기록은 프로그램 기본 등급보다 한 단계 아래로 집계합니다(최하 등급은 유지, 수상·최종 선정은 기본 등급).</li>`
+      `<li><strong>후보 등급 하향</strong>: 결과가 <strong>${escapeHtml(lowerLabels.join('·'))}</strong>(<code>${escapeHtml(lowerResults.join(', '))}</code>)인 기록은 프로그램 기본 등급보다 한 단계 아래로 집계해요(최하 등급은 유지, 수상·최종 선정은 기본 등급).</li>`
     );
   }
   if (excludedEntries.length) {
@@ -859,12 +858,12 @@ const WEAK_GENRE_TAGS = {
   inferred: { label: '추정', title: '추정 장르', tip: INFO_TIPS.genre_inferred },
   review: {
     label: '추정', title: '매체 리뷰로 짐작한 장르',   // 화면 글자는 '추정' 하나로 (docs/ux_simplify_2026-11-28.md ⑥) — 근거는 말풍선
-    tip: { what: '웹진 리뷰(음악취향Y·overtone·VISLA)가 붙인 장르입니다. 곡·앨범 하나의 장르라 팀 장르와 다를 수 있어 약하게 표시합니다.',
+    tip: { what: '웹진 리뷰(음악취향Y·overtone·VISLA)가 붙인 장르예요. 곡·앨범 하나의 장르라 팀 장르와 다를 수 있어 약하게 표시해요.',
            period: '받은 리뷰 기록 기준', compare: '플랫폼 장르·확실한 출처가 없는 팀 대상' },
   },
   inferred_low: {
     label: '추정', title: '확신 낮은 추정 장르 (같은 무대 1팀으로 짐작)',
-    tip: { what: '같은 무대에 장르를 아는 팀이 1팀뿐이라 그 팀의 장르로 짐작했습니다. 맞는 비율이 절반 정도라 참고로만 보세요.',
+    tip: { what: '같은 무대에 장르를 아는 팀이 1팀뿐이라 그 팀의 장르로 짐작했어요. 맞는 비율이 절반 정도라 참고로만 보세요.',
            period: '누적 공연 기록 기준', compare: '다른 방법으로 장르를 못 정한 팀 대상' },
   },
 };
@@ -1083,11 +1082,11 @@ export function renderTableCsvBtn(id = '', label = 'CSV 내려받기') {
 
 export function triggerTableCsvExport({ filename, headers, rows } = {}) {
   if (!headers || !headers.length || !rows || !rows.length) {
-    emitToast('내려받을 행이 없습니다.');
+    emitToast('내려받을 행이 없어요.');
     return false;
   }
   exportTableToCsv(filename || `crate_digger_${appState.dataEnd || 'export'}.csv`, headers, rows);
-  emitToast('CSV 파일을 내려받았습니다.');
+  emitToast('CSV 파일을 내려받았어요.');
   return true;
 }
 
@@ -1116,13 +1115,13 @@ export const STAGE_META = {
     code: 3,
     short: '선정',
     label: '선정·수상 후보',
-    next: '큰 상·선정(S·A등급)을 받으면 \'졸업\'',
+    next: '큰 상·선정(최상위·주요 상)을 받으면 \'졸업\'',
   },
   4: {
     code: 4,
     short: '졸업',
     label: '졸업',
-    next: '최고 단계 도달 (S·A등급 수상·선정 또는 유명 팀)',
+    next: '최고 단계 도달 (최상위·주요 상 수상·선정 또는 유명 팀)',
   },
 };
 
