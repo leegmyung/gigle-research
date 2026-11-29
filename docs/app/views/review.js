@@ -6,7 +6,7 @@ import { appState } from '../state.js';
 import { escapeHtml, fmtInt, SOURCE_LABELS } from '../ui.js';
 import { easyEventText, easyText } from '../easy_terms.js';
 import {
-  freshVerdicts, groupByReason, linksHtml, machineBadgeHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
+  freshVerdicts, groupByReason, linksHtml, machineBadgeHtml, webCheckHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
   subjectHref, verdictControlsHtml, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
 } from '../review_data.js';
 
@@ -23,7 +23,7 @@ function rowHtml(r, v) {
   return `
     <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
-      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyEventText(r.detail, SOURCE_LABELS))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${machineBadgeHtml(r)}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyEventText(r.detail, SOURCE_LABELS))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}

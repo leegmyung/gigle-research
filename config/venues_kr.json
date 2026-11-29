@@ -3065,16 +3065,16 @@
    "district": "송파구",
    "address": "서울 송파구 올림픽로 424 (올림픽공원 올림픽홀)",
    "type": "hall",
-   "capacity": 5003,
+   "capacity": 237,
    "status": "open",
    "sources": [
     {
-     "url": "https://namu.wiki/w/%EA%B3%B5%EC%97%B0%EC%9E%A5",
-     "note": "나무위키 '공연장' 좌석 수 표 (2026-11 열람)"
-    },
-    {
      "url": "https://m.search.naver.com/search.naver?query=%EB%AE%A4%EC%A6%88%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%84%9C%EC%9A%B8",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 네이버 플레이스 '올림픽홀 뮤즈라이브' 공연 중(2026-04~12)"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
+     "note": "KOPIS 공연시설 정보 — 올림픽공원 홀 목록: 뮤즈라이브 237석"
     }
    ],
    "checked": "2026-11-27",
@@ -3087,9 +3087,9 @@
    "geo_confidence": "high",
    "geo_method": "address",
    "geo_checked": "2026-11-28",
-   "capacity_note": "KOPIS 등록 객석 수 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음, 2026-11-29 확인)",
+   "capacity_note": "KOPIS 등록 객석 수 237석 (올림픽공원 FC001247-04 '뮤즈라이브', 2026-11-29 확인) — 예전 5003석은 핸드볼경기장 홀을 잘못 이은 값",
    "kopis_ids": [
-    "FC001247-02"
+    "FC001247-04"
    ]
   },
   {
@@ -39650,6 +39650,225 @@
    "geo_confidence": "high",
    "geo_method": "kopis",
    "geo_checked": "2026-11-29"
+  },
+  {
+   "name": "올림픽공원 티켓링크 라이브 아레나",
+   "aliases": [
+    "올림픽공원 핸드볼경기장",
+    "SK올림픽핸드볼경기장",
+    "티켓링크 라이브 아레나 (핸드볼경기장)"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "송파구",
+   "address": "서울특별시 송파구 올림픽로 424 올림픽공원",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '티켓링크 라이브 아레나 (핸드볼경기장)' — 체육관형 공연장",
+   "capacity": 5003,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 40일, 마지막 2027-01-03 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
+     "note": "KOPIS 공연시설 정보 — 올림픽공원 · 티켓링크 라이브 아레나 (핸드볼경기장): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001247-02"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.52112,
+   "lon": 127.128364,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 올림픽공원 시설 전체 기준(홀 위치 아님)"
+  },
+  {
+   "name": "잠실종합운동장 주경기장",
+   "aliases": [
+    "잠실 올림픽주경기장",
+    "서울올림픽주경기장"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "송파구",
+   "address": "서울특별시 송파구 올림픽로 25",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '주경기장' — 경기장",
+   "capacity": 65599,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 0일, 마지막 ? (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001837",
+     "note": "KOPIS 공연시설 정보 — 잠실종합운동장 · 주경기장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001837-05"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 65599석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.514093,
+   "lon": 127.074953,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
+   "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
+  },
+  {
+   "name": "서울 예술의전당 콘서트홀",
+   "aliases": [
+    "예술의전당 콘서트홀"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "서초구",
+   "address": "서울특별시 서초구 남부순환로 2406",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '콘서트홀' — 대형 공연장(콘서트홀·극장)",
+   "capacity": 2505,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 0일, 마지막 ? (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000001",
+     "note": "KOPIS 공연시설 정보 — 예술의전당 [서울] · 콘서트홀: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000001-03"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 2505석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.47869,
+   "lon": 127.011824,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
+   "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
+  },
+  {
+   "name": "서울 예술의전당 오페라극장",
+   "aliases": [
+    "예술의전당 오페라극장"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "서초구",
+   "address": "서울특별시 서초구 남부순환로 2406",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '오페라극장' — 대형 공연장(콘서트홀·극장)",
+   "capacity": 2283,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 0일, 마지막 ? (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000001",
+     "note": "KOPIS 공연시설 정보 — 예술의전당 [서울] · 오페라극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000001-06"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 2283석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.47869,
+   "lon": 127.011824,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
+   "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
+  },
+  {
+   "name": "국립극장 해오름극장",
+   "aliases": [
+    "해오름극장"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "중구",
+   "address": "서울특별시 중구 장충단로 59",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '해오름극장' — 대형 공연장(콘서트홀·극장)",
+   "capacity": 1221,
+   "status": "open",
+   "status_note": "KOPIS 대중음악 공연 1일, 마지막 2025-12-05 (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000003",
+     "note": "KOPIS 공연시설 정보 — 국립극장 · 해오름극장: 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000003-03"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1221석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.552315,
+   "lon": 126.999636,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
+   "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
+  },
+  {
+   "name": "블루스퀘어 우리은행홀",
+   "aliases": [
+    "블루스퀘어 신한카드홀",
+    "블루스퀘어 인터파크홀"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "용산구",
+   "address": "서울특별시 용산구 이태원로 294",
+   "type": "hall",
+   "type_basis": "KOPIS 홀 이름 '우리은행홀 (구. 인터파크홀, 구. 신한카드홀)' — 대형 공연장(콘서트홀·극장)",
+   "capacity": 1766,
+   "status": "unknown",
+   "status_note": "KOPIS 대중음악 공연 0일, 마지막 ? (2026-11-29 확인)",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000031",
+     "note": "KOPIS 공연시설 정보 — 블루스퀘어 · 우리은행홀 (구. 인터파크홀, 구. 신한카드홀): 주소·좌표·객석"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC000031-01"
+   ],
+   "capacity_note": "KOPIS 등록 객석 수 1766석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "lat": 37.540872,
+   "lon": 127.00244,
+   "geo_confidence": "medium",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
+   "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
   }
  ]
 }

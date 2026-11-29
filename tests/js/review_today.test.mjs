@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   rowLinks, linksHtml, verdictHelp, todayEta, todayRowHtml, parseReviewCsv, machineBadgeHtml, withSampleRows,
-  saveVerdict, readVerdicts, freshVerdicts, verdictsCsv, resetReviewMemory,
+  saveVerdict, readVerdicts, freshVerdicts, verdictsCsv, resetReviewMemory, webCheckHtml,
 } from '../../docs/app/review_data.js';
 
 const ROW = {
@@ -127,4 +127,20 @@ test('핵심 값이 바뀐 줄의 옛 판정은 다시 보게 한다 (문장만 
   const fresh = freshVerdicts(rows, verdicts);
   assert.deepEqual(Object.keys(fresh).sort(), ['b|genre', 'c|genre', 'd|genre', 'gone|genre']);
   assert.ok(verdicts['a|genre']);                                  // 원본은 그대로
+});
+
+test('웹 확인 기록: 검색해 본 날짜·결과 한 줄·열어 본 링크를 보여 주고, 기록이 없으면 빈칸', () => {
+  const row = { web_checked: '2026-11-29', web_note: '검색했지만 근거 없음 <b>', web_links: JSON.stringify(['https://a.test/x', 'javascript:alert(1)']) };
+  const html = webCheckHtml(row);
+  assert.match(html, /class="[^"]*rv-web/);
+  assert.match(html, /웹 검색으로 먼저 확인 \(2026-11-29\)/);
+  assert.match(html, /검색했지만 근거 없음 &lt;b&gt;/);
+  assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g) || []).length, 1);
+  assert.equal(webCheckHtml({}), '');
+  assert.equal(webCheckHtml({ web_note: '날짜 없음' }), '');
+  assert.match(webCheckHtml({ web_checked: '2026-11-29', web_links: '깨진 글자' }), /2026-11-29/);
+});
+
+test('오늘 볼 줄에 웹 확인 기록이 같이 보인다', () => {
+  assert.match(todayRowHtml({ ...ROW, web_checked: '2026-11-29', web_note: '데뷔 기록 못 찾음', web_links: '[]' }, undefined), /데뷔 기록 못 찾음/);
 });

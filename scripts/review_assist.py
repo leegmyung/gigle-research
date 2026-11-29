@@ -208,6 +208,24 @@ def branch_counts(signals: Iterable[Mapping], keys: Set[str]) -> Dict[str, Dict[
     return out
 
 
+# ---------- 5.5 웹 확인 기록 ----------
+def add_web_checks(rows: Sequence[Mapping], checks: Mapping[str, Mapping]) -> List[dict]:
+    """사람에게 넘기기 전에 웹 검색으로 먼저 확인한 기록(config/review_web_checks.json — 키 = 팀 키|이유 코드)을 줄에 붙인다.
+    web_checked(날짜)·web_note(검색 결과 한 줄 — '검색했지만 근거 없음' 포함)·web_links(JSON 주소 목록).
+    기록에 key_hash 가 있는데 지금 줄의 핵심 값 지문과 다르면 붙이지 않는다(값이 바뀌었으니 다시 검색)."""
+    out: List[dict] = []
+    for r in rows:
+        c = checks.get(f"{r.get('team_key')}|{r.get('reason')}") or {}
+        stale = bool(c.get("key_hash") and r.get("key_hash") and c["key_hash"] != r["key_hash"])
+        if not c.get("checked") or stale:
+            out.append({**r, "web_checked": "", "web_note": "", "web_links": ""})
+            continue
+        links = [u for u in c.get("links") or [] if re.match(r"https?://", str(u), re.I)]
+        out.append({**r, "web_checked": str(c["checked"]), "web_note": str(c.get("note") or ""),
+                    "web_links": json.dumps(links, ensure_ascii=False)})
+    return out
+
+
 # ---------- 6. 오늘 먼저 볼 것 ----------
 def _take(pool: Sequence[Mapping], n: int, used: Dict[str, int], taken: Set[Tuple[str, str]]) -> List[Mapping]:
     out: List[Mapping] = []
@@ -225,7 +243,9 @@ def _take(pool: Sequence[Mapping], n: int, used: Dict[str, int], taken: Set[Tupl
 
 def pick_today(queue: Sequence[Mapping], sample: Sequence[Mapping]) -> List[dict]:
     """오늘 먼저 볼 줄 — 상위 50 팀의 문제(우선순위 → 순위) → 수상·선정 팀 → 표본 검사 항목마다 첫 줄.
-    앞 묶음이 모자라면 다음 묶음에서 채운다. 한 팀은 두 줄까지."""
+    앞 묶음이 모자라면 다음 묶음에서 채운다. 한 팀은 두 줄까지.
+    검수 목록 줄은 웹 검색으로 먼저 확인한(web_checked) 줄만 올린다 — 검색 한 번이면 풀리는 줄을 사람에게 먼저 넘기지 않는다."""
+    queue = [r for r in queue if r.get("web_checked")]
     def rank(r: Mapping) -> int:
         return int(r["rank"]) if str(r.get("rank") or "").isdigit() else 10 ** 9
 

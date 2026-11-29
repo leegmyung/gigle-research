@@ -2076,13 +2076,13 @@
    "added_by": "kopis"
   },
   "뮤즈라이브": {
-   "capacity": 5003,
-   "tier": "XL",
+   "capacity": 237,
+   "tier": "M",
    "checked": "2026-11-29",
-   "seats": 5003,
+   "seats": 237,
    "standing": null,
    "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
-   "source_note": "KOPIS 공연시설 정보 '올림픽공원 · 티켓링크 라이브 아레나 (핸드볼경기장)' 등록 객석 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "source_note": "KOPIS 공연시설 정보 올림픽공원 FC001247-04 '뮤즈라이브' 237석 (2026-11-29 바로잡음 — 예전 5003석은 핸드볼경기장 홀)",
    "confidence": "mid",
    "added_by": "kopis"
   },
@@ -8347,6 +8347,72 @@
    "source": "https://www.spacecloud.kr/space/65545",
    "source_note": "스페이스클라우드 대관 안내 '고라니특공대 · 공간유형 공연장 · 264㎡ · 수용인원 최대 130명 · 지하 1층'(상수동) — 좌석 수는 따로 없음 (웹 검색 확인)",
    "confidence": "mid"
+  },
+  "올림픽공원 티켓링크 라이브 아레나": {
+   "capacity": 5003,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 5003,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001247",
+   "source_note": "KOPIS 공연시설 정보 '올림픽공원 · 티켓링크 라이브 아레나 (핸드볼경기장)' 등록 객석 5003석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
+  },
+  "잠실종합운동장 주경기장": {
+   "capacity": 65599,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 65599,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001837",
+   "source_note": "KOPIS 공연시설 정보 '잠실종합운동장 · 주경기장' 등록 객석 65599석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
+  },
+  "서울 예술의전당 콘서트홀": {
+   "capacity": 2505,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 2505,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000001",
+   "source_note": "KOPIS 공연시설 정보 '예술의전당 [서울] · 콘서트홀' 등록 객석 2505석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
+  },
+  "서울 예술의전당 오페라극장": {
+   "capacity": 2283,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 2283,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000001",
+   "source_note": "KOPIS 공연시설 정보 '예술의전당 [서울] · 오페라극장' 등록 객석 2283석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
+  },
+  "국립극장 해오름극장": {
+   "capacity": 1221,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 1221,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000003",
+   "source_note": "KOPIS 공연시설 정보 '국립극장 · 해오름극장' 등록 객석 1221석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
+  },
+  "블루스퀘어 우리은행홀": {
+   "capacity": 1766,
+   "tier": "XL",
+   "checked": "2026-11-29",
+   "seats": 1766,
+   "standing": null,
+   "source": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC000031",
+   "source_note": "KOPIS 공연시설 정보 '블루스퀘어 · 우리은행홀 (구. 인터파크홀, 구. 신한카드홀)' 등록 객석 1766석 (좌석 기준 — 스탠딩은 더 많을 수 있음)",
+   "confidence": "mid",
+   "added_by": "kopis"
   }
  }
 }

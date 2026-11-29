@@ -109,7 +109,7 @@ class BuildQueueTest(unittest.TestCase):
         self.assertEqual([r["reason"] for r in rows if r["team_key"] == "x"], ["link_mid"])
 
     def test_optional_evidence_columns_are_written(self):
-        self.assertEqual(rq.COLUMNS[-4:], ["summary", "links", "key_hash", "sub_keys"])
+        self.assertEqual(rq.COLUMNS[-7:], ["summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links"])
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "today.csv"
             rq.write_csv([{**self.rows[0], "summary": "첫 포착 2024", "links": "[]", "today_order": "1", "today_group": "상위 50 팀"}],

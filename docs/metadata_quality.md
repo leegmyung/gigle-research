@@ -23,7 +23,16 @@
 |---|---|---|---|
 | 1. 자동 검사 | 스크립트 · 매일 21시 | 형식·범위·중복·급감 같은 규칙 27개 | `scripts/data_checks.py` → [data_checks.md](data_checks.md) |
 | 2. 출처끼리 대조 | 스크립트 · 매주 | 같은 값을 두 곳에서 받아 서로 맞는지(데뷔 연도, 인스타 계정, 페스티벌 날짜) | `scripts/quality_scorecard.py` 일치율 |
+| 2.5 웹 검색으로 먼저 확인 | 작업자(AI) · 사람에게 넘기기 전 | 검수 목록 줄마다 검색 한 번(팀 이름 + 데뷔/첫 싱글, 공연장 이름 + 대관/수용 인원 등) — 답이 나오면 근거 링크와 함께 설정 파일에 옮기고, 안 나오면 '검색했지만 근거 없음'을 기록 | `config/review_web_checks.json` (날짜 · 결과 한 줄 · 본 곳) → `scripts/review_queue.py` 가 줄마다 `web_checked`·`web_note`·`web_links` 로 붙임 |
 | 3. 사람 확인 | 사람 · 수시 + 매달 표본 | 자동으로 판단 못 하는 것(동명이인·기성 의심 등) + 무작위 표본 | 앱 `#/review` (`scripts/review_queue.py` · `scripts/quality_sample.py`) |
+
+**2.5 단계 규칙 (2026-11-29 추가)** — 검색 한 번이면 답이 나오는 줄을 사람에게 넘기지 않습니다.
+
+- 사람에게 넘기기 전에 반드시 웹 검색을 먼저 합니다. 한 검색 엔진이 막히면 다른 엔진으로 바꿉니다. 공식 누리집·공식 계정·음원 사이트·기사·위키처럼 주소를 남길 수 있는 글만 근거로 씁니다.
+- **확실한 것만 설정에 옮깁니다**(틀린 값보다 빈칸). 데뷔일 → `debut_overrides` · 장르 → `genre_overrides` · 공연장 종류·크기 → `venues_kr`·`venue_capacity` · 같은 곳/다른 곳 → `venue_aliases` · 팀 연결 → `artist_aliases`·`link_blocklist`. 근거 링크와 확인 날짜를 꼭 적습니다.
+- 풀지 못한 줄은 `config/review_web_checks.json` 에 `팀 키|이유 코드` 로 **검색한 날·결과 한 줄·본 곳**을 남깁니다. 앱 `#/review` 가 그 한 줄('웹 검색으로 먼저 확인 (날짜) — …')을 보여 주므로, 사람은 '이미 검색해 봤고 이것까지 나왔다'를 알고 시작합니다.
+- **'오늘 먼저 볼 20개'에는 웹 확인 기록이 있는 줄만 오릅니다** — 아직 검색하지 않은 줄은 사람 차례가 아닙니다(전체 목록에는 그대로 보임).
+- 기록에 `key_hash`(검색 당시 핵심 값 지문)를 같이 적어 두면, 첫 포착일·계정 같은 핵심 값이 바뀌었을 때 기록이 떨어져 다시 검색 대상이 됩니다.
 
 사람이 확인한 결과는 이렇게 돌아옵니다. (반영하는 쪽 절차는 [review_apply_howto.md](review_apply_howto.md))
 
@@ -110,5 +119,6 @@
 | `docs/lab/data/quality_sample.csv` | 이달 정확도 표본(항목별 30개) | `scripts/quality_sample.py` |
 | `docs/lab/data/review_queue.csv` | 사람이 볼 의심 목록 | `scripts/review_queue.py` |
 | `config/review_confirmed.json` | 사람이 '맞음'으로 확인한 줄과 날짜 | `scripts/apply_review.py` |
+| `config/review_web_checks.json` | 사람에게 넘기기 전 웹 검색 기록(날짜·결과 한 줄·본 곳) | 작업자가 검색 뒤 직접 적음 ([review_web_check_2026-11-29.md](review_web_check_2026-11-29.md)) |
 | `config/quality_sample_results.json` | 표본 검사 결과(달·항목별 맞음/틀림/모름 수) | `scripts/apply_review.py` |
 | `records/review_results/` (공개 안 함) | 검수 결과 누적본 · 적용 제안 | `scripts/apply_review.py` |

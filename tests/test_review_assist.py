@@ -135,11 +135,48 @@ class ContextTest(unittest.TestCase):
         self.assertNotIn("summary", row)
 
 
+def wrow(*a, **k):
+    """웹 검색으로 먼저 확인했지만 못 푼 줄."""
+    return {**qrow(*a, **k), "web_checked": "2026-11-29", "web_note": "검색했지만 근거 없음", "web_links": "[]"}
+
+
+class WebCheckTest(unittest.TestCase):
+    CHECKS = {"a|genre": {"checked": "2026-11-29", "note": "검색했지만 근거 없음", "links": ["https://search.test/a"]},
+              "b|genre": {"checked": "2026-11-29", "note": "옛 값 기준 확인", "key_hash": "old"},
+              "c|genre": {"note": "날짜 없음"}}
+
+    def test_attaches_date_note_and_links(self):
+        row = qrow("a", "genre", 4)
+        out = ra.add_web_checks([row], self.CHECKS)
+        self.assertEqual((out[0]["web_checked"], out[0]["web_note"]), ("2026-11-29", "검색했지만 근거 없음"))
+        self.assertEqual(json.loads(out[0]["web_links"]), ["https://search.test/a"])
+        self.assertNotIn("web_checked", row)
+
+    def test_unchecked_row_gets_blank_columns(self):
+        out = ra.add_web_checks([qrow("z", "genre", 4)], self.CHECKS)
+        self.assertEqual((out[0]["web_checked"], out[0]["web_note"], out[0]["web_links"]), ("", "", ""))
+
+    def test_check_made_for_another_core_value_is_not_attached(self):
+        out = ra.add_web_checks([{**qrow("b", "genre", 4), "key_hash": "new"}], self.CHECKS)
+        self.assertEqual(out[0]["web_checked"], "")                       # 핵심 값이 바뀌면 다시 검색해야 한다
+        same = ra.add_web_checks([{**qrow("b", "genre", 4), "key_hash": "old"}], self.CHECKS)
+        self.assertEqual(same[0]["web_checked"], "2026-11-29")
+
+    def test_check_without_date_or_bad_links_is_ignored_safely(self):
+        self.assertEqual(ra.add_web_checks([qrow("c", "genre", 4)], self.CHECKS)[0]["web_checked"], "")
+        bad = {"a|genre": {"checked": "2026-11-29", "note": "n", "links": ["javascript:alert(1)", "https://ok.test/"]}}
+        self.assertEqual(json.loads(ra.add_web_checks([qrow("a", "genre", 4)], bad)[0]["web_links"]), ["https://ok.test/"])
+
+
 class TodayTest(unittest.TestCase):
+    def test_only_rows_already_searched_on_the_web_are_picked(self):
+        queue = [qrow("t1", "genre", 4, rank=1), wrow("t2", "genre", 4, rank=2), qrow("o1", "namesake", 1, outcome="1")]
+        self.assertEqual([r["team_key"] for r in ra.pick_today(queue, [])], ["t2"])
+
     def test_top50_then_outcome_then_one_sample_per_item(self):
-        queue = [qrow(f"t{i}", "genre", 4, rank=i) for i in range(1, 13)]
-        queue += [qrow("big", "established", 1, rank=40), qrow("far", "established", 1, rank=120)]
-        queue += [qrow(f"o{i}", "namesake", 1, outcome="1") for i in range(7)]
+        queue = [wrow(f"t{i}", "genre", 4, rank=i) for i in range(1, 13)]
+        queue += [wrow("big", "established", 1, rank=40), wrow("far", "established", 1, rank=120)]
+        queue += [wrow(f"o{i}", "namesake", 1, outcome="1") for i in range(7)]
         sample = [{**qrow(f"s{i}", f"sample_{item}@2026-11", 5), "item": item} for item in ("debut", "genre", "link", "lineup", "outcome")
                   for i in range(3)]
         today = ra.pick_today(queue, sample)
@@ -153,14 +190,14 @@ class TodayTest(unittest.TestCase):
         self.assertNotIn("far", [r["team_key"] for r in today])
 
     def test_short_groups_are_filled_from_the_next_one(self):
-        queue = [qrow("t1", "genre", 4, rank=3)] + [qrow(f"o{i}", "namesake", 1, outcome="1") for i in range(20)]
+        queue = [wrow("t1", "genre", 4, rank=3)] + [wrow(f"o{i}", "namesake", 1, outcome="1") for i in range(20)]
         today = ra.pick_today(queue, [])
         self.assertEqual(len(today), 15)                                   # 표본이 없으면 그만큼 짧다
         self.assertEqual([r["today_group"] for r in today].count("수상·선정 팀"), 14)
 
     def test_one_team_does_not_fill_the_list(self):
-        queue = [qrow("t1", r, p, rank=1) for r, p in (("established", 1), ("link_mid", 2), ("newcomer_unverified", 3), ("genre", 4))]
-        queue += [qrow(f"t{i}", "genre", 4, rank=i) for i in range(2, 30)]
+        queue = [wrow("t1", r, p, rank=1) for r, p in (("established", 1), ("link_mid", 2), ("newcomer_unverified", 3), ("genre", 4))]
+        queue += [wrow(f"t{i}", "genre", 4, rank=i) for i in range(2, 30)]
         today = ra.pick_today(queue, [])
         self.assertEqual([r["team_key"] for r in today].count("t1"), 2)    # 한 팀은 두 줄까지
 

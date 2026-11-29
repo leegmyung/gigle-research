@@ -15,6 +15,8 @@
 사람이 보기 전에 데이터로 풀 수 있는 것은 먼저 푼다(scripts/review_assist.py): 두 번째 출처가 확인한 인스타 연결은 빼고,
 프로필 없는 팀의 신인·장르 두 줄은 한 줄로, 줄마다 한 줄 요약(summary)·링크 묶음(links)을 붙인다.
 같이 만드는 파일: review_today.csv(오늘 먼저 볼 20개) · review_auto.json(줄어든 수·데뷔일 제안 후보).
+사람에게 넘기기 전에 웹 검색으로 먼저 확인한다 — 그 기록(config/review_web_checks.json: 날짜·결과 한 줄·링크)을 줄마다
+web_checked·web_note·web_links 로 붙이고, '오늘 먼저 볼 20개'는 검색해도 못 푼(web_checked 가 있는) 줄만 올린다.
 사람이 '맞음'으로 확인한 줄(config/review_confirmed.json — scripts/apply_review.py)은 근거 문장이 그대로인 동안 다시 넣지 않는다.
 연결표 원본(data/raw/state/)이 없으면 그 이유들은 건너뛴다(공개 저장소엔 결과 CSV만 올라감).
 """
@@ -47,7 +49,7 @@ REASONS: Dict[str, Tuple[str, int]] = {   # 이유 코드 → (이름, 우선순
 }
 VENUE_TYPE_TOP = 20      # #/review 에 올릴 공연장 수 (공연 밤 많은 순)
 COLUMNS = ["priority", "reason", "reason_label", "team_key", "display_name", "rank", "is_outcome", "detail", "evidence_url",
-           "summary", "links", "key_hash", "sub_keys"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
+           "summary", "links", "key_hash", "sub_keys", "web_checked", "web_note", "web_links"]   # summary·links = 선택 칸(판단 근거 — scripts/review_assist.py), 없어도 앱이 그대로 돈다
 TODAY_COLUMNS = COLUMNS + ["today_order", "today_group"]
 TODAY_OUT = LAB / "review_today.csv"     # 오늘 먼저 볼 20개 (앱 #/review 맨 위)
 AUTO_OUT = LAB / "review_auto.json"      # 데이터로 먼저 푼 것·데뷔일 제안 후보
@@ -58,6 +60,7 @@ MAX_ALIASES_SHOWN = 6      # '연결 애매' 줄에 보여 줄 묶인 표기 수
 MELON_ARTIST = "https://www.melon.com/artist/detail.htm?artistId={}"
 
 
+WEB_CHECKS = ROOT / "config" / "review_web_checks.json"   # 사람에게 넘기기 전에 웹 검색으로 먼저 확인한 기록 (날짜·결과 한 줄·링크)
 CONFIRMED = ROOT / "config" / "review_confirmed.json"   # 사람이 '맞음'으로 확인한 줄 (scripts/apply_review.py 가 씀)
 
 
@@ -392,6 +395,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for o in _csv(LAB / "outcomes.csv"):
         won[o["team_key"]] = won.get(o["team_key"], 0) + 1
     rows = ra.annotate(rows, teams, link_map, counts, won)
+    rows = ra.add_web_checks(rows, _json(WEB_CHECKS, {}).get("checks", {}))
+    web_done = sum(1 for r in rows if r["web_checked"])
     write_csv(rows)
     today = ra.pick_today(rows, ra.annotate(sample, teams, link_map, counts, won))
     write_csv(today, TODAY_OUT, TODAY_COLUMNS)
@@ -400,6 +405,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "as_of": as_of, "counts": {"before": before, "after": len(rows), "instagram_confirmed": before - after_links,
                                    "confirmed_by_human": by_human, "folded_profileless": folded, "newcomer_hints": hinted,
                                    "established": len(notes), "established_sure": len(candidates), "today": len(today),
+                                   "web_checked": web_done, "web_unchecked": len(rows) - web_done,
                                    "venue_type_need": vt_counts["need"], "venue_type_missing": vt_counts["type_missing"],
                                    "venue_size_missing": vt_counts["size_missing"], "venue_type_low": vt_counts["low_confidence"]},
         "debut_candidates": candidates,
@@ -411,7 +417,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     print(f"✅ 검수 목록 {len(rows)}줄 · 팀 {len({r['team_key'] for r in rows})} / 대상 {len(scope)} "
           f"({', '.join(f'{k} {v}' for k, v in counts.items())})"
           f" · 풀기 전 {before}줄 → 인스타 확인 {before - after_links} · 한 줄로 합침 {folded} · 사람이 확인 {by_human}"
-          f" · 기성 확실 {len(candidates)} · 오늘 먼저 볼 {len(today)}줄 → {OUT.relative_to(ROOT)}")
+          f" · 기성 확실 {len(candidates)} · 웹 검색으로 먼저 확인 {web_done}줄(아직 {len(rows) - web_done}줄) · 오늘 먼저 볼 {len(today)}줄 → {OUT.relative_to(ROOT)}")
     return 0
 
 

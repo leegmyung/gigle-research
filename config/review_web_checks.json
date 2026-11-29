@@ -1,0 +1,1979 @@
+{
+ "_설명": "검수 줄을 사람에게 넘기기 전에 웹 검색으로 먼저 확인한 기록 (scripts/review_queue.py 가 읽어 줄마다 web_checked·web_note·web_links 로 붙임, 앱 #/review 가 보여 줌). 키 = 팀 키|이유 코드(공연장은 검수 목록의 team_key 그대로), checked = 검색한 날, note = 검색 결과 한 줄('검색했지만 근거 없음' 포함), links = 본 곳, key_hash(선택) = 검색 당시 핵심 값 지문 — 값이 바뀌면 기록을 붙이지 않는다. 풀린 줄은 여기가 아니라 각 설정 파일에 근거와 함께 옮긴다.",
+ "updated": "2026-11-29",
+ "checks": {
+  "404|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=404%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "16a0f13c"
+  },
+  "800gondomar|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=800%20Gondomar%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "02db3a47"
+  },
+  "800gondomar|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=800%20Gondomar%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "cd0e158e"
+  },
+  "9001|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=9001%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "d5096e64"
+  },
+  "99네스티키즈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=99%27%20%EB%84%A4%EC%8A%A4%ED%8B%B0%20%ED%82%A4%EC%A6%88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "ee6af048"
+  },
+  "agnes|genre": {
+   "checked": "2026-11-29",
+   "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.cjazit.org/support/tune-up/entry/72/28048"
+   ],
+   "key_hash": "55b9f5c4"
+  },
+  "appi|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=appi%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f75342ea"
+  },
+  "archie|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=archie%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "5982289c"
+  },
+  "artis|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Artis%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "5b1dad1f"
+  },
+  "axmxp|namesake": {
+   "checked": "2026-11-29",
+   "note": "동명이인 아님으로 보임 — FNC 소속 신인 밴드 AxMxP가 페스티벌 기사에 나옴. 프로필 맞음(대형 기획사 신인)",
+   "links": [
+    "https://search.naver.com/search.naver?query=AxMxP%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
+   ],
+   "key_hash": "560b70f2"
+  },
+  "balancequeen69|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Balancequeen69%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c022ec12"
+  },
+  "balancequeenputtt|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Balancequeen%20%26%20Puttt%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "03fa61f4"
+  },
+  "bandits|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Bandits%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "030f2992"
+  },
+  "baritalia|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=bar%20italia%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "2f28c874"
+  },
+  "blight|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=BLIGHT%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "23bb34f2"
+  },
+  "blight|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=BLIGHT%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e9b69954"
+  },
+  "bulzamzi|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=BULZAMZI%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "d16e818f"
+  },
+  "chunkyandthepinknoise|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=CHUNKY%20AND%20THE%20PINK%20NOISE%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "af89d8b5"
+  },
+  "cosmos|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=COSMOS%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0b2e07f4"
+  },
+  "cott|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.cjazit.org/support/tune-up/entry/82/31161"
+   ],
+   "key_hash": "dd62fe48"
+  },
+  "cutty|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=CUTTY%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "99be0892"
+  },
+  "dallant|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=D%27allant%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "2acaf366"
+  },
+  "dineon|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Dine%20On%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "320dab34"
+  },
+  "djmuin|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=DJ%20Muin%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "6f038317"
+  },
+  "djsim|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=DJ%20SIM%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "eed9e0f1"
+  },
+  "djsim|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=DJ%20SIM%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "03fa61f4"
+  },
+  "dj이기철|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=DJ%EC%9D%B4%EA%B8%B0%EC%B2%A0%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "a30699fc"
+  },
+  "doo|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=DOO%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "43779a77"
+  },
+  "draink|established": {
+   "checked": "2026-11-29",
+   "note": "검색 결과 프로필은 '데뷔 2021-11-19 싱글 춤이나 출래'(2002년생) — 멜론 2018 기록은 다른 사람 것일 수 있음",
+   "links": [
+    "https://search.naver.com/search.naver?query=Drain%20K%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "7536fa72"
+  },
+  "draink|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "데뷔 2021-11-19 싱글 '춤이나 출래'(검색 결과 프로필) — 멜론 2018 기록과 달라 사람 확인 필요",
+   "links": [
+    "https://search.naver.com/search.naver?query=Drain%20K%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "5b1dad1f"
+  },
+  "eastpaw|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Eastpaw%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "39c49733"
+  },
+  "flashflooddarlings|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://music.bugs.co.kr/album/482917"
+   ],
+   "key_hash": "96aed3ed"
+  },
+  "freewill|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=FREEWILL%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "4e1cc167"
+  },
+  "freewill|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=FREEWILL%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "8cc11029"
+  },
+  "frnk|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=FRNK%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0b23c0a2"
+  },
+  "fruitiger|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Fruitiger%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "28d355d1"
+  },
+  "gwamegi|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Gwamegi%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "d537048d"
+  },
+  "hofe|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=HOFE%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "28d355d1"
+  },
+  "ikas|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=IKAS%C3%89%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "3fb55242"
+  },
+  "ikas|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=IKAS%C3%89%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "03fa61f4"
+  },
+  "ikkyunakajima|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=ikkyu%20nakajima%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f75342ea"
+  },
+  "irismondo|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=IRIS%20MONDO%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "b5a262c0"
+  },
+  "irismondo|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=IRIS%20MONDO%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c022ec12"
+  },
+  "isaac|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=ISAAC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "22a910b3"
+  },
+  "jaeghang|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=JAEGHANG%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "cd8b7aac"
+  },
+  "jejucomedyclub|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=JEJU%20COMEDY%20CLUB%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f664c132"
+  },
+  "kisewa|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Kisewa%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "b5a262c0"
+  },
+  "kisewa|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Kisewa%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0b23c0a2"
+  },
+  "kokeshi|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=KOKESHI%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "62d97f32"
+  },
+  "lazarusvendetta|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=LAZARUS%20VENDETTA%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "33e6ee42"
+  },
+  "marv|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=MARV%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f664c132"
+  },
+  "moanzy|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=MOANZY%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "90f77c60"
+  },
+  "myy|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=MYY.%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e29e08c3"
+  },
+  "nahua|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Nahua%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "ce209c3f"
+  },
+  "namdocalling|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=NAMDO%20CALLING%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "6adee585"
+  },
+  "nestblurim|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Nest%20blurim%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "4cf4c22d"
+  },
+  "neverandno|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=neverandno%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "5d64ad74"
+  },
+  "nobull|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=NO%20BULL%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "7dfd765d"
+  },
+  "norespectforbeauty|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=No%20Respect%20for%20Beauty%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "39d6d2b9"
+  },
+  "nsw윤|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=NSW%20%EC%9C%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "6f4288eb"
+  },
+  "oait|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=oait%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b7705f2f"
+  },
+  "ohdirtyfingers|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Oh%21%20Dirty%20Fingers%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "437536ba"
+  },
+  "oibro|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=OIBRO%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "96b1c0a0"
+  },
+  "palecistus|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=palecistus%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "19a6b2d4"
+  },
+  "pl|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=PL%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b7900451"
+  },
+  "pmkenobi|genre": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=PM%20KENOBI%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "57a8365f"
+  },
+  "profandatoryevisceration|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=ProfandatoryEvisceration%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e9b69954"
+  },
+  "rawmnincage|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=rawmn%20in%20cage%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "4ba3a31b"
+  },
+  "rifffool|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=Riff%20Fool%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c022ec12"
+  },
+  "root|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=ROOT%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "5a816ce5"
+  },
+  "sema|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=SEMA%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e8b62c27"
+  },
+  "shallowleve|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=shallow%20lev%C3%A9e%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "02db3a47"
+  },
+  "shallowleve|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=shallow%20lev%C3%A9e%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e0802f4f"
+  },
+  "suai|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=SUAI%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "95c0d752"
+  },
+  "tayan|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=TAYAN%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "479b81e3"
+  },
+  "unitkai|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=UNIT%20KAI%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "b5a262c0"
+  },
+  "unitkai|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=UNIT%20KAI%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "8f525bd2"
+  },
+  "venue:FC004798|venue": {
+   "checked": "2026-11-29",
+   "note": "다른 공연장 — 일러스타 스테이지는 유플렉스 12층, 언플러그드 신촌점은 11층. venue_aliases '묶지 않음'에 적음",
+   "links": [
+    "https://stage.illustar.net/directions"
+   ],
+   "key_hash": "dd1f8895"
+  },
+  "venue_type:DGT아트센터|venue_type": {
+   "checked": "2026-11-29",
+   "note": "크기 찾음 — KOPIS 등록 객석 60석 → venue_capacity 반영",
+   "links": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003882"
+   ],
+   "key_hash": "7a9707a4"
+  },
+  "venue_type:OL'55|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=OL%2755%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "46763c48"
+  },
+  "venue_type:SPACE SODA2002|venue_type": {
+   "checked": "2026-11-29",
+   "note": "종류 찾음 — 카페(고슴도치 티라미수) 겸 라이브 공연장, KOPIS 70석 → 라이브클럽(확신 보통)으로 반영",
+   "links": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003806",
+    "https://blog.naver.com/ju_wonaa/224120631363"
+   ],
+   "key_hash": "d86cb2a8"
+  },
+  "venue_type:고라니특공대|venue_type": {
+   "checked": "2026-11-29",
+   "note": "크기 찾음 — 대관 안내 '최대 130명·264㎡·지하 1층' → venue_capacity 반영",
+   "links": [
+    "https://www.spacecloud.kr/space/65545"
+   ],
+   "key_hash": "5573510b"
+  },
+  "venue_type:고인물|venue_type": {
+   "checked": "2026-11-29",
+   "note": "홍대 지하 1층 '복합문화공간'(인디스트릿 소개)까지만 — 종류를 정할 공식 소개·수용 인원 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B3%A0%EC%9D%B8%EB%AC%BC%20%EA%B3%B5%EC%97%B0%EC%9E%A5%20%EC%84%9C%EC%9A%B8%20%EC%9D%B8%EB%94%94"
+   ],
+   "key_hash": "10cc4aeb"
+  },
+  "venue_type:달빛산책|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8B%AC%EB%B9%9B%EC%82%B0%EC%B1%85%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "c0063735"
+  },
+  "venue_type:문래레코드|venue_type": {
+   "checked": "2026-11-29",
+   "note": "문래동 지하 재즈 공연 공간('오픈스튜디오' 공연, 비지정석) — KOPIS는 '기타(비공연장)'. 종류를 못 박을 공식 소개·좌석 수 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%AC%B8%EB%9E%98%EB%A0%88%EC%BD%94%EB%93%9C%20%EA%B3%B5%EC%97%B0"
+   ],
+   "key_hash": "167d93b6"
+  },
+  "venue_type:벤더|venue_type": {
+   "checked": "2026-11-29",
+   "note": "이름 연결 문제 — 마스터의 'Bender'(와우산로14길 지하 라이브하우스)와 같은 곳이라 한글 표기 '벤더'를 이었음. 수용 인원은 못 찾음(KOPIS 객석 0석)",
+   "links": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC002090"
+   ],
+   "key_hash": "c0cdb1db"
+  },
+  "venue_type:북두칠성도서관 아트훌|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B6%81%EB%91%90%EC%B9%A0%EC%84%B1%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%95%84%ED%8A%B8%ED%9B%8C%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "b613e6e6"
+  },
+  "venue_type:스케치홀|venue_type": {
+   "checked": "2026-11-29",
+   "note": "대학로 '스케치홀(구. 소극장 선물 1관)' 211석이 검색되지만, 우리 공연의 '스케치홀'이 그곳인지(도시 빈칸) 확인 못 해 그대로 둠",
+   "links": [
+    "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003462"
+   ],
+   "key_hash": "586bd464"
+  },
+  "venue_type:앨리웨이 탭하우스|venue_type": {
+   "checked": "2026-11-29",
+   "note": "크기 찾음 — 좌석 50·스탠딩 70(대관 밴드 공지, 확신 낮음) → venue_capacity 반영. 종류(펍)는 공식 소개 못 찾음",
+   "links": [
+    "https://www.mule.co.kr/bbs/info/contest?idx=69276482&v=v"
+   ],
+   "key_hash": "b70bc00f"
+  },
+  "venue_type:인천노크|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B8%EC%B2%9C%EB%85%B8%ED%81%AC%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "d41c1557"
+  },
+  "venue_type:인피니티클럽|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B8%ED%94%BC%EB%8B%88%ED%8B%B0%ED%81%B4%EB%9F%BD%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "dc153e21"
+  },
+  "venue_type:전남광주통합특별시 예술의전당|venue_type": {
+   "checked": "2026-11-29",
+   "note": "대극장 1,517석·소극장 464석 — 우리 공연이 어느 홀인지 몰라 크기를 못 정함",
+   "links": [
+    "https://gjart.gwangju.go.kr/ko/cmd.do?opencode=p0106"
+   ],
+   "key_hash": "95b1af5a"
+  },
+  "venue_type:제이에스아트홀&뮤직바|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%EC%95%84%ED%8A%B8%ED%99%80%26%EB%AE%A4%EC%A7%81%EB%B0%94%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "54dbaf6e"
+  },
+  "venue_type:카페 아이다호|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B9%B4%ED%8E%98%20%EC%95%84%EC%9D%B4%EB%8B%A4%ED%98%B8%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "a81a2bbc"
+  },
+  "venue_type:카페와안|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B9%B4%ED%8E%98%EC%99%80%EC%95%88%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "3d7d84fb"
+  },
+  "venue_type:퍼플홀|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8D%BC%ED%94%8C%ED%99%80%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "695fb6c7"
+  },
+  "venue_type:펫사운즈|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8E%AB%EC%82%AC%EC%9A%B4%EC%A6%88%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "224e1f08"
+  },
+  "venue_type:허밋|venue_type": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 수용 인원 근거 없음 — 대관 안내·KOPIS·후기에서 숫자를 못 찾음(종류는 공식 소개로 이미 확인됨)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%97%88%EB%B0%8B%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
+   ],
+   "key_hash": "ffb818a8"
+  },
+  "weego|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://music.bugs.co.kr/artist/80230666"
+   ],
+   "key_hash": "a3a21efd"
+  },
+  "youngk|namesake": {
+   "checked": "2026-11-29",
+   "note": "동명이인 아님 — 멜론 프로필은 DAY6 멤버 Young K(JYP) 본인, 솔로로 페스티벌·공연 출연. 대형 기획사 가수라 후보에서 뺄지는 사람 결정",
+   "links": [
+    "https://ko.wikipedia.org/wiki/Young_K"
+   ],
+   "key_hash": "9f7c939b"
+  },
+  "겨울에서봄|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B2%A8%EC%9A%B8%EC%97%90%EC%84%9C%EB%B4%84%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b25e695c"
+  },
+  "공|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B3%B5%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "ac04e82f"
+  },
+  "공공공|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B3%B5%EA%B3%B5%EA%B3%B5%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "52541cb6"
+  },
+  "구텐버즈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2012년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "http://www.musicy.kr/?c=review&gbn=viewok&ix=5489"
+   ],
+   "key_hash": "16a0f13c"
+  },
+  "그레이풀오션|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B7%B8%EB%A0%88%EC%9D%B4%ED%92%80%EC%98%A4%EC%85%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "59191490"
+  },
+  "김선빈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%EC%84%A0%EB%B9%88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "cd6a939e"
+  },
+  "김성화그룹|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%EC%84%B1%ED%99%94%20%EA%B7%B8%EB%A3%B9%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b25e695c"
+  },
+  "김지혜|genre": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%EC%A7%80%ED%98%9C%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "43de4535"
+  },
+  "김태춘|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%83%9C%EC%B6%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "31b7f168"
+  },
+  "김페리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "밴드 MAAN(2014 데뷔) 멤버 김페리로 보이지만 솔로 데뷔 시기 근거 없음",
+   "links": [
+    "https://namu.wiki/w/MAAN"
+   ],
+   "key_hash": "befa461c"
+  },
+  "김하온|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 — 2000년생 래퍼 HAON, 하이어뮤직에서 첫 미니앨범(2018 무렵). 정확한 데뷔일 글은 못 찾아 설정엔 안 넣음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%95%98%EC%98%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "aa00ecf1"
+  },
+  "김현정밴드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%98%84%EC%A0%95%EB%B0%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "26cc92a4"
+  },
+  "김활성|genre": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%99%9C%EC%84%B1%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "4981fb0c"
+  },
+  "깜귀|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성으로 보임 — 음악취향Y 2019-02 싱글 리뷰에 '데뷔 EP에 이은'이라 적힘. 데뷔 EP 날짜는 못 찾음",
+   "links": [
+    "http://www.musicy.kr/?c=review&gbn=viewok&ix=6565"
+   ],
+   "key_hash": "e3055891"
+  },
+  "노리플라이|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2011년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.genie.co.kr/detail/albumInfo?axnm=80262251"
+   ],
+   "key_hash": "6aabb071"
+  },
+  "노선|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%85%B8%EC%84%A0%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "20c95554"
+  },
+  "단감자밴드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8B%A8%EA%B0%90%EC%9E%90%EB%B0%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "2634f78d"
+  },
+  "더스트라이커스|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8D%94%20%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "721ecd06"
+  },
+  "더스트라이커스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8D%94%20%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "09242aad"
+  },
+  "더픽처스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8D%94%20%ED%94%BD%EC%B2%98%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "ce7badf2"
+  },
+  "데이먼스이어|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2017년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://namu.wiki/w/데이먼스%20이어"
+   ],
+   "key_hash": "e3055891"
+  },
+  "도그라스트페이지|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2020년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.instagram.com/band_doglastpage/",
+    "http://musicy.kr/?c=review&s=1&gbn=view&ix=8996"
+   ],
+   "key_hash": "bf9ecb83"
+  },
+  "딘|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://en.wikipedia.org/wiki/Dean_(South_Korean_singer)"
+   ],
+   "key_hash": "6e7853a5"
+  },
+  "램씨|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://namu.wiki/w/램씨"
+   ],
+   "key_hash": "8ced15fc"
+  },
+  "로니추|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A1%9C%EB%8B%88%20%EC%B6%94%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "13c95456"
+  },
+  "로우행잉프루츠|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2020년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.raonnews.com/news/article.html?no=3534"
+   ],
+   "key_hash": "45c2eec9"
+  },
+  "롤링쿼츠|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "첫 공식 싱글 'Blaze' 인터뷰는 있으나 발매 연도가 검색 결과에 안 보임",
+   "links": [
+    "https://namu.wiki/w/롤링쿼츠"
+   ],
+   "key_hash": "0342ea08"
+  },
+  "리메이|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A6%AC%EB%A9%94%EC%9D%B4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b9b8df51"
+  },
+  "릴체리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A6%B4%EC%B2%B4%EB%A6%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "7631873c"
+  },
+  "림하라|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.cjazit.org/support/tune-up/entry/35/19821"
+   ],
+   "key_hash": "94788097"
+  },
+  "마더바이브|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2018년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://namu.wiki/w/마더바이브"
+   ],
+   "key_hash": "12b6b2d3"
+  },
+  "머드더스튜던트|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://ko.wikipedia.org/wiki/머드_더_스튜던트"
+   ],
+   "key_hash": "002072a2"
+  },
+  "메스그램|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2014년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "http://www.musicy.kr/?c=choice&gbn=viewok&ix=4676"
+   ],
+   "key_hash": "42fdb546"
+  },
+  "모래|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%AA%A8%EB%9E%98%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "22a910b3"
+  },
+  "묵혼|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%AC%B5%ED%98%BC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0af56413"
+  },
+  "바버렛츠|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2014년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "http://www.acultures.com/sub/play_stars.html?GoIdx=1289&CatNo=12"
+   ],
+   "key_hash": "49c5615a"
+  },
+  "발로|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B0%9C%EB%A1%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "605bcdb5"
+  },
+  "밴드88|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B0%B4%EB%93%9C88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e3055891"
+  },
+  "보이드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "8cc11029"
+  },
+  "보이즈인더키친|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EC%A6%88%EC%9D%B8%EB%8D%94%ED%82%A4%EC%B9%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "13c95456"
+  },
+  "복밴드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B5%EB%B0%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "186677fd"
+  },
+  "볼빨간사춘기|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://en.wikipedia.org/wiki/BOL4"
+   ],
+   "key_hash": "a1614dc9"
+  },
+  "분홍7|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B6%84%ED%99%8D7%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "893bb292"
+  },
+  "블랙테일|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B8%94%EB%9E%99%ED%85%8C%EC%9D%BC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "dd54e88e"
+  },
+  "비단종|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.genie.co.kr/magazine/subMain?mgz_seq=5171"
+   ],
+   "key_hash": "893bb292"
+  },
+  "비지타큐|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B9%84%EC%A7%80%ED%83%80%20%ED%81%90%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "8f525bd2"
+  },
+  "빅바플|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B9%85%EB%B0%94%ED%94%8C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "5d64ad74"
+  },
+  "빅바플|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B9%85%EB%B0%94%ED%94%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e467c762"
+  },
+  "빌리카터|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B9%8C%EB%A6%AC%EC%B9%B4%ED%84%B0%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "3de5223f"
+  },
+  "빛과소음|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B9%9B%EA%B3%BC%EC%86%8C%EC%9D%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "a3a21efd"
+  },
+  "서보경|genre": {
+   "checked": "2026-11-29",
+   "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://maily.so/jazzdocent/posts/xyow3lg9r28"
+   ],
+   "key_hash": "e96d8143"
+  },
+  "서울상경음악단|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%84%9C%EC%9A%B8%EC%83%81%EA%B2%BD%EC%9D%8C%EC%95%85%EB%8B%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "03f6cd6c"
+  },
+  "성현|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%84%B1%ED%98%84%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "2dd46c57"
+  },
+  "소금|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2018년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://ko.wikipedia.org/wiki/소금_(가수)"
+   ],
+   "key_hash": "ccc55dc4"
+  },
+  "소란하는밤|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%86%8C%EB%9E%80%ED%95%98%EB%8A%94%20%EB%B0%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f6c5944e"
+  },
+  "소소욘|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%86%8C%EC%86%8C%EC%9A%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "a55a2940"
+  },
+  "소수빈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://namu.wiki/w/소수빈"
+   ],
+   "key_hash": "6cc6303e"
+  },
+  "소코도모|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%86%8C%EC%BD%94%EB%8F%84%EB%AA%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "46e961d6"
+  },
+  "손효진|established": {
+   "checked": "2026-11-29",
+   "note": "검색 결과에 '데뷔 2019년 싱글' 프로필이 같이 나오나 밴드(멤버 4명) 문서라 솔로 손효진과 같은지 확인 못 함",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%86%90%ED%9A%A8%EC%A7%84%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "cb0fab5f"
+  },
+  "스모킹리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8A%A4%EB%AA%A8%ED%82%B9%EB%A6%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "1c1d7367"
+  },
+  "스트릿베이비|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8A%A4%ED%8A%B8%EB%A6%BF%20%EB%B2%A0%EC%9D%B4%EB%B9%84%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "1dc7ee45"
+  },
+  "스티커몬어드벤처|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8A%A4%ED%8B%B0%EC%BB%A4%EB%AA%AC%EC%96%B4%EB%93%9C%EB%B2%A4%EC%B2%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "5ea8ba52"
+  },
+  "스파이키브랫츠|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8A%A4%ED%8C%8C%EC%9D%B4%ED%82%A4%20%EB%B8%8C%EB%9E%AB%EC%B8%A0%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "901c26b4"
+  },
+  "스핏온마이툼|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2020년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.instagram.com/spitonmytomb/",
+    "https://www.tonplein.com/"
+   ],
+   "key_hash": "d0aad69d"
+  },
+  "시스템서울|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%9C%EC%9A%B8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "4e0c2157"
+  },
+  "시온|namesake": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8B%9C%EC%98%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
+   ],
+   "key_hash": "b0737e20"
+  },
+  "시크릿아시안멘|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8B%9C%ED%81%AC%EB%A6%BF%EC%95%84%EC%8B%9C%EC%95%88%EB%A9%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "022290d7"
+  },
+  "신유미|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.melon.com/musicstory/inform.htm?mstorySeq=9082"
+   ],
+   "key_hash": "41cbde68"
+  },
+  "실키웜스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8B%A4%ED%82%A4%EC%9B%9C%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "3e336668"
+  },
+  "씨없는수박김대중|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2013년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.izm.co.kr/detail/artist?id=4630"
+   ],
+   "key_hash": "827268fb"
+  },
+  "아디오스오디오|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EB%94%94%EC%98%A4%EC%8A%A4%EC%98%A4%EB%94%94%EC%98%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c0eabefe"
+  },
+  "아랑|genre": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EB%9E%91%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "e96d8143"
+  },
+  "아벨abel|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EB%B2%A8%20ABEL%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "6d8a8408"
+  },
+  "아월|namesake": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EC%9B%94%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
+   ],
+   "key_hash": "144b49ae"
+  },
+  "아폴로18|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%ED%8F%B4%EB%A1%9C18%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e3b8fed6"
+  },
+  "안예은|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.tenasia.co.kr/article/2016112812624",
+    "https://en.wikipedia.org/wiki/Ahn_Ye-eun"
+   ],
+   "key_hash": "42fdb546"
+  },
+  "앤썸밴드|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%A4%EC%8D%B8%EB%B0%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "708e6960"
+  },
+  "앤썸밴드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%A4%EC%8D%B8%EB%B0%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0dc402b0"
+  },
+  "야광토끼|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2011년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.genie.co.kr/detail/albumInfo?axnm=80252681"
+   ],
+   "key_hash": "37b6ce97"
+  },
+  "양동욱밴드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%96%91%EB%8F%99%EC%9A%B1%20%EB%B0%B4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "90f77c60"
+  },
+  "양카일|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%96%91%EC%B9%B4%EC%9D%BC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "2307b036"
+  },
+  "언더독|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%96%B8%EB%8D%94%EB%8F%85%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "721d4a73"
+  },
+  "언에듀케이티드키드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.melon.com/musicstory/inform.htm?mstorySeq=9023"
+   ],
+   "key_hash": "6e9a27ea"
+  },
+  "엔분의일|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%97%94%EB%B6%84%EC%9D%98%EC%9D%BC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e3055891"
+  },
+  "예서|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%88%EC%84%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "44fa41d0"
+  },
+  "오늘도무사히|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%A4%EB%8A%98%EB%8F%84%20%EB%AC%B4%EC%82%AC%ED%9E%88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f4fdd17a"
+  },
+  "오이글리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%A4%EC%9D%B4%EA%B8%80%EB%A6%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f1cbd35a"
+  },
+  "오피아|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%A4%ED%94%BC%EC%95%84%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "02db3a47"
+  },
+  "옥민과땡여사|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%A5%EB%AF%BC%EA%B3%BC%EB%95%A1%EC%97%AC%EC%82%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "12b6b2d3"
+  },
+  "올키드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%98%AC%ED%82%A4%EB%93%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "901c26b4"
+  },
+  "와비킹|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%99%80%EB%B9%84%20%ED%82%B9%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "1c669ad6"
+  },
+  "왈리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%99%88%EB%A6%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f6723f0b"
+  },
+  "왓에버댓민즈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%99%93%EC%97%90%EB%B2%84%EB%8C%93%EB%AF%BC%EC%A6%88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f2811b93"
+  },
+  "우자앤쉐인|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2017년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.genie.co.kr/detail/artistInfo?xxnm=80607255"
+   ],
+   "key_hash": "e3055891"
+  },
+  "워나|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9B%8C%EB%82%98%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0ccceb20"
+  },
+  "웨이브투어스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://music.bugs.co.kr/artist/20089715/albums?type=RELEASE",
+    "https://music.apple.com/us/artist/wave-to-earth/1477295619"
+   ],
+   "key_hash": "3196ad09"
+  },
+  "위아영|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2017년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://namu.wiki/w/위아영"
+   ],
+   "key_hash": "7d2ff4f2"
+  },
+  "유종의미|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9C%A0%EC%A2%85%EC%9D%98%20%EB%AF%B8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "5b804bef"
+  },
+  "유키카|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://en.wikipedia.org/wiki/Yukika_Teramoto"
+   ],
+   "key_hash": "07028273"
+  },
+  "윤민서|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9C%A4%EB%AF%BC%EC%84%9C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e0f1dd31"
+  },
+  "이권형|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B4%EA%B6%8C%ED%98%95%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "ab135f91"
+  },
+  "이무진|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2021년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.melon.com/musicstory/inform.htm?mstorySeq=11341"
+   ],
+   "key_hash": "478924bd"
+  },
+  "이종후|genre": {
+   "checked": "2026-11-29",
+   "note": "검색했지만 근거 없음 — 이름이 같이 나오는 데뷔·발매 글이 없음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%A2%85%ED%9B%84%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "4981fb0c"
+  },
+  "이채언루트|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성으로 보임 — 2018년 정규 1집 기사 제목이 '다시 이채언루트'. 첫 발매일은 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B4%EC%B1%84%EC%96%B8%EB%A3%A8%ED%8A%B8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "1187ca56"
+  },
+  "이현석|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9D%B4%ED%98%84%EC%84%9D%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "b8c714cb"
+  },
+  "임진모|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9E%84%EC%A7%84%EB%AA%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "3d44fe32"
+  },
+  "입술을깨물다|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9E%85%EC%88%A0%EC%9D%84%EA%B9%A8%EB%AC%BC%EB%8B%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "9bdc0279"
+  },
+  "자이언티|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2011년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://ko.wikipedia.org/wiki/자이언티"
+   ],
+   "key_hash": "372cae93"
+  },
+  "재키|genre": {
+   "checked": "2026-11-29",
+   "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.cjazit.org/support/tune-up/entry/76/29887"
+   ],
+   "key_hash": "e96d8143"
+  },
+  "제이유나|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "http://www.melon.com/musicstory/detail.htm?mstorySeq=11118"
+   ],
+   "key_hash": "0b2e07f4"
+  },
+  "조광일|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://ko.wikipedia.org/wiki/조광일_(래퍼)"
+   ],
+   "key_hash": "ef3d73e6"
+  },
+  "조서현|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%A1%B0%EC%84%9C%ED%98%84%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0c1a64db"
+  },
+  "쥬이안|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%A5%AC%EC%9D%B4%EC%95%88%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "dea9dd52"
+  },
+  "지혜지수|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2021년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.stagepick.co.kr/artists/detail/72o3MT2Z7PXg77oN"
+   ],
+   "key_hash": "8e2fb7fb"
+  },
+  "차세대|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B0%A8%EC%84%B8%EB%8C%80%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "befa461c"
+  },
+  "차이니스풋볼|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B0%A8%EC%9D%B4%EB%8B%88%EC%8A%A4%20%ED%92%8B%EB%B3%BC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e0da17b4"
+  },
+  "채윤|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B1%84%EC%9C%A4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "5d64ad74"
+  },
+  "최서정|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B5%9C%EC%84%9C%EC%A0%95%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "1f8dca46"
+  },
+  "칠보장|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B9%A0%EB%B3%B4%EC%9E%A5%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "d3c8498f"
+  },
+  "콩코드|genre": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%BD%A9%EC%BD%94%EB%93%9C%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%9E%A5%EB%A5%B4%20%EC%86%8C%EA%B0%9C%20%EC%95%A8%EB%B2%94"
+   ],
+   "key_hash": "eac71536"
+  },
+  "쿠기|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2018년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.aomgofficial.com/coogie"
+   ],
+   "key_hash": "b8e3036f"
+  },
+  "크램|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%81%AC%EB%9E%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "0b2e07f4"
+  },
+  "크러쉬|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 — 2014년 발매곡이 음반 목록에 있음(나무위키). 정확한 데뷔일은 이 검색에서 못 박음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%81%AC%EB%9F%AC%EC%89%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "ee68e345"
+  },
+  "크리스마스권|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4%EA%B6%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "08c136bb"
+  },
+  "클라우드팩토리|established": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%8C%A9%ED%86%A0%EB%A6%AC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94%20%EC%B2%AB%20%EC%8B%B1%EA%B8%80%20EP%20%EA%B2%B0%EC%84%B1"
+   ],
+   "key_hash": "b5a262c0"
+  },
+  "텔레플라이|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%85%94%EB%A0%88%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "4fbcdac5"
+  },
+  "투아워유스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%88%AC%EC%95%84%EC%9B%8C%EC%9C%A0%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "f6233834"
+  },
+  "트리플에스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "인디 팀 아님 — 아이돌 그룹 tripleS(나무위키 활동 문서). 후보에서 뺄지는 사람 결정",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%A6%AC%ED%94%8C%EC%97%90%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "dc5ef432"
+  },
+  "파리아|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8C%8C%EB%A6%AC%EC%95%84%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c0eabefe"
+  },
+  "퍼거토리|genre": {
+   "checked": "2026-11-29",
+   "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.instagram.com/purgatory238/"
+   ],
+   "key_hash": "eac71536"
+  },
+  "퍼지퍼그|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8D%BC%EC%A7%80%ED%8D%BC%EA%B7%B8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "e3055891"
+  },
+  "페일패스트|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8E%98%EC%9D%BC%ED%8C%A8%EC%8A%A4%ED%8A%B8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "19a6b2d4"
+  },
+  "편힘찬|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8E%B8%ED%9E%98%EC%B0%AC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "62d97f32"
+  },
+  "폰부스|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8F%B0%EB%B6%80%EC%8A%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "36ea7e45"
+  },
+  "폴로다레드|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2021년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://ko.wikipedia.org/wiki/폴로다레드"
+   ],
+   "key_hash": "ceaed8c7"
+  },
+  "풀개러지|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%92%80%EA%B0%9C%EB%9F%AC%EC%A7%80%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "3b506b6d"
+  },
+  "프리윌|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%94%84%EB%A6%AC%EC%9C%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "457c5dac"
+  },
+  "하온|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%98%EC%98%A8%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "d5c19dfc"
+  },
+  "하이미스터메모리|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "기성 확인 — 데뷔 2007년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
+   "links": [
+    "https://www.stagepick.co.kr/artists/detail/sJoKTTp6XjX17ee8"
+   ],
+   "key_hash": "3207edb1"
+  },
+  "하츠웨이브|namesake": {
+   "checked": "2026-11-29",
+   "note": "동명이인 아님 — Mnet '스틸 하트 클럽'으로 결성된 카카오엔터 소속 밴드, 2026 상반기 데뷔. 프로필 맞음(대형 기획사 신인)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%98%EC%B8%A0%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
+   ],
+   "key_hash": "94d7101f"
+  },
+  "해일|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%B4%EC%9D%BC%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "76cdb8b9"
+  },
+  "해피이조코|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%B4%ED%94%BC%20%EC%9D%B4%EC%A1%B0%EC%BD%94%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "c022ec12"
+  },
+  "허성현|namesake": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=ROSIE%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
+   ],
+   "key_hash": "6ab4837b"
+  },
+  "헬리비젼hellivision|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%97%AC%EB%A6%AC%EB%B9%84%EC%A0%BC%20Hellivision%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "27d85c7b"
+  },
+  "호미들|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%98%B8%EB%AF%B8%EB%93%A4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "083613aa"
+  },
+  "홍해|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%99%8D%ED%95%B4%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
+   ],
+   "key_hash": "39bb50f5"
+  }
+ }
+}

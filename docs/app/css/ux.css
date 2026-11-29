@@ -356,6 +356,8 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .rv-help { margin-top: 2px; white-space: normal; color: var(--ink-muted); }
 /* 표본 줄: 기계가 먼저 본 답 (다른 출처와 일치·불일치) */
 .rv-machine-line { margin-top: 2px; white-space: normal; }
+.rv-web { margin-top: 2px; white-space: normal; color: var(--ink-muted); }
+.rv-web-tag { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
 .rv-machine { display: inline-block; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; white-space: nowrap; }
 .rv-machine.is-agree { color: var(--up, #1f7a3a); }
 .rv-machine.is-disagree { color: var(--down, #b3261e); border-color: currentColor; font-weight: 600; }

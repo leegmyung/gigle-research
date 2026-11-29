@@ -107,6 +107,19 @@ export function machineBadgeHtml(row) {
   return note ? `<div class="small muted rv-machine-line">기계 판단 없음 — ${note}</div>` : '';
 }
 
+/** 웹 확인 기록 — 사람에게 넘기기 전에 검색해 본 날짜·결과 한 줄·열어 본 링크 (config/review_web_checks.json). 기록이 없으면 '' */
+export function webCheckHtml(row) {
+  if (!row?.web_checked) return '';
+  let urls = [];
+  try {
+    const parsed = row.web_links ? JSON.parse(row.web_links) : [];
+    if (Array.isArray(parsed)) urls = parsed.filter(u => /^https?:\/\//i.test(String(u || '')));
+  } catch (_) { /* 깨진 칸 → 링크 없이 */ }
+  const links = urls.map((u, i) => ` <a class="rv-link" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">본 곳 ${i + 1} ↗</a>`).join('');
+  const note = row.web_note ? ` — ${escapeHtml(row.web_note)}` : '';
+  return `<div class="small rv-web"><span class="rv-web-tag">웹 검색으로 먼저 확인 (${escapeHtml(row.web_checked)})</span>${note}${links}</div>`;
+}
+
 /** 표본 검사 목록 한 번만 받기 — 파일이 없거나 실패하면 빈 목록 */
 export function loadReviewSample() {
   if (!sampleLoading) {
@@ -208,7 +221,7 @@ export function todayRowHtml(r, v) {
     <tr data-rv-row="${escapeHtml(verdictKey(r))}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="num col-fit" data-label="순서">${escapeHtml(r.today_order || '')}</td>
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a><div class="small muted">${escapeHtml(sub)}</div></td>
-      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(easyEventText(r.detail || '', SOURCE_LABELS))}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}${machineBadgeHtml(r)}</td>
+      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(easyEventText(r.detail || '', SOURCE_LABELS))}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}
