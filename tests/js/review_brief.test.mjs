@@ -180,3 +180,14 @@ test('공연장 종류·크기 확인 줄: 공연장 페이지 링크 · 메모 
   assert.equal(subjectHref2({ team_key: 'venue_type:Club 빵', display_name: 'Club 빵' }), '#/venue/Club%20%EB%B9%B5');
   assert.match(verdictHelp2("venue_type"), /메모에 종류/);
 });
+
+test('현황 브리핑: 줄 글 안의 팀 이름이 바로 링크, 팀으로 가는 \'팀 보기\' 단추는 없음 (이름 = 링크)', () => {
+  const items = briefItems({ alerts: ALERTS, health: HEALTH, review: REVIEW });
+  const html = briefHtml(items);
+  assert.match(html, /<a class="hb-name" href="#\/team\/c">씨<\/a>/);       // 오른 팀
+  assert.match(html, /<a class="hb-name" href="#\/team\/a">에이<\/a>/);     // 새 수상·선정 이름들도 각각
+  assert.match(html, /<a class="hb-name" href="#\/team\/e">이<\/a>/);
+  assert.doesNotMatch(html, /팀 보기 →/);
+  assert.match(html, /모두 보기 →/);                                         // 여러 팀이면 알림 모음으로 가는 단추는 그대로
+  assert.match(html, /검수하기 →/);
+});

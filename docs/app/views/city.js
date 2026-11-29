@@ -5,8 +5,13 @@
  * 전국이면 시·도 표, 지역에 들어가면 그 지역 공연·공연장 목록(components/place_panel.js — 고른 곳 맨 위, 가까운 지역 아래).
  * 자료: city_profiles.json · venue_profiles.json(좌표) · app/data/kr_sido.json(경계). 청취자(스트리밍 지역) 자료는 없다.
  */
-import { appState } from '../state.js';
-import { fetchJson, loadVenueProfiles, queryCandidates } from '../db.js';
+import { appState, syncHash } from '../state.js';
+import {
+  fetchJson, fetchText, loadVenueProfiles, parseCsvObjects, queryCandidates,
+} from '../db.js';
+import {
+  DEFAULT_FILTERS, cityQsString, freshness, genreOptions, parseCityQs,
+} from '../city_filters.js';
 import { loadCityProfiles, queryGigsAround } from '../db_venue.js';
 import { escapeHtml, fmtInt, fmtNum, naCell } from '../ui.js';
 import { aggregateBySido, aggregateVenuesBySido, sidoTableHtml, venuesInSido } from '../components/region_map.js';
@@ -21,8 +26,10 @@ import {
 } from './city_page.js';
 
 let mapMetric = 'venues'; // 고른 색 기준을 다시 들어와도 기억
+const GENRES_SHOWN = 12;  // 장르 고르기 목록 길이
 let mapScope = 'indie';   // 지도 숫자 범위: indie = 인디 공연이 있었던 공연장만(venue_profiles.scene), all = 전체
-let panelTab = 'upcoming'; // 지역 목록 패널 탭 (다가오는 공연 · 최근 공연 · 공연장)
+/** 고른 지역·목록 탭·필터 — 주소(#/cities?…, state.js cityMapQs)에서 읽고 바뀌면 다시 쓴다 (city_filters.js) */
+let cityState = parseCityQs('');
 
 function cardHtml(name, c, asOf, flow) {
   const low = (c.nights || 0) < LOW_COVERAGE_NIGHTS;
@@ -50,6 +57,8 @@ function cardHtml(name, c, asOf, flow) {
 
 /** @param {HTMLElement} host */
 export async function renderCitiesList(host) {
+  cityState = parseCityQs(appState.cityMapQs || '');
+  mapScope = cityState.scope === 'all' ? 'all' : 'indie';
   const [cp, vp, geo] = await Promise.all([loadCityProfiles(), loadVenueProfiles(), loadKrMap()]);
   if (!cp?.cities) {
     host.innerHTML = `<section class="block">${naCell('도시 프로필(city_profiles.json)이 아직 없어요', { block: true })}</section>`;
@@ -83,6 +92,8 @@ export async function renderCitiesList(host) {
     const b = e.target.closest('[data-map-scope]');
     if (!b || b.dataset.mapScope === mapScope) return;
     mapScope = b.dataset.mapScope;
+    cityState = { ...cityState, scope: mapScope === 'all' ? 'all' : '' };
+    writeCityUrl();
     renderCitiesList(host);
   });
 }
@@ -95,21 +106,43 @@ function scopedMap(cp, vp, asOf) {
   return { bySido: aggregateVenuesBySido(venues, asOf, { teamsBySido: all }).bySido, vp: { ...vp, venues } };
 }
 
-/** 패널 자료(공연 · 후보 순위) — 지역을 처음 누를 때 한 번만 */
+/** 지금 상태를 주소에 남긴다 — 화면을 다시 그리지 않게 replaceState (state.js 가 cityMapQs 로 다시 읽음) */
+function writeCityUrl() {
+  appState.cityMapQs = cityQsString(cityState);
+  syncHash(true);
+}
+
+/** 패널 자료(공연 · 후보 순위 · 좌표 없는 공연장의 주소 구) — 지역을 처음 누를 때 한 번만 */
 let panelDataPromise = null;
 function loadPanelData(asOf) {
   if (!panelDataPromise) {
     panelDataPromise = Promise.all([
       queryGigsAround(asOf, RECENT_DAYS, UPCOMING_DAYS),
       queryCandidates({ limit: 300 }).catch(() => []),
-    ]).then(([rows, cands]) => ({
+      fetchText('lab/data/venue_districts.csv', true).catch(() => null),
+    ]).then(([rows, cands, districtsCsv]) => ({
       gigs: splitGigs(groupGigs(rows), asOf),
-      candRank: new Map((cands || []).map(r => [r.team_key, { rank: Number(r.rank) || 0 }])),
+      candRank: new Map((cands || []).map((r, i) => [r.team_key, { rank: Number(r.rank) || i + 1 }])),   // 후보 목록 순서 = 순위
+      addressDistricts: addressDistrictRows(districtsCsv),
     })).catch(() => { panelDataPromise = null; return null; });
   }
   return panelDataPromise;
 }
 
+/** venue_districts.csv 중 좌표가 없어 주소의 구로 정한 줄(method=address) → [{ venue, sido, district }] */
+function addressDistrictRows(text) {
+  if (!text) return [];
+  return parseCsvObjects(text).filter(r => r.method === 'address' && r.venue && r.sido && r.district)
+    .map(r => ({ venue: r.venue, sido: r.sido, district: r.district }));
+}
+
+/** 지도 판정(좌표)에 주소로 정한 공연장을 더한 공연장 → 구 (지도 점은 없고 목록에만 나온다) */
+function withAddressVenues(sel, rows, venueInfo) {
+  if (!sel.byVenue || !rows.length) return sel;
+  const byVenue = new Map(sel.byVenue);
+  for (const r of rows) if (r.sido === sel.sido && venueInfo.has(r.venue) && !byVenue.has(r.venue)) byVenue.set(r.venue, r.district);
+  return { ...sel, byVenue };
+}
 /** 줄 오른쪽에 붙일 구역 이름: 시·도 단계는 시·군·구, 구가 있는 시는 그 안의 구 */
 function areaOfFor(sel) {
   if (!sel.district) return sel.byVenue || null;
@@ -129,6 +162,8 @@ function wireRegionMap(host, { geo, cp, vp, asOf }) {
   const venueInfo = new Map(venues.map(v => [v.name, v]));
   let sel = { sido: null };
   let seq = 0;
+  let waitingInitial = Boolean(cityState.sido && cityState.gu);   // 주소의 구는 경계를 받은 뒤에 고를 수 있다
+  let keepScroll = false;   // 필터만 바꿀 때 목록 스크롤 자리 지키기
   const drawTable = () => {
     if (!tableEl || !geo) return;
     tableEl.innerHTML = sidoTableHtml({ geo, bySido, metric: mapMetric });
@@ -138,33 +173,66 @@ function wireRegionMap(host, { geo, cp, vp, asOf }) {
     if (!sel.sido) { drawTable(); return; }
     const mine = (seq += 1);
     if (!tableEl.querySelector('[data-place-panel]')) tableEl.innerHTML = '<p class="small muted pp-loading">목록을 불러오는 중이에요…</p>';
-    const fallback = venuesInSido(venues, sel.sido, geo).map(v => v.name);
-    const [data, areas] = await Promise.all([
-      loadPanelData(asOf),
-      resolveAreas({ ...sel, fallback }, venues, code => loadSigungu(code, url => fetchJson(url, true))),
-    ]);
+    const data = await loadPanelData(asOf);
     if (mine !== seq || !host.isConnected) return;
     if (!data) { tableEl.innerHTML = naCell('공연 목록을 불러오지 못했어요', { block: true }); return; }
-    tableEl.innerHTML = panelHtml({ areas, tab: panelTab, gigs: data.gigs, venueInfo, candRank: data.candRank, areaOf: areaOfFor(sel) });
+    const full = withAddressVenues(sel, data.addressDistricts, venueInfo);
+    const fallback = venuesInSido(venues, sel.sido, geo).map(v => v.name);
+    const areas = await resolveAreas({ ...full, fallback }, venues, code => loadSigungu(code, url => fetchJson(url, true)));
+    if (mine !== seq || !host.isConnected) return;
+    const here = [...data.gigs.upcoming, ...data.gigs.recent].filter(g => areas.primary.venues.has(g.venue));
+    const scrollTop = tableEl.querySelector('.pp-body')?.scrollTop || 0;
+    tableEl.innerHTML = panelHtml({
+      areas, tab: cityState.tab, gigs: data.gigs, venueInfo, candRank: data.candRank, areaOf: areaOfFor(full), asOf,
+      filters: cityState, genres: genreOptions(here).slice(0, GENRES_SHOWN), fresh: freshness(appState.meta?.generated_at),
+    });
+    if (keepScroll) tableEl.querySelector('.pp-body')?.scrollTo({ top: scrollTop });
+    keepScroll = false;
   };
   const map = mountCityRegionMap(host.querySelector('#citiesRegionMap'), {
     geo, cp, vp: scoped.vp, asOf, metric: mapMetric, bySido,
+    initial: cityState.sido || null, initialDistrict: cityState.gu || null, initialSub: cityState.sub || null,
     onMetric: m => { mapMetric = m; if (!sel.sido) drawTable(); },
-    onSelect: s => { sel = s; drawPanel(); },
+    onSelect: s => {
+      sel = s;
+      const pending = waitingInitial && s.sido === cityState.sido && !s.sg;
+      if (!pending) {
+        waitingInitial = false;
+        cityState = { ...cityState, sido: s.sido || '', gu: s.district || '', sub: s.sub || '' };
+        writeCityUrl();
+      }
+      drawPanel();
+    },
   });
-  drawTable();
+  if (!cityState.sido) drawTable();
+  const update = (patch, { scroll = true } = {}) => {
+    cityState = { ...cityState, ...patch };
+    keepScroll = scroll;
+    writeCityUrl();
+    drawPanel();
+  };
   tableEl?.addEventListener('click', e => {
     const tab = e.target.closest('[data-pp-tab]');
     if (tab) {
-      if (tab.getAttribute('aria-disabled') === 'true' || tab.dataset.ppTab === panelTab) return;
-      panelTab = tab.dataset.ppTab;
-      drawPanel();
+      if (tab.getAttribute('aria-disabled') === 'true' || tab.dataset.ppTab === cityState.tab) return;
+      update({ tab: tab.dataset.ppTab }, { scroll: false });
       return;
     }
+    const f = e.target.closest('button[data-pp-f]');
+    if (f) {
+      if (f.dataset.ppF === 'period') update({ period: f.dataset.v });
+      else if (f.dataset.ppF === 'cand') update({ cand: !cityState.cand });
+      return;
+    }
+    if (e.target.closest('[data-pp-reset]')) { update({ ...DEFAULT_FILTERS }); return; }
     const b = e.target.closest('[data-sido-row]');
     if (!b || !map) return;
     map.zoomTo(b.dataset.sidoRow);
     host.querySelector('#citiesRegionMap')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  tableEl?.addEventListener('change', e => {
+    const sel2 = e.target.closest('select[data-pp-f]');
+    if (sel2) update({ [sel2.dataset.ppF]: sel2.value });
   });
   tableEl?.addEventListener('mouseover', e => {
     const row = e.target.closest('[data-pv]');

@@ -83,7 +83,7 @@ const CAND = new Map([['b', { rank: 11 }]]);
 test('패널: 맨 위 한 줄 요약 · 탭 3개(숫자) · 고른 지역이 먼저, 가까운 지역은 아래', () => {
   const gigs = splitGigs(groupGigs(ROWS), ASOF);
   const html = panelHtml({ areas: AREAS, tab: 'upcoming', gigs, venueInfo: VENUE_INFO, candRank: CAND });
-  assert.match(html, /이번 달 볼 만한 공연 <strong>2<\/strong>건/);
+  assert.match(html, /앞으로 30일 볼 만한 공연 <strong>2<\/strong>건/);
   assert.match(html, /우리 후보 <strong>1<\/strong>팀 출연/);
   assert.match(html, /data-pp-tab="upcoming"[^>]*aria-selected="true"[^>]*>다가오는 공연 <span[^>]*>2</);
   assert.match(html, /data-pp-tab="recent"[^>]*>최근 공연 <span[^>]*>1</);
@@ -118,4 +118,37 @@ test('비어 있으면 해요체 안내, 숫자 0 탭은 흐리게', () => {
   assert.match(html, /data-pp-tab="recent"[^>]*aria-disabled="true"/);
   assert.doesNotMatch(html, /습니다/);
   assert.deepEqual(tabCounts(empty, { upcoming: [], recent: [] }), { upcoming: 0, recent: 0, venues: 0 });
+});
+
+const BASE = { areas: AREAS, venueInfo: VENUE_INFO, candRank: CAND, asOf: ASOF };
+const G = () => splitGigs(groupGigs([...ROWS, { signal_date: ASOF, venue: '롤링홀', team_key: 'z', display_name: '오늘 팀', primary_genre: '힙합' }]), ASOF);
+
+test('상태 꼬리표: 오늘 공연이 다가오는 공연 맨 위 + 오늘, 나머지 예정, 최근은 지남', () => {
+  const html = panelHtml({ ...BASE, tab: 'upcoming', gigs: G() });
+  const first = html.indexOf('class="pp-row"');
+  assert.ok(html.indexOf('pp-status is-today">오늘<') > first);
+  assert.ok(html.indexOf('pp-status is-today') < html.indexOf('pp-status is-soon'));
+  assert.match(panelHtml({ ...BASE, tab: 'recent', gigs: G() }), /pp-status is-past">지남</);
+});
+
+test('필터 줄: 기간 3개·장르·크기·인디/대형·우리 후보만 — 고른 값이 반영되고, 공연장 탭엔 크기·인디/대형만', () => {
+  const html = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), filters: { period: 'week', genre: '', size: '', scene: '', cand: false }, genres: ['힙합', '록·밴드'] });
+  assert.match(html, /data-pp-f="period" data-v="week" aria-pressed="true"[^>]*>이번 주</);
+  assert.match(html, /<select class="pp-select" data-pp-f="genre" aria-label="장르">/);
+  assert.match(html, /<option value="M">중형<\/option>/);
+  assert.match(html, /data-pp-f="cand" aria-pressed="false"[^>]*>우리 후보 출연만</);
+  assert.match(html, /이번 주 볼 만한 공연/);
+  const cand = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), filters: { period: 'd30', genre: '', size: '', scene: '', cand: true } });
+  assert.match(cand, /data-pp-tab="upcoming"[^>]*>다가오는 공연 <span[^>]*>1</);   // 팀B(#11) 나오는 공연만
+  assert.match(cand, /data-pp-reset/);                                                // 고른 게 있으면 초기화
+  const venues = panelHtml({ ...BASE, tab: 'venues', gigs: G(), filters: { period: 'd30', genre: '', size: 'S', scene: '', cand: false } });
+  assert.doesNotMatch(venues, /data-pp-f="period"|data-pp-f="genre"|data-pp-f="cand"/);
+  assert.match(venues, /data-pp-tab="venues"[^>]*>공연장 <span[^>]*>1</);
+});
+
+test('최근 업데이트 줄: 24시간 넘으면 흐린 경고색', () => {
+  const fresh = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), fresh: { text: '최근 업데이트 11.29 14:14 · 3시간 전', stale: false } });
+  assert.match(fresh, /<p class="pp-fresh">최근 업데이트 11.29 14:14 · 3시간 전<\/p>/);
+  const stale = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), fresh: { text: '최근 업데이트 11.27 21:00 · 1일 전', stale: true } });
+  assert.match(stale, /pp-fresh is-stale/);
 });

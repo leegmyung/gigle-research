@@ -670,3 +670,22 @@
     min-height: 36px;
   }
 }
+
+/* 홈 '지금 확인할 것' 줄 글 속 팀 이름 = 바로 링크 (home_brief.js · docs/layout_rules.md 4절 '목록 속 이름 = 링크') */
+.hb-name {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hb-name:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hb-name:focus-visible {
+  border-radius: 2px;
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}

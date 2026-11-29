@@ -1,5 +1,6 @@
 import { compareHash, compareKeysFromQuery } from './compare_list.js';
 import { readMineSection, writeMineSection } from './mine_store.js';
+import { CITY_QS_KEYS } from './city_filters.js';
 import { downloadBlob } from './util.js';
 import { VL_KEYS } from './venue_filters.js';
 export const ALL_BRANCHES = ['공연', '선정·지원', '발매', '큐레이션'];
@@ -173,6 +174,7 @@ export const appState = {
   candTab: 'all', // 'all' | 'debut'
   venuesTab: 'overview', // 'overview' | 'list' | 'city' | 'festival' | 'network'
   venuesCity: '', // 도시 탭에서 고른 도시
+  cityMapQs: '', // 도시 지도·목록 상태 (#/cities?sido=…&gu=…&tab=… — city_filters.js)
   venueListQs: '', // 공연장 목록 필터 (#/venues?q=…&sido=… — venue_filters.js)
   teamTab: 'overview', // TEAM_TABS — #/team/<키>/<탭>
   venueTab: 'overview', // VENUE_TABS — #/venue/<이름>/<탭>
@@ -481,6 +483,10 @@ function parseHashString(hash) {
     appState.route = 'venues';
     appState.venuesTab = 'city';
     cityFromPath = head === 'city' && segs[1] ? _dec(segs.slice(1).join('/')).slice(0, 30) : '';
+    // 도시 지도에서 고른 지역·목록 탭·필터 (2026-11-29 도시 지도 3단계 — views/city.js 가 읽고 replaceState 로 씀)
+    const cq = new URLSearchParams();
+    if (head === 'cities') for (const k of CITY_QS_KEYS) if (p.get(k)) cq.set(k, p.get(k));
+    appState.cityMapQs = cq.toString();
   } else if (head === 'festivals' || head === 'festival') {
     appState.route = 'venues';
     appState.venuesTab = 'festival';
@@ -715,6 +721,9 @@ export function buildHashUrl(route = appState.route, param = appState.routeParam
   // Serialize active view-specific filter & sort state so refresh/share preserves exact view
   if (normRoute === 'venues' && ['overview', 'list'].includes(appState.venuesTab) && appState.venueListQs) {
     for (const [k, v] of new URLSearchParams(appState.venueListQs)) p.set(k, v);
+  }
+  if (normRoute === 'venues' && appState.venuesTab === 'city' && !appState.venuesCity && appState.cityMapQs) {
+    for (const [k, v] of new URLSearchParams(appState.cityMapQs)) p.set(k, v);
   }
   if (normRoute === 'candidates') {
     if (appState.candQuery && appState.candQuery.trim()) p.set('q', appState.candQuery.trim());

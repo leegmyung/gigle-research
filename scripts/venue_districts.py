@@ -120,13 +120,44 @@ def _num(v: object) -> Optional[float]:
     return f if math.isfinite(f) else None
 
 
-def build_rows(profiles: dict, index: DistrictIndex, address: dict) -> list:
+def address_places(venues: list) -> dict:
+    """config/venues_kr.json venues → {공연장 이름(our_venue 도): (시·도 짧은 이름, 주소의 구)} — 좌표 없는 공연장 보완용."""
+    out: dict = {}
+    for v in venues:
+        sido = str(v.get("province") or "").strip()
+        raw = str(v.get("district") or "").strip()
+        dist = _address_city(v.get("address"), raw) or _norm_district(raw)
+        if not sido or not dist:
+            continue
+        for key in (v.get("name"), v.get("our_venue")):
+            if key:
+                out[str(key)] = (sido, dist)
+    return out
+
+
+def _address_row(name: str, place: Optional[tuple], index: DistrictIndex) -> Optional[dict]:
+    """좌표가 없을 때 주소의 시·도·구로 경계 자료의 구역을 찾는다(없는 이름이면 None). 지도 점은 못 그리고 목록에만 쓴다."""
+    if not place:
+        return None
+    sido, dist = place
+    d = next((d for s, d in index.items if s == sido and d["full"] == dist), None)
+    if not d:
+        return None
+    return {"venue": name, "sido": sido, "district_code": d["code"], "district": d["full"], "district_short": d["name"],
+            "sub": "", "method": "address", "address_district": dist, "agree": ""}
+
+
+def build_rows(profiles: dict, index: DistrictIndex, address: dict, places: Optional[dict] = None) -> list:
+    """좌표가 있으면 다각형으로(polygon·nearest), 없으면 주소의 구로(address — places 를 줄 때만)."""
     rows = []
     for name, info in sorted((profiles.get("venues") or {}).items()):
         if str(name).startswith("@") or not isinstance(info, dict):
             continue
         lat, lon = _num(info.get("lat")), _num(info.get("lon"))
         if lat is None or lon is None:
+            row = _address_row(name, (places or {}).get(name), index)
+            if row:
+                rows.append(row)
             continue
         hit = index.locate(lon, lat)
         if not hit:
@@ -159,12 +190,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("❌ 시·군·구 경계(docs/app/data/kr_sigungu_KR-*.json)가 없어요 — build_kr_sigungu.py", file=sys.stderr)
         return 1
     master = json.loads(VENUES_MASTER.read_text(encoding="utf-8")).get("venues", []) if VENUES_MASTER.is_file() else []
-    rows = build_rows(json.loads(src.read_text(encoding="utf-8")), index, address_districts(master))
+    rows = build_rows(json.loads(src.read_text(encoding="utf-8")), index, address_districts(master), address_places(master))
     out = args.out or (args.data_dir / "venue_districts.csv")
     out.write_text(to_csv(rows), encoding="utf-8")
     near = sum(1 for r in rows if r["method"] == "nearest")
+    by_addr = sum(1 for r in rows if r["method"] == "address")
     bad = [r for r in rows if r["agree"] == "no"]
-    print(f"{out.name}: {len(rows)}곳 (가까운 구역으로 붙임 {near}곳) · 주소의 구와 다름 {len(bad)}곳")
+    print(f"{out.name}: {len(rows)}곳 (가까운 구역으로 붙임 {near}곳 · 좌표 없어 주소의 구로 {by_addr}곳) · 주소의 구와 다름 {len(bad)}곳")
     for r in bad[:15]:
         print(f"  - {r['venue']}: 좌표 {r['district']} / 주소 {r['address_district']}")
     return 0

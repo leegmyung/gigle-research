@@ -91,6 +91,29 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(got["D"], "창원시")              # 구만 적혀 있으면 주소에서 시를 찾는다
         self.assertEqual(got["E"], "중구")
 
+    def test_no_coord_venue_falls_back_to_address_district(self):
+        idx = vd.DistrictIndex(SIDO)
+        profiles = {"venues": {"A": {"lat": 37.55, "lon": 126.95}, "N": {"lat": None, "lon": None},
+                               "M": {"lat": None}, "Old": {"lat": None}}}
+        places = {"N": ("서울", "종로구"), "M": ("서울", "없는구"), "Old": ("경기", "수원시")}
+        rows = vd.build_rows(profiles, idx, {"A": "마포구"}, places)
+        by = {r["venue"]: r for r in rows}
+        self.assertEqual(by["N"]["method"], "address")          # 좌표가 없으면 주소의 구로 (지도 점은 못 그림, 목록에만)
+        self.assertEqual(by["N"]["district_code"], "11110")
+        self.assertEqual(by["N"]["sido"], "서울")
+        self.assertEqual(by["Old"]["district"], "수원시")
+        self.assertNotIn("M", by)                               # 경계 자료에 없는 구 이름이면 뺀다
+        self.assertEqual(by["A"]["method"], "polygon")
+
+    def test_address_places_keep_province(self):
+        venues = [{"name": "N", "province": "서울", "district": "종로구"},
+                  {"name": "C", "province": "경남", "district": "마산회원구", "address": "경남 창원시 마산회원구 1"},
+                  {"name": "X", "province": "", "district": "종로구"}]
+        got = vd.address_places(venues)
+        self.assertEqual(got["N"], ("서울", "종로구"))
+        self.assertEqual(got["C"], ("경남", "창원시"))
+        self.assertNotIn("X", got)
+
     def test_csv_text_has_header(self):
         text = vd.to_csv([{"venue": "A", "sido": "서울", "district_code": "11440", "district": "마포구",
                            "district_short": "마포", "sub": "", "method": "polygon", "address_district": "", "agree": ""}])

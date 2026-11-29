@@ -14,6 +14,11 @@ function names(list) {
   return list.length > NAMES_SHOWN ? `${shown} 외 ${list.length - NAMES_SHOWN}` : shown;
 }
 
+/** 줄 글에 이름이 나온 팀 [{ key, name }] — briefHtml 이 그 이름을 팀 링크로 바꾼다 (이름 = 링크, docs/layout_rules.md 4절) */
+function shownTeams(list) {
+  return list.slice(0, NAMES_SHOWN).map(a => ({ key: a.team_key, name: a.name || a.team_key }));
+}
+
 function evidenceText(a) {
   const ev = Array.isArray(a?.evidence) ? a.evidence[0] : null;
   if (!ev) return '';
@@ -39,7 +44,7 @@ export function briefItems({ alerts = null, health = null, review = null, releas
   if (fresh.length) {
     items.push({ kind: 'outcome', tone: 'focus',
       text: `이번 주 새 수상·선정 ${fresh.length}건 (수상 ${fresh.filter(a => a.type === 'new_outcome').length} · 선정·지원 ${fresh.filter(a => a.type === 'new_selection').length}) — ${names(fresh)}${lateN ? ` · 늦게 확인 ${lateN}건은 알림에` : ''}`,
-      evidence: { href: '#/alerts', label: '알림 근거' },
+      evidence: { href: '#/alerts', label: '알림 근거' }, teams: shownTeams(fresh),
       go: { href: fresh.length === 1 ? `#/team/${encodeURIComponent(fresh[0].team_key)}` : '#/alerts', label: fresh.length === 1 ? '팀 보기' : '모두 보기' } });
   }
 
@@ -50,7 +55,7 @@ export function briefItems({ alerts = null, health = null, review = null, releas
     const rest = rises.length > 1 ? ` · 그 밖에 ${rises.length - 1}팀` : '';
     items.push({ kind: 'rise', tone: 'focus',
       text: `갑자기 오른 팀: ${top.name || top.team_key} — ${top.text || ''}${evidenceText(top)}${rest}`,
-      evidence: { href: '#/alerts', label: '알림 근거' },
+      evidence: { href: '#/alerts', label: '알림 근거' }, teams: shownTeams([top]),
       go: { href: `#/team/${encodeURIComponent(top.team_key)}`, label: '팀 보기' } });
   }
 
@@ -58,7 +63,7 @@ export function briefItems({ alerts = null, health = null, review = null, releas
   if (stage.length) {
     items.push({ kind: 'stage', tone: 'focus',
       text: `처음 큰 무대 ${stage.length}팀 — ${names(stage)}`,
-      evidence: { href: '#/alerts', label: '알림 근거' },
+      evidence: { href: '#/alerts', label: '알림 근거' }, teams: shownTeams(stage),
       go: { href: stage.length === 1 ? `#/team/${encodeURIComponent(stage[0].team_key)}` : '#/alerts', label: stage.length === 1 ? '팀 보기' : '모두 보기' } });
   }
 
@@ -67,7 +72,7 @@ export function briefItems({ alerts = null, health = null, review = null, releas
   if (rel.length) {
     items.push({ kind: 'release', tone: 'focus',
       text: `이번 주 새로 발매한 상위 후보 ${rel.length}팀 — ${names(rel)}`,
-      evidence: { href: '#/discover', label: '후보 목록' },
+      evidence: { href: '#/discover', label: '후보 목록' }, teams: shownTeams(rel),
       go: { href: `#/team/${encodeURIComponent(rel[0].team_key)}/events`, label: '맨 위 팀 보기' } });
   }
 
@@ -162,13 +167,34 @@ function forwardItems(predictions) {
 }
 
 /** '지금 확인할 것' 블록 — 홈 맨 위(화면 제목 h1) */
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** 줄 글(escape 뒤)의 팀 이름을 팀 링크로 — 긴 이름부터, 낱말 경계에서 처음 한 번만 */
+function linkTeamNames(text, teams) {
+  let html = escapeHtml(text);
+  const links = [];
+  const sorted = [...(teams || [])].filter(t => t?.key && t?.name).sort((a, b) => b.name.length - a.name.length);
+  for (const t of sorted) {
+    const re = new RegExp(`(^|[\\s,:(—])(${escRe(escapeHtml(t.name))})(?=$|[\\s,)])`);
+    if (!re.test(html)) continue;
+    html = html.replace(re, (m, pre) => `${pre}\u0000${links.length}\u0000`);
+    links.push(`<a class="hb-name" href="#/team/${encodeURIComponent(t.key)}">${escapeHtml(t.name)}</a>`);
+  }
+  return html.replace(/\u0000(\d+)\u0000/g, (m, i) => links[Number(i)]);
+}
+
 export function briefHtml(items, { asOf = '' } = {}) {
-  const rows = (items || []).map(it => `
+  const rows = (items || []).map(it => {
+    // 팀 이름이 이미 링크면 그 팀으로 가는 '팀 보기' 단추는 두지 않는다 (사용자 지시 '이름 누르면 바로, 옆에 뭐 더 두지 말고')
+    const goTeam = it.teams?.length && String(it.go?.href || '').startsWith('#/team/');
+    const go = goTeam ? '' : `<a class="btn btn-sm hb-go" href="${escapeHtml(it.go.href)}">${escapeHtml(it.go.label)} →</a>`;
+    return `
       <li class="hb-row is-${escapeHtml(it.tone || 'ok')}" data-brief="${escapeHtml(it.kind)}">
         <span class="hb-dot" aria-hidden="true"></span>
-        <span class="hb-text">${escapeHtml(it.text)}</span>
-        <span class="hb-links"><a class="hb-ev" href="${escapeHtml(it.evidence.href)}">${escapeHtml(it.evidence.label)}</a><a class="btn btn-sm hb-go" href="${escapeHtml(it.go.href)}">${escapeHtml(it.go.label)} →</a></span>
-      </li>`).join('');
+        <span class="hb-text">${linkTeamNames(it.text, it.teams)}</span>
+        <span class="hb-links"><a class="hb-ev" href="${escapeHtml(it.evidence.href)}">${escapeHtml(it.evidence.label)}</a>${go}</span>
+      </li>`;
+  }).join('');
   return `
     <section class="block home-brief" aria-label="지금 확인할 것">
       <div class="block-head">

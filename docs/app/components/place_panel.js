@@ -8,6 +8,9 @@
  */
 import { escapeHtml as esc } from '../util.js';
 import { venueSizeLabel, VENUE_SIZE } from '../easy_terms.js';
+import {
+  DEFAULT_FILTERS, PERIODS, SCENES, filterGigs, filterVenues, gigStatus, hasActiveFilters,
+} from '../city_filters.js';
 import { assignDistricts, sidoCodeOfDistrict } from './district_layer.js';
 
 export const UPCOMING_DAYS = 30;
@@ -38,7 +41,9 @@ export function groupGigs(rows) {
     const k = `${date}|${venue}`;
     if (!by.has(k)) by.set(k, { date, venue, teams: [] });
     const g = by.get(k);
-    if (r.team_key && !g.teams.some(t => t.key === r.team_key)) g.teams.push({ key: r.team_key, name: r.display_name || r.team_key });
+    if (r.team_key && !g.teams.some(t => t.key === r.team_key)) {
+      g.teams.push({ key: r.team_key, name: r.display_name || r.team_key, genre: r.primary_genre || '' });
+    }
   }
   return [...by.values()];
 }
@@ -126,10 +131,11 @@ function teamsHtml(teams, candRank) {
   return `${shown.join('<span class="pp-sep"> · </span>')}${more > 0 ? `<span class="pp-more"> 외 ${fmt(more)}팀</span>` : ''}`;
 }
 
-function gigRowHtml(g, candRank, areaOf) {
+function gigRowHtml(g, candRank, areaOf, asOf) {
   const area = areaOf?.get(g.venue);
+  const st = asOf ? gigStatus(g.date, asOf) : null;
   return `<li class="pp-row" data-pv="${esc(g.venue)}">
-    <span class="pp-date">${esc(gigDateLabel(g.date))}</span>
+    <span class="pp-date">${esc(gigDateLabel(g.date))}${st ? `<span class="pp-status is-${st.key}">${st.label}</span>` : ''}</span>
     <div class="pp-main"><div class="pp-line1">${venueLink(g.venue)}${area ? `<span class="pp-area">${esc(area)}</span>` : ''}</div>
       <div class="pp-teams">${teamsHtml(g.teams, candRank)}</div></div></li>`;
 }
@@ -143,9 +149,10 @@ function venueRowHtml(v, areaOf) {
       <div class="pp-sub">${esc(facts)}</div></div></li>`;
 }
 
-function groupHtml(area, items, { tab, candRank, areaOf, max, primary }) {
+function groupHtml(area, items, { tab, candRank, areaOf, max, primary, asOf }) {
   const shown = items.slice(0, max);
-  const rows = shown.map(x => (tab === 'venues' ? venueRowHtml(x, primary ? areaOf : null) : gigRowHtml(x, candRank, primary ? areaOf : null))).join('');
+  const rows = shown.map(x => (tab === 'venues' ? venueRowHtml(x, primary ? areaOf : null)
+    : gigRowHtml(x, candRank, primary ? areaOf : null, asOf))).join('');
   const more = items.length - shown.length;
   const unit = tab === 'venues' ? '곳' : '건';
   return `<section class="pp-group${primary ? ' is-primary' : ''}">
@@ -154,13 +161,60 @@ function groupHtml(area, items, { tab, candRank, areaOf, max, primary }) {
   </section>`;
 }
 
+const EMPTY_UPCOMING = Object.freeze({ week: '이번 주에', month: '이번 달 남은 날에', d30: `앞으로 ${UPCOMING_DAYS}일 안에` });
+const EMPTY_RECENT = Object.freeze({ week: '지난 7일', month: '이번 달', d30: '지난 30일' });
+
+/** 빈 목록 안내 — 고른 기간에 맞춘 말 */
+function emptyText(tab, period) {
+  if (tab === 'upcoming') return `${EMPTY_UPCOMING[period] || EMPTY_UPCOMING.d30} 잡힌 공연 기록이 없어요.`;
+  if (tab === 'recent') return `${EMPTY_RECENT[period] || EMPTY_RECENT.d30} 공연 기록이 없어요.`;
+  return PANEL_TABS.find(t => t.key === 'venues').empty;
+}
+
+const SIZE_OPTIONS = Object.entries(VENUE_SIZE).map(([k, v]) => [k, v.label]);
+const LEAD_PERIOD = Object.freeze({ week: '이번 주', month: '이번 달', d30: '앞으로 30일' });
+
+function selectHtml(key, label, allText, options, value) {
+  const opts = options.map(([v, t]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  return `<select class="pp-select" data-pp-f="${key}" aria-label="${esc(label)}"><option value="">${esc(allText)}</option>${opts}</select>`;
+}
+
+/** 필터 줄 — 1줄: 기간·우리 후보만·초기화 / 2줄: 장르·크기·인디/대형. 공연장 탭은 크기·인디/대형만 */
+function filtersHtml(f, tab, genres) {
+  const gigTab = tab !== 'venues';
+  const seg = Object.entries(PERIODS).map(([k, p]) => `<button type="button" class="pp-seg-btn" data-pp-f="period" data-v="${k}" aria-pressed="${f.period === k}" title="${esc(p.tip)}">${esc(p.label)}</button>`).join('');
+  const genreList = f.genre && !genres.includes(f.genre) ? [f.genre, ...genres] : genres;
+  const row1 = [
+    gigTab ? `<div class="pp-seg" role="group" aria-label="기간">${seg}</div>` : '',
+    gigTab ? `<button type="button" class="pp-chip" data-pp-f="cand" aria-pressed="${Boolean(f.cand)}">우리 후보 출연만</button>` : '',
+    hasActiveFilters(f) ? '<button type="button" class="pp-reset" data-pp-reset>초기화</button>' : '',
+  ].join('');
+  const row2 = [
+    gigTab ? selectHtml('genre', '장르', '장르 전체', genreList.map(g => [g, g]), f.genre) : '',
+    selectHtml('size', '공연장 크기', '크기 전체', SIZE_OPTIONS, f.size),
+    selectHtml('scene', '인디·대형', '인디·대형 전체', Object.entries(SCENES), f.scene),
+  ].join('');
+  return `<div class="pp-filters" role="group" aria-label="목록 거르기">${row1 ? `<div class="pp-frow">${row1}</div>` : ''}<div class="pp-frow is-selects">${row2}</div></div>`;
+}
+
 /**
  * 패널 HTML.
  * @param {{ areas: object, tab: string, gigs: {upcoming: object[], recent: object[]}, venueInfo: Map<string, object>,
- *   candRank: Map<string, {rank: number}>, areaOf?: Map<string, string> }} p  areaOf = 공연장 → 구(시·도 단계에서 줄 오른쪽에)
+ *   candRank: Map<string, {rank: number}>, areaOf?: Map<string, string>, asOf?: string, filters?: object,
+ *   genres?: string[], fresh?: {text: string, stale: boolean}|null }} p
+ *   areaOf = 공연장 → 구(시·도 단계에서 줄 오른쪽에) · filters = city_filters 상태 · fresh = 최근 업데이트 줄
  */
-export function panelHtml({ areas, tab = 'upcoming', gigs, venueInfo, candRank, areaOf = null }) {
+export function panelHtml({
+  areas, tab = 'upcoming', gigs: rawGigs, venueInfo: rawInfo, candRank, areaOf = null, asOf = '', filters = null, genres = [], fresh = null,
+}) {
   const tabKey = PANEL_TABS.some(t => t.key === tab) ? tab : 'upcoming';
+  const f = { ...DEFAULT_FILTERS, ...(filters || {}) };
+  const ctx = { asOf, venueInfo: rawInfo, candRank };
+  const gigs = asOf ? {
+    upcoming: filterGigs(rawGigs.upcoming || [], f, { ...ctx, dir: 'upcoming' }),
+    recent: filterGigs(rawGigs.recent || [], f, { ...ctx, dir: 'recent' }),
+  } : rawGigs;
+  const venueInfo = new Map(filterVenues([...rawInfo.values()], f).map(v => [v.name, v]));
   const counts = tabCounts(areas, gigs, venueInfo);
   const upcomingHere = gigsIn(gigs.upcoming || [], areas.primary.venues);
   const cands = new Set(upcomingHere.flatMap(g => g.teams.filter(t => candRank.has(t.key)).map(t => t.key)));
@@ -170,20 +224,22 @@ export function panelHtml({ areas, tab = 'upcoming', gigs, venueInfo, candRank, 
     return `<button type="button" class="pp-tab" role="tab" data-pp-tab="${t.key}" aria-selected="${on}"${off ? ' aria-disabled="true"' : ''}>${esc(t.label)} <span class="pp-count">${fmt(counts[t.key])}</span></button>`;
   }).join('');
   const primaryItems = itemsFor(tabKey, areas.primary, gigs, venueInfo);
-  const opts = { tab: tabKey, candRank, areaOf };
+  const opts = { tab: tabKey, candRank, areaOf, asOf };
   const body = primaryItems.length
     ? groupHtml(areas.primary, primaryItems, { ...opts, max: PRIMARY_MAX, primary: true })
-    : `<section class="pp-group is-primary"><h3 class="pp-group-head"><span class="pp-group-name">${esc(areas.primary.label)}</span></h3><p class="pp-empty">${esc(PANEL_TABS.find(t => t.key === tabKey).empty)}</p></section>`;
+    : `<section class="pp-group is-primary"><h3 class="pp-group-head"><span class="pp-group-name">${esc(areas.primary.label)}</span></h3><p class="pp-empty">${esc(emptyText(tabKey, f.period))}</p></section>`;
   const near = areas.neighbors
     .map(a => ({ a, items: itemsFor(tabKey, a, gigs, venueInfo) }))
     .filter(x => x.items.length)
     .map(x => groupHtml(x.a, x.items, { ...opts, max: NEIGHBOR_MAX, primary: false }));
   return `<div class="pp" data-place-panel>
     <div class="pp-head">
+      ${fresh ? `<p class="pp-fresh${fresh.stale ? ' is-stale' : ''}">${esc(fresh.text)}</p>` : ''}
       <h2 class="pp-title">${esc(areas.primary.label)}</h2>
-      <p class="pp-lead">이 지역에서 이번 달 볼 만한 공연 <strong>${fmt(upcomingHere.length)}</strong>건${cands.size ? ` · 우리 후보 <strong>${fmt(cands.size)}</strong>팀 출연` : ''}</p>
+      <p class="pp-lead">이 지역 ${LEAD_PERIOD[f.period] || LEAD_PERIOD.d30} 볼 만한 공연 <strong>${fmt(upcomingHere.length)}</strong>건${cands.size ? ` · 우리 후보 <strong>${fmt(cands.size)}</strong>팀 출연` : ''}</p>
     </div>
     <div class="pp-tabs" role="tablist" aria-label="목록 고르기">${tabs}</div>
+    ${filtersHtml(f, tabKey, genres)}
     <div class="pp-body">${body}${near.length ? `<p class="pp-near-title">가까운 지역</p>${near.join('')}` : ''}</div>
   </div>`;
 }

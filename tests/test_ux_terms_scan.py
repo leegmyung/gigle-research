@@ -117,5 +117,14 @@ class UxTermsScanTest(unittest.TestCase):
                     found.append(f"{rel}:{no}: {line.strip()[:120]}")
         self.assertEqual(found, [], "\n" + "\n".join(found))
 
+    def test_name_is_link_no_side_button(self):
+        """목록 속 이름 = 링크 (docs/layout_rules.md 4절): 이름이 이미 링크인 줄 옆에 '상세 보기 →' 단추를 두지 않는다."""
+        found = []
+        for rel in ("views/venues.js", "components/place_panel.js", "home_brief.js"):
+            for no, line in visible_lines(APP / rel):
+                if re.search(r"상세 보기 →|>팀 보기 →", line):
+                    found.append(f"{rel}:{no}: {line.strip()[:120]}")
+        self.assertEqual(found, [], "\n" + "\n".join(found))
+
 if __name__ == "__main__":
     unittest.main()

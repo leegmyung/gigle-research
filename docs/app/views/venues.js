@@ -171,10 +171,7 @@ export async function renderVenuesView(root) {
               }).join('')}
             </div>
             <div class="player-slot" id="venueExpandedPlayerSlot" data-player-slot></div>
-            <div class="venue-acc-foot">
-              ${extraCands > 0 ? `<span class="small muted">외 후보 ${fmtInt(extraCands)}팀이 이번 달 이 무대에 섰어요.</span>` : '<span></span>'}
-              <a class="btn btn-sm" href="${venueHref}">공연장 상세 보기 →</a>
-            </div>
+            ${extraCands > 0 ? `<div class="venue-acc-foot"><span class="small muted">외 후보 ${fmtInt(extraCands)}팀이 이번 달 이 무대에 섰어요.</span></div>` : ''}
           </div>
         ` : ''}
       </li>

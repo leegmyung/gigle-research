@@ -88,7 +88,8 @@ export function mapVenues(vp, asOf) {
  * @returns {ReturnType<typeof mountRegionMap>|null}
  */
 export function mountCityRegionMap(el, {
-  geo, cp, vp, asOf, initial = null, initialDistrict = null, highlightCity = null, metric, onMetric, onZoom, onSelect, bySido: given = null,
+  geo, cp, vp, asOf, initial = null, initialDistrict = null, initialSub = null, highlightCity = null, metric, onMetric, onZoom, onSelect,
+  bySido: given = null,
 }) {
   if (!el) return null;
   if (!geo) {
@@ -97,7 +98,7 @@ export function mountCityRegionMap(el, {
   }
   const bySido = given || aggregateBySido(cp?.cities || {}, asOf).bySido;   // given = 도시 목록의 '인디 공연장만' 숫자
   return mountRegionMap(el, {
-    geo, bySido, venues: mapVenues(vp, asOf), initial, initialDistrict, highlightCity, metric, onMetric, onZoom, onSelect,
+    geo, bySido, venues: mapVenues(vp, asOf), initial, initialDistrict, initialSub, highlightCity, metric, onMetric, onZoom, onSelect,
     loadDistricts: code => loadSigungu(code, url => fetchJson(url, true)),   // 시·도를 누르면 시·군·구 경계(누를 때만 받음)
   });
 }
