@@ -21,6 +21,7 @@ import {
 import { monthBarsHtml } from '../viz_bars.js';
 import { nextPage } from '../list_more.js';
 import { venueSizeLabel, venueSizeTip } from '../easy_terms.js';
+import { indieOr, mapOnlyNightsText } from '../venue_map_only.js';
 
 const TIERS = ['S', 'M', 'L', 'XL', '?'];
 // 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 (2026-11-29 용어 통일)
@@ -243,9 +244,9 @@ function cardHtml(v, months) {
       ${v.genres?.length ? `<div class="vl-card-genres">${venueGenreTags(v, escapeHtml)}</div>` : ''}
       ${venueMonthBarsHtml(v, months)}
       <div class="vl-card-kpis small">
-        <span>12개월 <strong>${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}</strong>일</span>
+        ${mapOnlyNightsText(v) ? `<span><strong>${escapeHtml(mapOnlyNightsText(v))}</strong></span>` : `<span>12개월 <strong>${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}</strong>일</span>`}
         <span>첫 출연 <strong>${share !== null && share !== undefined ? `${Math.round(share * 100)}%` : '—'}</strong></span>
-        <span>수상·선정 전 <strong>${fmtInt(v.later_winners_total || 0)}</strong>팀</span>
+        <span>수상·선정 전 ${indieOr(v, `<strong>${fmtInt(v.later_winners_total || 0)}</strong>팀`)}</span>
       </div>
     </li>`;
 }
@@ -254,7 +255,7 @@ function cardHtml(v, months) {
 const METRIC = {
   discovery: { label: '발굴 주목도', tip: () => infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true }), cell: v => (v.discovery?.score !== undefined && v.discovery?.score !== null ? `<strong>${fmtNum(v.discovery.score, 1)}</strong>` : '—') },
   share: { label: '첫 무대 신인', tip: () => infoTip('첫 무대 신인 비율', INFO_TIPS.first_timer_share, { compact: true }), cell: v => (v.first_timer_share_1y !== null && v.first_timer_share_1y !== undefined ? `<strong>${Math.round(v.first_timer_share_1y * 100)}%</strong>` : '—') },
-  winners: { label: '수상·선정 전', tip: () => infoTip('수상·선정 전에 선 팀', INFO_TIPS.venue_pre_outcome, { compact: true }), cell: v => `<strong>${fmtInt(v.later_winners_total || 0)}팀</strong>` },
+  winners: { label: '수상·선정 전', tip: () => infoTip('수상·선정 전에 선 팀', INFO_TIPS.venue_pre_outcome, { compact: true }), cell: v => indieOr(v, `<strong>${fmtInt(v.later_winners_total || 0)}팀</strong>`) },
 };
 const metricOf = () => METRIC[st.sort] || METRIC.discovery;
 
@@ -273,7 +274,7 @@ function rowHtml(v, months) {
       })}</td>
       <td class="col-fit" data-label="지역">${escapeHtml(placeText(v))}</td>
       <td class="col-fit" data-label="크기" title="${escapeHtml(`${tierKey(v) === '?' ? '공연장 크기 자료 없음' : venueSizeTip(tierKey(v))}${v.capacity ? ` · 이곳 수용 약 ${fmtInt(v.capacity)}명` : ''}`)}">${TIER_LABEL[tierKey(v)]}</td>
-      <td data-label="최근 12개월" class="col-fit"><div class="vl-row-months">${venueMonthBarsHtml(v, months)}<span class="small muted vl-row-nights">${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}일</span></div></td>
+      <td data-label="최근 12개월" class="col-fit"><div class="vl-row-months">${venueMonthBarsHtml(v, months)}<span class="small muted vl-row-nights">${mapOnlyNightsText(v) ? escapeHtml(mapOnlyNightsText(v)) : `${fmtInt(v.discovery?.nights_12m ?? sumLast12(v))}일`}</span></div></td>
       <td class="num" data-label="${escapeHtml(metricOf().label)}">${metricOf().cell(v)}</td>
     </tr>`;
 }

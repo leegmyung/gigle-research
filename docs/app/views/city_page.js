@@ -4,6 +4,7 @@
  * 최근 3개월 첫 무대 신인 · 다가오는 공연 · 지방 → 서울 흐름 · 나중에 상 받은 팀. 계산은 city_trend.js.
  * 자료: city_profiles.json · team_cities.csv · venue_profiles.json(공연장 → 도시). 청취자(스트리밍 지역) 자료는 없다.
  */
+import { mapOnlyFields } from '../venue_map_only.js';
 import { appState } from '../state.js';
 import {
   ensureTeamCitiesLoaded, fetchJson, loadVenueProfiles, queryCandidates, queryUpcomingGigs,
@@ -80,6 +81,7 @@ export function mapVenues(vp, asOf) {
     teams1y: Number(v?.teams_1y) || 0,   // 시·군·구 '활동 팀 수'(공연장별 합)
     type: v?.type_label || '',
     capacity: v?.capacity ?? null,
+    ...mapOnlyFields(v),   // 지도용 가벼운 프로필(map_only) — 공연장 탭에 '대형 공연 N일'/'예정 공연 N일'
   }));
 }
 

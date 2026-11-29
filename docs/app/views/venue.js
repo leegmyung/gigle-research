@@ -14,6 +14,7 @@ import { alertsForSubscribedVenues, isVenueSubscribed, toggleVenueSub } from '..
 import { venueQuestions, venueSubForecastText } from '../insight_text.js';
 import { placeQaHtml } from '../components/place_qa.js';
 import { firstTimerCardHtml, headKpiHtml } from '../venue_overview.js';
+import { isMapOnly, mapOnlyNightsText, mapOnlyNote } from '../venue_map_only.js';
 import { easyNotes, venueSizeLabel, venueSizeTip } from '../easy_terms.js';
 import { confidenceLabel, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
 import { venueGenreTags } from '../components/venue_genre.js';
@@ -366,13 +367,15 @@ export async function renderVenueView(root, venueName) {
   const metaParts = [];
   if (profile?.city) metaParts.push(String(profile.city));
   if (profile?.first_night && profile?.last_night) metaParts.push(`공연 기록 ${profile.first_night} ~ ${profile.last_night}`);
-  if (profile) metaParts.push(`누적 ${fmtInt(profile.nights || 0)}일`);
+  if (profile) metaParts.push(isMapOnly(profile) ? mapOnlyNightsText(profile) : `누적 ${fmtInt(profile.nights || 0)}일`);   // 지도용 가벼운 프로필 = 대형·예정 공연 수
 
   // ⑩ 질문형 요약 — 모든 공연장 같은 자리·같은 질문 (프로필이 없어도 자리 유지)
-  const questions = profile
-    ? venueQuestions(profile, { tierOf })
-    : [{ q: '신인을 일찍 세우는 곳인가?' }, { q: '여기서 공연한 신인이 어디까지 갔나?' }, { q: '지금 여기서 볼 만한 팀은?' }]
-      .map(x => ({ ...x, a: '공연장 프로필이 아직 없어 답할 수 없어요 — 출연 팀·공연 탭에서 기록을 볼 수 있어요' }));
+  const fixedQa = a => ['신인을 일찍 세우는 곳인가?', '여기서 공연한 신인이 어디까지 갔나?', '지금 여기서 볼 만한 팀은?'].map(q => ({ q, a }));
+  const questions = profile && isMapOnly(profile)
+    ? fixedQa(mapOnlyNote(profile))            // 지도용 가벼운 프로필 — 인디 숫자가 없어 같은 설명
+    : profile
+      ? venueQuestions(profile, { tierOf })
+      : fixedQa('공연장 프로필이 아직 없어 답할 수 없어요 — 출연 팀·공연 탭에서 기록을 볼 수 있어요');
   const qaHtml = placeQaHtml(questions, '이 공연장 요약 질문');
   // 머리 오른쪽 — 위키미디어 공용 사진(있을 때만) · 자체 좌표 위치 그림(경계 파일 받은 뒤 채움) · 공식 계정 사진 링크
   const hasCoords = Number.isFinite(Number(profile?.lat)) && Number.isFinite(Number(profile?.lon)) && profile?.lat != null;
@@ -456,8 +459,9 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
     overview: profile ? `
       ${upcomingHtml}
       <div class="venue-overview-grid">
+        ${isMapOnly(profile) ? `<section class="block venue-overview-card"><p class="muted small" style="margin:0;">${escapeHtml(mapOnlyNote(profile))} 공연 탭에서 기록을 볼 수 있어요.</p></section>` : `
         <section class="block venue-overview-card">${renderVenueMonthlyBarsHtml(profile.monthly, effectiveAsOf, notes.nights || '')}</section>
-        <section class="block venue-overview-card">${firstTimerCardHtml(profile, notes.first_timers_1y || '')}</section>
+        <section class="block venue-overview-card">${firstTimerCardHtml(profile, notes.first_timers_1y || '')}</section>`}
       </div>
       <div class="venue-roster-grid">
         <section class="block" id="venueWinnersBlock"></section>

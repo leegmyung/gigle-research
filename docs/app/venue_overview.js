@@ -4,12 +4,14 @@
  * 문장으로 답하므로 여기서는 되풀이하지 않는다. 그리는 곳: docs/app/views/venue.js · 시험: tests/js/venue_overview.test.mjs
  */
 import { escapeHtml, fmtInt, fmtNum, infoTip, INFO_TIPS } from './ui.js';
+import { DASH, isMapOnly, mapOnlyNightsText } from './venue_map_only.js';
 
 const HIGH_SHARE = 40;
 const MID_SHARE = 20;
 
 /** 머리 숫자 칸 2개 — 최근 12개월 공연 · 발굴 주목도 (질문 상자에 없는 숫자만) */
 export function headKpiHtml(profile, { asOf = '' } = {}) {
+  if (isMapOnly(profile)) return mapOnlyKpiHtml(profile, asOf);
   const disc = profile?.discovery || null;
   const nights12 = disc?.nights_12m;
   const hasScore = disc && disc.score !== null && disc.score !== undefined;
@@ -24,6 +26,24 @@ export function headKpiHtml(profile, { asOf = '' } = {}) {
             <span class="venue-kpi-lbl">발굴 주목도${infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true })}</span>
             <strong class="venue-kpi-val mono">${hasScore ? fmtNum(disc.score, 1) : '—'}</strong>
             <span class="venue-kpi-sub">${disc ? `0~100 · 최근 12개월 ${fmtInt(disc.nights_12m || 0)}일` : '최근 12개월 공연 없음'}</span>
+          </div>
+        </div>`;
+}
+
+/** 지도용 가벼운 프로필(map_only) 머리 숫자 — '0일' 대신 대형 공연·예정 공연 날짜, 발굴 주목도는 '—' (같은 칸 모양) */
+function mapOnlyKpiHtml(profile, asOf) {
+  const major = profile.map_only === 'kopis_major';
+  return `
+        <div class="venue-kpi-strip">
+          <div class="venue-kpi-card">
+            <span class="venue-kpi-lbl">${major ? '대형 공연(KOPIS)' : '예정 공연'}</span>
+            <strong class="venue-kpi-val mono">${escapeHtml(mapOnlyNightsText(profile))}</strong>
+            <span class="venue-kpi-sub">같은 날 = 1일${asOf ? ` · 기준 ${escapeHtml(asOf)}` : ''}</span>
+          </div>
+          <div class="venue-kpi-card">
+            <span class="venue-kpi-lbl">발굴 주목도${infoTip('발굴 주목도', INFO_TIPS.venue_discovery, { compact: true })}</span>
+            <strong class="venue-kpi-val mono">${DASH}</strong>
+            <span class="venue-kpi-sub">${major ? '대형 공연만 — 인디 숫자는 세지 않음' : '지난 공연 없음'}</span>
           </div>
         </div>`;
 }

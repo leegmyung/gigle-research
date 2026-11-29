@@ -8,6 +8,7 @@
  */
 import { escapeHtml as esc } from '../util.js';
 import { venueSizeLabel, VENUE_SIZE } from '../easy_terms.js';
+import { mapOnlyNightsText } from '../venue_map_only.js';
 import {
   DEFAULT_FILTERS, PERIODS, SCENES, filterGigs, filterVenues, gigStatus, hasActiveFilters,
 } from '../city_filters.js';
@@ -142,7 +143,8 @@ function gigRowHtml(g, candRank, areaOf, asOf) {
 
 function venueRowHtml(v, areaOf) {
   const size = VENUE_SIZE[String(v.tier || '').toUpperCase()] ? venueSizeLabel(v.tier) : '';
-  const facts = [size, v.type, `최근 12개월 ${fmt(v.nights12)}일`].filter(Boolean).join(' · ');
+  const nightsTxt = mapOnlyNightsText(v) || `최근 12개월 ${fmt(v.nights12)}일`;   // 지도용 가벼운 프로필 = 대형 공연·예정 공연 수
+  const facts = [size, v.type, nightsTxt].filter(Boolean).join(' · ');
   const area = areaOf?.get(v.name);
   return `<li class="pp-row is-venue" data-pv="${esc(v.name)}">
     <div class="pp-main"><div class="pp-line1">${venueLink(v.name)}${area ? `<span class="pp-area">${esc(area)}</span>` : ''}</div>
