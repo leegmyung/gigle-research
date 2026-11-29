@@ -161,3 +161,18 @@ export function districtTipHtml(d, s, sidoName = '') {
   const lines = Object.entries(METRICS).map(([k, m]) => `<span>${esc(m.label)} <strong>${fmt(s?.[k] || 0)}</strong>${m.unit}</span>`);
   return `<strong>${esc(`${sidoName ? `${sidoName} ` : ''}${d.full}`)}</strong>${lines.join('')}<span class="muted">눌러서 ${esc(d.name)} 확대</span>`;
 }
+
+/** 행정 코드 앞 두 자리 → 앱 시·도 코드 (원본 2026 코드 기준 — 강원 51·전북 52·전남광주 12·세종 36·제주 50) */
+const SIDO_BY_PREFIX = Object.freeze({
+  11: 'KR-11', 26: 'KR-26', 27: 'KR-27', 28: 'KR-28', 29: 'KR-29', 30: 'KR-30', 31: 'KR-31', 36: 'KR-50',
+  41: 'KR-41', 42: 'KR-42', 51: 'KR-42', 43: 'KR-43', 44: 'KR-44', 45: 'KR-45', 52: 'KR-45', 46: 'KR-46',
+  47: 'KR-47', 48: 'KR-48', 49: 'KR-49', 50: 'KR-49',
+});
+const GWANGJU_GU = new Set(['12210', '12240', '12270', '12300', '12330']);   // 통합특별시 안 옛 광주광역시 5구
+
+/** 시·군·구 코드(near 목록의 코드) → 그 구역이 든 시·도 경계 파일 코드. 모르면 null */
+export function sidoCodeOfDistrict(code) {
+  const c = String(code || '');
+  if (c.startsWith('12')) return GWANGJU_GU.has(c) ? 'KR-29' : 'KR-46';
+  return SIDO_BY_PREFIX[c.slice(0, 2)] || null;
+}

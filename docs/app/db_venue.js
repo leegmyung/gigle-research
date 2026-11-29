@@ -102,3 +102,27 @@ export async function queryCityFirstStageTeams(city, venueCity, asOf, days = 90)
     return [];
   }
 }
+
+const gigsAroundMemo = new Map();
+/**
+ * 도시 지도 옆 목록(components/place_panel.js) 공연 — 기준일 전 back 일 ~ 뒤 ahead 일, 우리 수집 전부(signals 공연 갈래:
+ * KOPIS·인스타·인디스트리트·공연 사이트 …). 같은 날·같은 공연장·같은 팀은 한 줄. 실패하면 [].
+ * @returns {Promise<Array<{signal_date: string, venue: string, team_key: string, display_name: string}>>}
+ */
+export function queryGigsAround(asOf, back = 60, ahead = 30) {
+  if (!DATE_RE.test(String(asOf || ''))) return Promise.resolve([]);
+  const key = `${asOf}|${back}|${ahead}`;
+  if (!gigsAroundMemo.has(key)) {
+    const sql = `
+      SELECT DISTINCT CAST(s.signal_date AS VARCHAR) AS signal_date, TRIM(s.venue) AS venue, s.team_key,
+             COALESCE(t.display_name, s.team_key) AS display_name
+      FROM signals s LEFT JOIN teams t USING (team_key)
+      WHERE s.branch = '공연' AND COALESCE(TRIM(s.venue), '') <> ''
+        AND s.signal_date BETWEEN DATE '${asOf}' - INTERVAL ${Number(back) || 60} DAY AND DATE '${asOf}' + INTERVAL ${Number(ahead) || 30} DAY
+      ORDER BY signal_date, venue, display_name`;
+    gigsAroundMemo.set(key, runRawSql(sql)
+      .then(res => res.rows.map(r => ({ ...r, signal_date: String(r.signal_date).slice(0, 10) })))
+      .catch(() => { gigsAroundMemo.delete(key); return []; }));
+  }
+  return gigsAroundMemo.get(key);
+}

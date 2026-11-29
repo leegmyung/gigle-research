@@ -1,0 +1,189 @@
+/**
+ * 도시 지도 옆 목록 패널 (#/cities — 지역에 들어가면 오른쪽이 이 목록으로 바뀜, 2026-11-29 사용자 요청).
+ * 맨 위 = 고른 지역(시·도 › 시·군·구 › 일반구), 그 아래 = '가까운 지역'(경계가 맞닿은 곳, 가까운 순 — 경계 파일의 near).
+ * 탭: 다가오는 공연(오늘부터 30일) · 최근 공연(지난 60일) · 공연장. 공연은 우리 수집 전부(signals 공연 갈래 — KOPIS·인스타·인디스트리트 …).
+ * 이름 = 링크: 공연장·팀 이름 자체가 링크, 옆에 단추·아이콘을 두지 않는다(docs/layout_rules.md 4절). 우리 후보는 이름 뒤 작은 #순위만.
+ * 원리: docs/citymap_reference_2026-11-29.md (목록 고정 폭·탭 안 결과 수·고른 곳 맨 위).
+ * 순수 함수(node 검사: tests/js/place_panel.test.mjs). 다른 시·도 경계는 loadSg 를 넘겨받아 받는다.
+ */
+import { escapeHtml as esc } from '../util.js';
+import { venueSizeLabel, VENUE_SIZE } from '../easy_terms.js';
+import { assignDistricts, sidoCodeOfDistrict } from './district_layer.js';
+
+export const UPCOMING_DAYS = 30;
+export const RECENT_DAYS = 60;
+const PRIMARY_MAX = 40;      // 고른 지역 목록 줄 수 (넘으면 '외 N건')
+const NEIGHBOR_MAX = 5;      // 가까운 지역 한 곳당 줄 수
+const NEIGHBORS_SHOWN = 6;   // 가까운 지역 몇 곳까지
+const TEAMS_SHOWN = 4;       // 공연 한 줄에 팀 이름 몇 개까지
+const DAY_MS = 86400000;
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+export const PANEL_TABS = Object.freeze([
+  { key: 'upcoming', label: '다가오는 공연', empty: `앞으로 ${UPCOMING_DAYS}일 안에 잡힌 공연 기록이 없어요.` },
+  { key: 'recent', label: '최근 공연', empty: `최근 ${RECENT_DAYS}일 공연 기록이 없어요.` },
+  { key: 'venues', label: '공연장', empty: '좌표가 있는 공연장이 아직 없어요.' },
+]);
+
+const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+const addDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** signals 공연 줄 → 같은 날·같은 공연장 한 줄 [{ date, venue, teams: [{ key, name }] }] */
+export function groupGigs(rows) {
+  const by = new Map();
+  for (const r of rows || []) {
+    const date = String(r?.signal_date || '').slice(0, 10);
+    const venue = String(r?.venue || '').trim();
+    if (!date || !venue || venue === '공연장 미정') continue;
+    const k = `${date}|${venue}`;
+    if (!by.has(k)) by.set(k, { date, venue, teams: [] });
+    const g = by.get(k);
+    if (r.team_key && !g.teams.some(t => t.key === r.team_key)) g.teams.push({ key: r.team_key, name: r.display_name || r.team_key });
+  }
+  return [...by.values()];
+}
+
+/** 기준일로 나누기: 다가오는 = 오늘~30일(날짜순), 최근 = 지난 60일(최근 먼저) */
+export function splitGigs(gigs, asOf) {
+  const end = addDays(asOf, UPCOMING_DAYS);
+  const start = addDays(asOf, -RECENT_DAYS);
+  const byVenue = (a, b) => a.venue.localeCompare(b.venue, 'ko');
+  return {
+    upcoming: gigs.filter(g => g.date >= asOf && g.date <= end).sort((a, b) => a.date.localeCompare(b.date) || byVenue(a, b)),
+    recent: gigs.filter(g => g.date < asOf && g.date >= start).sort((a, b) => b.date.localeCompare(a.date) || byVenue(a, b)),
+  };
+}
+
+/** '2026-12-01' → '12.01 (화)' */
+export function gigDateLabel(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return String(iso || '');
+  return `${iso.slice(5, 7)}.${iso.slice(8, 10)} (${WEEKDAYS[d.getUTCDay()]})`;
+}
+
+const namesWhere = (map, full) => new Set([...(map || new Map())].filter(([, v]) => v === full).map(([k]) => k));
+
+/**
+ * 고른 지역 + 가까운 지역 → { primary: { key, label, venues: Set }, neighbors: [...] }.
+ * sel = region_map onSelect 값 { sido, district, sub, sg, byVenue, bySub } (+ fallback: 경계 받기 전 시·도 공연장 이름).
+ * @param {(code: string) => Promise<object|null>} loadSg 다른 시·도 경계 받기
+ */
+export async function resolveAreas(sel, venues, loadSg) {
+  const { sg, byVenue, bySub } = sel;
+  if (!sel.district || !sg) {
+    const names = byVenue ? new Set(byVenue.keys()) : new Set(sel.fallback || []);
+    return { primary: { key: sel.sido, label: sel.sido, venues: names }, neighbors: [] };
+  }
+  const city = sg.districts.find(d => d.full === sel.district);
+  const sub = sel.sub && city?.subs ? city.subs.find(s => s.full === sel.sub) : null;
+  const primary = sub
+    ? { key: sub.code, label: `${city.full} ${sub.full}`, venues: namesWhere(bySub, sub.full) }
+    : { key: city.code, label: city.full, venues: namesWhere(byVenue, city.full) };
+  const near = ((sub || city)?.near || []).slice(0, NEIGHBORS_SHOWN);
+  const neighbors = [];
+  for (const [code, name] of near) {
+    const sibling = city?.subs?.find(s => s.code === code);
+    if (sibling) { neighbors.push({ key: code, label: sibling.full, venues: namesWhere(bySub, sibling.full) }); continue; }
+    const same = sg.districts.find(d => d.code === code);
+    if (same) { neighbors.push({ key: code, label: same.full, venues: namesWhere(byVenue, same.full) }); continue; }
+    const other = await Promise.resolve(loadSg(sidoCodeOfDistrict(code))).catch(() => null);
+    const d = other?.districts?.find(x => x.code === code);
+    if (!d) continue;
+    const outside = (venues || []).filter(v => !byVenue?.has(v.name));
+    neighbors.push({ key: code, label: `${other.name} ${d.full || name}`, venues: new Set(assignDistricts(outside, { districts: [d] }).keys()) });
+  }
+  return { primary, neighbors };
+}
+
+const gigsIn = (list, venues) => list.filter(g => venues.has(g.venue));
+const venuesIn = (venueInfo, venues) => [...venues].map(n => venueInfo.get(n)).filter(Boolean)
+  .sort((a, b) => (Number(b.nights12) || 0) - (Number(a.nights12) || 0) || a.name.localeCompare(b.name, 'ko'));
+
+function itemsFor(tab, area, gigs, venueInfo) {
+  if (tab === 'venues') return venuesIn(venueInfo, area.venues);
+  return gigsIn(tab === 'recent' ? gigs.recent : gigs.upcoming, area.venues);
+}
+
+/** 고른 지역의 탭별 개수 */
+export function tabCounts(areas, gigs, venueInfo = null) {
+  const v = areas.primary.venues;
+  return {
+    upcoming: gigsIn(gigs.upcoming || [], v).length,
+    recent: gigsIn(gigs.recent || [], v).length,
+    venues: venueInfo ? venuesIn(venueInfo, v).length : v.size,
+  };
+}
+
+const venueLink = name => `<a class="pp-link pp-venue" href="#/venue/${encodeURIComponent(name)}">${esc(name)}</a>`;
+
+function teamsHtml(teams, candRank) {
+  const shown = teams.slice(0, TEAMS_SHOWN).map(t => {
+    const rank = candRank.get(t.key)?.rank;
+    const tag = rank ? `<span class="pp-rank" title="우리 후보 순위">#${fmt(rank)}</span>` : '';
+    return `<a class="pp-link" href="#/team/${encodeURIComponent(t.key)}">${esc(t.name)}</a>${tag}`;
+  });
+  const more = teams.length - TEAMS_SHOWN;
+  return `${shown.join('<span class="pp-sep"> · </span>')}${more > 0 ? `<span class="pp-more"> 외 ${fmt(more)}팀</span>` : ''}`;
+}
+
+function gigRowHtml(g, candRank, areaOf) {
+  const area = areaOf?.get(g.venue);
+  return `<li class="pp-row" data-pv="${esc(g.venue)}">
+    <span class="pp-date">${esc(gigDateLabel(g.date))}</span>
+    <div class="pp-main"><div class="pp-line1">${venueLink(g.venue)}${area ? `<span class="pp-area">${esc(area)}</span>` : ''}</div>
+      <div class="pp-teams">${teamsHtml(g.teams, candRank)}</div></div></li>`;
+}
+
+function venueRowHtml(v, areaOf) {
+  const size = VENUE_SIZE[String(v.tier || '').toUpperCase()] ? venueSizeLabel(v.tier) : '';
+  const facts = [size, v.type, `최근 12개월 ${fmt(v.nights12)}일`].filter(Boolean).join(' · ');
+  const area = areaOf?.get(v.name);
+  return `<li class="pp-row is-venue" data-pv="${esc(v.name)}">
+    <div class="pp-main"><div class="pp-line1">${venueLink(v.name)}${area ? `<span class="pp-area">${esc(area)}</span>` : ''}</div>
+      <div class="pp-sub">${esc(facts)}</div></div></li>`;
+}
+
+function groupHtml(area, items, { tab, candRank, areaOf, max, primary }) {
+  const shown = items.slice(0, max);
+  const rows = shown.map(x => (tab === 'venues' ? venueRowHtml(x, primary ? areaOf : null) : gigRowHtml(x, candRank, primary ? areaOf : null))).join('');
+  const more = items.length - shown.length;
+  const unit = tab === 'venues' ? '곳' : '건';
+  return `<section class="pp-group${primary ? ' is-primary' : ''}">
+    <h3 class="pp-group-head"><span class="pp-group-name">${esc(area.label)}</span><span class="pp-group-count">${fmt(items.length)}${unit}</span></h3>
+    <ul class="pp-list">${rows}</ul>${more > 0 ? `<p class="pp-more-line">외 ${fmt(more)}${unit}${primary ? ' — 지도에서 구역을 누르면 좁혀져요' : ''}</p>` : ''}
+  </section>`;
+}
+
+/**
+ * 패널 HTML.
+ * @param {{ areas: object, tab: string, gigs: {upcoming: object[], recent: object[]}, venueInfo: Map<string, object>,
+ *   candRank: Map<string, {rank: number}>, areaOf?: Map<string, string> }} p  areaOf = 공연장 → 구(시·도 단계에서 줄 오른쪽에)
+ */
+export function panelHtml({ areas, tab = 'upcoming', gigs, venueInfo, candRank, areaOf = null }) {
+  const tabKey = PANEL_TABS.some(t => t.key === tab) ? tab : 'upcoming';
+  const counts = tabCounts(areas, gigs, venueInfo);
+  const upcomingHere = gigsIn(gigs.upcoming || [], areas.primary.venues);
+  const cands = new Set(upcomingHere.flatMap(g => g.teams.filter(t => candRank.has(t.key)).map(t => t.key)));
+  const tabs = PANEL_TABS.map(t => {
+    const on = t.key === tabKey;
+    const off = !counts[t.key] && !on;
+    return `<button type="button" class="pp-tab" role="tab" data-pp-tab="${t.key}" aria-selected="${on}"${off ? ' aria-disabled="true"' : ''}>${esc(t.label)} <span class="pp-count">${fmt(counts[t.key])}</span></button>`;
+  }).join('');
+  const primaryItems = itemsFor(tabKey, areas.primary, gigs, venueInfo);
+  const opts = { tab: tabKey, candRank, areaOf };
+  const body = primaryItems.length
+    ? groupHtml(areas.primary, primaryItems, { ...opts, max: PRIMARY_MAX, primary: true })
+    : `<section class="pp-group is-primary"><h3 class="pp-group-head"><span class="pp-group-name">${esc(areas.primary.label)}</span></h3><p class="pp-empty">${esc(PANEL_TABS.find(t => t.key === tabKey).empty)}</p></section>`;
+  const near = areas.neighbors
+    .map(a => ({ a, items: itemsFor(tabKey, a, gigs, venueInfo) }))
+    .filter(x => x.items.length)
+    .map(x => groupHtml(x.a, x.items, { ...opts, max: NEIGHBOR_MAX, primary: false }));
+  return `<div class="pp" data-place-panel>
+    <div class="pp-head">
+      <h2 class="pp-title">${esc(areas.primary.label)}</h2>
+      <p class="pp-lead">이 지역에서 이번 달 볼 만한 공연 <strong>${fmt(upcomingHere.length)}</strong>건${cands.size ? ` · 우리 후보 <strong>${fmt(cands.size)}</strong>팀 출연` : ''}</p>
+    </div>
+    <div class="pp-tabs" role="tablist" aria-label="목록 고르기">${tabs}</div>
+    <div class="pp-body">${body}${near.length ? `<p class="pp-near-title">가까운 지역</p>${near.join('')}` : ''}</div>
+  </div>`;
+}

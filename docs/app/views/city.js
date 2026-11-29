@@ -1,22 +1,28 @@
 /**
  * 도시 목록 #/cities (정보 구조 v2 묶음 E) — 도시 카드(공연장 수 · 공연 날짜 · 첫 무대 신인 · 우리 기록 많음/적음 ·
  * 최근 12개월 월별 막대) → 누르면 도시 페이지 #/city/<이름> (views/city_page.js).
- * 맨 위: 시·도 지도(components/region_map.js — 색 농도·숫자·말풍선, 누르면 확대돼 공연장 점) + 옆에 시·도 표.
+ * 맨 위: 시·도 지도(components/region_map.js — 색 농도·숫자·말풍선, 시·도 › 시·군·구 › 구로 눌러 들어감) + 옆 칸:
+ * 전국이면 시·도 표, 지역에 들어가면 그 지역 공연·공연장 목록(components/place_panel.js — 고른 곳 맨 위, 가까운 지역 아래).
  * 자료: city_profiles.json · venue_profiles.json(좌표) · app/data/kr_sido.json(경계). 청취자(스트리밍 지역) 자료는 없다.
  */
 import { appState } from '../state.js';
-import { loadVenueProfiles } from '../db.js';
-import { loadCityProfiles } from '../db_venue.js';
+import { fetchJson, loadVenueProfiles, queryCandidates } from '../db.js';
+import { loadCityProfiles, queryGigsAround } from '../db_venue.js';
 import { escapeHtml, fmtInt, fmtNum, naCell } from '../ui.js';
-import { aggregateBySido, aggregateVenuesBySido, sidoTableHtml } from '../components/region_map.js';
+import { aggregateBySido, aggregateVenuesBySido, sidoTableHtml, venuesInSido } from '../components/region_map.js';
+import { loadSigungu } from '../components/district_layer.js';
+import {
+  groupGigs, panelHtml, resolveAreas, splitGigs, RECENT_DAYS, UPCOMING_DAYS,
+} from '../components/place_panel.js';
 import { kopisCreditHtml } from '../components/source_credit.js';
 import { collapseItems } from '../place_more.js';
 import {
-  cityMonthBarsHtml, loadKrMap, LOW_COVERAGE_NIGHTS, mountCityRegionMap,
+  cityMonthBarsHtml, loadKrMap, LOW_COVERAGE_NIGHTS, mapVenues, mountCityRegionMap,
 } from './city_page.js';
 
 let mapMetric = 'venues'; // 고른 색 기준을 다시 들어와도 기억
 let mapScope = 'indie';   // 지도 숫자 범위: indie = 인디 공연이 있었던 공연장만(venue_profiles.scene), all = 전체
+let panelTab = 'upcoming'; // 지역 목록 패널 탭 (다가오는 공연 · 최근 공연 · 공연장)
 
 function cardHtml(name, c, asOf, flow) {
   const low = (c.nights || 0) < LOW_COVERAGE_NIGHTS;
@@ -46,7 +52,7 @@ function cardHtml(name, c, asOf, flow) {
 export async function renderCitiesList(host) {
   const [cp, vp, geo] = await Promise.all([loadCityProfiles(), loadVenueProfiles(), loadKrMap()]);
   if (!cp?.cities) {
-    host.innerHTML = `<section class="block">${naCell('도시 프로필(city_profiles.json)이 아직 없습니다', { block: true })}</section>`;
+    host.innerHTML = `<section class="block">${naCell('도시 프로필(city_profiles.json)이 아직 없어요', { block: true })}</section>`;
     return;
   }
   const asOf = cp.as_of || appState.dataEnd || '2026-11-28';
@@ -56,7 +62,7 @@ export async function renderCitiesList(host) {
     <div class="vl-page-head">
       <div>
         <h1 class="vl-title">도시</h1>
-        <p class="small muted">${fmtInt(cities.length)}곳 · 공연 날짜 많은 순 · 기준 ${escapeHtml(asOf)} · 청취자(스트리밍 지역) 자료는 없어 공연 기록만으로 봅니다</p>
+        <p class="small muted">${fmtInt(cities.length)}곳 · 공연 날짜 많은 순 · 기준 ${escapeHtml(asOf)} · 청취자(스트리밍 지역) 자료는 없어 공연 기록만으로 봐요</p>
       </div>
     </div>
     <div class="rm-segs city-scope" role="group" aria-label="지도 숫자에 넣을 공연장">
@@ -67,7 +73,7 @@ export async function renderCitiesList(host) {
       <div class="rm-wrap-map" id="citiesRegionMap"></div>
       <div class="rm-wrap-table" id="citiesSidoTable"></div>
     </section>
-    ${f.local_start ? `<p class="place-lead">지방에서 첫 무대를 연 <strong>${fmtInt(f.local_start)}팀</strong> 중 <strong>${fmtInt(f.reached_seoul || 0)}팀</strong>이 서울 무대에 올랐습니다(걸린 기간 중앙값 ${f.median_months !== null && f.median_months !== undefined ? `${fmtNum(f.median_months, 1)}개월` : '—'}).</p>` : ''}
+    ${f.local_start ? `<p class="place-lead">지방에서 첫 무대를 연 <strong>${fmtInt(f.local_start)}팀</strong> 중 <strong>${fmtInt(f.reached_seoul || 0)}팀</strong>이 서울 무대에 올랐어요(걸린 기간 중앙값 ${f.median_months !== null && f.median_months !== undefined ? `${fmtNum(f.median_months, 1)}개월` : '—'}).</p>` : ''}
     <ul class="place-cards">${cities.map(([n, c]) => cardHtml(n, c, asOf, f)).join('')}</ul>
     <p class="small muted place-evidence">기록 많음/적음 = 공연 날짜 ${fmtInt(LOW_COVERAGE_NIGHTS)}일 기준 · 도시 = 우리가 정리한 공연장 목록의 도시 · 수집 상태는 <a href="#/verify/quality">검증 › 데이터 품질</a></p>
     ${kopisCreditHtml(cp.credits)}`;
@@ -89,26 +95,80 @@ function scopedMap(cp, vp, asOf) {
   return { bySido: aggregateVenuesBySido(venues, asOf, { teamsBySido: all }).bySido, vp: { ...vp, venues } };
 }
 
-/** 지도 + 시·도 표: 단추를 바꾸면 표 정렬도, 표 줄을 누르면 지도가 확대 */
+/** 패널 자료(공연 · 후보 순위) — 지역을 처음 누를 때 한 번만 */
+let panelDataPromise = null;
+function loadPanelData(asOf) {
+  if (!panelDataPromise) {
+    panelDataPromise = Promise.all([
+      queryGigsAround(asOf, RECENT_DAYS, UPCOMING_DAYS),
+      queryCandidates({ limit: 300 }).catch(() => []),
+    ]).then(([rows, cands]) => ({
+      gigs: splitGigs(groupGigs(rows), asOf),
+      candRank: new Map((cands || []).map(r => [r.team_key, { rank: Number(r.rank) || 0 }])),
+    })).catch(() => { panelDataPromise = null; return null; });
+  }
+  return panelDataPromise;
+}
+
+/** 줄 오른쪽에 붙일 구역 이름: 시·도 단계는 시·군·구, 구가 있는 시는 그 안의 구 */
+function areaOfFor(sel) {
+  if (!sel.district) return sel.byVenue || null;
+  if (!sel.sub && sel.bySub?.size) return sel.bySub;
+  return null;
+}
+
+/**
+ * 지도 + 오른쪽 칸: 전국이면 시·도 표(줄을 누르면 지도 확대), 지역에 들어가면 그 지역 목록 패널(components/place_panel.js).
+ * 패널 줄에 올리면 지도에서 그 공연장 점 강조.
+ */
 function wireRegionMap(host, { geo, cp, vp, asOf }) {
   const tableEl = host.querySelector('#citiesSidoTable');
   const scoped = scopedMap(cp, vp, asOf);
   const { bySido } = scoped;
-  const drawTable = (sido = null) => {
+  const venues = mapVenues(scoped.vp, asOf);
+  const venueInfo = new Map(venues.map(v => [v.name, v]));
+  let sel = { sido: null };
+  let seq = 0;
+  const drawTable = () => {
     if (!tableEl || !geo) return;
     tableEl.innerHTML = sidoTableHtml({ geo, bySido, metric: mapMetric });
-    tableEl.querySelectorAll('[data-sido-row]').forEach(b => b.closest('tr').classList.toggle('is-on', b.dataset.sidoRow === sido));
+  };
+  const drawPanel = async () => {
+    if (!tableEl) return;
+    if (!sel.sido) { drawTable(); return; }
+    const mine = (seq += 1);
+    if (!tableEl.querySelector('[data-place-panel]')) tableEl.innerHTML = '<p class="small muted pp-loading">목록을 불러오는 중이에요…</p>';
+    const fallback = venuesInSido(venues, sel.sido, geo).map(v => v.name);
+    const [data, areas] = await Promise.all([
+      loadPanelData(asOf),
+      resolveAreas({ ...sel, fallback }, venues, code => loadSigungu(code, url => fetchJson(url, true))),
+    ]);
+    if (mine !== seq || !host.isConnected) return;
+    if (!data) { tableEl.innerHTML = naCell('공연 목록을 불러오지 못했어요', { block: true }); return; }
+    tableEl.innerHTML = panelHtml({ areas, tab: panelTab, gigs: data.gigs, venueInfo, candRank: data.candRank, areaOf: areaOfFor(sel) });
   };
   const map = mountCityRegionMap(host.querySelector('#citiesRegionMap'), {
     geo, cp, vp: scoped.vp, asOf, metric: mapMetric, bySido,
-    onMetric: m => { mapMetric = m; drawTable(map?.sido || null); },
-    onZoom: sido => drawTable(sido),
+    onMetric: m => { mapMetric = m; if (!sel.sido) drawTable(); },
+    onSelect: s => { sel = s; drawPanel(); },
   });
   drawTable();
   tableEl?.addEventListener('click', e => {
+    const tab = e.target.closest('[data-pp-tab]');
+    if (tab) {
+      if (tab.getAttribute('aria-disabled') === 'true' || tab.dataset.ppTab === panelTab) return;
+      panelTab = tab.dataset.ppTab;
+      drawPanel();
+      return;
+    }
     const b = e.target.closest('[data-sido-row]');
     if (!b || !map) return;
     map.zoomTo(b.dataset.sidoRow);
     host.querySelector('#citiesRegionMap')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
+  tableEl?.addEventListener('mouseover', e => {
+    const row = e.target.closest('[data-pv]');
+    map?.highlightVenue(row ? row.dataset.pv : null);
+  });
+  tableEl?.addEventListener('mouseleave', () => map?.highlightVenue(null));
 }

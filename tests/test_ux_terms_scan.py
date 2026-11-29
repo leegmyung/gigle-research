@@ -33,8 +33,14 @@ GRADE_TERMS = {
     r"'맥락'": "'보조'",
     r"S만 \(|M 이하|L 이하": "소형만·중형 이하·대형 이하",
 }
-# 지금 다른 작업자가 고치는 도시 화면 문장(라벨 상수는 easy_terms 로 옮김) — 등급 옛 표기 검사에서만 뺌
-GRADE_SKIP_PREFIX = ("views/city", "components/place_panel")
+# 등급 옛 표기 검사에서 뺄 파일 (도시 화면은 2026-11-29 소형·중형… 말로 고쳐 이제 검사함)
+GRADE_SKIP_PREFIX = ()
+# 해요체 검사 대상 — 도시 화면(지도·목록 패널 포함). 화면 글은 '~어요/~해요'로 (docs/terms_audit_2026-11-29.md)
+HAEYO_FILES = (
+    "views/city.js", "views/city_page.js", "components/region_map.js", "components/district_layer.js",
+    "components/place_panel.js", "city_trend.js",
+)
+FORMAL_ENDING = re.compile(r"[가-힣]니다(?![가-힣])")
 
 # 검증 화면 · 데이터 품질 라벨 · 다른 작업자 파일(관계망·지도)
 SKIP_FILES = {
@@ -95,12 +101,20 @@ class UxTermsScanTest(unittest.TestCase):
         found = []
         for path in sorted(APP.rglob("*.js")):
             rel = path.relative_to(APP).as_posix()
-            if rel in SKIP_FILES or rel.startswith(SKIP_PREFIX) or rel.startswith(GRADE_SKIP_PREFIX):
+            if rel in SKIP_FILES or rel.startswith(SKIP_PREFIX) or (GRADE_SKIP_PREFIX and rel.startswith(GRADE_SKIP_PREFIX)):
                 continue
             for no, line in visible_lines(path):
                 for pat, easy in GRADE_TERMS.items():
                     if re.search(pat, line):
                         found.append(f"{rel}:{no} /{pat}/ → '{easy}': {line.strip()[:120]}")
+        self.assertEqual(found, [], "\n" + "\n".join(found))
+
+    def test_city_screens_use_haeyo(self):
+        found = []
+        for rel in HAEYO_FILES:
+            for no, line in visible_lines(APP / rel):
+                if FORMAL_ENDING.search(line):
+                    found.append(f"{rel}:{no}: {line.strip()[:120]}")
         self.assertEqual(found, [], "\n" + "\n".join(found))
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 /**
- * 도시 화면 계산 (views/city_page.js) — 최근 12개월 추세 · 공연장 사다리(작은 곳→큰 곳) · 이 도시 기반 신인 후보.
+ * 도시 화면 계산 (views/city_page.js) — 최근 12개월 추세 · 공연장 사다리(소형→초대형) · 이 도시 기반 신인 후보.
  * 다른 앱 모듈은 team_base.js 만 부른다 (node 검사: tests/js/city_trend.test.mjs).
  */
 import { isLocalBase } from './team_base.js';
@@ -34,7 +34,7 @@ export function cityTrend(c, asOf) {
 }
 
 /**
- * 이 도시 공연장을 크기 칸별로 (작은 곳 → 큰 곳), 칸 안은 최근 12개월 공연 많은 순. 최근 12개월 0인 곳·'@계정'은 뺀다.
+ * 이 도시 공연장을 크기 칸별로 (소형 → 초대형), 칸 안은 최근 12개월 공연 많은 순. 최근 12개월 0인 곳·'@계정'은 뺀다.
  * @param {Record<string, object>} venues venue_profiles.venues
  * @param {string} city
  */
