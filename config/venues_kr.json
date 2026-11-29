@@ -664,7 +664,12 @@
    "checked": "2026-11-28",
    "our_venue": "Dive Records",
    "in_our_data": true,
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "lat": 37.566129,
+   "lon": 126.992466,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 'Dive Records' 주소와 같은 건물(충무로 55-1)"
   },
   {
    "name": "GB가빈아트홀",
@@ -2211,7 +2216,7 @@
    "province": "서울",
    "city": "서울",
    "district": "노원구",
-   "address": "서울 노원구 (드림씨어터 라이브홀)",
+   "address": "서울 노원구 동일로239길 53 지하1층",
    "type": "hall",
    "capacity": null,
    "status": "open",
@@ -2219,6 +2224,10 @@
     {
      "url": "https://www.instagram.com/dreamtheater_livehall/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://place.map.kakao.com/1906216263",
+     "note": "카카오맵 장소 정보 — 주소 서울 노원구 동일로239길 53 지하1층 (2026-11-29 좌표 채우기)"
     }
    ],
    "instagram": "dreamtheater_livehall",
@@ -2227,7 +2236,12 @@
    "in_our_data": false,
    "status_note": "공연장 인스타 최근 글 2026-11-24 (2026-11-27 확인)",
    "type_basis": "이름 '드림씨어터 라이브홀'에 '라이브홀' → 홀·공연장",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.674996,
+   "lon": 127.052098,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '드림씨어터 라이브홀' 주소 서울 노원구 동일로239길 53 지하1층 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "드림홀",
@@ -2642,7 +2656,12 @@
    "our_venue": "마더스 오피스",
    "in_our_data": true,
    "type_basis": "",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.595415,
+   "lon": 126.997491,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '마더스 오피스' 주소와 같은 건물(성북동 75-21)"
   },
   {
    "name": "마포 뮤지스탕스 (마포 음악창작소)",
@@ -4074,7 +4093,12 @@
    "instagram": "skunk_sindang",
    "merge_note": "인디스트릿 공연장 페이지 인스타가 @skunk_sindang — 우리 데이터의 SKUNK와 같은 곳",
    "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.565212,
+   "lon": 127.020523,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '스컹크 신당' 주소와 같은 건물(다산로44길 63)"
   },
   {
    "name": "스튜디오산보",
@@ -4406,7 +4430,12 @@
    "our_venue": "아메노히커피점",
    "in_our_data": true,
    "type_basis": "이름 '아메노히커피점'에 '커피' → 카페·바",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.558531,
+   "lon": 126.928046,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '아메노히커피점' 주소와 같은 건물(신촌로 9)"
   },
   {
    "name": "아수",
@@ -5204,7 +5233,12 @@
    "our_venue": "을지로 H.ai",
    "in_our_data": true,
    "type_basis": "",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.566233,
+   "lon": 126.99415,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '을지로 H.ai' 주소와 같은 건물(을지로3가 271-3)"
   },
   {
    "name": "이들스",
@@ -5819,7 +5853,7 @@
    "province": "서울",
    "city": "서울",
    "district": "서대문구",
-   "address": "서울 서대문구 연세안로7안길 34-6",
+   "address": "서울 서대문구 연세로7안길 34-6",
    "type": "live_club",
    "capacity": null,
    "status": "open",
@@ -5846,7 +5880,12 @@
    "our_venue": "클럽 딥퍼플",
    "in_our_data": true,
    "type_basis": "이름 '클럽 딥퍼플'에 '클럽' → 라이브클럽",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "geo_note": "마스터 주소 '연세안로7안길'은 '연세로7안길'의 오타로 보고 연세로7안길 34-6(창천동 52-147)으로 카카오맵 주소 검색 — 옆 건물 인피니티클럽(연세로7안길 34-3)과 같은 골목",
+   "lat": 37.558373,
+   "lon": 126.935063,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address"
   },
   {
    "name": "클럽 스틸페이스",
@@ -6383,8 +6422,8 @@
    ],
    "province": "서울",
    "city": "서울",
-   "district": "",
-   "address": "Hermit",
+   "district": "마포구",
+   "address": "서울 마포구 양화로6길 27 지하1층",
    "type": "live_club",
    "capacity": null,
    "status": "open",
@@ -6400,6 +6439,10 @@
     {
      "url": "https://www.instagram.com/hermit_kr/",
      "note": "공연장 공식 인스타그램"
+    },
+    {
+     "url": "https://place.map.kakao.com/1333049180",
+     "note": "카카오맵 장소 정보 — 주소 서울 마포구 양화로6길 27 지하1층 (2026-11-29 좌표 채우기)"
     }
    ],
    "status_note": "2026 라랄라온 소공연장(2026-10~11 공연)",
@@ -6409,10 +6452,15 @@
    "our_venue": "허밋",
    "in_our_data": true,
    "type_basis": "수동: 공식 인스타 소개 '대관 · 밴드 공연 신청 · 장비 목록 · Hermit Live Session' (https://www.instagram.com/hermit_kr/, 2026-11-29 확인)",
-   "geo_checked": "2026-11-27",
+   "geo_checked": "2026-11-29",
    "type_checked": "2026-11-29",
    "type_confidence": "mid",
-   "instagram": "hermit_kr"
+   "instagram": "hermit_kr",
+   "lat": 37.549174,
+   "lon": 126.915675,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '허밋' 주소 서울 마포구 양화로6길 27 지하1층 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "현대카드 언더스테이지",
@@ -6537,7 +6585,12 @@
    "our_venue": "휘슬",
    "in_our_data": true,
    "type_basis": "",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.539866,
+   "lon": 126.989649,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '휘슬' 주소와 같은 건물(회나무로13길 12)"
   },
   {
    "name": "KT&G 상상마당 춘천",
@@ -6619,7 +6672,7 @@
    "province": "강원",
    "city": "춘천",
    "district": "",
-   "address": "KT&G 상상마당 춘천",
+   "address": "강원특별자치도 춘천시 스포츠타운길399번길 25",
    "type": "hall",
    "capacity": 450,
    "status": "open",
@@ -6643,6 +6696,10 @@
     {
      "url": "https://www.sangsangmadang.com/show/detail/2017",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://place.map.kakao.com/631633980",
+     "note": "카카오맵 장소 정보 — 주소 강원특별자치도 춘천시 스포츠타운길399번길 25 (2026-11-29 좌표 채우기)"
     }
    ],
    "status_note": "2026 라랄라온 소공연장(2026-10~11 공연)",
@@ -6656,7 +6713,12 @@
    "our_venue": "KT&G 상상마당 춘천 사운드홀",
    "in_our_data": true,
    "type_basis": "이름 'KT&G 상상마당 춘천 사운드홀'에 '홀' → 홀·공연장",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.873616,
+   "lon": 127.702131,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 'KT&G상상마당 춘천 사운드홀' 주소 강원특별자치도 춘천시 스포츠타운길399번길 25 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "KT&G 상상마당 춘천 야외공연장",
@@ -6864,7 +6926,12 @@
    "our_venue": "수원음악캠프",
    "in_our_data": true,
    "type_basis": "",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 37.275149,
+   "lon": 127.01583,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '수원음악캠프' 주소와 같은 건물(중동 1-5)"
   },
   {
    "name": "앨리웨이 탭하우스",
@@ -6893,7 +6960,12 @@
    "our_venue": null,
    "in_our_data": false,
    "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "lat": 37.275149,
+   "lon": 127.01583,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '앨리웨이 탭하우스' 주소와 같은 건물(중동 1-5)"
   },
   {
    "name": "퍼플홀",
@@ -7086,7 +7158,12 @@
    "our_venue": "로컬다움 롴돰",
    "in_our_data": true,
    "type_basis": "수동: 공연장 인스타 계정 이름 'locdam_recordbar' — 레코드 바 (2026-11-27 확인)",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 36.065473,
+   "lon": 129.384977,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '로컬다움 롴돰' 주소와 같은 건물(삼호로 328)"
   },
   {
    "name": "광주북구문화센터",
@@ -7161,7 +7238,12 @@
    "in_our_data": true,
    "merge_note": "광주음악창작소 인스타 계정이 @gj__peakmusic — 피크뮤직(광주음악산업진흥센터)이 운영",
    "type_basis": "이름 '광주음악창작소'에 '창작소' → 창작소·지원 시설",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.142613,
+   "lon": 126.914908,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '광주음악창작소' 주소와 같은 건물(사직길 17)"
   },
   {
    "name": "롤링스톤즈 광주",
@@ -7523,7 +7605,7 @@
    "province": "광주",
    "city": "광주",
    "district": "남구",
-   "address": "광주 남구 봉선동",
+   "address": "전남광주통합특별시 남구 봉선1로 70",
    "type": "hall",
    "capacity": null,
    "status": "unknown",
@@ -7539,6 +7621,10 @@
     {
      "url": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%A9%9C%EC%95%84%ED%8A%B8%ED%99%80%20%EA%B4%91%EC%A3%BC",
      "note": "네이버 검색 결과(장소 정보·최근 글, 2026-11-28 aside 확인) — 예매처 공연장 정보(100석)만"
+    },
+    {
+     "url": "https://place.map.kakao.com/23640979",
+     "note": "카카오맵 장소 정보 — 주소 전남광주통합특별시 남구 봉선1로 70 (2026-11-29 좌표 채우기)"
     }
    ],
    "status_note": "예매처 공연장 정보(100석)만 (2026-11-28 네이버 검색 확인)",
@@ -7547,7 +7633,12 @@
    "our_venue": "하멜아트홀",
    "in_our_data": true,
    "type_basis": "이름 '하멜아트홀'에 '아트홀' → 홀·공연장",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.127797,
+   "lon": 126.912812,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '하멜아트홀' 주소 전남광주통합특별시 남구 봉선1로 70 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "사직공원 (광주)",
@@ -8332,7 +8423,7 @@
    "province": "부산",
    "city": "부산",
    "district": "부산진구",
-   "address": "부산 부산진구 (소개글: Busanjin-gu 702, 27-3, 1-4F)",
+   "address": "부산 부산진구 중앙대로702번길 27-3 2-3층",
    "type": "live_club",
    "type_basis": "수동: 소개글 — 부산진구 DJ 클럽",
    "capacity": null,
@@ -8342,13 +8433,22 @@
     {
      "url": "https://www.instagram.com/clubnasub/",
      "note": "공연장 인스타 소개글(공개 프로필, 2026-11 계정 후보 조사 기록)"
+    },
+    {
+     "url": "https://place.map.kakao.com/1726472149",
+     "note": "카카오맵 장소 정보 — 클럽나수브 부산 부산진구 중앙대로702번길 27-3 2-3층"
     }
    ],
    "instagram": "clubnasub",
    "checked": "2026-11-28",
    "our_venue": "CLUB NASUB",
    "in_our_data": true,
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 장소 '클럽나수브' 주소 부산 부산진구 중앙대로702번길 27-3 2-3층 — 공연장 인스타 소개글 주소(Busanjin-gu 702, 27-3)와 같음 (출처 2곳)",
+   "lat": 35.155505,
+   "lon": 129.060613,
+   "geo_confidence": "high",
+   "geo_method": "kakao_name"
   },
   {
    "name": "HQ광안",
@@ -8668,7 +8768,12 @@
    "our_venue": "리얼라이즈",
    "in_our_data": true,
    "type_basis": "이름 'Club Realize'에 'Club' → 라이브클럽",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.159385,
+   "lon": 129.121489,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '리얼라이즈' 주소와 같은 건물(감포로8번길 15)"
   },
   {
    "name": "무몽크",
@@ -8698,7 +8803,12 @@
    "instagram": "moomonk1995",
    "status_note": "인디고 최근 공연 2026-04-18 (2026-11-27 확인)",
    "type_basis": "수동: 인디고 공연장 소개 '부산대 무몽크 음악클럽' (인디고 공연장 페이지) (2026-11-27 확인)",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.232591,
+   "lon": 129.087063,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '무몽크' 주소와 같은 건물(장전동 416-1)"
   },
   {
    "name": "문화골목 노가다",
@@ -9362,8 +9472,13 @@
    "in_our_data": true,
    "status_note": "인디고 최근 공연 2026-11-07 (2026-11-27 확인)",
    "type_basis": "이전 조사에서 정한 값(이름 짐작과 다름) — 근거 링크(sources) 참고",
-   "geo_checked": "2026-11-27",
-   "instagram": "kim.anchor"
+   "geo_checked": "2026-11-29",
+   "instagram": "kim.anchor",
+   "lat": 35.55578,
+   "lon": 129.321476,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '로얄앵커' 주소와 같은 건물(성남동 10)"
   },
   {
    "name": "AMP MUSIC",
@@ -9887,7 +10002,12 @@
    "in_our_data": true,
    "instagram": "the_vine_hall",
    "type_basis": "이름 '더바인홀'에 '홀' → 홀·공연장",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "lat": 35.799958,
+   "lon": 127.130102,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '더바인홀' 주소와 같은 건물(안행로 14)"
   },
   {
    "name": "두더지 라이브 홀",
@@ -10089,7 +10209,12 @@
    "our_venue": "이디홀",
    "in_our_data": true,
    "type_basis": "이름 '이디홀'에 '홀' → 홀·공연장",
-   "geo_checked": "2026-11-27"
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 주소 검색 '도두일동 2447-1' = 도공로 54 (청소년문화센터 지하)",
+   "lat": 33.50187,
+   "lon": 126.465813,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address"
   },
   {
    "name": "클럽 인디 제주",
@@ -10489,10 +10614,15 @@
    "status_note": "우리 공연 데이터 마지막 공연 2026-06-13 (앨범 리스닝 파티)",
    "checked": "2026-11-28",
    "type_basis": "수동: 이름이 'Bar' — 바에서 연 앨범 리스닝 파티 (2026-11-28 확인)",
-   "geo_checked": "2026-11-28",
+   "geo_checked": "2026-11-29",
    "our_venue": "Organ Bar",
    "in_our_data": true,
-   "instagram": "organbar_official"
+   "instagram": "organbar_official",
+   "lat": 35.866013,
+   "lon": 128.597491,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 'Organ Bar' 주소와 같은 건물(동성로3길 16)"
   },
   {
    "name": "카세트 스튜디오",
@@ -10615,8 +10745,13 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2021-05-08 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 37.557459,
+   "lon": 126.925458,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 'HAROO SPACEBUS' 주소와 같은 건물(양화로 178-8)"
   },
   {
    "name": "KBS 부산홀",
@@ -10972,8 +11107,8 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2023-11-10 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "geo_note": "이름 검색 결과가 주소의 구·군과 달라 좌표를 비움",
+   "geo_checked": "2026-11-29",
+   "geo_note": "이름 검색 결과가 주소의 구·군과 달라 좌표를 비움 · 2026-11-29 카카오맵 주소·이름 검색에서도 못 찾음 · 2026-11-29 카카오맵 주소·이름 검색 2번 다 못 찾음(공감: 같은 이름 가게가 다른 주소라 안 씀)",
    "added_by": "scripts/add_missing_venues.py"
   },
   {
@@ -10990,14 +11125,23 @@
     {
      "url": "https://indistreet.com/gigs/ee35nc1k709embk6sm41yc5g",
      "note": "우리 공연 데이터 원본 공연 페이지(공연장·주소)"
+    },
+    {
+     "url": "https://place.map.kakao.com/24266360",
+     "note": "카카오맵 장소 정보 — 주소 전남광주통합특별시 구례군 용방면 용산로 107-66 (2026-11-29 좌표 채우기)"
     }
    ],
    "checked": "2026-11-28",
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-08-27 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 35.273254,
+   "lon": 127.414148,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '구례자연드림파크' 주소 전남광주통합특별시 구례군 용방면 용산로 107-66 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "구름속에커피집",
@@ -11144,8 +11288,9 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-08-14 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "이름 '남문로데오 청소년소극장'에 '소극장' → 소극장",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "geo_note": "2026-11-29 카카오맵 주소·이름 검색에서도 못 찾음 · 2026-11-29 카카오맵 주소·이름 검색 2번 다 못 찾음(공감: 같은 이름 가게가 다른 주소라 안 씀)"
   },
   {
    "name": "네스트나다",
@@ -11391,9 +11536,13 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2021-03-13 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "geo_note": "이름 검색 결과가 주소의 구·군과 달라 좌표를 비움",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 주소 검색 '모모' 주소와 같은 건물(용현동 195-23)",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 37.452812,
+   "lon": 126.657405,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address"
   },
   {
    "name": "문화정원아트홀",
@@ -11644,7 +11793,7 @@
    "province": "대전",
    "city": "대전",
    "district": "",
-   "address": "대전광역시 중구 대흥동",
+   "address": "대전 중구 중앙로138번길 30",
    "type": "festival",
    "capacity": null,
    "status": "open",
@@ -11652,13 +11801,22 @@
     {
      "url": "https://www.goodmorningcc.com/news/articleView.html?idxno=427255",
      "note": "제14회 대전인디음악축전(2025-08-08~09) 특설무대 — 굿모닝충청 기사"
+    },
+    {
+     "url": "https://place.map.kakao.com/410607403",
+     "note": "카카오맵 장소 정보 — 주소 대전 중구 중앙로138번길 30 (2026-11-29 좌표 채우기)"
     }
    ],
    "our_names": [],
    "status_note": "제14회 대전인디음악축전(2025-08-08~09) 특설무대 — 굿모닝충청 기사",
    "checked": "2026-11-28",
    "type_basis": "수동: 대전인디음악축전 야외 특설무대(공원)",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "lat": 36.327425,
+   "lon": 127.425456,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '우리들공원' 주소 대전 중구 중앙로138번길 30 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "테미오래",
@@ -11921,8 +12079,13 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2021-10-27 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 38.198244,
+   "lon": 128.583367,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '속초 칠성조선소' 주소와 같은 건물(교동 664-110)"
   },
   {
    "name": "숏서킷",
@@ -12188,8 +12351,13 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2023-12-12 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "이름 '아로아로홀'에 '홀' → 홀·공연장",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 37.553082,
+   "lon": 126.911814,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '아로아로홀' 주소와 같은 건물(월드컵로 41-1)"
   },
   {
    "name": "아름드리",
@@ -12211,8 +12379,13 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-11-19 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "",
-   "geo_checked": "2026-11-28",
-   "added_by": "scripts/add_missing_venues.py"
+   "geo_checked": "2026-11-29",
+   "added_by": "scripts/add_missing_venues.py",
+   "lat": 37.348158,
+   "lon": 127.948576,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '아름드리' 주소와 같은 건물(일산동 104-1)"
   },
   {
    "name": "아양아트센터",
@@ -13466,10 +13639,15 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-10-02 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "이름 '카페륙'에 '카페' → 카페·바",
-   "geo_checked": "2026-11-28",
+   "geo_checked": "2026-11-29",
    "added_by": "scripts/add_missing_venues.py",
    "type_checked": "2026-11-29",
-   "type_confidence": "mid"
+   "type_confidence": "mid",
+   "lat": 37.458573,
+   "lon": 126.411787,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '카페륙' 주소와 같은 건물(남북동 789-14)"
   },
   {
    "name": "코리아블루스씨어터",
@@ -13535,7 +13713,7 @@
    "province": "대구",
    "city": "대구",
    "district": "",
-   "address": "대구광역시 중구",
+   "address": "대구 중구 동성로2길 80",
    "type": "festival",
    "capacity": null,
    "status": "open",
@@ -13543,13 +13721,22 @@
     {
      "url": "https://www.pn.or.kr/news/articleView.html?idxno=32829",
      "note": "2025 대구인디싸운드페스티발(2025-11-07~08) 중앙무대 — 평화뉴스 기사"
+    },
+    {
+     "url": "https://place.map.kakao.com/11341711",
+     "note": "카카오맵 장소 정보 — 주소 대구 중구 동성로2길 80 (2026-11-29 좌표 채우기)"
     }
    ],
    "our_names": [],
    "status_note": "2025 대구인디싸운드페스티발(2025-11-07~08) 중앙무대 — 평화뉴스 기사",
    "checked": "2026-11-28",
    "type_basis": "수동: 야외 공원 무대(대구인디싸운드페스티발)",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "lat": 35.869214,
+   "lon": 128.597183,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '2.28기념중앙공원' 주소 대구 중구 동성로2길 80 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "톤스튜디오",
@@ -13743,10 +13930,15 @@
    "in_our_data": true,
    "status_note": "우리 공연 데이터 마지막 공연 2022-07-17 — 1년 넘게 기록 없음, 운영 여부 확인 필요",
    "type_basis": "이름 '하루 뮤직바'에 '바' → 카페·바",
-   "geo_checked": "2026-11-28",
+   "geo_checked": "2026-11-29",
    "added_by": "scripts/add_missing_venues.py",
    "type_checked": "2026-11-29",
-   "type_confidence": "mid"
+   "type_confidence": "mid",
+   "lat": 37.557459,
+   "lon": 126.925458,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '하루 뮤직바' 주소와 같은 건물(동교동 166-3)"
   },
   {
    "name": "한국소리문화의전당 연지홀",
@@ -13796,13 +13988,22 @@
     {
      "url": "https://www.jcon.or.kr/board/view.php?pageId=C000000016&nttId=4678",
      "note": "2026 REDCON 라이브 스테이지(2026-11-08) — 전북콘텐츠융합진흥원 공지"
+    },
+    {
+     "url": "https://place.map.kakao.com/26948391",
+     "note": "카카오맵 장소 정보 — 기지제수변공원"
     }
    ],
    "our_names": [],
    "status_note": "2026 REDCON 라이브 스테이지(2026-11-08) — 전북콘텐츠융합진흥원 공지",
    "checked": "2026-11-28",
    "type_basis": "수동: 호수공원 야외공연장",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 장소 '기지제수변공원'(전주 덕진구 장동 1094) 좌표 — 야외공연장은 수변공원 안이라 수백 m 오차 가능",
+   "lat": 35.838791,
+   "lon": 127.065003,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name"
   },
   {
    "name": "전주 야간비행",
@@ -13833,7 +14034,7 @@
    "province": "전북",
    "city": "익산",
    "district": "",
-   "address": "전북특별자치도 익산시",
+   "address": "전북특별자치도 익산시 하나로 322",
    "type": "festival",
    "capacity": null,
    "status": "open",
@@ -13841,13 +14042,22 @@
     {
      "url": "https://www.jcon.or.kr/board/view.php?pageId=C000000016&nttId=4607",
      "note": "2026 REDCON 10th SHOWCASE(2026-10-24) 메인무대 — 전북콘텐츠융합진흥원 공지"
+    },
+    {
+     "url": "https://place.map.kakao.com/11252364",
+     "note": "카카오맵 장소 정보 — 주소 전북특별자치도 익산시 하나로 322 (2026-11-29 좌표 채우기)"
     }
    ],
    "our_names": [],
    "status_note": "2026 REDCON 10th SHOWCASE(2026-10-24) 메인무대 — 전북콘텐츠융합진흥원 공지",
    "checked": "2026-11-28",
    "type_basis": "수동: 야외 공원 무대",
-   "geo_checked": "2026-11-28"
+   "geo_checked": "2026-11-29",
+   "lat": 35.949888,
+   "lon": 126.985994,
+   "geo_confidence": "medium",
+   "geo_method": "kakao_name",
+   "geo_note": "카카오맵 장소 '중앙체육공원' 주소 전북특별자치도 익산시 하나로 322 → 주소 검색 좌표 (마스터의 도시·구와 맞음)"
   },
   {
    "name": "헤븐락",
@@ -36908,6 +37118,10 @@
     {
      "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004929",
      "note": "KOPIS 공연시설 정보 — 그레인하우스: 주소·좌표·객석"
+    },
+    {
+     "url": "https://www.instagram.com/grainhaus.seoul/",
+     "note": "공연장 공식 인스타 소개 '1F, 40 Usadan-ro, Yongsan-gu' — 마스터 주소(우사단로 40)와 같음, 우리 공연 데이터의 '@grainhaus.seoul' 글이 이곳 (2026-11-29)"
     }
    ],
    "checked": "2026-11-29",
@@ -36920,7 +37134,8 @@
    "lon": 126.99574,
    "geo_confidence": "high",
    "geo_method": "kopis",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "instagram": "grainhaus.seoul"
   },
   {
    "name": "울산 폴이스트(Forest)",
@@ -37731,7 +37946,12 @@
    "type_basis": "수동: 인스타 소개글 — 카페 '주말 라이브'",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-23",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 36.506349,
+   "lon": 127.090525,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '달빛소리' 주소와 같은 건물(내산리 190-1)"
   },
   {
    "name": "충남음악창작소",
@@ -37758,7 +37978,12 @@
    "type_basis": "수동: 인스타 소개글 — 음악창작소 라이브홀·오픈홀(카카오맵 공연장)",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-23",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 36.808004,
+   "lon": 127.149332,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '충남음악창작소' 주소와 같은 건물(문화동 135-1)"
   },
   {
    "name": "오아시스유니온",
@@ -38035,7 +38260,12 @@
    "type_basis": "수동: 인스타 소개글 — 'Gwangju Underground Music Lounge'",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-14",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 35.14586,
+   "lon": 126.917292,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '심해랩' 주소와 같은 건물(광산동 84-1)"
   },
   {
    "name": "소극장&음악창작소 초속",
@@ -38281,7 +38511,12 @@
    "type_basis": "수동: 인스타 소개글 — 바·공연(시즌제, 2027-02-25 재개)",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-06-03",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 33.399852,
+   "lon": 126.249717,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '마담나탈리소셜클럽' 주소와 같은 건물(협재리 1398)"
   },
   {
    "name": "필라이크",
@@ -38531,7 +38766,12 @@
    "type_basis": "수동: 인스타 소개글 — 로스터리·북카페 '간헐적 콘서트가 있는 카페'",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-28",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 36.966842,
+   "lon": 127.922393,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '14Grams' 주소와 같은 건물(문화동 3009)"
   },
   {
    "name": "돌체바",
@@ -38620,7 +38860,12 @@
    "type_basis": "수동: 인스타 소개글 — '의정부 최고의 소규모 공연장'",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-17",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 37.741525,
+   "lon": 127.049512,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '버스킹라운지' 주소와 같은 건물(의정부동 182-12)"
   },
   {
    "name": "톰루이",
@@ -38649,7 +38894,12 @@
    "type_basis": "수동: 인스타 소개글 — 판교 펍 'Pop Band Live' 매일 공연",
    "added_by": "지방 공연장 계정 조사 2026-11-29",
    "last_show_post": "2026-11-10",
-   "geo_checked": "2026-11-29"
+   "geo_checked": "2026-11-29",
+   "lat": 37.380366,
+   "lon": 127.104383,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_note": "카카오맵 주소 검색 '톰루이' 주소와 같은 건물(정자동 3-2)"
   },
   {
    "name": "죽도피아노살롱",
@@ -39852,6 +40102,153 @@
    "mainstream": true,
    "geo_note": "KOPIS 좌표는 시설 전체 기준(홀 위치 아님)",
    "added_note": "2026-11-29 서울 메이저 공연장 점검(config/major_venues_seoul.json)에서 빠져 있어 KOPIS 시설 정보로 추가"
+  },
+  {
+   "name": "NOL 씨어터 대학로",
+   "aliases": [
+    "NOL 씨어터 대학로 (구. 대학로뮤지컬센터)",
+    "대학로뮤지컬센터"
+   ],
+   "our_names": [
+    "NOL 씨어터 대학로"
+   ],
+   "province": "서울",
+   "city": "서울",
+   "district": "종로구",
+   "address": "서울특별시 종로구 동숭길 100",
+   "type": "hall",
+   "type_basis": "KOPIS 공연시설 — 대극장 993석·우리카드홀 935석 등 4개 홀 → 대형 홀·공연장",
+   "capacity": null,
+   "capacity_note": "홀마다 다름(대극장 993·우리카드홀 935·우리투자증권홀 490·공간 피꼴로 275석, KOPIS) — 우리 공연 기록엔 홀 이름이 없어 비움",
+   "status": "open",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC001213",
+     "note": "KOPIS 공연시설 정보 — NOL 씨어터 대학로(구. 대학로뮤지컬센터): 주소·좌표·홀별 객석"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF299242",
+     "note": "KOPIS 공연 — 이 시설(우리카드홀) 대중음악 공연"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC001213"
+   ],
+   "lat": 37.5820171,
+   "lon": 127.0035363,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "mainstream": true,
+   "status_note": "같은 시설의 홀 항목 'NOL 씨어터 대학로 (구. 대학로뮤지컬센터) 우리카드홀'은 따로 있음 (2026-11-29 도시 지도 빠진 공연장 채우기)"
+  },
+  {
+   "name": "일러스타스테이지",
+   "aliases": [],
+   "our_names": [
+    "일러스타스테이지"
+   ],
+   "province": "서울",
+   "city": "서울",
+   "district": "서대문구",
+   "address": "서울특별시 서대문구 연세로 13 (창천동)",
+   "type": "",
+   "type_basis": "KOPIS 공연시설 '민간(대학로 외)' 316석 — 종류 확인 전",
+   "capacity": 316,
+   "capacity_note": "KOPIS 등록 객석 316석 (좌석 기준)",
+   "status": "open",
+   "sources": [
+    {
+     "url": "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC004798",
+     "note": "KOPIS 공연시설 정보 — 일러스타스테이지: 주소·좌표·객석"
+    },
+    {
+     "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306696",
+     "note": "KOPIS 공연 — 이 시설 대중음악 공연(2026-11)"
+    }
+   ],
+   "checked": "2026-11-29",
+   "added_by": "kopis",
+   "kopis_ids": [
+    "FC004798"
+   ],
+   "lat": 37.556737,
+   "lon": 126.936617,
+   "geo_confidence": "high",
+   "geo_method": "kopis",
+   "geo_checked": "2026-11-29",
+   "status_note": "주소가 '언플러그드 신촌점'과 같음 — 이름이 바뀐 같은 곳인지 사람 확인 필요(data/raw/state/kopis_venue_review.json), 그래서 묶지 않고 따로 둠 (2026-11-29)"
+  },
+  {
+   "name": "RING",
+   "aliases": [
+    "링",
+    "RING SEOUL"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "용산구",
+   "address": "서울 용산구 이태원로 165-6 2층",
+   "type": "live_club",
+   "type_basis": "공식 인스타 소개 'open from 11PM to 7AM on Friday and Saturday'(클럽) · 카카오맵 분류 '나이트,클럽' — DJ 클럽",
+   "capacity": null,
+   "status": "open",
+   "sources": [
+    {
+     "url": "https://www.instagram.com/ring.seoul/",
+     "note": "공식 인스타 소개 '165-6, Itaewon-ro, Yongsan-gu, Seoul'"
+    },
+    {
+     "url": "https://place.map.kakao.com/908497380",
+     "note": "카카오맵 장소 '링' 서울 용산구 이태원로 165-6 2층 (나이트,클럽)"
+    }
+   ],
+   "instagram": "ring.seoul",
+   "checked": "2026-11-29",
+   "lat": 37.534752,
+   "lon": 126.992537,
+   "geo_confidence": "high",
+   "geo_method": "kakao_address",
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 주소 검색 '이태원로 165-6'(이태원동 119-29)",
+   "status_note": "우리 공연 데이터엔 '@ring.seoul'(인스타 라인업 공지)로만 잡힘 — instagram 칸으로 다음 적재 때 묶임 (2026-11-29 도시 지도 빠진 공연장 채우기)"
+  },
+  {
+   "name": "Volnost",
+   "aliases": [
+    "볼노스트"
+   ],
+   "our_names": [],
+   "province": "서울",
+   "city": "서울",
+   "district": "용산구",
+   "address": "서울 용산구 이태원로 142",
+   "type": "live_club",
+   "type_basis": "공식 인스타 소개 'Since 2017 · FRI & SAT 11pm-TILL END · Residents DJ' — DJ 클럽 · 카카오맵 분류 '공연,연극'",
+   "capacity": null,
+   "status": "open",
+   "sources": [
+    {
+     "url": "https://www.instagram.com/volnostseoul/",
+     "note": "공식 인스타 소개 'Volnost Since 2017, THU bar / FRI·SAT 11pm-till end' (주소는 소개글에 없음)"
+    },
+    {
+     "url": "https://place.map.kakao.com/1160599308",
+     "note": "카카오맵 장소 '볼노스트' 서울 용산구 이태원로 142 (공연,연극)"
+    }
+   ],
+   "instagram": "volnostseoul",
+   "checked": "2026-11-29",
+   "lat": 37.534046,
+   "lon": 126.989587,
+   "geo_confidence": "high",
+   "geo_method": "kakao_name",
+   "geo_checked": "2026-11-29",
+   "geo_note": "카카오맵 장소 '볼노스트' 주소 이태원로 142(이태원동 56-1) → 주소 검색 좌표",
+   "status_note": "우리 공연 데이터엔 '@volnostseoul'로만 잡힘 — instagram 칸으로 다음 적재 때 묶임. 주소 출처는 카카오맵 1곳(인스타는 이름·클럽 확인만) (2026-11-29)"
   }
  ]
 }
