@@ -492,10 +492,12 @@ export async function renderVenuesView(root) {
         </details>
       ` : ''}
 
-      <p class="photo-credit">아티스트 사진 출처: Spotify</p>
+      <p class="photo-credit" id="venuePhotoCredit" hidden>아티스트 사진 출처: Spotify</p>
     `;
 
     wireAvatarFallbacks(root);
+    // 사진 출처 문구는 실제 사진이 하나라도 보일 때만 (첫 글자 모노그램만 있으면 숨김, 2026-11-29)
+    root.querySelector('#venuePhotoCredit').hidden = !root.querySelector('img.avatar');
     wireSpotifyButtons(root);
 
     root.querySelectorAll('[data-toggle-venue]').forEach(btn => {

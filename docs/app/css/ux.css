@@ -641,3 +641,13 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 .cand-mobile-chip { display: inline-flex; align-items: center; gap: 3px; font-size: var(--text-xs); color: var(--ink-muted); }
 /* 왼쪽 필터 옆이라 표 폭이 240px 좁아짐 → 주목 이유 칸 최소 폭을 줄여 1280에서 가로 넘침 없게(넘치는 글은 두 줄 뒤 …, 전체는 title) */
 .discover-results .cand-table td.why-cell { min-width: 150px; }
+/* 발굴 왼쪽 필터 접힌 묶음: 제목 옆 '2개 고름' (2026-11-29 2차) */
+.dp-group-n { margin-left: var(--space-2); padding: 0 6px; border-radius: 999px; background: var(--accent-soft, var(--surface-2)); color: var(--accent); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+/* 왼쪽 필터가 결과(20줄)보다 길지 않게: 빠른 조건은 이름+팀 수 한 줄(설명은 ⓘ·마우스 올림), 장르 목록은 높이 제한, 접힌 묶음은 얇게 */
+.disc-filter .disc-preset-desc { display: none; }
+.disc-filter .cf-pop-scroll { max-height: 190px; overflow-y: auto; }   /* 6줄 반 — 아래가 더 있다는 걸 보이게 */
+.disc-filter .dp-group { padding: 2px 0; }
+.disc-filter .dp-group[open] { padding-bottom: var(--space-2); }
+/* 주목 이유가 팀마다 달라졌으니(why_rank.js) 그 칸에 폭을 더 주고, 다음 공연 칸은 꼬리표 폭만 */
+.discover-results .cand-table th.why-col { width: 34%; }
+.discover-results .cand-table .next-gig-col { width: 1%; }

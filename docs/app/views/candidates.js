@@ -1,4 +1,5 @@
 import { candTeamCellHtml } from '../cand_row.js';
+import { rankWhyLines } from '../why_rank.js';
 import { updatedLine } from '../venue_filters.js';
 import {
   ALL_BRANCHES, appState, getActiveFilterSummary, getTableDensity, isWatched, navigateTo,
@@ -39,6 +40,7 @@ const HEAT_MIN_ROWS = 25; // 색 지도는 촘촘해서 한 화면 25줄부터
 let candDocListeners = null; // 후보 필터 묶음 메뉴의 문서 단위 듣기(다시 그릴 때 끊음)
 // 쉬운 화면 ③: 필터 패널은 기본 접힘('+ 필터 추가'로 엶) · 채움 숫자(51/100팀)·장르 순위 칸은 '고급 보기'에서만.
 // 조건을 바꾸면 화면을 다시 그리므로 이 탭이 열려 있는 동안 상태를 기억한다.
+let panelOpenState = {};        // 왼쪽 필터 묶음을 사용자가 직접 여닫은 상태 {team|stage|release|signal|change|criteria: 열림?}
 let discoverPanelOpen = true;   // 2026-11-29: 왼쪽 필터는 늘 보임(공연장 탭과 같은 틀) — 휴대폰만 '조건 고르기'로 접힘
 let discoverAdvanced = false;
 const DEBUT_DOC_URL = 'https://github.com/leegmyung/gigle-research/blob/main/docs/debut_cohort.md';
@@ -650,7 +652,7 @@ export async function renderCandidatesView(root) {
     return Boolean(s && s !== '미분류');
   };
 
-  const rows = rawRows.map(r => {
+  const baseRows = rawRows.map(r => {
     const ng = nextGigByTeam.get(r.team_key) || null;
     const riser = riserMap.get(r.team_key) || null;
     const st = stageByTeam.get(r.team_key) || null;
@@ -681,6 +683,9 @@ export async function renderCandidatesView(root) {
       is_dormant: isDormantTeam({ ...r, next_gig: ng }),
     };
   });
+  // '주목 이유': 이 목록에서 드문 이유(선정 단계·첫 발매 N개월·지방 기반·큰 무대 첫 출연)를 앞에, 흔한 이유는 뒤로 (why_rank.js)
+  const whyByKey = rankWhyLines(baseRows, { asOf, ladderTeams: ladder?.teams });
+  const rows = baseRows.map(r => ({ ...r, why_line: whyByKey.get(r.team_key) || r.why_line }));
 
   // Fallback genre rank within current scored list for teams outside snapshot top-300
   const genreBuckets = new Map();
@@ -930,7 +935,7 @@ export async function renderCandidatesView(root) {
               <th class="num cand-rank-th">#${infoTip(`순위 변동 (${deltaRefLabel})`, INFO_TIPS.rank_change, { compact: true })}<span class="th-coverage" data-cov="rank"></span></th>
               <th class="sortable" data-sort="display_name">팀<span class="th-coverage" data-cov="team"></span></th>
               <th class="nowrap sortable cand-genre-rank-col" data-sort="genre_rank">장르 순위${infoTip('장르 안 순위', INFO_TIPS.genre_rank, { compact: true })}<span class="th-coverage" data-cov="genre_rank"></span></th>
-              <th>주목 이유<span class="th-coverage" data-cov="why"></span></th>
+              <th class="why-col">주목 이유<span class="th-coverage" data-cov="why"></span></th>
               <th class="nowrap sortable next-gig-col" data-sort="next_gig_sort">다음 공연<span class="th-coverage" data-cov="next_gig"></span></th>
               <th class="num nowrap sortable cand-activity-col" data-sort="momentum_pct">최근 활동${infoTip('최근 활동', INFO_TIPS.recent_activity, { compact: true })}<span class="th-coverage" data-cov="activity"></span></th>
               <th class="num sortable cand-score-col" data-sort="score">점수${infoTip('종합 점수', INFO_TIPS.score, { compact: true })}<span class="th-coverage" data-cov="score"></span></th>
@@ -942,7 +947,6 @@ export async function renderCandidatesView(root) {
       </div>
       <div class="more-row" id="candMoreRow" hidden></div>
     </div>
-    <p class="photo-credit" id="candPhotoCredit" hidden>아티스트 사진 출처: Spotify</p>
     </div>
     </div>
   `;
@@ -998,7 +1002,6 @@ export async function renderCandidatesView(root) {
         message: '검색어 또는 적용된 필터 꼬리표를 지우거나 조건을 초기화해 보세요.',
         showReset: true,
       });
-    root.querySelector('#candPhotoCredit').hidden = true;
     const countEl = root.querySelector('#candCountText');
     if (countEl) countEl.textContent = `${fmtInt(Math.min(limit, list.length))} / ${fmtInt(list.length)}팀`;
     paintMoreRow(list.length, Math.min(limit, list.length));
@@ -1140,12 +1143,8 @@ export async function renderCandidatesView(root) {
         showReset: true,
       })}</td></tr>`;
       root.querySelector('#candMoreRow').hidden = true;
-      root.querySelector('#candPhotoCredit').hidden = true;
       return;
     }
-
-    const hasAnyImg = shown.some(r => appState.imagesByTeam.has(r.team_key));
-    root.querySelector('#candPhotoCredit').hidden = !hasAnyImg;
 
     tbody.innerHTML = shown.map((r, idx) => {
       const stagePill = stageBadgeHtml(r.stage, { short: true });
@@ -1317,11 +1316,11 @@ export async function renderCandidatesView(root) {
     const panelHost = host.querySelector('#candPanelHost');
     const barHost = host.querySelector('#candResultsBar');
     if (panelHost) {
-      // 접힌 묶음 상태를 다시 그려도 유지
-      const closed = [...panelHost.querySelectorAll('details.dp-group:not([open]) > summary')].map(x => x.textContent.trim());
-      panelHost.innerHTML = renderCandPanelHtml({ appState, counts: filterCounts });
-      panelHost.querySelectorAll('details.dp-group > summary').forEach(sm => {
-        if (closed.includes(sm.textContent.trim())) sm.parentElement.removeAttribute('open');
+      // 사용자가 직접 여닫은 묶음은 다시 그려도 그대로 (data-group 키로 기억)
+      panelHost.innerHTML = renderCandPanelHtml({ appState, counts: filterCounts, openState: panelOpenState });
+      panelHost.querySelectorAll('details.dp-group[data-group]').forEach(d => {
+        // toggle 이벤트는 처음 그릴 때도 일어나서, 사람이 누른 것만 기억하려고 summary 클릭(키보드 Enter·Space 포함)을 씀
+        d.querySelector(':scope > summary')?.addEventListener('click', () => { panelOpenState = { ...panelOpenState, [d.dataset.group]: !d.open }; });
       });
     }
     if (barHost) barHost.innerHTML = renderCandResultsBarHtml({ appState, panelOpen: discoverPanelOpen, regionCities: filterCounts.regionCities });

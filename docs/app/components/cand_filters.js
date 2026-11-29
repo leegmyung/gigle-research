@@ -3,7 +3,7 @@
  * 2-2: 첫 발매 N개월 필터 + 문장형 프리셋 5종 (숨은 조건 없이 꼬리표로 전부 노출)
  * 2-4: 순위 옆 지난달/지난주 대비 ▲▼ 텍스트 및 300위 밖 구간 포맷
  */
-import { ALL_BRANCHES } from '../state.js';
+import { ALL_BRANCHES, DEFAULTS } from '../state.js';
 import { venueSizeUpTo } from '../easy_terms.js';
 import {
   escapeHtml, fmtInt, INFO_TIPS, infoTip, STAGE_META, STAGE_ORDER, TERMS,
@@ -84,7 +84,7 @@ export function renderPresetRowHtml({ appState, counts, saved = [], currentHash 
     const cnt = counts?.presets?.[p.id];
     const on = activeId === p.id;
     const cntHtml = cnt !== null && cnt !== undefined ? `<span class="disc-preset-cnt">${fmtInt(cnt)}</span>` : '';
-    return `<span class="disc-preset-item"><button type="button" class="disc-preset${on ? ' is-active' : ''}" data-cand-preset="${p.id}" aria-pressed="${on ? 'true' : 'false'}"><span class="disc-preset-top"><span class="disc-preset-lbl">${escapeHtml(p.label)}</span>${cntHtml}</span><span class="disc-preset-desc">${escapeHtml(p.desc || '')}</span></button>${infoTip(p.tipTitle, p.tip, { compact: true })}</span>`;
+    return `<span class="disc-preset-item"><button type="button" class="disc-preset${on ? ' is-active' : ''}" data-cand-preset="${p.id}"${p.desc ? ` title="${escapeHtml(p.desc)}"` : ''} aria-pressed="${on ? 'true' : 'false'}"><span class="disc-preset-top"><span class="disc-preset-lbl">${escapeHtml(p.label)}</span>${cntHtml}</span><span class="disc-preset-desc">${escapeHtml(p.desc || '')}</span></button>${infoTip(p.tipTitle, p.tip, { compact: true })}</span>`;
   }).join('');
   const mine = saved.map((it) => {
     const on = currentHash && it.hash === currentHash;
@@ -179,21 +179,53 @@ function optBtn(attr, value, label, cnt, active) {
   return `<button type="button" class="cf-opt-btn${active ? ' is-active' : ''}" ${attr}="${escapeHtml(value)}" aria-pressed="${active ? 'true' : 'false'}"><span>${escapeHtml(label)}</span>${cntHtml}</button>`;
 }
 
-function group(title, body, open = true, tipHtml = '') {
-  return `<details class="dp-group"${open ? ' open' : ''}><summary class="dp-group-title">${escapeHtml(title)}${tipHtml}</summary><div class="dp-group-body">${body}</div></details>`;
+/** 늘 펼쳐 두는 묶음(자주 쓰는 장르·지역·발굴 단계). 나머지는 고른 값이 있을 때만 펼친다 (2026-11-29 2차). */
+const ALWAYS_OPEN_GROUPS = new Set(['team', 'stage']);
+
+/**
+ * 묶음마다 기본값과 다르게 고른 개수 — 접힌 묶음 제목 옆 'N개 고름'과 자동 펼침에 쓴다.
+ * @returns {{team:number, stage:number, release:number, signal:number, change:number, criteria:number}}
+ */
+export function panelGroupActiveCounts(appState) {
+  const c = appState.cfg;
+  const on = flags => flags.filter(Boolean).length;
+  return {
+    team: on([c.genre, c.genre && appState.candGenreInf === 'exclude', appState.candRegion, appState.candCity]),
+    stage: on([appState.candStage]),
+    release: on([Number(appState.candReleaseMonths) > 0]),
+    signal: on([c.branches.length !== ALL_BRANCHES.length, appState.candTier]),
+    change: on([Number(c.period_days) > 0, appState.candMove]),
+    criteria: on([
+      Number(c.newcomer_years) !== DEFAULTS.newcomer_years,
+      Boolean(c.exclude_famous) !== DEFAULTS.exclude_famous,
+      Boolean(c.only_no_outcome) !== DEFAULTS.only_no_outcome,
+      Number(c.limit) !== DEFAULTS.limit,
+    ]),
+  };
+}
+
+function group(key, title, body, { active = 0, openState = {}, tipHtml = '' } = {}) {
+  const open = key in openState ? Boolean(openState[key]) : (ALWAYS_OPEN_GROUPS.has(key) || active > 0);
+  const nTag = active > 0 ? `<span class="dp-group-n" aria-label="${active}개 고름">${active}개 고름</span>` : '';
+  return `<details class="dp-group" data-group="${key}"${open ? ' open' : ''}><summary class="dp-group-title">${escapeHtml(title)}${nTag}${tipHtml}</summary><div class="dp-group-body">${body}</div></details>`;
 }
 
 /**
- * 발굴(#/discover) 필터 패널('+ 필터 추가'로 여닫음, 기본 닫힘) — 팀(장르·추정 장르·지역·도시) · 단계(발굴 단계·첫 발매 N개월) ·
- * 신호(갈래·가장 큰 무대 체급) · 변화(최근 활동·새로 들어옴/상승/예정 공연) · 세부 기준. 프리셋은 결과 위 프리셋 줄(renderPresetRowHtml).
+ * 발굴(#/discover) 왼쪽 필터 — 팀(장르·추정 장르·지역·도시) · 단계(발굴 단계)는 늘 펼침,
+ * 첫 발매 N개월 · 신호(갈래·가장 큰 무대 크기) · 변화(최근 활동·새로 들어옴/상승/예정 공연) · 세부 기준은 고른 값이 있을 때만 펼침.
+ * openState = {묶음 키: 열림?} — 사용자가 직접 여닫은 상태(다시 그려도 유지). 프리셋은 '빠른 조건'(renderPresetRowHtml).
  * 버튼·입력의 data-·id 는 예전 필터 줄과 같아 candidates.js 의 연결을 그대로 쓴다. 항목마다 해당 팀 수.
  */
-export function renderCandPanelHtml({ appState, counts }) {
+export function renderCandPanelHtml({ appState, counts, openState = {} }) {
   const c = appState.cfg;
+  const active = panelGroupActiveCounts(appState);
 
   const genres = [optBtn('data-set-genre', '', '전체 장르', counts.total, !c.genre),
     ...appState.validGenres.slice(0, 14).map(g => optBtn('data-set-genre', g, g, counts.genres.get(g) || 0, c.genre === g))].join('');
-  const genreInf = `<label class="cf-crit-check dp-sub"><input type="checkbox" id="candGenreInfChk" ${appState.candGenreInf === 'exclude' ? '' : 'checked'} ${c.genre ? '' : 'disabled'}><span>추정 장르 팀도 포함${c.genre ? '' : ' (장르를 고르면)'}</span></label>`;
+  // 장르를 골랐을 때만 의미가 있어 그때만 보임 (전에는 늘 보이고 꺼져 있었음 — 2026-11-29 2차 정리)
+  const genreInf = c.genre
+    ? `<label class="cf-crit-check dp-sub"><input type="checkbox" id="candGenreInfChk" ${appState.candGenreInf === 'exclude' ? '' : 'checked'}><span>추정 장르 팀도 포함</span></label>`
+    : '';
   const regionActive = appState.candRegion === 'non_seoul';
   const cityOpts = [...(counts.cities || new Map()).entries()].sort((a, b) => b[1] - a[1]);
   const citySel = counts.hasCityData
@@ -207,8 +239,8 @@ export function renderCandPanelHtml({ appState, counts }) {
   const stages = STAGE_ORDER.map(code => optBtn('data-stage-chip', String(code), `${STAGE_META[code].short}${code === 4 ? ' (기본 숨김)' : ''}`, counts.stages[code] || 0, appState.candStage === String(code))).join('');
   const releases = [optBtn('data-set-rm', '0', '전체', counts.total, !appState.candReleaseMonths),
     ...RELEASE_MONTH_OPTIONS.map(m => optBtn('data-set-rm', String(m), `${m}개월 이내`, counts.releaseMonths[m] || 0, Number(appState.candReleaseMonths) === m))].join('');
-  const stageBody = `<div class="dp-label">발굴 단계${infoTip('발굴 단계', INFO_TIPS.discovery_stage, { compact: true })}</div><div class="cf-pop-opts">${stages}</div>
-    <div class="dp-label">첫 발매 N개월</div><div class="cf-pop-opts">${releases}</div>`;
+  const stageBody = `<div class="cf-pop-opts">${stages}</div>`;
+  const releaseBody = `<div class="cf-pop-opts">${releases}</div>`;
 
   const branches = ALL_BRANCHES.map(b => optBtn('data-branch-chip', b, b, counts.branches[b] || 0, c.branches.includes(b))).join('');
   const tiers = counts.hasLadder
@@ -236,12 +268,13 @@ export function renderCandPanelHtml({ appState, counts }) {
     </div>`;
 
   return `
-    ${group('팀', teamBody)}
-    ${group('단계', stageBody)}
-    ${group('신호', signalBody)}
-    ${group('변화', changeBody)}
-    ${group('세부 기준', criteriaBody, false)}
-    <p class="small muted dp-foot">조건은 주소에 남아요 · 발굴 단계 4(졸업)는 기본 숨김</p>`;
+    ${group('team', '팀', teamBody, { active: active.team, openState })}
+    ${group('stage', '발굴 단계', stageBody, { active: active.stage, openState, tipHtml: infoTip('발굴 단계', INFO_TIPS.discovery_stage, { compact: true }) })}
+    ${group('release', '첫 발매 N개월', releaseBody, { active: active.release, openState })}
+    ${group('signal', '신호', signalBody, { active: active.signal, openState })}
+    ${group('change', '변화', changeBody, { active: active.change, openState })}
+    ${group('criteria', '세부 기준', criteriaBody, { active: active.criteria, openState })}
+    `;
 }
 
 /** 발굴 결과 위 줄 — 검색 · 보기 [표 | 색 지도] · 조건 꼬리표(ⓧ) · 모두 지우기 (왼쪽 필터는 늘 보여 여닫기 단추 없음, 2026-11-29) */

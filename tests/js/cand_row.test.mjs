@@ -20,3 +20,18 @@ test("휴대폰 칩: '최근 활동 ▲76%'처럼 무슨 숫자인지 붙여 보
   assert.match(html, /순위 <span class="rank-delta">▲197<\/span>/);
   assert.match(html, /11\/29\(일\) 축제/);
 });
+
+test("발굴 표엔 사진이 없으니 '아티스트 사진 출처' 문구도 없음 — 사진이 보이는 갓 데뷔 보기에만 (2026-11-29 2차)", async () => {
+  const { readFileSync } = await import('node:fs');
+  const js = readFileSync(new URL('../../docs/app/views/candidates.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(js, /candPhotoCredit/);
+  assert.match(js, /id="debutPhotoCredit" hidden/);
+  assert.match(js, /#debutPhotoCredit'\)\.hidden = !hasAnyImg/);
+});
+
+test("공연장 탭도 사진이 실제로 보일 때만 '아티스트 사진 출처' 문구 (2026-11-29 2차)", async () => {
+  const { readFileSync } = await import('node:fs');
+  const js = readFileSync(new URL('../../docs/app/views/venues.js', import.meta.url), 'utf8');
+  assert.match(js, /id="venuePhotoCredit" hidden/);
+  assert.match(js, /#venuePhotoCredit'\)\.hidden = !root\.querySelector\('img\.avatar'\)/);
+});
