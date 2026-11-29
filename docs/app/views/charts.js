@@ -1,54 +1,28 @@
 /**
- * 차트 #/charts/<종류>[/<장르·도시>] (정보 구조 v2 묶음 F) — 정의가 고정된 순위표.
- * 전체 · 장르별 · 도시별 · 떠오르는 팀 · 갓 데뷔(갓 데뷔는 candidates.js 의 갓 데뷔 화면이 이 탭 줄을 씀).
- * 차트는 내 필터·가중치와 상관없이 기본 정의로 계산하고, 지난주(기준일 − 7일) 같은 정의 순위와 비교해 ▲▼.
- * 조건을 바꾸고 싶으면 '이 조건으로 발굴에서 열기'.
+ * 차트 #/charts/<종류>[/<장르·도시>] (정보 구조 v2 묶음 F) — 늘 같은 기준으로 매긴 순위표.
+ * 전체 · 장르별 · 도시별 · 떠오르는 팀 · 갓 데뷔(갓 데뷔는 candidates.js 의 갓 데뷔 화면이 이 머리를 씀).
+ * 차트는 내 필터·가중치와 상관없이 기본 기준으로 계산하고, 지난주(기준일 − 7일) 같은 기준 순위와 비교해 ▲▼.
+ * 조건을 바꾸고 싶으면 '이 조건을 발굴에서 바꿔 보기'. 화면 조각은 chart_parts.js (2026-11-29 정리).
  */
 import { appState, cloneDefaults } from '../state.js';
 import {
   buildParams, ensureTeamCitiesLoaded, fillTemplate, getSqlTemplate, queryDiscoveryStages,
   queryRisingPreset, runRawSql,
 } from '../db.js';
-import { loadCityProfiles } from '../db_venue.js';
+import { loadCityProfiles, loadVenueLadder } from '../db_venue.js';
 import { isoMinusDays } from '../components/team_metrics.js';
-import {
-  avatarHtml, escapeHtml, fmtInt, fmtNum, genreConfidenceBadgeHtml, INFO_TIPS, infoTip, naCell, plainWhyLine,
-  playButtonHtml, stageBadgeHtml, wireAvatarFallbacks,
-} from '../ui.js';
+import { escapeHtml, fmtInt, naCell, plainWhyLine } from '../ui.js';
 import { attachTeamPeek, peekKeyFromHash } from '../components/team_peek.js';
-import { compareToggleHtml } from '../components/compare_tray.js';
-import { entityCellHtml } from '../components/entity_cell.js';
 import { collapseRows } from '../list_more.js';
-import { ROLE_LINES } from '../components/cand_filters.js';
+import { rankWhyLines } from '../why_rank.js';
+import { CHART_SIZE, chartHeadHtml, chartRowHtml, renderChartTabsHtml as chartHead, TAB_LABELS } from '../chart_parts.js';
 
-const CHART_SIZE = 50;
 const POOL = 300; // 도시 차트는 전체 상위 300 안에서 고른다
 const WEEK = 7;
 
-const DEFINITIONS = {
-  all: "전체 = 신인 후보 점수(v2) 순위 — 기준일 전 3년 신호 · 신인 3년 이내 · 유명 팀과 이미 수상·선정된 팀 제외 · 기본 가중치(공연장 수는 최근 2년). 내 필터·가중치와 상관없이 고정.",
-  genre: "장르별 = '전체'와 같은 정의에서 대표 장르가 이 장르인 팀(추정 장르 포함 — 이름 옆 '추정' 꼬리표).",
-  city: "도시별 = '전체' 정의의 상위 300팀 중 활동 도시(공연 날짜가 가장 많은 도시)가 이 도시인 팀.",
-  rising: '떠오르는 = 유명 제외 · 중형 이하 공연장 · 멜론 팬 1만 이하 · 최근 30일 남의 언급이 그 전 30일보다 많은 팀, 증가 폭 순.',
-  debut: '갓 데뷔 = 기준일 전 12개월 안에 첫 발매했고 그 전 신호가 없던 신인만 따로 매긴 순위.',
-};
-const TAB_LABELS = { all: '전체', genre: '장르별', city: '도시별', rising: '떠오르는', debut: '갓 데뷔' };
-
-/** 차트 탭 줄 + 정의 상자 (갓 데뷔 화면도 같이 씀) · 역할 문장과 '발굴에서 바꿔 보기'는 머리에 (docs/ux_simplify_2026-11-28.md ④) */
-export function renderChartTabsHtml(kind, param = '') {
-  const href = k => (k === 'all' ? '#/charts' : `#/charts/${k}`);
-  return `
-    <div class="chart-head">
-      <div class="chart-head-top">
-        <h1 class="discover-title">차트</h1>
-        <a class="btn btn-sm chart-to-discover" href="${discoverHref(kind, param)}" title="차트는 정의가 고정돼 필터를 바꿀 수 없어요 — 발굴에서 같은 조건으로 열고 조건을 더 걸어 보세요">이 조건을 발굴에서 바꿔 보기 →</a>
-      </div>
-      <p class="small muted chart-role">${escapeHtml(ROLE_LINES.charts)} · 내 조건으로 거르기는 <a href="#/discover">발굴</a></p>
-      <nav class="chart-tabs" aria-label="차트 종류">
-        ${Object.keys(TAB_LABELS).map(k => `<a class="chart-tab${k === kind ? ' is-active' : ''}" href="${href(k)}"${k === kind ? ' aria-current="page"' : ''}>${TAB_LABELS[k]}${k === kind && param ? ` · ${escapeHtml(param)}` : ''}</a>`).join('')}
-      </nav>
-      <p class="chart-def"><strong>이 차트의 정의</strong> ${escapeHtml(DEFINITIONS[kind] || '')}${infoTip('종합 점수', INFO_TIPS.score, { compact: true })}</p>
-    </div>`;
+/** 갓 데뷔 화면(candidates.js)도 같은 머리를 씀 */
+export function renderChartTabsHtml(kind, param = '', pickerHtml = '') {
+  return chartHead(kind, param, { pickerHtml, discoverHref: discoverHref(kind, param) });
 }
 
 async function candidateChart(asOf, genre = '') {
@@ -65,14 +39,6 @@ async function chartRows(kind, param, asOf) {
   const rows = await candidateChart(asOf);
   if (kind === 'city') return rows.filter(r => appState.teamCitiesByTeam.get(r.team_key)?.home_city === param);
   return rows;
-}
-
-function deltaHtml(cur, prevPos) {
-  if (prevPos === undefined) return '<span class="rank-delta is-up" title="지난주 이 차트에 없던 팀">새로</span>';
-  const d = prevPos - cur;
-  if (d > 0) return `<span class="rank-delta is-up" title="지난주 ${prevPos}위">▲${fmtInt(d)}</span>`;
-  if (d < 0) return `<span class="rank-delta is-down" title="지난주 ${prevPos}위">▼${fmtInt(-d)}</span>`;
-  return '<span class="rank-delta is-flat" title="지난주와 같은 순위">–</span>';
 }
 
 function pickerHtml(kind, param, cities) {
@@ -94,32 +60,17 @@ function discoverHref(kind, param) {
   return '#/discover';
 }
 
-function rowHtml(r, i, prevPos, stageByTeam, kind) {
-  const stage = stageByTeam.get(r.team_key);
-  const name = r.display_name || r.team_key;
-  const genre = r.primary_genre ? `<span>${escapeHtml(r.primary_genre)}</span>${genreConfidenceBadgeHtml(r.team_key)}` : '';
-  const nums = kind === 'rising'
-    ? `<td class="num" data-label="최근 30일">${fmtInt(r.recent_n)}건</td><td class="num" data-label="직전 30일">${fmtInt(r.prev_n)}건</td>`
-    : `<td class="num" data-label="신호 종류">${fmtInt(r.n_branch)}</td><td class="num" data-label="공연장">${fmtInt(r.venues)}곳</td>`;
-  const why = kind === 'rising'
-    ? `신호 ${fmtInt(r.recent_branches)}종류에서 언급`
-    : plainWhyLine(r);
-  return `
-    <tr class="clickable" tabindex="0" data-team-key="${escapeHtml(r.team_key)}">
-      <td class="num col-fit chart-rank" data-label="순위"><strong>${i + 1}</strong></td>
-      <td class="col-fit center" data-label="지난주 대비">${deltaHtml(i + 1, prevPos)}</td>
-      <td data-label="팀" class="col-name">${entityCellHtml({
-        avatar: avatarHtml(r.team_key, name, 28, { shape: 'circle', genre: r.primary_genre }),
-        name: `<a href="#/team/${encodeURIComponent(r.team_key)}"><strong>${escapeHtml(name)}</strong></a>`,
-        title: name,
-        sub: genre,
-        actions: `${playButtonHtml(r.team_key, name, { variant: 'icon' })}${compareToggleHtml(r.team_key, name, { variant: 'icon' })}`,
-      })}</td>
-      <td class="col-fit" data-label="단계">${stage !== undefined ? stageBadgeHtml(stage, { short: true }) : naCell('발굴 단계를 계산하지 않은 팀이에요', { label: '—' })}</td>
-      <td class="num" data-label="점수">${r.score !== null && r.score !== undefined ? fmtNum(Number(r.score), 2) : '—'}</td>
-      ${nums}
-      <td class="chart-why col-clip" data-label="근거" title="${escapeHtml(why || '')}">${escapeHtml(why || '')}</td>
-    </tr>`;
+/** 주목 이유 — 점수 차트는 발굴과 같이 이 목록에서 드문 이유가 앞(why_rank.js), 떠오르는 차트는 언급 종류 수 */
+function whyByTeam(kind, rows, asOf, ladder) {
+  // 떠오르는 차트는 그 차트의 기준(언급이 얼마나 늘었나)이 곧 이유 — 숫자 칸 두 개 대신 이 한 줄 (휴대폰에도 보임)
+  if (kind === 'rising') return new Map(rows.map(r => [r.team_key, `언급 ${fmtInt(r.prev_n)}건 → ${fmtInt(r.recent_n)}건 (최근 30일) · ${fmtInt(r.recent_branches)}종류에서 언급`]));
+  const withFacts = rows.map(r => ({
+    ...r,
+    first_release: appState.firstReleaseByTeam?.get(r.team_key) || r.first_release || '',
+    home_city: appState.teamCitiesByTeam.get(r.team_key)?.home_city || '',
+  }));
+  const ranked = rankWhyLines(withFacts, { asOf, ladderTeams: ladder?.teams });
+  return new Map(rows.map(r => [r.team_key, ranked.get(r.team_key) || plainWhyLine(r)]));
 }
 
 /** @param {HTMLElement} root */
@@ -136,34 +87,33 @@ export async function renderChartsView(root) {
   if (kind === 'genre' && !param) param = appState.validGenres.find(g => g && g !== '미분류') || '';
   if (kind === 'city' && !param) param = cities[0] || '서울';
 
-  const [rows, prevRows, stageData] = await Promise.all([
+  const [rows, prevRows, stageData, ladder] = await Promise.all([
     chartRows(kind, param, asOf),
     chartRows(kind, param, prevAsOf).catch(() => []),
     queryDiscoveryStages({ as_of: asOf }).catch(() => null),
+    kind === 'rising' ? Promise.resolve(null) : loadVenueLadder().catch(() => null),
   ]);
   const top = rows.slice(0, CHART_SIZE);
   const prevPos = new Map(prevRows.slice(0, CHART_SIZE).map((r, i) => [r.team_key, i + 1]));
   const stageByTeam = new Map((stageData?.rows || []).map(r => [r.team_key, r.stage]));
-  const numHeads = kind === 'rising' ? '<th class="num">최근 30일</th><th class="num">직전 30일</th>' : '<th class="num">신호 종류</th><th class="num">공연장(2년)</th>';
+  const whyMap = whyByTeam(kind, top, asOf, ladder);
+  const shownParam = kind === 'genre' || kind === 'city' ? param : '';
+  const emptyMsg = kind === 'city' && !appState.teamCitiesByTeam.size ? '팀별 활동 도시 자료가 아직 없어요' : '이 기준에 맞는 팀이 없어요';
 
   root.innerHTML = `
-    ${renderChartTabsHtml(kind, kind === 'genre' || kind === 'city' ? param : '')}
-    <div class="chart-toolbar">
-      ${pickerHtml(kind, param, cities)}
-      <span class="small muted">기준 ${escapeHtml(asOf)} · ▲▼ = 지난주(${escapeHtml(prevAsOf || '')}) 같은 정의 순위와 비교 · 상위 ${fmtInt(CHART_SIZE)}팀</span>
-    </div>
-    <section class="block" style="padding:0;overflow:hidden;">
+    ${renderChartTabsHtml(kind, shownParam, pickerHtml(kind, param, cities))}
+    <p class="small muted chart-meta">기준 ${escapeHtml(asOf)} · 상위 ${fmtInt(CHART_SIZE)}팀 · ▲▼는 지난주(${escapeHtml(prevAsOf || '')})보다 오르내린 순위예요</p>
+    <section class="block chart-block">
       ${top.length ? `
         <div class="table-wrap">
-          <table class="data-table stack-table chart-table" aria-label="${escapeHtml(TAB_LABELS[kind])} 차트">
-            <thead><tr><th class="num col-fit">#</th><th class="col-fit center">지난주</th><th>팀</th><th class="col-fit">단계${infoTip('발굴 단계', INFO_TIPS.status_stage, { compact: true })}</th><th class="num">점수${infoTip('종합 점수', INFO_TIPS.score, { compact: true })}</th>${numHeads}<th class="col-clip">근거</th></tr></thead>
-            <tbody>${top.map((r, i) => rowHtml(r, i, prevPos.get(r.team_key), stageByTeam, kind)).join('')}</tbody>
+          <table class="data-table chart-table" aria-label="${escapeHtml(TAB_LABELS[kind])} 차트">
+            <thead>${chartHeadHtml()}</thead>
+            <tbody>${top.map((r, i) => chartRowHtml(r, i, { prevPos: prevPos.get(r.team_key), stage: stageByTeam.get(r.team_key), why: whyMap.get(r.team_key) })).join('')}</tbody>
           </table>
-        </div>` : `<div style="padding:16px;">${naCell(kind === 'city' && !appState.teamCitiesByTeam.size ? '팀별 활동 도시 자료(team_cities.csv)가 아직 없어요' : '이 정의에 맞는 팀이 없어요', { block: true })}</div>`}
+        </div>` : `<div class="chart-empty">${naCell(emptyMsg, { block: true })}</div>`}
     </section>
-    <p class="small muted place-evidence">근거: 점수 정의는 <a href="#/verify/backtest">검증 › 점수 신뢰도</a> · 차트는 정의가 고정돼 필터를 바꿀 수 없어요 — 바꾸려면 위 '발굴에서 바꿔 보기'</p>`;
+    <p class="small muted place-evidence">점수가 실제로 얼마나 맞았는지는 <a href="#/verify/backtest">검증 › 점수 신뢰도</a>에서 볼 수 있어요</p>`;
 
-  wireAvatarFallbacks(root);
   collapseRows(root.querySelector('.chart-table tbody'));   // 처음 20줄 + '더 보기' (docs/ux_simplify_2026-11-28.md ⑧)
   // 줄을 누르거나 Enter → 오른쪽 미리보기(팀 이름 링크는 그대로 팀 페이지로)
   const openPeek = attachTeamPeek(root, { initialKey: initialPeek });

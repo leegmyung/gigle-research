@@ -651,3 +651,24 @@ table.stack-table tr.ux-row-extra { display: none !important; }   /* 375 카드�
 /* 주목 이유가 팀마다 달라졌으니(why_rank.js) 그 칸에 폭을 더 주고, 다음 공연 칸은 꼬리표 폭만 */
 .discover-results .cand-table th.why-col { width: 34%; }
 .discover-results .cand-table .next-gig-col { width: 1%; }
+/* 차트 표 (2026-11-29 정리): 팀 칸은 발굴과 같은 candTeamCellHtml — 이름 한 줄 고정, 이름이 링크(본문색, 올리면 강조색) */
+.chart-table .row-team-name { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-1); max-width: 100%; }
+.chart-table .row-team-name > :not(strong) { flex: none; }
+.chart-table .row-team-sub { display: flex; flex-wrap: nowrap; gap: var(--space-1); overflow: hidden; white-space: nowrap; }
+.chart-table th.chart-team-col { width: 26%; }
+/* 960 이하: 팀 칸 안에 '#순위 · 주목 이유 · 순위 ▲N'이 들어가니(style.css .cand-mobile-*) 따로 있던 순위·지난주·주목 이유 칸은 숨김 */
+@media (max-width: 960px) {
+  .chart-table th:nth-child(1), .chart-table td.chart-rank,
+  .chart-table .chart-delta-col,
+  .chart-table th.col-clip, .chart-table td.chart-why { display: none; }
+}
+/* 640 이하: 줄마다 칸 이름을 붙여 세로로 늘어놓던 카드(5400px) 대신 '팀 | 점수' 두 칸 한 줄 */
+@media (max-width: 640px) {
+  .chart-table, .chart-table tbody { display: block; width: 100%; }
+  .chart-table thead { display: none; }
+  .chart-table tbody tr.clickable { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-2); border-bottom: 1px solid var(--line); }
+  .chart-table tbody tr.clickable > td { display: none; border-bottom: none; }
+  .chart-table tbody tr.clickable > td.chart-team-col,
+  .chart-table tbody tr.clickable > td.chart-score-col { display: block; width: auto; padding: 10px 12px; }
+  .chart-table tbody tr.clickable > td.chart-score-col { font-weight: var(--weight-semi); }
+}

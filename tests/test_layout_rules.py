@@ -34,9 +34,11 @@ class LayoutRulesTest(unittest.TestCase):
         self.assertNotRegex(style, r"(?m)^\.table-wrap \{")
 
     def test_views_use_entity_cell(self):
-        for rel in ("views/venues_list.js", "views/venue_tables.js", "views/charts.js", "views/festival_page.js"):
+        for rel in ("views/venues_list.js", "views/venue_tables.js", "views/festival_page.js"):
             with self.subTest(view=rel):
                 self.assertIn("entityCellHtml(", (APP / rel).read_text(encoding="utf-8"))
+        # 차트는 2026-11-29부터 발굴 표와 같은 팀 칸(candTeamCellHtml — 이름이 링크, 사진·▶ 없음)
+        self.assertIn("candTeamCellHtml(", (APP / "chart_parts.js").read_text(encoding="utf-8"))
 
     def test_venue_list_badges_not_glued_to_name(self):
         js = (APP / "views" / "venues_list.js").read_text(encoding="utf-8")
