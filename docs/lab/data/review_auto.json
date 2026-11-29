@@ -1,29 +1,29 @@
 {
  "as_of": "2026-11-29",
  "counts": {
-  "before": 483,
-  "after": 186,
-  "instagram_confirmed": 81,
-  "confirmed_by_human": 145,
-  "folded_profileless": 76,
-  "newcomer_hints": 15,
-  "established": 23,
+  "before": 478,
+  "after": 203,
+  "instagram_confirmed": 79,
+  "confirmed_by_human": 134,
+  "folded_profileless": 77,
+  "newcomer_hints": 17,
+  "established": 19,
   "established_sure": 1,
   "today": 20,
-  "web_checked": 183,
-  "web_unchecked": 3,
-  "auto_by_rule": 18,
+  "web_checked": 157,
+  "web_unchecked": 46,
+  "auto_by_rule": 8,
   "auto_rule_audit": 3,
-  "venue_type_need": 538,
-  "venue_type_missing": 294,
-  "venue_size_missing": 482,
+  "venue_type_need": 537,
+  "venue_type_missing": 293,
+  "venue_size_missing": 481,
   "venue_type_low": 5
  },
  "debut_candidates": [
   {
    "team_key": "성현",
    "display_name": "성현",
-   "rank": 28,
+   "rank": 27,
    "debut": "2016-11-16",
    "sources": [
     "멜론",
@@ -40,55 +40,13 @@
     "n": 36
    },
    {
-    "key": "99네스티키즈|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
-    "key": "palecistus|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
-    "key": "suai|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
     "key": "그레이풀오션|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
    },
    {
-    "key": "김활성|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
-    "key": "네스트블루림|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
     "key": "노리플라이|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
-    "key": "더스트라이커스|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "딘|genre",
     "rule": "genre:confidence=inferred",
     "verdict": "right",
     "n": 36
@@ -106,13 +64,7 @@
     "n": 27
    },
    {
-    "key": "워나|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
-    "key": "유스티나스|genre",
+    "key": "볼빨간사춘기|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -124,18 +76,6 @@
     "n": 36
    },
    {
-    "key": "칠보장|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "콩코드|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
     "key": "하프하운드|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
@@ -144,22 +84,22 @@
   ],
   "audit": [
    {
-    "key": "pmkenobi|genre",
+    "key": "suai|genre",
+    "rule": "genre:genre=록·밴드",
+    "verdict": "right",
+    "n": 30
+   },
+   {
+    "key": "워나|genre",
     "rule": "genre:confidence=inferred",
     "verdict": "right",
     "n": 36
    },
    {
-    "key": "아모크|genre",
+    "key": "유스티나스|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
-   },
-   {
-    "key": "텔레플라이|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
    }
   ]
  },
