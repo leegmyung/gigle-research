@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T05:02:09+09:00",
- "data_end": "2026-11-29",
+ "generated_at": "2026-11-30T23:28:37+09:00",
+ "data_end": "2026-11-30",
  "doc": "docs/festival_outcome_test_2026-11-29.md",
  "rule": "큰 페스티벌(펜타포트·그랜드민트·뷰민라·렛츠락·사운드플래닛·전주 얼티밋·히어로 락) 본무대 첫 출연 = 정답(페스티벌 판). 지금 정답에는 섞지 않는다(2026-11-29 사용자 결정) — 성적을 두 판 나란히 본다.",
  "festivals": [
@@ -14,72 +14,72 @@
  ],
  "reps": 1000,
  "answers": {
-  "teams": 111,
+  "teams": 138,
   "appearances": 1006,
   "first_appearance_teams": 424,
   "excluded": 22,
-  "established": 152,
-  "unknown_release": 139,
+  "established": 201,
+  "unknown_release": 63,
   "superrookie_same_year": 33,
-  "brand_new": 42,
-  "earlier": 22,
-  "already_answered": 47,
+  "brand_new": 62,
+  "earlier": 23,
+  "already_answered": 53,
   "by_festival": {
-   "bml": 23,
-   "penta": 35,
-   "letsrock": 7,
-   "gmf": 24,
-   "soundplanet": 12,
+   "bml": 29,
+   "penta": 40,
+   "letsrock": 9,
+   "gmf": 31,
+   "soundplanet": 16,
    "herorock": 3,
-   "jumf": 7
+   "jumf": 10
   }
  },
  "awards": {
-  "auc_v2": 0.8409,
-  "auc_cv": 0.852,
-  "auc_gigs": 0.7851,
-  "hits50_v2": 33,
-  "hits20_v2": 22,
-  "pos": 155,
-  "n": 21903,
+  "auc_v2": 0.8154,
+  "auc_cv": 0.8277,
+  "auc_gigs": 0.7506,
+  "hits50_v2": 38,
+  "hits20_v2": 26,
+  "pos": 172,
+  "n": 15749,
   "ci": [
-   0.7971,
-   0.8616
+   0.7714,
+   0.8374
   ]
  },
  "festival": {
-  "auc_v2": 0.8561,
-  "auc_cv": 0.873,
-  "auc_gigs": 0.8396,
-  "hits50_v2": 26,
+  "auc_v2": 0.8401,
+  "auc_cv": 0.8555,
+  "auc_gigs": 0.8149,
+  "hits50_v2": 31,
   "hits20_v2": 17,
-  "pos": 113,
-  "n": 22155,
+  "pos": 128,
+  "n": 15973,
   "ci": [
-   0.7998,
-   0.8703
+   0.7897,
+   0.8583
   ],
   "v2_minus_gigs": [
-   0.0435,
-   0.0005,
-   0.087
+   0.0551,
+   0.016,
+   0.0962
   ]
  },
  "mixed": {
   "B": {
-   "auc_v2": 0.8321,
+   "auc_v2": 0.8079,
    "diff": [
-    -0.0117,
-    -0.0271,
-    0.0033
+    -0.0099,
+    -0.0249,
+    0.0039
    ]
   },
   "C": {
-   "auc_v2": 0.8374,
+   "auc_v2": 0.8111,
    "diff": [
-    -0.0045,
-    -0.0135,
-    0.0049
+    -0.0053,
+    -0.0143,
+    0.0048
    ]
   }
  }

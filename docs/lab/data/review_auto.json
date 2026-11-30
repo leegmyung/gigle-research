@@ -1,18 +1,18 @@
 {
- "as_of": "2026-11-29",
+ "as_of": "2026-11-30",
  "counts": {
-  "before": 478,
-  "after": 203,
-  "instagram_confirmed": 79,
-  "confirmed_by_human": 134,
-  "folded_profileless": 77,
-  "newcomer_hints": 17,
-  "established": 19,
+  "before": 528,
+  "after": 241,
+  "instagram_confirmed": 99,
+  "confirmed_by_human": 127,
+  "folded_profileless": 75,
+  "newcomer_hints": 16,
+  "established": 21,
   "established_sure": 1,
   "today": 20,
-  "web_checked": 157,
-  "web_unchecked": 46,
-  "auto_by_rule": 8,
+  "web_checked": 146,
+  "web_unchecked": 95,
+  "auto_by_rule": 9,
   "auto_rule_audit": 3,
   "venue_type_need": 537,
   "venue_type_missing": 293,
@@ -23,7 +23,7 @@
   {
    "team_key": "성현",
    "display_name": "성현",
-   "rank": 27,
+   "rank": 26,
    "debut": "2016-11-16",
    "sources": [
     "멜론",
@@ -40,7 +40,7 @@
     "n": 36
    },
    {
-    "key": "그레이풀오션|genre",
+    "key": "김세호|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -52,19 +52,25 @@
     "n": 36
    },
    {
+    "key": "루즌도어즈|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
+   },
+   {
     "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
    },
    {
-    "key": "보이드|genre",
+    "key": "볼빨간사춘기|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
    },
    {
-    "key": "볼빨간사춘기|genre",
+    "key": "유스티나스|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -84,6 +90,12 @@
   ],
   "audit": [
    {
+    "key": "choha|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
+   },
+   {
     "key": "suai|genre",
     "rule": "genre:genre=록·밴드",
     "verdict": "right",
@@ -94,12 +106,6 @@
     "rule": "genre:confidence=inferred",
     "verdict": "right",
     "n": 36
-   },
-   {
-    "key": "유스티나스|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
    }
   ]
  },

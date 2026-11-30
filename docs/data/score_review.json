@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-11-29T05:09:24+09:00",
- "run_date": "2026-11-29",
+ "generated_at": "2026-11-30T23:32:55+09:00",
+ "run_date": "2026-11-30",
  "rules": {
   "change": "교차 검증 평균 가중 AUC가 기본값보다 0.01 이상 높고 기준일 4개 이상에서 앞서면 점수 변경 제안",
   "new_signal": "기준일 전체로 고른 추천 가중치에서 기본값 0인 특징이 0보다 크게 골라지면 새 신호 반영 제안",
   "note": "제안만 한다 — 기본값(scripts/lab_sql.py DEFAULTS) 변경은 사람이 결정"
  },
- "proposals_changed_on": "2026-11-28",
+ "proposals_changed_on": "2026-11-30",
  "per_cutoff": [
   {
    "cutoff": "2023-01-01",
-   "n": 3758,
-   "pos": 31,
+   "n": 2684,
+   "pos": 36,
    "picked": {
     "w_branch": 0,
     "w_stage": 1,
@@ -22,16 +22,16 @@
     "w_recent": 1,
     "w_venues": 1,
     "w_winner": 0,
-    "w_context": 0,
+    "w_context": 0.5,
     "w_collab": 0
    },
-   "auc_picked": 0.8496020033986227,
-   "auc_default": 0.8666308916912621
+   "auc_picked": 0.8173438559713914,
+   "auc_default": 0.8434629138664528
   },
   {
    "cutoff": "2023-07-01",
-   "n": 3878,
-   "pos": 24,
+   "n": 2770,
+   "pos": 25,
    "picked": {
     "w_branch": 0,
     "w_stage": 1,
@@ -40,20 +40,20 @@
     "w_gigs": 0,
     "w_outlets": 2,
     "w_recent": 1,
-    "w_venues": 1,
-    "w_winner": 0,
-    "w_context": 0.25,
+    "w_venues": 0,
+    "w_winner": 1,
+    "w_context": 0,
     "w_collab": 0
    },
-   "auc_picked": 0.8200767404192414,
-   "auc_default": 0.815076032771933
+   "auc_picked": 0.7942964480874316,
+   "auc_default": 0.7951388888888887
   },
   {
    "cutoff": "2024-01-01",
-   "n": 3943,
-   "pos": 20,
+   "n": 2806,
+   "pos": 24,
    "picked": {
-    "w_branch": 0,
+    "w_branch": 3,
     "w_stage": 1,
     "w_peer": 1,
     "w_dmz": 0,
@@ -61,19 +61,19 @@
     "w_outlets": 2,
     "w_recent": 1,
     "w_venues": 1,
-    "w_winner": 0,
-    "w_context": 0.25,
+    "w_winner": 1,
+    "w_context": 1,
     "w_collab": 0
    },
-   "auc_picked": 0.8967032033307842,
-   "auc_default": 0.8400288894553486
+   "auc_picked": 0.8647502854484712,
+   "auc_default": 0.8071636994121875
   },
   {
    "cutoff": "2024-07-01",
-   "n": 3639,
-   "pos": 26,
+   "n": 2646,
+   "pos": 30,
    "picked": {
-    "w_branch": 1,
+    "w_branch": 3,
     "w_stage": 1,
     "w_peer": 1,
     "w_dmz": 0,
@@ -85,15 +85,15 @@
     "w_context": 1,
     "w_collab": 0
    },
-   "auc_picked": 0.8283637001883443,
-   "auc_default": 0.8087934491301737
+   "auc_picked": 0.8147213727488956,
+   "auc_default": 0.7727828746177371
   },
   {
    "cutoff": "2025-01-01",
-   "n": 3533,
-   "pos": 30,
+   "n": 2543,
+   "pos": 32,
    "picked": {
-    "w_branch": 1,
+    "w_branch": 3,
     "w_stage": 1,
     "w_peer": 1,
     "w_dmz": 0,
@@ -105,13 +105,13 @@
     "w_context": 1,
     "w_collab": 0
    },
-   "auc_picked": 0.8403511276049102,
-   "auc_default": 0.8342373203920448
+   "auc_picked": 0.8297013142174434,
+   "auc_default": 0.8126881720430107
   },
   {
    "cutoff": "2025-07-01",
-   "n": 3152,
-   "pos": 24,
+   "n": 2300,
+   "pos": 25,
    "picked": {
     "w_branch": 0,
     "w_stage": 1,
@@ -119,22 +119,22 @@
     "w_dmz": 0,
     "w_gigs": 0,
     "w_outlets": 2,
-    "w_recent": 1,
+    "w_recent": 0,
     "w_venues": 1,
     "w_winner": 0,
     "w_context": 0,
     "w_collab": 0
    },
-   "auc_picked": 0.8767667249966349,
-   "auc_default": 0.8804179566563469
+   "auc_picked": 0.8451394759087069,
+   "auc_default": 0.8610200056353902
   }
  ],
- "mean_pick": 0.8519772499897562,
- "mean_default": 0.8408640900161849,
- "wins": 4,
+ "mean_pick": 0.8276587920637232,
+ "mean_default": 0.8153760924106112,
+ "wins": 3,
  "compared": 6,
  "recommended": {
-  "w_branch": 0,
+  "w_branch": 3,
   "w_stage": 1,
   "w_peer": 1,
   "w_dmz": 0,
@@ -142,12 +142,12 @@
   "w_outlets": 2,
   "w_recent": 1,
   "w_venues": 1,
-  "w_winner": 0,
-  "w_context": 0,
+  "w_winner": 1,
+  "w_context": 1,
   "w_collab": 0
  },
- "recommended_mean": 0.8684100305631395,
- "default_mean_all": 0.8408640900161849,
+ "recommended_mean": 0.8479580245247433,
+ "default_mean_all": 0.8153760924106112,
  "defaults": {
   "w_branch": 1.0,
   "w_stage": 1.0,
@@ -163,47 +163,42 @@
  },
  "proposals": [
   {
-   "kind": "change",
-   "text": "점수 가중치 변경 제안 (추천 가중치로)",
-   "reason": "교차 검증 평균 가중 AUC 0.852 vs 기본값 0.841 (+0.011), 우세 4/6"
-  },
-  {
    "kind": "new_signal",
    "text": "새 신호 반영 제안: w_peer=1, w_recent=1",
-   "reason": "기준일 전체로 고른 추천 가중치(평균 AUC 0.868)가 기본값(0.841)보다 +0.028, 기본값 0인 특징이 0보다 크게 골라짐"
+   "reason": "기준일 전체로 고른 추천 가중치(평균 AUC 0.848)가 기본값(0.815)보다 +0.033, 기본값 0인 특징이 0보다 크게 골라짐"
   }
  ],
  "festival_board": {
-  "data_end": "2026-11-29",
+  "data_end": "2026-11-30",
   "awards": {
-   "auc_v2": 0.8409,
-   "auc_cv": 0.852,
-   "auc_gigs": 0.7851,
-   "hits50_v2": 33,
-   "hits20_v2": 22,
-   "pos": 155,
-   "n": 21903,
+   "auc_v2": 0.8154,
+   "auc_cv": 0.8277,
+   "auc_gigs": 0.7506,
+   "hits50_v2": 38,
+   "hits20_v2": 26,
+   "pos": 172,
+   "n": 15749,
    "ci": [
-    0.7971,
-    0.8616
+    0.7714,
+    0.8374
    ]
   },
   "festival": {
-   "auc_v2": 0.8561,
-   "auc_cv": 0.873,
-   "auc_gigs": 0.8396,
-   "hits50_v2": 26,
+   "auc_v2": 0.8401,
+   "auc_cv": 0.8555,
+   "auc_gigs": 0.8149,
+   "hits50_v2": 31,
    "hits20_v2": 17,
-   "pos": 113,
-   "n": 22155,
+   "pos": 128,
+   "n": 15973,
    "ci": [
-    0.7998,
-    0.8703
+    0.7897,
+    0.8583
    ],
    "v2_minus_gigs": [
-    0.0435,
-    0.0005,
-    0.087
+    0.0551,
+    0.016,
+    0.0962
    ]
   }
  }
