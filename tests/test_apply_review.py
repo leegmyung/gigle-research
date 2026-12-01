@@ -215,6 +215,41 @@ class NotesTest(unittest.TestCase):
             self.assertEqual(ar.apply_rows([row("c", "genre", "", memo="x")], paths, today="2026-11-29", dry_run=True)["notes"], 1)
 
 
+class YoutubeConfirmTest(unittest.TestCase):
+    """'연결 애매' 유튜브 줄을 '맞음'으로 확인하면 review_confirmed 에 채널 번호(youtube 칸)도 — 다른 연결 애매와 한 줄로 합쳐져
+    핵심 값 지문이 달라도 collect_yt_channels 가 그 채널을 다시 쓰게 (2026-12-01)."""
+    cid = "UC" + "a" * 22
+    pending = {"a": {"channel_id": cid, "title": "Ay Official", "pending": True},
+               "b": {"channel_id": "UC" + "b" * 22, "title": "Bee", "evidence": "영상 제목"}}
+
+    def yt_row(self, team, verdict, detail):
+        return {**row(team, "link_mid", verdict), "detail": detail, "key_hash": "merged00"}
+
+    def test_right_youtube_row_records_channel(self):
+        r = self.yt_row("a", "right", "묶인 표기: 에이 · 유튜브 채널 'Ay Official' 연결 확신 낮음 — 검색으로만 찾음")
+        self.assertEqual(ar.confirmed_entries([r], self.pending)["a|link_mid"]["youtube"], self.cid)
+
+    def test_no_youtube_field_without_matching_pending_channel(self):
+        plain = self.yt_row("a", "right", "여러 표기를 한 팀으로 묶은 확신이 보통(mid)")            # 유튜브 문장 없음
+        other = self.yt_row("b", "right", "유튜브 채널 'Bee' 연결 확신 낮음")                    # 보류 아님
+        renamed = self.yt_row("a", "right", "유튜브 채널 'Other Name' 연결 확신 낮음")           # 지금 보류 채널과 이름이 다름
+        wrong = self.yt_row("a", "wrong", "유튜브 채널 'Ay Official' 연결 확신 낮음")
+        conf = ar.confirmed_entries([plain, other, renamed, wrong], self.pending)
+        self.assertNotIn("youtube", conf.get("a|link_mid", {}))
+        self.assertNotIn("youtube", conf["b|link_mid"])
+        self.assertEqual(ar.confirmed_entries([plain]), ar.confirmed_entries([plain], {}))   # 상태 없이도 그대로
+
+    def test_apply_rows_reads_search_state(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "yt.json").write_text(__import__("json").dumps(self.pending), encoding="utf-8")
+            paths = ar.Paths(store=d / "records", confirmed=d / "confirmed.json", sample=d / "sample.json", yt_search=d / "yt.json")
+            ar.apply_rows([self.yt_row("a", "right", "유튜브 채널 'Ay Official' 연결 확신 낮음")], paths, "2026-12-01")
+            conf = __import__("json").loads((d / "confirmed.json").read_text(encoding="utf-8"))["confirmed"]
+            self.assertEqual(conf["a|link_mid"]["youtube"], self.cid)
+
+
 if __name__ == "__main__":
     unittest.main()
 

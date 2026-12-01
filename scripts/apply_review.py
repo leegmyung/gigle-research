@@ -77,6 +77,7 @@ class Paths:
     store: Path = qt.ROOT / "records" / "review_results"
     confirmed: Path = rq.CONFIRMED
     sample: Path = qt.CONFIG / "quality_sample_results.json"
+    yt_search: Path = rq.STATE / "yt_search.json"   # 보류한 유튜브 검색 채널 (yt_channel_search) — 확인 줄에 채널 번호를 붙일 때 읽음
 
 
 # ---------- 순수 함수 (tests/test_apply_review.py) ----------
@@ -192,7 +193,16 @@ def _sub_keys(raw: str) -> List[dict]:
     return [x for x in items if isinstance(x, dict) and x.get("reason") and x.get("key_hash")] if isinstance(items, list) else []
 
 
-def confirmed_entries(rows: Iterable[Mapping]) -> Dict[str, dict]:
+def _youtube_channel(row: Mapping, yt_pending: Optional[Mapping[str, Mapping]]) -> str:
+    """'연결 애매' 줄의 근거 문장에 그 팀의 지금 보류 채널 이름이 적혀 있으면 그 채널 번호, 아니면 ''."""
+    e = (yt_pending or {}).get(row.get("team_key") or "") or {}
+    cid = str(e.get("channel_id") or "")
+    if not (cid and e.get("pending")) or parse_reason(row.get("reason") or "")[1] != "link_mid":
+        return ""
+    return cid if f"유튜브 채널 '{e.get('title') or cid}'" in str(row.get("detail") or "") else ""
+
+
+def confirmed_entries(rows: Iterable[Mapping], yt_pending: Optional[Mapping[str, Mapping]] = None) -> Dict[str, dict]:
     """'맞음'으로 확인된 검수 목록 줄 → {팀|이유: {checked, key_hash, detail_hash}} (표본 줄·메모는 넣지 않음).
     key_hash = 핵심 값 지문(문장이 바뀌어도 같음), detail_hash = 옛 방식(문장 지문, 옛 내보내기 파일용으로 같이 적음).
     합쳐 보이던 줄(sub_keys)은 담긴 이유마다 따로 적는다."""
@@ -203,6 +213,9 @@ def confirmed_entries(rows: Iterable[Mapping]) -> Dict[str, dict]:
         entry = {"checked": r["checked_at"]}
         if r.get("key_hash"):
             entry["key_hash"] = r["key_hash"]
+        cid = _youtube_channel(r, yt_pending)
+        if cid:
+            entry["youtube"] = cid                 # 다른 연결 애매와 합쳐져 지문이 달라도 collect_yt_channels 가 이 채널을 다시 쓰게
         out[f"{r['team_key']}|{r['reason']}"] = {**entry, "detail_hash": rq.detail_hash(r["detail"])}
         for sub in _sub_keys(r.get("sub_keys") or ""):
             out.setdefault(f"{r['team_key']}|{sub['reason']}", {"checked": r["checked_at"], "key_hash": sub["key_hash"]})
@@ -268,7 +281,7 @@ def apply_rows(raw_rows: Iterable[Mapping], paths: Paths, today: str, dry_run: b
     old_conf = qt.read_json(paths.confirmed, {})
     # 누적본(records/)은 내 컴퓨터에만 있다 — 없어져도 예전 확인·표본 결과가 지워지지 않게 옛 값 위에 덮는다
     undone = {f"{r['team_key']}|{r['reason']}" for r in results if r["verdict"] != "right"}
-    confirmed = {k: v for k, v in {**old_conf.get("confirmed", {}), **confirmed_entries(results)}.items() if k not in undone}
+    confirmed = {k: v for k, v in {**old_conf.get("confirmed", {}), **confirmed_entries(results, qt.read_json(paths.yt_search, {}))}.items() if k not in undone}
     months = {**qt.read_json(paths.sample, {}).get("months", {}), **sample_summary(results)}
     summary = {"rows": len(new), "dropped": dropped, "notes": len(notes_new),
                "memos": sum(1 for r in new if r["memo"].strip()) + len(notes_new), "total": len(results), "suggestions": len(items),
