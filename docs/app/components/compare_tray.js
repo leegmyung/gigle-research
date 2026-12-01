@@ -65,7 +65,7 @@ function renderTray() {
   document.body.classList.add('has-compare-tray');
   tray.innerHTML = `
     <span class="ct-names" title="${escapeHtml(shown.join(', '))}"><strong>비교 ${list.length}/${COMPARE_MAX}</strong> ${escapeHtml(shown.join(' · '))}</span>
-    <a class="btn btn-sm btn-primary" href="${escapeHtml(compareHash(list))}">${list.length >= 2 ? '나란히 보기 →' : '보기 →'}</a>
+    <a class="btn btn-sm btn-primary" href="${escapeHtml(compareHash(list))}">${list.length >= 2 ? '비교 보기 →' : '보기 →'}</a>
     <button type="button" class="btn btn-sm" data-compare-clear aria-label="비교 목록 비우기">비우기</button>`;
 }
 

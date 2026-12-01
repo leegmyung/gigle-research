@@ -76,3 +76,10 @@ test('이름의 HTML 은 글자로', () => {
   const r = buildVenueFlow({ venue: '<b>v</b>', tier: 'M', sample: 50, tierOf, before: [['<i>x</i>', 9]], after: [] });
   assert.doesNotMatch(r.html, /<b>v|<i>x/);
 });
+
+test('크기는 옛 코드(S·M) 대신 말로 — "133팀 · 소형", "처음 선 팀 50팀 · 중형" (2026-12-01 최종 점검)', () => {
+  const r = buildVenueFlow({ venue: 'Club FF', tier: 'M', sample: 50, tierOf, before: [['A.O.R', 20]], after: [['롤링홀', 10]] });
+  assert.match(r.html, /20팀 · 소형/);
+  assert.match(r.html, /처음 선 팀 50팀 · 중형/);
+  assert.doesNotMatch(r.html, /팀 · [SML]</);
+});

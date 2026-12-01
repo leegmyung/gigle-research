@@ -1,7 +1,7 @@
 // 팀 페이지 '지금까지' 타임라인 · 최근 공연(KOPIS·지방) · 사건 줄 출처 꼬리표 (docs/app/team_story.js) (node --test)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFreshSourceRow, recentGigRows, recentGigsHtml, signalTagHtml, storyHtml, storyPoints } from '../../docs/app/team_story.js';
+import { firstReleaseFromTimeline, isFreshSourceRow, recentGigRows, recentGigsHtml, signalTagHtml, storyHtml, storyPoints } from '../../docs/app/team_story.js';
 import { roleBadgeHtml } from '../../docs/app/ui.js';
 import { briefItems, releaseWeekSql, weekReleases } from '../../docs/app/home_brief.js';
 
@@ -105,4 +105,15 @@ test('팀 요약 첫 문장: 점수 숫자는 머리·점수 칸에 이미 있�
   const lines = summarizeWhyTeam({ scored: { display_name: '칩 포스트 갱', score: 7.58, parts: [] }, profile: null, timeline: [], precedents: [] });
   assert.doesNotMatch(lines[0], /7\.58/);
   assert.match(lines[0], /^칩 포스트 갱의 점수 근거/);
+});
+
+test('머리 띠 첫 발매 빈칸 보충: 프로필에 없으면 신호 중 가장 이른 발매 날짜 (2026-12-01 — 지금까지 줄엔 있는데 머리엔 — 이던 것)', () => {
+  const tl = [
+    { branch: '공연', signal_date: '2024-03-01' },
+    { branch: '발매', signal_date: '2024-07-10' },
+    { branch: '발매', signal_date: '2024-05-02' },
+  ];
+  assert.equal(firstReleaseFromTimeline(tl), '2024-05-02');
+  assert.equal(firstReleaseFromTimeline([{ branch: '공연', signal_date: '2024-03-01' }]), '');
+  assert.equal(firstReleaseFromTimeline(null), '');
 });

@@ -206,7 +206,7 @@ export async function renderWatchlistView(root) {
         title: '아직 담은 팀이 없어요',
         message: '팀·공연장·발굴 조건 어디서든 ☆ 담기를 누르면 여기와 홈·알림에 모여요. 아래 추천 팀을 바로 담아 보세요.',
         showReset: false,
-        actionLabel: '발굴 프리셋으로 찾기',
+        actionLabel: '발굴 빠른 조건으로 찾기',
         actionHref: '#/discover',
       })}
       ${picks.length ? `${weeklyPicksHtml(picks, pickWhy)}

@@ -44,9 +44,12 @@
 | 페스티벌 | `#/festivals` · `#/festival/dmz` | 다가오는 페스티벌 · 회차별 라인업 표 · 페스티벌 페이지(질문 3개 · 회차 · 라인업 · 다른 페스티벌로 이동) | [목록](docs/ux/2026-11-29/rest/after_festivals_1280.jpg) · [페스티벌](docs/ux/2026-11-29/rest/after_festival_1280.jpg) · [메모](docs/ux/2026-11-29/rest/notes.md) |
 | 알림 · 내 목록 | `#/alerts` · `#/mine` | 알림 센터(중요한 것 · 종류 칩 · 늦게 확인 표시), 관심 팀·구독 공연장·저장한 필터 | [알림](docs/ux/2026-11-29/rest/after_alerts_1280.jpg) · [메모](docs/ux/2026-11-29/rest/notes.md) |
 | 팀 페이지 | `#/team/<팀 이름>/gigs` | 이름 아래 한 줄(발굴 단계 · 장르 · 첫 발매 · 늦깎이 · 지역), 탭 7개: 개요('지금까지' 먼저) · 공연(지도) · 영상(듣기) · 사건 · 점수 · 관계 · 선례, 출처는 맨 아래 한 줄 | [사진](docs/ux/2026-11-29/home_team/after_team_1280.jpg) · [메모](docs/ux/2026-11-29/home_team/notes.md) |
+| 팀 비교 | `#/compare?teams=포져군단,pcr` | Chartmetric 'Artist Comparison'식 — **최대 10팀**을 골라 지표 6개(누적 공연·공연장·매체 소개·발매·선정·신호)의 **시간 추세**(값 그대로/늘어난 수/늘어난 비율 · 3개월~전체 · x축 사건 번호)와 **지표 자리 산점도**(네 구역)로 보고, 아래 '나란히 보기' 표·CSV·링크 복사. '한 팀 깊게' 탭은 한 팀의 지표 여러 개를 한 그래프에 | [사진](docs/ux/2026-12-01/final/compare_teams_포져군단_pcr_1280_light.jpeg) · [메모](docs/ux/2026-12-01/compare/notes.md) |
 | 검수 | `#/review` | 자동으로 판단하기 어려운 팀을 사람이 확인 — 맞음·틀림·모름 + 메모를 남기고 '검수 결과 올리기'(미리 채운 GitHub 이슈)로 보내면, 반영할 때 판정에서 규칙을 배워 비슷한 줄을 자동으로 판정해요 | [규칙](docs/review_rules.md) |
 | 검증 (고급) | `#/verify/backtest` · `#/verify/scorecard` | 백테스트·출처 성적표·신호 원본·데이터 품질·SQL — 우리가 앞선 부분 | — |
 | 검색 · 사용 안내 | `#/search?q=부산` · `#/help` | 팀·공연장·도시·페스티벌 검색, 메뉴 설명·자주 쓰는 흐름·단축키(`/`·↑↓·Enter·Esc)·꼬리표 뜻 | — |
+
+12-01 프로토타입 전 최종 점검(모든 화면 1280 밝게·375 어둡게 한 장씩, 찾은 것·고친 것·남긴 것)은 [최종 점검 메모](docs/ux/2026-12-01/final/notes.md)에 있어요.
 
 강조색은 `docs/app/style.css` 두 줄(밝은 테마 `--accent-light` · 어두운 테마 `--accent`)만 바꾸면 앱 전체가 바뀌어요([디자인 토큰 점검](docs/design_tokens_audit_2026-11-29.md)).
 

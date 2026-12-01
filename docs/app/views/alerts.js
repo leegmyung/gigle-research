@@ -173,7 +173,7 @@ export async function renderAlertsView(root) {
     });
 
     const periodText = alertsData?.snapshots?.before && alertsData?.as_of
-      ? `${alertsData.snapshots.before} → ${alertsData.as_of}`
+      ? `${alertsData.snapshots.before} ~ ${alertsData.as_of}`
       : `기준 ${asOf}`;
     const foundTotal = Object.values(alertsData?.counts_found || {}).reduce((s, n) => s + (Number(n) || 0), 0) || allAlerts.length;
     const baselineNote = formatAlertBaselineNote(alertsData);

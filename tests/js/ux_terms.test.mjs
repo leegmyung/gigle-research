@@ -61,3 +61,9 @@ test('사건 기록 글: 정답 → 수상·선정, 글 속 출처 코드(instag
   assert.equal(easyEventText('Club FF small', labels), 'Club FF small');   // 모르는 말은 그대로
   assert.equal(easyEventText(null, labels), '');
 });
+
+test('점수 기여 글: 맥락 매거진·발굴 매거진 → 큰 매거진·신인 소개 매체 (앞으로 검증 명단 이유 칸, 2026-12-01)', async () => {
+  const { easyText } = await import('../../docs/app/easy_terms.js');
+  assert.equal(easyText('수상 팀과 같은 무대 2.0 · 맥락 매거진 1.0'), '수상 팀과 같은 무대 2.0 · 큰 매거진 1.0');
+  assert.equal(easyText('발굴 매거진 1.0'), '신인 소개 매체 1.0');
+});

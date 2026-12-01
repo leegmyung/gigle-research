@@ -28,7 +28,7 @@ export function summarizeFilterSpec(spec) {
   if (!spec || typeof spec !== 'object') return ['기본 조건'];
   const parts = [];
   const cfg = spec.cfg || {};
-  if (spec.preset === 'rising') parts.push('프리셋: 떠오르는 팀');
+  if (spec.preset === 'rising') parts.push('빠른 조건: 떠오르는 팀');
   if (cfg.genre) parts.push(`장르: ${cfg.genre}`);
   if (spec.stage !== undefined && spec.stage !== '') {
     parts.push(`단계: ${STAGE_NAMES[String(spec.stage)] || spec.stage}`);

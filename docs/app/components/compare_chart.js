@@ -30,7 +30,8 @@ const fmtVal = (v, mode) => {
 
 function shortDate(iso, spanDays) {
   const [y, m, d] = iso.split('-');
-  return spanDays <= 200 ? `${Number(m)}.${Number(d)}` : `${y.slice(2)}.${m}`;
+  // 앱 다른 곳과 같은 꼴: 짧으면 '9/15'(홈 공연 날짜처럼), 길면 '2025-11' (2026-12-01 날짜 형식 맞춤)
+  return spanDays <= 200 ? `${Number(m)}/${Number(d)}` : `${y}-${m}`;
 }
 
 function widthOf(host) {

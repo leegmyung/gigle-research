@@ -54,7 +54,7 @@ export { matchesReleaseMonths, subtractMonthsIso } from './saved_match.js';
 
 /** 발굴 ↔ 차트 역할 (docs/ux_simplify_2026-11-28.md ④) — 머리말에 한 줄씩 */
 export const ROLE_LINES = Object.freeze({
-  discover: '발굴 = 내 조건으로 신인 후보를 거르는 도구 (프리셋은 자주 쓰는 조건 묶음)',
+  discover: '발굴 = 내 조건으로 신인 후보를 거르는 도구 (빠른 조건은 자주 쓰는 조건 묶음)',
   charts: '차트 = 정의가 고정된 순위표 · 매주 지난주와 비교 · 필터 없음',
 });
 
@@ -258,7 +258,7 @@ export function renderCandPanelHtml({ appState, counts, openState = {} }) {
     </select>`;
   const changeBody = `<div class="dp-label">최근 활동 (마지막 신호)</div>${periodSel}
     <div class="dp-label">변화</div><div class="cf-pop-opts">${moves}</div>
-    <p class="small muted dp-sub">'떠오르는 팀'은 위 프리셋 줄에 있어요</p>`;
+    <p class="small muted dp-sub">'떠오르는 팀'은 위 빠른 조건에 있어요</p>`;
 
   const criteriaBody = `<div class="cf-pop-criteria">
       <label class="cf-crit-row"><span>신인 기준(년)</span><input type="number" id="candNewcomerInp" class="input input-num" min="1" max="15" value="${c.newcomer_years}"></label>
@@ -294,7 +294,7 @@ export function renderCandResultsBarHtml({ appState, regionCities = [] }) {
   const isHeat = appState.candView === 'heat';
   const chipsHtml = activeChips.map(ch => (ch.removable
     ? `<span class="cf-chip" data-chip-key="${escapeHtml(ch.key)}"><span>${escapeHtml(ch.label)}</span><button type="button" class="cf-chip-x" data-remove-filter="${escapeHtml(ch.key)}" aria-label="${escapeHtml(ch.label)} 필터 지우기">×</button></span>`
-    : `<span class="cf-chip is-derived" title="프리셋에 포함된 조건이에요">${escapeHtml(ch.label)}</span>`)).join('');
+    : `<span class="cf-chip is-derived" title="빠른 조건에 들어 있는 조건이에요">${escapeHtml(ch.label)}</span>`)).join('');
   return `
     <div class="dr-bar">
       <input type="search" id="candFilterInput" class="input dr-search" value="${escapeHtml(appState.candQuery || '')}" placeholder="팀·장르·이유 검색..." aria-label="결과 안에서 팀 검색">

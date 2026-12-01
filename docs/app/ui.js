@@ -62,6 +62,11 @@ export const SOURCE_LABELS = {
   instagram: '인스타그램',
   spotify: '스포티파이 협업',
   youtube: '유튜브 무대 반응',
+  // 2026-12-01 최종 점검: 출처 성적표·수집 배너에 코드 그대로 보이던 것 (config/source_roles.json 사유 글 기준)
+  regional: '지역 공연장',
+  muzeplatform: '뮤즈플랫폼',
+  the_edit: '디에디트',
+  cmyk: '롤링홀 CMYK',
 };
 
 export const ROLE_META = {

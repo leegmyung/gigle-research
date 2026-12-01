@@ -12,7 +12,7 @@ export async function renderEvidenceView(root) {
   const sec = dj?.sections || {};
   const leadSummary = (sec.lead_time_summary || [])[0] || {};
   const leadRows = sec.lead_time || [];
-  const midRows = sec.mid_to_final || [];
+  const midRows = sec.mid_to_final || [];   // rate = 0~1 비율 (scripts/build_dashboard_data.py) → 화면에선 ×100 %
   const careerRows = sec.career_at_outcome || [];
   const careerSum = (sec.career_summary || [])[0] || {};
 
@@ -78,7 +78,7 @@ export async function renderEvidenceView(root) {
                   <td>${escapeHtml(r.program_label || r.program)}</td>
                   <td class="num">${fmtInt(r.teams)}</td>
                   <td class="num">${fmtInt(r.later_final)}</td>
-                  <td class="num"><strong>${fmtNum(r.rate, 1)}%</strong></td>
+                  <td class="num"><strong>${fmtNum(Number(r.rate) * 100, 1)}%</strong></td>
                 </tr>
               `).join('')}
             </tbody>

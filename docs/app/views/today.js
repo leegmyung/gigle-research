@@ -195,7 +195,7 @@ export async function renderTodayView(root) {
   let upcomingLimit = 5;
 
   const periodLabel = alertsData?.snapshots?.before && alertsData?.as_of
-    ? `${alertsData.snapshots.before} → ${alertsData.as_of}`
+    ? `${alertsData.snapshots.before} ~ ${alertsData.as_of}`
     : (diff.prevDate && diff.latestDate ? `${diff.prevDate} → ${diff.latestDate}` : `기준 ${asOf}`);
 
   const weeklyOneLineHtml = buildWeeklyOneLineHtml(alertsData, diff);
@@ -373,15 +373,7 @@ export async function renderTodayView(root) {
       `
       : '';
 
-    const healthWarnBannerHtml = !health.ok
-      ? `
-        <section class="home-health-warn" role="status" aria-label="데이터 수집 이상 안내">
-          <strong>수집 점검 필요:</strong>
-          <span>${escapeHtml(health.summaryLabel || '일부 출처 수집 상태를 확인해 주세요.')}</span>
-          <a href="#/verify/quality">데이터 품질 보기 →</a>
-        </section>
-      `
-      : '';
+    // 수집 이상은 모든 화면 위 배너(app.js)와 '지금 확인할 것'에 이미 있어 홈 아래 띠는 두지 않는다 (2026-12-01 같은 안내 세 번)
 
     root.innerHTML = `
       <div class="home-page" id="homePageRoot">
@@ -396,7 +388,6 @@ export async function renderTodayView(root) {
           venueSubs: venueSubsSectionHtml,
           numbers: headlineHtml,
           alerts: `<div id="todayAlertsHost">${alertsSummaryHtml}</div>`,
-          healthWarn: healthWarnBannerHtml,
           footer: renderEvidenceFooterHtml({ extraNote: [tuningSummary?.fairShort, tuningSummary?.festShort].filter(Boolean).join(' · ') }),
         })}
       </div>

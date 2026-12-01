@@ -6,6 +6,7 @@ import { fairnessLine, fairnessShort, festivalLine, festivalShort } from './scor
 import { parseVenueTierRows, venueTierValuesSql } from './venue_tiers.js';
 import { appSlimOk, signalsParquetOk, slimPaths } from './boot_files.js';
 import { DROP_CHECK_TABLES, isRunDropped } from './collect_health.js';
+import { SOURCE_LABELS } from './ui.js';
 
 const DUCKDB_CDN = 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/dist';
 const MANUAL_BUNDLES = {
@@ -646,7 +647,9 @@ export const COLLECT_TABLE_LABELS = {
 };
 
 export function formatRunLabel(r) {
-  const src = r?.source || '알 수 없는 소스';
+  const code = String(r?.source || '');
+  // 출처 코드(overtone·instagram)는 화면에선 이름으로 (2026-12-01 최종 점검)
+  const src = SOURCE_LABELS[code] || code || '알 수 없는 소스';
   const tbl = COLLECT_TABLE_LABELS[String(r?.table || '')];
   return tbl ? `${tbl}(${src})` : src;
 }

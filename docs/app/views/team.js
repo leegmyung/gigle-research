@@ -34,7 +34,7 @@ import { renderScoreBodyHtml, wireScoreBlock } from './team_score.js';
 import { renderEventLogHtml } from './team_events.js';
 import { mountTeamGigMap, renderGigBlockHtml } from './team_gigs.js';
 import { loadKrMap } from './city_page.js';
-import { isFreshSourceRow, signalTagHtml, storyHtml, storyPoints } from '../team_story.js';
+import { firstReleaseFromTimeline, isFreshSourceRow, signalTagHtml, storyHtml, storyPoints } from '../team_story.js';
 import { queryPeerCompare } from '../db_peer.js';
 import {
   loadEventStars, loadLineupRoles, loadVenueMeta, querySimilarTeams, queryTeamGigActs,
@@ -675,7 +675,8 @@ export async function renderTeamView(root, teamKey) {
     homeCity: appState.teamCitiesByTeam.get(teamKey)?.home_city || rcRow?.home_city || '',
     cityInfo: appState.teamCitiesByTeam.get(teamKey) || null,   // 지방 기반 표시 (team_base.js)
     hasCityData: appState.teamCitiesByTeam.size > 0,
-    firstRelease: profile?.first_release || appState.firstReleaseByTeam.get(teamKey) || stageInfo?.first_release || '',
+    firstRelease: profile?.first_release || appState.firstReleaseByTeam.get(teamKey) || stageInfo?.first_release
+      || firstReleaseFromTimeline(timeline),   // 프로필에 없으면 '지금까지' 줄과 같은 신호 기준 (2026-12-01)
     genre,
     lateBloomer: isLateBloomer(profile) || Boolean(appState.lateBloomers?.has(teamKey)),   // teams.csv late_bloomer (config/debut_overrides.json 에서 내보냄)
   });

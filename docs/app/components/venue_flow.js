@@ -6,7 +6,7 @@
  */
 
 import { escapeHtml as esc } from '../util.js';
-import { venueSizeLong } from '../easy_terms.js';
+import { venueSizeLabel, venueSizeLong } from '../easy_terms.js';
 
 // 크기 글자는 easy_terms.VENUE_SIZE 한 곳에서 — 칸 머리는 범위까지 ('중형 (151~400명)') (2026-11-29 용어 통일)
 export const TIER_COLUMNS = [
@@ -49,8 +49,7 @@ export function relTier(tier, hereTier) {
 }
 
 function tierText(tier) {
-  const t = String(tier || '').toUpperCase();
-  return TIER_RANK[t] ? t : '크기 모름';
+  return venueSizeLabel(tier);   // S·M → 소형·중형 (모르면 '크기 모름')
 }
 
 function stackSide(list, scale, top) {

@@ -6,6 +6,7 @@
 import { setExportContext } from '../state.js';
 import { fetchJson } from '../db.js';
 import { escapeHtml, fmtInt, renderActionBanner } from '../ui.js';
+import { easyText } from '../easy_terms.js';
 
 function hitCell(t) {
   if (!t) return '—';
@@ -62,7 +63,7 @@ function listTableHtml(list) {
               <td class="num">${fmtInt(t.rank)}</td>
               <td><a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.name)}</a></td>
               <td class="num">${Number(t.score).toFixed(2)}</td>
-              <td class="small muted">${escapeHtml(t.reason)}</td>
+              <td class="small muted">${escapeHtml(easyText(t.reason))}</td>
               <td class="small">${t.hit ? `<strong>${escapeHtml(t.hit)}</strong>` : '<span class="muted">아직</span>'}</td>
             </tr>
           `).join('')}

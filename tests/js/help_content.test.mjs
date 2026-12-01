@@ -26,7 +26,7 @@ test('5분 안에 읽는 길이 (글자 2,600자 이하) · 스크린샷 없이 
   const text = helpPlainText();
   assert.ok(text.length <= 2600, `길이 ${text.length}`);
   for (const btn of ['☆ 담기', '☆ 이 조건 담기', '검수 결과 올리기', '개발 중 의견', '데이터 오류 신고']) assert.ok(text.includes(btn), btn);
-  assert.ok(HELP_FLOWS.length >= 2 && HELP_FLOWS.length <= 4);
+  assert.ok(HELP_FLOWS.length >= 2 && HELP_FLOWS.length <= 5);   // 12-01 '여러 팀 비교하기' 더해 5
   assert.ok(HELP_TAGS.length >= 3);
 });
 
@@ -41,4 +41,12 @@ test("검수 결과 올리기 쓰는 법: 판정 → '검수 결과 올리기'(G
 
 test('어려운 안쪽 말이 없음', () => {
   assert.doesNotMatch(helpPlainText(), /백지|갈래|정답|체급|맥락 매체|발굴 매체|같은 집안|추정·약함/);
+});
+
+test("여러 팀 비교하기 쓰는 법: ⇄로 담기 → 최대 10팀 · 지표·기간 → 산점도·나란히 보기, 세 줄 (2026-12-01)", () => {
+  const flow = HELP_FLOWS.find(f => f.title === '여러 팀 비교하기');
+  assert.ok(flow, '흐름 있음');
+  assert.match(flow.text, /①[\s\S]*②[\s\S]*③/);
+  assert.match(flow.text, /10팀/);
+  assert.match(flow.text, /⇄/);
 });

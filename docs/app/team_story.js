@@ -44,6 +44,15 @@ function signalDetail(s) {
 }
 
 /**
+ * 신호 중 가장 이른 발매 날짜 — 머리 띠 '첫 발매'가 프로필에 없을 때 '지금까지' 줄과 같은 값으로 채운다.
+ * @param {object[]|null} timeline @returns {string} YYYY-MM-DD 또는 ''
+ */
+export function firstReleaseFromTimeline(timeline) {
+  const rows = Array.isArray(timeline) ? timeline.filter(SIGNAL_KINDS[0].match) : [];
+  return earliest(rows, dateOf)?.d || '';
+}
+
+/**
  * @param {{ timeline?: object[], outcomes?: object[], events?: object[]|null, tiers?: Map<string,string>|null }} d
  *   events = 사건 별점(event_stars) — 아직 안 받았으면 null, 그때는 tiers(공연장 크기)로 첫 큰 무대를 대신 찾음
  * @returns {{key:string, label:string, date:string, detail:string}[]} 날짜순, 최대 8개

@@ -202,7 +202,7 @@ export function renderWatchWeeklySummaryHtml(alertsData, watchKeys, eventStarsMa
     return `<section class="block watch-weekly-block">${head('')}<p class="small muted" style="margin:0;">알림 자료(alerts.json)를 불러오지 못했어요.</p></section>`;
   }
   const mine = alertsData.alerts.filter(a => watchKeys.has(a.team_key));
-  const period = alertsData.snapshots?.before && alertsData.as_of ? `${alertsData.snapshots.before} → ${alertsData.as_of}` : (alertsData.as_of || '');
+  const period = alertsData.snapshots?.before && alertsData.as_of ? `${alertsData.snapshots.before} ~ ${alertsData.as_of}` : (alertsData.as_of || '');
   if (!mine.length) {
     return `<section class="block watch-weekly-block">${head(period)}<p class="small muted" style="margin:0;">이번 주 관심 팀에 새 알림이 없어요.</p></section>`;
   }

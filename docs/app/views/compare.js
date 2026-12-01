@@ -15,6 +15,7 @@ import { rememberCompareName } from '../components/compare_tray.js';
 import { keyStatTiles } from '../team_keystats.js';
 import { eventsSummarySentence, timelineAnomaly } from '../insight_text.js';
 import { searchTeams } from '../search_index.js';
+import { firstReleaseFromTimeline } from '../team_story.js';
 import { dedupeSignals, parseCompareOpts, teamStyle } from '../compare_series.js';
 import { renderCompareGraphs } from './compare_graphs.js';
 import {
@@ -36,7 +37,8 @@ async function loadTeam(key, ctx) {
   const rc = ctx.rank?.byTeam?.get(key) || null;
   const events = ctx.events?.get(key) || [];
   const stage = ctx.stages?.byTeam?.get(key) || null;
-  const fr = d.profile?.first_release || appState.firstReleaseByTeam.get(key) || stage?.first_release || '';
+  const fr = d.profile?.first_release || appState.firstReleaseByTeam.get(key) || stage?.first_release
+    || firstReleaseFromTimeline(d.timeline);   // 팀 페이지 머리 띠와 같은 보충 (2026-12-01)
   return {
     key,
     name,
@@ -128,8 +130,8 @@ function tableHtml(teams) {
     : '<span class="small muted">평소 수준</span>'))));
   rows.push(rowHtml('큰 사건 (별 많은 순)', cells(eventsCell)));
   rows.push(rowHtml('첫 발매', cells(x => {
-    const fr = x.d.profile?.first_release || appState.firstReleaseByTeam.get(x.key) || x.stage?.first_release || '';
-    return /^\d{4}/.test(String(fr)) ? escapeHtml(String(fr).slice(0, 10)) : naCell('첫 발매 기록이 없어요', { label: '—' });
+    const fr = x.firstRelease;
+    return fr ? escapeHtml(fr) : naCell('첫 발매 기록이 없어요', { label: '—' });
   })));
   rows.push(rowHtml('장르', cells(x => {
     const g = x.d.scored?.primary_genre || x.d.profile?.primary_genre || '';
