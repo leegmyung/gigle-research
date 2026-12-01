@@ -253,6 +253,9 @@ export function scorePartsLine(r) {
   if (Number(r.pts_peer) > 0) parts.push(`선정 팀과 같은 무대(+${fmtNum(r.pts_peer, 1)})`);
   if (Number(r.pts_dmz) > 0) parts.push(`DMZ(+${fmtNum(r.pts_dmz, 1)})`);
   if (Number(r.pts_gigs) > 0) parts.push(`1년 공연 ${r.gigs_1y}일(+${fmtNum(r.pts_gigs, 2)})`);
+  // 점수 v3: 발매 수는 후보 평균 대비라 음수도 있음
+  const rel = Number(r.pts_release) || 0;
+  if (rel !== 0) parts.push(`최근 1년 발매 ${Number(r.rel12) || 0}건(${rel > 0 ? '+' : '−'}${fmtNum(Math.abs(rel), 1)})`);
   return parts.length ? parts.join(' · ') : '가중치 0 또는 신호 없음';
 }
 
@@ -264,6 +267,7 @@ export function plainWhyLine(r) {
   if (Number(r.recent180) >= 2 && Number(r.pts_recent) > 0) parts.push(`최근 6개월 ${r.recent180}건`);
   if (Number(r.outlets) >= 1 && Number(r.pts_outlets) > 0) parts.push(`신인 소개 매체 ${r.outlets}곳`);
   if (Number(r.context_outlets) >= 1 && Number(r.pts_context) > 0) parts.push(`큰 매거진 ${r.context_outlets}곳`);
+  if (Number(r.rel12) >= 1 && Number(r.pts_release) > 0) parts.push(`최근 1년 발매 ${r.rel12}건`);   // 점수 v3
   if (Number(r.n_branch) >= 2 && parts.length < 3) parts.push(`${r.n_branch}종류(공연·매거진·선정)에서 언급`);
   if (!parts.length) return scorePartsLine(r);
   return parts.slice(0, 3).join(' · ');

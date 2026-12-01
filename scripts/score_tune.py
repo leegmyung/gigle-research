@@ -26,15 +26,19 @@ import lab_sql  # noqa: E402
 
 CUTOFFS = ["2023-01-01", "2023-07-01", "2024-01-01", "2024-07-01", "2025-01-01", "2025-07-01"]
 HORIZON_MONTHS = 24
+REL_TRANSFORMS = ("raw", "log", "cap4")   # features.sql rel_transform 이 받는 값
+RELEASE_KEY = "w_release"   # 점수 v3 발매 수 가중치 — 교차 검증 격자에서는 기본값으로 고정(GRID), v2 특징만 고른다
 OUTLET_CAP = 3
 V0_WEIGHTS = (("w_branch", 2.0), ("w_stage", 1.0), ("w_peer", 1.0), ("w_dmz", 0.5), ("w_gigs", 0.5),
               ("w_outlets", 1.0), ("w_recent", 0.0), ("w_venues", 0.0), ("w_winner", 0.0), ("w_context", 0.0),
               ("w_collab", 0.0))
+SCORE_KEYS = tuple(k for k, _ in V0_WEIGHTS) + (RELEASE_KEY,)   # 점수 v3 가중치 이름 전부 (격자 행렬 열 순서)
 # 1차 탐색(v0 특징 6개만)에서 DMZ는 늘 0, 선정 단계는 2가 골라졌다 → 새 특징 3개를 넣고 범위를 좁혀 다시 탐색
 GRID = {"w_branch": (0, 1, 2, 3), "w_stage": (1, 2, 3), "w_peer": (0, 1), "w_dmz": (0,),
         "w_gigs": (0,), "w_outlets": (0.5, 1, 2), "w_recent": (0, 1, 2, 3), "w_venues": (0, 1, 2),
         "w_winner": (0, 1, 2), "w_context": (0, 0.25, 0.5, 1),   # 맥락 매체(기준선 이하 큰 매거진)는 약하게 — 차등
-        "w_collab": (0, 0.5, 1, 2)}   # 기성 파트너와의 협업(스포티파이) — 데이터가 없으면 active_grid 가 0만 남김
+        "w_collab": (0, 0.5, 1, 2),   # 기성 파트너와의 협업(스포티파이) — 데이터가 없으면 active_grid 가 0만 남김
+        RELEASE_KEY: (float(lab_sql.DEFAULTS[RELEASE_KEY]),)}   # 점수 v3 발매 수: 고르지 않고 기본값 고정(교차 검증도 v3 위에서)
 OUT = lab_sql.ROOT / "docs" / "score_tuning.md"
 # 순위 규칙을 앱과 같게 바꾸기 직전(옛 규칙: AUC 동점 절반·상위 K 팀 이름 순)의 결과 — 같은 랩 데이터로 잰 값, 문서 머리말 비교용
 TIE_RULE_CHANGE = {"date": "2026-11-27", "data": "랩 데이터 2026-11-27 20:36", "pick": 0.786, "v0": 0.783,
@@ -163,7 +167,13 @@ def score(f: dict, w: dict) -> float:
             + w["w_outlets"] * min(f["outlets"], OUTLET_CAP) + w["w_recent"] * math.log(1 + f["recent180"])
             + w["w_venues"] * math.log(1 + f["venues"]) + w["w_winner"] * f["peer_winner"]
             + w.get("w_context", 0) * min(f.get("context_outlets", 0), OUTLET_CAP)
-            + w.get("w_collab", 0) * math.log(1 + f.get("collab_est", 0)))
+            + w.get("w_collab", 0) * math.log(1 + f.get("collab_est", 0))
+            + w.get(RELEASE_KEY, 0) * float(f.get("release_z") or 0))   # 점수 v3: 기준일별 표준화는 SQL(lab_scored)이 함
+
+
+def default_weights() -> Dict[str, float]:
+    """지금 기본 점수(lab_sql.DEFAULTS, 점수 v3) 가중치 — v2 특징 가중치 + 최근 12개월 발매 수(w_release)."""
+    return {**{k: float(lab_sql.DEFAULTS[k]) for k, _ in V0_WEIGHTS}, RELEASE_KEY: float(lab_sql.DEFAULTS[RELEASE_KEY])}
 
 
 def active_grid(data: Dict[str, List[dict]]) -> Dict[str, tuple]:
@@ -186,14 +196,18 @@ def loco_pick(table: Dict[str, Dict[str, Optional[float]]]) -> Dict[str, str]:
 
 # ---------- 데이터 ----------
 
-def features(con, cutoff: str) -> List[dict]:
+def features(con, cutoff: str, rel_transform: Optional[str] = None) -> List[dict]:
+    """rel_transform: 발매 수 변형(raw·log·cap4) — 안 주면 lab_sql.DEFAULTS (release_z 만 달라짐)."""
     zero = {k: "0" for k, _ in V0_WEIGHTS}
+    tf = rel_transform or lab_sql.DEFAULTS["rel_transform"].strip("'")
+    if tf not in REL_TRANSFORMS:
+        raise ValueError(f"rel_transform 은 {REL_TRANSFORMS} 중 하나: {tf!r}")
     q = ("SELECT team_key, n_branch, best_stage, peer_selected, dmz, gigs_1y, outlets, recent180, venues, "
-         "peer_winner, context_outlets, collab_est, is_hit, hit_weight, last_seen "
+         "peer_winner, context_outlets, collab_est, rel12, release_z, is_hit, hit_weight, last_seen "
          "FROM lab_scored(DATE '{c}', 3, 3, true, 'any', {h}, '', ['공연','선정·지원','발매','큐레이션'], "
          "{w_branch}, {w_stage}, {w_peer}, {w_dmz}, {w_gigs}, {w_outlets}, {cap}, {w_recent}, {w_venues}, "
-         "{w_winner}, {w_context}, w_collab := {w_collab}) WHERE NOT had_outcome")
-    cur = con.execute(q.format(c=cutoff, h=HORIZON_MONTHS, cap=OUTLET_CAP, **zero))
+         "{w_winner}, {w_context}, w_collab := {w_collab}, rel_transform := '{tf}') WHERE NOT had_outcome")
+    cur = con.execute(q.format(c=cutoff, h=HORIZON_MONTHS, cap=OUTLET_CAP, tf=tf, **zero))
     cols = [d[0] for d in cur.description]
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 

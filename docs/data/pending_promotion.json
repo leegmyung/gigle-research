@@ -20,123 +20,123 @@
    "weights": {},
    "award": {
     "unseen_4": {
-     "v2_auc": 0.7854,
-     "new_auc": 0.785,
-     "v2_hits": 32,
-     "new_hits": 32,
-     "v2_pos": 143,
-     "new_pos": 145,
-     "auc_diff": -0.0004,
+     "v2_auc": 0.8085,
+     "new_auc": 0.8112,
+     "v2_hits": 39,
+     "new_hits": 39,
+     "v2_pos": 144,
+     "new_pos": 146,
+     "auc_diff": 0.0027,
      "auc_diff_ci": [
-      -0.0049,
-      0.0039
+      -0.0008,
+      0.0072
      ],
      "hits_diff": 0,
      "hits_diff_ci": [
-      -6.0,
+      -3.0,
       3.0
      ],
-     "share_a_better": 0.413
+     "share_a_better": 0.929
     },
     "all_10": {
-     "v2_auc": 0.8034,
-     "new_auc": 0.8029,
-     "v2_hits": 70,
-     "new_hits": 68,
-     "v2_pos": 315,
-     "new_pos": 317,
-     "auc_diff": -0.0005,
+     "v2_auc": 0.8373,
+     "new_auc": 0.8384,
+     "v2_hits": 75,
+     "new_hits": 76,
+     "v2_pos": 318,
+     "new_pos": 320,
+     "auc_diff": 0.0011,
      "auc_diff_ci": [
-      -0.0024,
-      0.0013
+      -0.0003,
+      0.003
      ],
-     "hits_diff": -2,
+     "hits_diff": 1,
      "hits_diff_ci": [
-      -8.0,
-      2.025
+      -3.0,
+      5.0
      ],
-     "share_a_better": 0.277
+     "share_a_better": 0.933
     },
     "original_6": {
-     "v2_auc": 0.8154,
-     "new_auc": 0.8148,
-     "v2_hits": 38,
-     "new_hits": 36,
-     "v2_pos": 172,
-     "new_pos": 172,
-     "auc_diff": -0.0006,
+     "v2_auc": 0.8565,
+     "new_auc": 0.8566,
+     "v2_hits": 36,
+     "new_hits": 37,
+     "v2_pos": 174,
+     "new_pos": 174,
+     "auc_diff": 0.0001,
      "auc_diff_ci": [
-      -0.0016,
-      0.0003
+      -0.0006,
+      0.0008
      ],
-     "hits_diff": -2,
+     "hits_diff": 1,
      "hits_diff_ci": [
-      -5.0,
-      0.0
+      -2.0,
+      3.0
      ],
-     "share_a_better": 0.109
+     "share_a_better": 0.626
     }
    },
    "festival": {
     "unseen_4": {
-     "v2_auc": 0.753,
-     "new_auc": 0.7618,
-     "v2_hits": 20,
-     "new_hits": 22,
-     "v2_pos": 62,
-     "new_pos": 63,
-     "auc_diff": 0.0088,
+     "v2_auc": 0.7471,
+     "new_auc": 0.7563,
+     "v2_hits": 14,
+     "new_hits": 14,
+     "v2_pos": 65,
+     "new_pos": 66,
+     "auc_diff": 0.0092,
      "auc_diff_ci": [
-      0.0008,
-      0.0188
+      0.0019,
+      0.0182
      ],
-     "hits_diff": 2,
+     "hits_diff": 0,
      "hits_diff_ci": [
-      0.0,
-      5.0
+      -2.0,
+      2.0
      ],
-     "share_a_better": 0.994
+     "share_a_better": 0.998
     },
     "all_10": {
-     "v2_auc": 0.8052,
-     "new_auc": 0.8083,
-     "v2_hits": 51,
-     "new_hits": 52,
-     "v2_pos": 190,
-     "new_pos": 191,
-     "auc_diff": 0.0031,
+     "v2_auc": 0.8434,
+     "new_auc": 0.8471,
+     "v2_hits": 59,
+     "new_hits": 57,
+     "v2_pos": 193,
+     "new_pos": 194,
+     "auc_diff": 0.0036,
      "auc_diff_ci": [
-      -0.0002,
-      0.007
+      0.0006,
+      0.0072
      ],
-     "hits_diff": 1,
+     "hits_diff": -2,
      "hits_diff_ci": [
-      -8.0,
-      4.0
+      -4.0,
+      2.025
      ],
-     "share_a_better": 0.962
+     "share_a_better": 0.995
     },
     "original_6": {
-     "v2_auc": 0.8401,
-     "new_auc": 0.8393,
-     "v2_hits": 31,
-     "new_hits": 30,
+     "v2_auc": 0.9077,
+     "new_auc": 0.9075,
+     "v2_hits": 45,
+     "new_hits": 43,
      "v2_pos": 128,
      "new_pos": 128,
-     "auc_diff": -0.0008,
+     "auc_diff": -0.0001,
      "auc_diff_ci": [
-      -0.0017,
-      0.0
+      -0.0008,
+      0.0004
      ],
-     "hits_diff": -1,
+     "hits_diff": -2,
      "hits_diff_ci": [
-      -8.025,
-      0.0
+      -3.0,
+      1.0
      ],
-     "share_a_better": 0.027
+     "share_a_better": 0.338
     }
    },
-   "verdict": "drop"
+   "verdict": "later"
   },
   "t": {
    "label": "큐레이션:trackzero = 발굴",
@@ -144,123 +144,123 @@
    "weights": {},
    "award": {
     "unseen_4": {
-     "v2_auc": 0.7854,
-     "new_auc": 0.7917,
-     "v2_hits": 32,
-     "new_hits": 35,
-     "v2_pos": 143,
-     "new_pos": 144,
-     "auc_diff": 0.0064,
+     "v2_auc": 0.8085,
+     "new_auc": 0.8117,
+     "v2_hits": 39,
+     "new_hits": 39,
+     "v2_pos": 144,
+     "new_pos": 145,
+     "auc_diff": 0.0033,
      "auc_diff_ci": [
-      0.0002,
-      0.0155
+      -0.0003,
+      0.0084
      ],
-     "hits_diff": 3,
+     "hits_diff": 0,
      "hits_diff_ci": [
-      0.0,
-      6.0
+      -3.0,
+      3.0
      ],
-     "share_a_better": 0.98
+     "share_a_better": 0.95
     },
     "all_10": {
-     "v2_auc": 0.8034,
-     "new_auc": 0.8106,
-     "v2_hits": 70,
-     "new_hits": 81,
-     "v2_pos": 315,
-     "new_pos": 333,
-     "auc_diff": 0.0072,
+     "v2_auc": 0.8373,
+     "new_auc": 0.8341,
+     "v2_hits": 75,
+     "new_hits": 80,
+     "v2_pos": 318,
+     "new_pos": 336,
+     "auc_diff": -0.0032,
      "auc_diff_ci": [
-      -0.0089,
-      0.0236
+      -0.0173,
+      0.0105
      ],
-     "hits_diff": 11,
+     "hits_diff": 5,
      "hits_diff_ci": [
-      1.0,
-      21.0
+      -4.0,
+      12.0
      ],
-     "share_a_better": 0.825
+     "share_a_better": 0.336
     },
     "original_6": {
-     "v2_auc": 0.8154,
-     "new_auc": 0.8232,
-     "v2_hits": 38,
-     "new_hits": 46,
-     "v2_pos": 172,
-     "new_pos": 189,
-     "auc_diff": 0.0078,
+     "v2_auc": 0.8565,
+     "new_auc": 0.8491,
+     "v2_hits": 36,
+     "new_hits": 41,
+     "v2_pos": 174,
+     "new_pos": 191,
+     "auc_diff": -0.0075,
      "auc_diff_ci": [
-      -0.0163,
-      0.0331
+      -0.0309,
+      0.0138
      ],
-     "hits_diff": 8,
+     "hits_diff": 5,
      "hits_diff_ci": [
-      0.0,
-      17.0
+      -3.0,
+      10.0
      ],
-     "share_a_better": 0.744
+     "share_a_better": 0.268
     }
    },
    "festival": {
     "unseen_4": {
-     "v2_auc": 0.753,
-     "new_auc": 0.7598,
-     "v2_hits": 20,
-     "new_hits": 22,
-     "v2_pos": 62,
-     "new_pos": 62,
-     "auc_diff": 0.0068,
+     "v2_auc": 0.7471,
+     "new_auc": 0.7488,
+     "v2_hits": 14,
+     "new_hits": 15,
+     "v2_pos": 65,
+     "new_pos": 65,
+     "auc_diff": 0.0017,
      "auc_diff_ci": [
-      0.0008,
-      0.0149
+      -0.0005,
+      0.0052
      ],
-     "hits_diff": 2,
-     "hits_diff_ci": [
-      0.0,
-      5.0
-     ],
-     "share_a_better": 0.992
-    },
-    "all_10": {
-     "v2_auc": 0.8052,
-     "new_auc": 0.8151,
-     "v2_hits": 51,
-     "new_hits": 60,
-     "v2_pos": 190,
-     "new_pos": 197,
-     "auc_diff": 0.0098,
-     "auc_diff_ci": [
-      -0.0031,
-      0.0246
-     ],
-     "hits_diff": 9,
+     "hits_diff": 1,
      "hits_diff_ci": [
       -1.0,
-      17.0
+      4.0
      ],
-     "share_a_better": 0.915
+     "share_a_better": 0.916
+    },
+    "all_10": {
+     "v2_auc": 0.8434,
+     "new_auc": 0.845,
+     "v2_hits": 59,
+     "new_hits": 58,
+     "v2_pos": 193,
+     "new_pos": 200,
+     "auc_diff": 0.0015,
+     "auc_diff_ci": [
+      -0.0055,
+      0.0085
+     ],
+     "hits_diff": -1,
+     "hits_diff_ci": [
+      -4.0,
+      8.0
+     ],
+     "share_a_better": 0.689
     },
     "original_6": {
-     "v2_auc": 0.8401,
-     "new_auc": 0.8519,
-     "v2_hits": 31,
-     "new_hits": 38,
+     "v2_auc": 0.9077,
+     "new_auc": 0.9091,
+     "v2_hits": 45,
+     "new_hits": 43,
      "v2_pos": 128,
      "new_pos": 135,
-     "auc_diff": 0.0119,
+     "auc_diff": 0.0014,
      "auc_diff_ci": [
-      -0.0071,
-      0.0346
+      -0.0097,
+      0.0119
      ],
-     "hits_diff": 7,
+     "hits_diff": -2,
      "hits_diff_ci": [
-      -2.0,
-      14.0
+      -4.0,
+      6.0
      ],
-     "share_a_better": 0.853
+     "share_a_better": 0.623
     }
    },
-   "verdict": "later"
+   "verdict": "drop"
   },
   "k": {
    "label": "공연:kopis 소형 = 발굴",
@@ -268,12 +268,12 @@
    "weights": {},
    "award": {
     "unseen_4": {
-     "v2_auc": 0.7854,
-     "new_auc": 0.7854,
-     "v2_hits": 32,
-     "new_hits": 32,
-     "v2_pos": 143,
-     "new_pos": 143,
+     "v2_auc": 0.8085,
+     "new_auc": 0.8085,
+     "v2_hits": 39,
+     "new_hits": 39,
+     "v2_pos": 144,
+     "new_pos": 144,
      "auc_diff": 0.0,
      "auc_diff_ci": [
       0.0,
@@ -287,52 +287,52 @@
      "share_a_better": 0.0
     },
     "all_10": {
-     "v2_auc": 0.8034,
-     "new_auc": 0.8033,
-     "v2_hits": 70,
-     "new_hits": 70,
-     "v2_pos": 315,
-     "new_pos": 315,
-     "auc_diff": -0.0001,
+     "v2_auc": 0.8373,
+     "new_auc": 0.8371,
+     "v2_hits": 75,
+     "new_hits": 75,
+     "v2_pos": 318,
+     "new_pos": 318,
+     "auc_diff": -0.0003,
      "auc_diff_ci": [
       -0.0005,
-      0.0005
+      0.0
      ],
      "hits_diff": 0,
      "hits_diff_ci": [
-      -1.0,
+      0.0,
       0.0
      ],
-     "share_a_better": 0.387
+     "share_a_better": 0.046
     },
     "original_6": {
-     "v2_auc": 0.8154,
-     "new_auc": 0.8152,
-     "v2_hits": 38,
-     "new_hits": 38,
-     "v2_pos": 172,
-     "new_pos": 172,
-     "auc_diff": -0.0002,
+     "v2_auc": 0.8565,
+     "new_auc": 0.8561,
+     "v2_hits": 36,
+     "new_hits": 36,
+     "v2_pos": 174,
+     "new_pos": 174,
+     "auc_diff": -0.0004,
      "auc_diff_ci": [
       -0.0009,
-      0.0008
+      0.0001
      ],
      "hits_diff": 0,
      "hits_diff_ci": [
-      -1.0,
+      0.0,
       0.0
      ],
-     "share_a_better": 0.387
+     "share_a_better": 0.046
     }
    },
    "festival": {
     "unseen_4": {
-     "v2_auc": 0.753,
-     "new_auc": 0.753,
-     "v2_hits": 20,
-     "new_hits": 20,
-     "v2_pos": 62,
-     "new_pos": 62,
+     "v2_auc": 0.7471,
+     "new_auc": 0.7471,
+     "v2_hits": 14,
+     "new_hits": 14,
+     "v2_pos": 65,
+     "new_pos": 65,
      "auc_diff": 0.0,
      "auc_diff_ci": [
       0.0,
@@ -346,42 +346,42 @@
      "share_a_better": 0.0
     },
     "all_10": {
-     "v2_auc": 0.8052,
-     "new_auc": 0.8055,
-     "v2_hits": 51,
-     "new_hits": 52,
-     "v2_pos": 190,
-     "new_pos": 190,
-     "auc_diff": 0.0003,
+     "v2_auc": 0.8434,
+     "new_auc": 0.8434,
+     "v2_hits": 59,
+     "new_hits": 59,
+     "v2_pos": 193,
+     "new_pos": 193,
+     "auc_diff": -0.0001,
      "auc_diff_ci": [
-      -0.0005,
-      0.0011
+      -0.0004,
+      0.0002
      ],
-     "hits_diff": 1,
+     "hits_diff": 0,
      "hits_diff_ci": [
-      -1.0,
-      5.0
+      -2.0,
+      4.0
      ],
-     "share_a_better": 0.737
+     "share_a_better": 0.354
     },
     "original_6": {
-     "v2_auc": 0.8401,
-     "new_auc": 0.8405,
-     "v2_hits": 31,
-     "new_hits": 32,
+     "v2_auc": 0.9077,
+     "new_auc": 0.9076,
+     "v2_hits": 45,
+     "new_hits": 45,
      "v2_pos": 128,
      "new_pos": 128,
-     "auc_diff": 0.0004,
+     "auc_diff": -0.0001,
      "auc_diff_ci": [
-      -0.0008,
-      0.0018
+      -0.0006,
+      0.0003
      ],
-     "hits_diff": 1,
+     "hits_diff": 0,
      "hits_diff_ci": [
-      -1.0,
-      5.0
+      -2.0,
+      4.0
      ],
-     "share_a_better": 0.737
+     "share_a_better": 0.354
     }
    },
    "verdict": "drop"
@@ -392,123 +392,123 @@
    "weights": {},
    "award": {
     "unseen_4": {
-     "v2_auc": 0.7854,
-     "new_auc": 0.7914,
-     "v2_hits": 32,
-     "new_hits": 35,
-     "v2_pos": 143,
-     "new_pos": 146,
+     "v2_auc": 0.8085,
+     "new_auc": 0.8144,
+     "v2_hits": 39,
+     "new_hits": 39,
+     "v2_pos": 144,
+     "new_pos": 147,
      "auc_diff": 0.006,
      "auc_diff_ci": [
-      -0.0019,
-      0.0151
+      0.0006,
+      0.0127
      ],
-     "hits_diff": 3,
+     "hits_diff": 0,
      "hits_diff_ci": [
-      -4.0,
-      7.0
+      -5.0,
+      4.0
      ],
-     "share_a_better": 0.933
+     "share_a_better": 0.988
     },
     "all_10": {
-     "v2_auc": 0.8034,
-     "new_auc": 0.8103,
-     "v2_hits": 70,
-     "new_hits": 81,
-     "v2_pos": 315,
-     "new_pos": 335,
-     "auc_diff": 0.007,
+     "v2_auc": 0.8373,
+     "new_auc": 0.8351,
+     "v2_hits": 75,
+     "new_hits": 80,
+     "v2_pos": 318,
+     "new_pos": 338,
+     "auc_diff": -0.0022,
      "auc_diff_ci": [
-      -0.0078,
-      0.0235
+      -0.0162,
+      0.0105
      ],
-     "hits_diff": 11,
+     "hits_diff": 5,
      "hits_diff_ci": [
-      -2.0,
-      19.0
+      -4.0,
+      13.0
      ],
-     "share_a_better": 0.815
+     "share_a_better": 0.398
     },
     "original_6": {
-     "v2_auc": 0.8154,
-     "new_auc": 0.823,
-     "v2_hits": 38,
-     "new_hits": 46,
-     "v2_pos": 172,
-     "new_pos": 189,
-     "auc_diff": 0.0076,
+     "v2_auc": 0.8565,
+     "new_auc": 0.8489,
+     "v2_hits": 36,
+     "new_hits": 41,
+     "v2_pos": 174,
+     "new_pos": 191,
+     "auc_diff": -0.0076,
      "auc_diff_ci": [
-      -0.0148,
-      0.0327
+      -0.0298,
+      0.0123
      ],
-     "hits_diff": 8,
+     "hits_diff": 5,
      "hits_diff_ci": [
-      -1.0,
-      16.0
+      -2.0,
+      10.0
      ],
-     "share_a_better": 0.743
+     "share_a_better": 0.253
     }
    },
    "festival": {
     "unseen_4": {
-     "v2_auc": 0.753,
-     "new_auc": 0.7684,
-     "v2_hits": 20,
-     "new_hits": 24,
-     "v2_pos": 62,
-     "new_pos": 63,
-     "auc_diff": 0.0154,
+     "v2_auc": 0.7471,
+     "new_auc": 0.758,
+     "v2_hits": 14,
+     "new_hits": 15,
+     "v2_pos": 65,
+     "new_pos": 66,
+     "auc_diff": 0.0109,
      "auc_diff_ci": [
-      0.0052,
-      0.0294
+      0.0032,
+      0.0219
      ],
-     "hits_diff": 4,
+     "hits_diff": 1,
      "hits_diff_ci": [
-      0.0,
-      7.0
+      -2.0,
+      5.0
      ],
      "share_a_better": 1.0
     },
     "all_10": {
-     "v2_auc": 0.8052,
-     "new_auc": 0.8182,
-     "v2_hits": 51,
-     "new_hits": 57,
-     "v2_pos": 190,
-     "new_pos": 198,
-     "auc_diff": 0.013,
+     "v2_auc": 0.8434,
+     "new_auc": 0.8485,
+     "v2_hits": 59,
+     "new_hits": 59,
+     "v2_pos": 193,
+     "new_pos": 201,
+     "auc_diff": 0.0051,
      "auc_diff_ci": [
-      -0.0006,
-      0.0288
+      -0.0025,
+      0.0128
      ],
-     "hits_diff": 6,
-     "hits_diff_ci": [
-      -2.0,
-      17.0
-     ],
-     "share_a_better": 0.965
-    },
-    "original_6": {
-     "v2_auc": 0.8401,
-     "new_auc": 0.8514,
-     "v2_hits": 31,
-     "new_hits": 33,
-     "v2_pos": 128,
-     "new_pos": 135,
-     "auc_diff": 0.0113,
-     "auc_diff_ci": [
-      -0.0076,
-      0.034
-     ],
-     "hits_diff": 2,
+     "hits_diff": 0,
      "hits_diff_ci": [
       -5.0,
-      12.0
+      8.0
      ],
-     "share_a_better": 0.841
+     "share_a_better": 0.9
+    },
+    "original_6": {
+     "v2_auc": 0.9077,
+     "new_auc": 0.9089,
+     "v2_hits": 45,
+     "new_hits": 44,
+     "v2_pos": 128,
+     "new_pos": 135,
+     "auc_diff": 0.0012,
+     "auc_diff_ci": [
+      -0.0103,
+      0.0119
+     ],
+     "hits_diff": -1,
+     "hits_diff_ci": [
+      -5.0,
+      5.025
+     ],
+     "share_a_better": 0.602
     }
    },
-   "verdict": "later"
+   "verdict": "drop"
   },
   "r+t+k": {
    "label": "공연:regional = 발굴 + 큐레이션:trackzero = 발굴 + 공연:kopis 소형 = 발굴",
@@ -516,127 +516,127 @@
    "weights": {},
    "award": {
     "unseen_4": {
-     "v2_auc": 0.7854,
-     "new_auc": 0.7914,
-     "v2_hits": 32,
-     "new_hits": 35,
-     "v2_pos": 143,
-     "new_pos": 146,
+     "v2_auc": 0.8085,
+     "new_auc": 0.8144,
+     "v2_hits": 39,
+     "new_hits": 39,
+     "v2_pos": 144,
+     "new_pos": 147,
      "auc_diff": 0.006,
      "auc_diff_ci": [
-      -0.0021,
-      0.015
+      0.0009,
+      0.013
      ],
-     "hits_diff": 3,
+     "hits_diff": 0,
      "hits_diff_ci": [
       -4.0,
-      7.0
+      4.0
      ],
-     "share_a_better": 0.925
+     "share_a_better": 0.99
     },
     "all_10": {
-     "v2_auc": 0.8034,
-     "new_auc": 0.8101,
-     "v2_hits": 70,
-     "new_hits": 79,
-     "v2_pos": 315,
-     "new_pos": 335,
-     "auc_diff": 0.0067,
+     "v2_auc": 0.8373,
+     "new_auc": 0.8347,
+     "v2_hits": 75,
+     "new_hits": 80,
+     "v2_pos": 318,
+     "new_pos": 338,
+     "auc_diff": -0.0026,
      "auc_diff_ci": [
-      -0.0096,
-      0.0229
+      -0.0174,
+      0.0111
      ],
-     "hits_diff": 9,
+     "hits_diff": 5,
      "hits_diff_ci": [
       -3.0,
-      19.0
+      13.0
      ],
-     "share_a_better": 0.778
+     "share_a_better": 0.387
     },
     "original_6": {
-     "v2_auc": 0.8154,
-     "new_auc": 0.8226,
-     "v2_hits": 38,
-     "new_hits": 44,
-     "v2_pos": 172,
-     "new_pos": 189,
-     "auc_diff": 0.0072,
+     "v2_auc": 0.8565,
+     "new_auc": 0.8483,
+     "v2_hits": 36,
+     "new_hits": 41,
+     "v2_pos": 174,
+     "new_pos": 191,
+     "auc_diff": -0.0083,
      "auc_diff_ci": [
-      -0.0177,
-      0.0317
+      -0.0318,
+      0.0137
      ],
-     "hits_diff": 6,
+     "hits_diff": 5,
      "hits_diff_ci": [
       -2.0,
-      16.0
+      11.0
      ],
-     "share_a_better": 0.678
+     "share_a_better": 0.248
     }
    },
    "festival": {
     "unseen_4": {
-     "v2_auc": 0.753,
-     "new_auc": 0.7684,
-     "v2_hits": 20,
-     "new_hits": 24,
-     "v2_pos": 62,
-     "new_pos": 63,
-     "auc_diff": 0.0154,
+     "v2_auc": 0.7471,
+     "new_auc": 0.758,
+     "v2_hits": 14,
+     "new_hits": 15,
+     "v2_pos": 65,
+     "new_pos": 66,
+     "auc_diff": 0.0109,
      "auc_diff_ci": [
-      0.005,
-      0.0276
+      0.0034,
+      0.0208
      ],
-     "hits_diff": 4,
+     "hits_diff": 1,
      "hits_diff_ci": [
-      0.0,
-      8.0
+      -2.0,
+      5.0
      ],
      "share_a_better": 1.0
     },
     "all_10": {
-     "v2_auc": 0.8052,
-     "new_auc": 0.8184,
-     "v2_hits": 51,
-     "new_hits": 58,
-     "v2_pos": 190,
-     "new_pos": 198,
-     "auc_diff": 0.0131,
+     "v2_auc": 0.8434,
+     "new_auc": 0.8484,
+     "v2_hits": 59,
+     "new_hits": 60,
+     "v2_pos": 193,
+     "new_pos": 201,
+     "auc_diff": 0.005,
      "auc_diff_ci": [
-      -0.001,
-      0.0277
+      -0.0019,
+      0.0123
      ],
-     "hits_diff": 7,
+     "hits_diff": 1,
      "hits_diff_ci": [
-      -2.0,
-      18.0
+      -4.0,
+      9.0
      ],
-     "share_a_better": 0.96
+     "share_a_better": 0.918
     },
     "original_6": {
-     "v2_auc": 0.8401,
-     "new_auc": 0.8517,
-     "v2_hits": 31,
-     "new_hits": 34,
+     "v2_auc": 0.9077,
+     "new_auc": 0.9087,
+     "v2_hits": 45,
+     "new_hits": 45,
      "v2_pos": 128,
      "new_pos": 135,
-     "auc_diff": 0.0116,
+     "auc_diff": 0.001,
      "auc_diff_ci": [
-      -0.0084,
-      0.0336
+      -0.0092,
+      0.0111
      ],
-     "hits_diff": 3,
+     "hits_diff": 0,
      "hits_diff_ci": [
       -5.0,
-      12.0
+      7.0
      ],
-     "share_a_better": 0.846
+     "share_a_better": 0.581
     }
    },
-   "verdict": "later"
+   "verdict": "drop"
   }
  },
  "positives": {
-  "award": 315,
-  "festival": 190
+  "award": 318,
+  "festival": 193
  }
 }

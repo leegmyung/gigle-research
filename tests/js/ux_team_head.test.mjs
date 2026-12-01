@@ -31,3 +31,11 @@ test('이유 문장은 쉬운 말 (맥락 매체·갈래 대신)', () => {
   assert.doesNotMatch(s, /맥락 매체|갈래/);
   assert.match(s, /큰 매거진 3곳/);
 });
+
+test("점수 v3: plainWhyLine·scorePartsLine 에 '최근 1년 발매 N건' (2026-12-01)", async () => {
+  const { scorePartsLine } = await import('../../docs/app/ui.js');
+  assert.match(plainWhyLine({ rel12: 4, pts_release: 1.2, venues: 0, pts_venues: 0 }), /최근 1년 발매 4건/);
+  assert.doesNotMatch(plainWhyLine({ ...SCORED, rel12: 0, pts_release: -0.3 }), /발매/);
+  assert.match(scorePartsLine({ rel12: 4, pts_release: 1.2 }), /최근 1년 발매 4건\(\+1\.2\)/);
+  assert.match(scorePartsLine({ pts_branch: 1, n_branch: 2, rel12: 0, pts_release: -0.3 }), /최근 1년 발매 0건\(−0\.3\)/);
+});

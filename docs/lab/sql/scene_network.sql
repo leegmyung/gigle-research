@@ -22,7 +22,7 @@ WITH scored_all AS (
     FROM lab_scored(DATE {{as_of}}, {{lookback_years}}, {{newcomer_years}}, {{exclude_famous}},
                     'any', 1, {{genre}}, {{branches}},
                     {{w_branch}}, {{w_stage}}, {{w_peer}}, {{w_dmz}}, {{w_gigs}}, {{w_outlets}}, {{outlet_cap}},
-                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}}) sc
+                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}}, w_release := {{w_release}}, rel_transform := {{rel_transform}}) sc
     JOIN teams t ON t.team_key = sc.team_key
 ),
 pool AS (

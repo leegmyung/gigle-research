@@ -1,0 +1,877 @@
+{
+ "reps": 1000,
+ "cutoffs": [
+  "2021-01-01",
+  "2021-07-01",
+  "2022-01-01",
+  "2022-07-01",
+  "2023-01-01",
+  "2023-07-01",
+  "2024-01-01",
+  "2024-07-01",
+  "2025-01-01",
+  "2025-07-01"
+ ],
+ "results": {
+  "now": {
+   "label": "처음 v3 (중복 포함, raw)",
+   "weight": 1.0,
+   "fit_original6": {},
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.7854,
+     "new_auc": 0.8132,
+     "v2_hits": 32,
+     "new_hits": 39,
+     "v2_pos": 143,
+     "new_pos": 143,
+     "auc_diff": 0.0279,
+     "auc_diff_ci": [
+      0.0005,
+      0.0629
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      -10.0,
+      17.0
+     ],
+     "share_a_better": 0.979
+    },
+    "all_10": {
+     "v2_auc": 0.8034,
+     "new_auc": 0.8422,
+     "v2_hits": 70,
+     "new_hits": 75,
+     "v2_pos": 315,
+     "new_pos": 315,
+     "auc_diff": 0.0388,
+     "auc_diff_ci": [
+      0.0183,
+      0.0586
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -18.025,
+      23.025
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8154,
+     "new_auc": 0.8615,
+     "v2_hits": 38,
+     "new_hits": 36,
+     "v2_pos": 172,
+     "new_pos": 172,
+     "auc_diff": 0.0461,
+     "auc_diff_ci": [
+      0.0189,
+      0.0728
+     ],
+     "hits_diff": -2,
+     "hits_diff_ci": [
+      -16.0,
+      13.025
+     ],
+     "share_a_better": 1.0
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.753,
+     "new_auc": 0.7564,
+     "v2_hits": 20,
+     "new_hits": 14,
+     "v2_pos": 62,
+     "new_pos": 62,
+     "auc_diff": 0.0034,
+     "auc_diff_ci": [
+      -0.018,
+      0.031
+     ],
+     "hits_diff": -6,
+     "hits_diff_ci": [
+      -14.0,
+      1.0
+     ],
+     "share_a_better": 0.619
+    },
+    "all_10": {
+     "v2_auc": 0.8052,
+     "new_auc": 0.8503,
+     "v2_hits": 51,
+     "new_hits": 58,
+     "v2_pos": 190,
+     "new_pos": 190,
+     "auc_diff": 0.0451,
+     "auc_diff_ci": [
+      0.0212,
+      0.0695
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      -7.0,
+      24.025
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8401,
+     "new_auc": 0.9129,
+     "v2_hits": 31,
+     "new_hits": 44,
+     "v2_pos": 128,
+     "new_pos": 128,
+     "auc_diff": 0.0728,
+     "auc_diff_ci": [
+      0.039,
+      0.1105
+     ],
+     "hits_diff": 13,
+     "hits_diff_ci": [
+      -1.0,
+      27.025
+     ],
+     "share_a_better": 1.0
+    }
+   }
+  },
+  "A": {
+   "label": "A 중복 제거",
+   "weight": 1.0,
+   "fit_original6": {
+    "+0.3": 0.8373,
+    "+0.5": 0.8456,
+    "+1": 0.8567
+   },
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.7854,
+     "new_auc": 0.8132,
+     "v2_hits": 32,
+     "new_hits": 39,
+     "v2_pos": 143,
+     "new_pos": 143,
+     "auc_diff": 0.0279,
+     "auc_diff_ci": [
+      0.0005,
+      0.0629
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      -10.0,
+      17.0
+     ],
+     "share_a_better": 0.979
+    },
+    "all_10": {
+     "v2_auc": 0.8034,
+     "new_auc": 0.8393,
+     "v2_hits": 70,
+     "new_hits": 72,
+     "v2_pos": 315,
+     "new_pos": 315,
+     "auc_diff": 0.0359,
+     "auc_diff_ci": [
+      0.0159,
+      0.0553
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      -21.0,
+      21.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8154,
+     "new_auc": 0.8567,
+     "v2_hits": 38,
+     "new_hits": 33,
+     "v2_pos": 172,
+     "new_pos": 172,
+     "auc_diff": 0.0413,
+     "auc_diff_ci": [
+      0.016,
+      0.0673
+     ],
+     "hits_diff": -5,
+     "hits_diff_ci": [
+      -18.0,
+      10.0
+     ],
+     "share_a_better": 1.0
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.753,
+     "new_auc": 0.7564,
+     "v2_hits": 20,
+     "new_hits": 14,
+     "v2_pos": 62,
+     "new_pos": 62,
+     "auc_diff": 0.0034,
+     "auc_diff_ci": [
+      -0.018,
+      0.031
+     ],
+     "hits_diff": -6,
+     "hits_diff_ci": [
+      -14.0,
+      1.0
+     ],
+     "share_a_better": 0.619
+    },
+    "all_10": {
+     "v2_auc": 0.8052,
+     "new_auc": 0.847,
+     "v2_hits": 51,
+     "new_hits": 57,
+     "v2_pos": 190,
+     "new_pos": 190,
+     "auc_diff": 0.0417,
+     "auc_diff_ci": [
+      0.0189,
+      0.0652
+     ],
+     "hits_diff": 6,
+     "hits_diff_ci": [
+      -9.0,
+      20.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8401,
+     "new_auc": 0.9073,
+     "v2_hits": 31,
+     "new_hits": 43,
+     "v2_pos": 128,
+     "new_pos": 128,
+     "auc_diff": 0.0673,
+     "auc_diff_ci": [
+      0.0345,
+      0.1036
+     ],
+     "hits_diff": 12,
+     "hits_diff_ci": [
+      -2.0,
+      23.0
+     ],
+     "share_a_better": 1.0
+    }
+   }
+  },
+  "B": {
+   "label": "B 중복 제거 + ln(1+n)",
+   "weight": 1.0,
+   "fit_original6": {
+    "+0.3": 0.8406,
+    "+0.5": 0.8497,
+    "+1": 0.8606
+   },
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.7854,
+     "new_auc": 0.8113,
+     "v2_hits": 32,
+     "new_hits": 36,
+     "v2_pos": 143,
+     "new_pos": 143,
+     "auc_diff": 0.0259,
+     "auc_diff_ci": [
+      -0.0029,
+      0.0614
+     ],
+     "hits_diff": 4,
+     "hits_diff_ci": [
+      -12.0,
+      16.0
+     ],
+     "share_a_better": 0.955
+    },
+    "all_10": {
+     "v2_auc": 0.8034,
+     "new_auc": 0.8409,
+     "v2_hits": 70,
+     "new_hits": 72,
+     "v2_pos": 315,
+     "new_pos": 315,
+     "auc_diff": 0.0375,
+     "auc_diff_ci": [
+      0.0163,
+      0.0572
+     ],
+     "hits_diff": 2,
+     "hits_diff_ci": [
+      -20.0,
+      21.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8154,
+     "new_auc": 0.8606,
+     "v2_hits": 38,
+     "new_hits": 36,
+     "v2_pos": 172,
+     "new_pos": 172,
+     "auc_diff": 0.0452,
+     "auc_diff_ci": [
+      0.0177,
+      0.0725
+     ],
+     "hits_diff": -2,
+     "hits_diff_ci": [
+      -16.0,
+      13.0
+     ],
+     "share_a_better": 1.0
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.753,
+     "new_auc": 0.755,
+     "v2_hits": 20,
+     "new_hits": 13,
+     "v2_pos": 62,
+     "new_pos": 62,
+     "auc_diff": 0.002,
+     "auc_diff_ci": [
+      -0.0213,
+      0.0319
+     ],
+     "hits_diff": -7,
+     "hits_diff_ci": [
+      -16.0,
+      1.0
+     ],
+     "share_a_better": 0.575
+    },
+    "all_10": {
+     "v2_auc": 0.8052,
+     "new_auc": 0.8483,
+     "v2_hits": 51,
+     "new_hits": 56,
+     "v2_pos": 190,
+     "new_pos": 190,
+     "auc_diff": 0.043,
+     "auc_diff_ci": [
+      0.0194,
+      0.0673
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -9.0,
+      20.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8401,
+     "new_auc": 0.9105,
+     "v2_hits": 31,
+     "new_hits": 43,
+     "v2_pos": 128,
+     "new_pos": 128,
+     "auc_diff": 0.0704,
+     "auc_diff_ci": [
+      0.037,
+      0.1072
+     ],
+     "hits_diff": 12,
+     "hits_diff_ci": [
+      0.975,
+      24.0
+     ],
+     "share_a_better": 1.0
+    }
+   }
+  },
+  "C": {
+   "label": "C 중복 제거 + 상한 4건",
+   "weight": 1.0,
+   "fit_original6": {
+    "+0.3": 0.8385,
+    "+0.5": 0.8492,
+    "+1": 0.8588
+   },
+   "award": {
+    "unseen_4": {
+     "v2_auc": 0.7854,
+     "new_auc": 0.813,
+     "v2_hits": 32,
+     "new_hits": 39,
+     "v2_pos": 143,
+     "new_pos": 143,
+     "auc_diff": 0.0276,
+     "auc_diff_ci": [
+      -0.0003,
+      0.0627
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      -10.0,
+      17.025
+     ],
+     "share_a_better": 0.972
+    },
+    "all_10": {
+     "v2_auc": 0.8034,
+     "new_auc": 0.8405,
+     "v2_hits": 70,
+     "new_hits": 75,
+     "v2_pos": 315,
+     "new_pos": 315,
+     "auc_diff": 0.0371,
+     "auc_diff_ci": [
+      0.0165,
+      0.0566
+     ],
+     "hits_diff": 5,
+     "hits_diff_ci": [
+      -19.0,
+      24.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8154,
+     "new_auc": 0.8588,
+     "v2_hits": 38,
+     "new_hits": 36,
+     "v2_pos": 172,
+     "new_pos": 172,
+     "auc_diff": 0.0435,
+     "auc_diff_ci": [
+      0.0167,
+      0.0705
+     ],
+     "hits_diff": -2,
+     "hits_diff_ci": [
+      -17.0,
+      12.0
+     ],
+     "share_a_better": 1.0
+    }
+   },
+   "festival": {
+    "unseen_4": {
+     "v2_auc": 0.753,
+     "new_auc": 0.7561,
+     "v2_hits": 20,
+     "new_hits": 14,
+     "v2_pos": 62,
+     "new_pos": 62,
+     "auc_diff": 0.0031,
+     "auc_diff_ci": [
+      -0.0188,
+      0.0307
+     ],
+     "hits_diff": -6,
+     "hits_diff_ci": [
+      -14.0,
+      1.0
+     ],
+     "share_a_better": 0.606
+    },
+    "all_10": {
+     "v2_auc": 0.8052,
+     "new_auc": 0.8481,
+     "v2_hits": 51,
+     "new_hits": 58,
+     "v2_pos": 190,
+     "new_pos": 190,
+     "auc_diff": 0.0428,
+     "auc_diff_ci": [
+      0.0193,
+      0.0668
+     ],
+     "hits_diff": 7,
+     "hits_diff_ci": [
+      -9.0,
+      23.0
+     ],
+     "share_a_better": 1.0
+    },
+    "original_6": {
+     "v2_auc": 0.8401,
+     "new_auc": 0.9094,
+     "v2_hits": 31,
+     "new_hits": 44,
+     "v2_pos": 128,
+     "new_pos": 128,
+     "auc_diff": 0.0693,
+     "auc_diff_ci": [
+      0.0359,
+      0.1063
+     ],
+     "hits_diff": 13,
+     "hits_diff_ci": [
+      -0.025,
+      26.025
+     ],
+     "share_a_better": 1.0
+    }
+   }
+  }
+ },
+ "today": {
+  "as_of": "2026-12-01",
+  "pool": 2684,
+  "now": {
+   "overlap": 7,
+   "from_far": 7,
+   "weight": 1.0,
+   "max_points": 9.24,
+   "top": [
+    {
+     "name": "미지",
+     "v2_rank": 132
+    },
+    {
+     "name": "ZIN CHOI",
+     "v2_rank": 356
+    },
+    {
+     "name": "모우들",
+     "v2_rank": 9
+    },
+    {
+     "name": "언더플로우",
+     "v2_rank": 96
+    },
+    {
+     "name": "제인과 산호초",
+     "v2_rank": 97
+    },
+    {
+     "name": "서울서울서울",
+     "v2_rank": 582
+    },
+    {
+     "name": "줄라이원츠모어",
+     "v2_rank": 13
+    },
+    {
+     "name": "이온",
+     "v2_rank": 409
+    },
+    {
+     "name": "커서",
+     "v2_rank": 191
+    },
+    {
+     "name": "손예지",
+     "v2_rank": 1534
+    },
+    {
+     "name": "칩 포스트 갱",
+     "v2_rank": 1
+    },
+    {
+     "name": "닙아카이브",
+     "v2_rank": 25
+    },
+    {
+     "name": "회기본능",
+     "v2_rank": 344
+    },
+    {
+     "name": "최춘목밴드",
+     "v2_rank": 12
+    },
+    {
+     "name": "PCR",
+     "v2_rank": 2
+    },
+    {
+     "name": "ORORA",
+     "v2_rank": 1134
+    },
+    {
+     "name": "이선",
+     "v2_rank": 1364
+    },
+    {
+     "name": "우무해",
+     "v2_rank": 57
+    },
+    {
+     "name": "비제로",
+     "v2_rank": 5
+    },
+    {
+     "name": "유령서점",
+     "v2_rank": 6
+    }
+   ]
+  },
+  "A": {
+   "overlap": 8,
+   "from_far": 5,
+   "weight": 1.0,
+   "max_points": 9.11,
+   "top": [
+    {
+     "name": "미지",
+     "v2_rank": 132
+    },
+    {
+     "name": "이온",
+     "v2_rank": 409
+    },
+    {
+     "name": "커서",
+     "v2_rank": 191
+    },
+    {
+     "name": "줄라이원츠모어",
+     "v2_rank": 13
+    },
+    {
+     "name": "닙아카이브",
+     "v2_rank": 25
+    },
+    {
+     "name": "이선",
+     "v2_rank": 1364
+    },
+    {
+     "name": "ZIN CHOI",
+     "v2_rank": 356
+    },
+    {
+     "name": "최춘목밴드",
+     "v2_rank": 12
+    },
+    {
+     "name": "칩 포스트 갱",
+     "v2_rank": 1
+    },
+    {
+     "name": "비제로",
+     "v2_rank": 5
+    },
+    {
+     "name": "모우들",
+     "v2_rank": 9
+    },
+    {
+     "name": "상하",
+     "v2_rank": 444
+    },
+    {
+     "name": "페이퍼라이프",
+     "v2_rank": 17
+    },
+    {
+     "name": "직사광선",
+     "v2_rank": 18
+    },
+    {
+     "name": "오렌지섬",
+     "v2_rank": 47
+    },
+    {
+     "name": "로프리스",
+     "v2_rank": 48
+    },
+    {
+     "name": "PCR",
+     "v2_rank": 2
+    },
+    {
+     "name": "FLEET",
+     "v2_rank": 51
+    },
+    {
+     "name": "세기말",
+     "v2_rank": 21
+    },
+    {
+     "name": "회기본능",
+     "v2_rank": 344
+    }
+   ]
+  },
+  "B": {
+   "overlap": 12,
+   "from_far": 0,
+   "weight": 1.0,
+   "max_points": 5.26,
+   "top": [
+    {
+     "name": "줄라이원츠모어",
+     "v2_rank": 13
+    },
+    {
+     "name": "최춘목밴드",
+     "v2_rank": 12
+    },
+    {
+     "name": "닙아카이브",
+     "v2_rank": 25
+    },
+    {
+     "name": "칩 포스트 갱",
+     "v2_rank": 1
+    },
+    {
+     "name": "비제로",
+     "v2_rank": 5
+    },
+    {
+     "name": "모우들",
+     "v2_rank": 9
+    },
+    {
+     "name": "미지",
+     "v2_rank": 132
+    },
+    {
+     "name": "PCR",
+     "v2_rank": 2
+    },
+    {
+     "name": "페이퍼라이프",
+     "v2_rank": 17
+    },
+    {
+     "name": "직사광선",
+     "v2_rank": 18
+    },
+    {
+     "name": "포스트이너서클",
+     "v2_rank": 3
+    },
+    {
+     "name": "폴리아모리",
+     "v2_rank": 4
+    },
+    {
+     "name": "커서",
+     "v2_rank": 191
+    },
+    {
+     "name": "세기말",
+     "v2_rank": 21
+    },
+    {
+     "name": "유령서점",
+     "v2_rank": 6
+    },
+    {
+     "name": "오렌지섬",
+     "v2_rank": 47
+    },
+    {
+     "name": "로프리스",
+     "v2_rank": 48
+    },
+    {
+     "name": "FLEET",
+     "v2_rank": 51
+    },
+    {
+     "name": "I.M.F",
+     "v2_rank": 10
+    },
+    {
+     "name": "라이프라디오",
+     "v2_rank": 33
+    }
+   ]
+  },
+  "C": {
+   "overlap": 10,
+   "from_far": 1,
+   "weight": 1.0,
+   "max_points": 5.35,
+   "top": [
+    {
+     "name": "줄라이원츠모어",
+     "v2_rank": 13
+    },
+    {
+     "name": "닙아카이브",
+     "v2_rank": 25
+    },
+    {
+     "name": "최춘목밴드",
+     "v2_rank": 12
+    },
+    {
+     "name": "미지",
+     "v2_rank": 132
+    },
+    {
+     "name": "비제로",
+     "v2_rank": 5
+    },
+    {
+     "name": "칩 포스트 갱",
+     "v2_rank": 1
+    },
+    {
+     "name": "모우들",
+     "v2_rank": 9
+    },
+    {
+     "name": "커서",
+     "v2_rank": 191
+    },
+    {
+     "name": "오렌지섬",
+     "v2_rank": 47
+    },
+    {
+     "name": "로프리스",
+     "v2_rank": 48
+    },
+    {
+     "name": "페이퍼라이프",
+     "v2_rank": 17
+    },
+    {
+     "name": "직사광선",
+     "v2_rank": 18
+    },
+    {
+     "name": "FLEET",
+     "v2_rank": 51
+    },
+    {
+     "name": "회기본능",
+     "v2_rank": 344
+    },
+    {
+     "name": "세기말",
+     "v2_rank": 21
+    },
+    {
+     "name": "PCR",
+     "v2_rank": 2
+    },
+    {
+     "name": "포스트이너서클",
+     "v2_rank": 3
+    },
+    {
+     "name": "폴리아모리",
+     "v2_rank": 4
+    },
+    {
+     "name": "쿠라니",
+     "v2_rank": 95
+    },
+    {
+     "name": "언더플로우",
+     "v2_rank": 96
+    }
+   ]
+  }
+ }
+}

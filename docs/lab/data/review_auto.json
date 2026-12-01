@@ -1,21 +1,21 @@
 {
  "as_of": "2026-12-01",
  "counts": {
-  "before": 506,
-  "after": 190,
-  "instagram_confirmed": 107,
-  "confirmed_by_human": 150,
-  "folded_profileless": 72,
-  "newcomer_hints": 11,
-  "established": 18,
+  "before": 371,
+  "after": 161,
+  "instagram_confirmed": 92,
+  "confirmed_by_human": 97,
+  "folded_profileless": 32,
+  "newcomer_hints": 24,
+  "established": 17,
   "established_sure": 0,
   "today": 20,
-  "web_checked": 190,
-  "web_unchecked": 0,
-  "auto_by_rule": 10,
+  "web_checked": 111,
+  "web_unchecked": 50,
+  "auto_by_rule": 12,
   "auto_rule_audit": 3,
   "venue_type_need": 539,
-  "venue_type_missing": 295,
+  "venue_type_missing": 294,
   "venue_size_missing": 482,
   "venue_type_low": 5
  },
@@ -29,7 +29,19 @@
     "n": 36
    },
    {
-    "key": "김세호|genre",
+    "key": "bluewhaill|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
+   },
+   {
+    "key": "개화|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
+   },
+   {
+    "key": "나중에|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -59,7 +71,19 @@
     "n": 27
    },
    {
-    "key": "유스티나스|genre",
+    "key": "시오|genre",
+    "rule": "genre:confidence=inferred",
+    "verdict": "right",
+    "n": 36
+   },
+   {
+    "key": "이선|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
+   },
+   {
+    "key": "이스트블루보이즈|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -69,32 +93,20 @@
     "rule": "genre:confidence=inferred",
     "verdict": "right",
     "n": 36
-   },
-   {
-    "key": "큐더블유이알|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
-    "key": "하프하운드|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
    }
   ],
   "audit": [
-   {
-    "key": "choha|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
    {
     "key": "suai|genre",
     "rule": "genre:genre=록·밴드",
     "verdict": "right",
     "n": 30
+   },
+   {
+    "key": "디지먼지|genre",
+    "rule": "genre:confidence=inferred&genre=록·밴드",
+    "verdict": "right",
+    "n": 27
    },
    {
     "key": "워나|genre",

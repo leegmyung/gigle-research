@@ -70,6 +70,22 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(snap["metrics"]["outcomes"], 1381)
         self.assertEqual(snap["verdicts"]["options:a+b"], "now")
 
+    def test_expand_reads_base_scorer_v3_and_new_metrics(self):
+        """validation_expand.json 에 base(v3)가 있으면 그 점수를 읽고, v3 − v2 차이도 뜬다 (2026-12-01)."""
+        with tempfile.TemporaryDirectory() as d:
+            _fixture(Path(d))
+            path = Path(d) / "docs" / "data" / "validation_expand.json"
+            ve = json.loads(path.read_text(encoding="utf-8"))
+            ve["all_10"].update({"base": "v3", "scorers": {"v3": {"auc": 0.84, "hits": 66}, "v2": {"auc": 0.803, "hits": 61}},
+                                 "pairs": {"v3_vs_gigs_only": {"auc_diff": 0.09}, "v3_vs_v2": {"auc_diff": 0.037}}})
+            ve["early_4_unseen"].update({"base": "v3", "scorers": {"v3": {"auc": 0.81}, "v2": {"auc": 0.785}},
+                                         "pairs": {"v3_vs_v2": {"auc_diff": 0.025}}})
+            path.write_text(json.dumps(ve), encoding="utf-8")
+            m = rm.snapshot(Path(d))["metrics"]
+        self.assertEqual((m["expand_all10"], m["expand_hits"], m["expand_minus_gigs"]), (0.84, 66, 0.09))
+        self.assertEqual((m["expand_v3_minus_v2"], m["expand_unseen4_v3_minus_v2"]), (0.037, 0.025))
+        self.assertEqual(m["expand_orig6"], 0.841)   # base 표시가 없는 옛 판은 v2 그대로 읽음
+
     def test_missing_files_are_blank(self):
         with tempfile.TemporaryDirectory() as d:
             snap = rm.snapshot(Path(d))
@@ -82,7 +98,7 @@ class SnapshotTest(unittest.TestCase):
             _fixture(d / "after", award=0.841, now=())
             text = rm.render_diff(rm.snapshot(d / "before"), rm.snapshot(d / "after"),
                                   [{"name": "score_review", "status": "ok", "seconds": 3.0}], "2026-11-29")
-        self.assertIn("| 수상·선정 판 v2 | 0.859 | 0.841 | −0.018 |", text)
+        self.assertIn("| 수상·선정 판 v3 | 0.859 | 0.841 | −0.018 |", text)   # 2026-12-01부터 기본 점수 = v3
         self.assertIn("a+b", text)
         self.assertIn("바뀜", text)            # '지금 바꿀 것' 판정이 유지되지 않음
         self.assertIn("score_review", text)

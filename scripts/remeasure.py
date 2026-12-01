@@ -51,16 +51,24 @@ STEPS = [
     Step("sync_score_lines", ["scripts/sync_score_lines.py"]),
 ]
 
+# 기본 점수 판 이름 — 2026-12-01부터 v3(v2 + 최근 12개월 발매 수). 지표 키(award_v2 등)는 문서 표시와 맞추려고 옛 이름 그대로,
+# 값은 각 스크립트의 '지금 기본 점수'(lab_sql.DEFAULTS)다.
+BASE = "v3"
 METRICS = [   # 지표 키 → 이름 (문서 표 순서)
-    ("award_v2", "수상·선정 판 v2"), ("award_cv", "수상·선정 판 교차 검증"),
-    ("festival_v2", "페스티벌 판 v2"), ("festival_cv", "페스티벌 판 교차 검증"), ("festival_minus_gigs", "페스티벌 판 v2 − 공연 수만"),
-    ("festival_minus_gigs_lo", "페스티벌 판 v2 − 공연 수만 구간 아래"), ("festival_minus_gigs_hi", "페스티벌 판 v2 − 공연 수만 구간 위"),
+    ("award_v2", f"수상·선정 판 {BASE}"), ("award_cv", "수상·선정 판 교차 검증"),
+    ("festival_v2", f"페스티벌 판 {BASE}"), ("festival_cv", "페스티벌 판 교차 검증"),
+    ("festival_minus_gigs", f"페스티벌 판 {BASE} − 공연 수만"),
+    ("festival_minus_gigs_lo", f"페스티벌 판 {BASE} − 공연 수만 구간 아래"),
+    ("festival_minus_gigs_hi", f"페스티벌 판 {BASE} − 공연 수만 구간 위"),
     ("festival_gigs", "페스티벌 판 공연 수만"), ("festival_teams", "페스티벌 판 정답 팀"),
-    ("expand_all10", "확대 검증 v2 (기준일 10개)"), ("expand_unseen4", "확대 검증 v2 (안 본 기준일 4개)"),
-    ("expand_orig6", "확대 검증 v2 (원래 기준일 6개)"), ("expand_pos", "확대 검증 정답 행 (10개)"),
-    ("expand_hits", "확대 검증 상위 50 적중 (10개)"), ("expand_minus_gigs", "확대 검증 v2 − 공연 수만 (10개)"),
-    ("review_default", "점수 재검토 v2 (기준일 6개)"), ("review_pick", "점수 재검토 교차 검증"), ("review_wins", "점수 재검토 우세 기준일 수"),
-    ("same_basis_v2", "같은 기준 판 v2"), ("same_basis_cv", "같은 기준 판 교차 검증"),
+    ("expand_all10", f"확대 검증 {BASE} (기준일 10개)"), ("expand_unseen4", f"확대 검증 {BASE} (안 본 기준일 4개)"),
+    ("expand_orig6", f"확대 검증 {BASE} (원래 기준일 6개)"), ("expand_pos", "확대 검증 정답 행 (10개)"),
+    ("expand_hits", "확대 검증 상위 50 적중 (10개)"), ("expand_minus_gigs", f"확대 검증 {BASE} − 공연 수만 (10개)"),
+    ("expand_v3_minus_v2", "확대 검증 v3 − v2 (10개)"), ("expand_unseen4_v3_minus_v2", "확대 검증 v3 − v2 (안 본 4개)"),
+    ("expand_v2_all10", "확대 검증 v2 (기준일 10개, 비교용)"),
+    ("review_default", f"점수 재검토 {BASE} (기준일 6개)"), ("review_pick", "점수 재검토 교차 검증"),
+    ("review_wins", "점수 재검토 우세 기준일 수"),
+    ("same_basis_v2", f"같은 기준 판 {BASE}"), ("same_basis_cv", "같은 기준 판 교차 검증"),
     ("signals", "신호 행"), ("teams", "팀"), ("outcomes", "정답 행"),
 ]
 VERDICT_TEXT = {"now": "지금 바꿀 것", "later": "멜론 수집 뒤", "drop": "버릴 것", None: "—"}
@@ -121,6 +129,11 @@ def _get(d: dict, *keys, index: Optional[int] = None):
     return cur
 
 
+def _base(ve: dict, board: str) -> str:
+    """validation_expand.json 판의 기본 점수 이름 — 2026-12-01 전 결과에는 표시가 없어 v2."""
+    return _get(ve, board, "base") or "v2"
+
+
 def snapshot(root: Path) -> dict:
     data, lab = root / "docs" / "data", root / "docs" / "lab" / "data"
     fv, ve, sr = _read(data / "festival_validation.json"), _read(data / "validation_expand.json"), _read(data / "score_review.json")
@@ -133,10 +146,15 @@ def snapshot(root: Path) -> dict:
         "festival_minus_gigs_lo": _get(fv, "festival", "v2_minus_gigs", index=1),
         "festival_minus_gigs_hi": _get(fv, "festival", "v2_minus_gigs", index=2),
         "festival_gigs": _get(fv, "festival", "auc_gigs"), "festival_teams": _get(fv, "answers", "teams"),
-        "expand_all10": _get(ve, "all_10", "scorers", "v2", "auc"), "expand_unseen4": _get(ve, "early_4_unseen", "scorers", "v2", "auc"),
-        "expand_orig6": _get(ve, "original_6", "scorers", "v2", "auc"), "expand_pos": _get(ve, "all_10", "positives"),
-        "expand_hits": _get(ve, "all_10", "scorers", "v2", "hits"),
-        "expand_minus_gigs": _get(ve, "all_10", "pairs", "v2_vs_gigs_only", "auc_diff"),
+        "expand_all10": _get(ve, "all_10", "scorers", _base(ve, "all_10"), "auc"),
+        "expand_unseen4": _get(ve, "early_4_unseen", "scorers", _base(ve, "early_4_unseen"), "auc"),
+        "expand_orig6": _get(ve, "original_6", "scorers", _base(ve, "original_6"), "auc"),
+        "expand_pos": _get(ve, "all_10", "positives"),
+        "expand_hits": _get(ve, "all_10", "scorers", _base(ve, "all_10"), "hits"),
+        "expand_minus_gigs": _get(ve, "all_10", "pairs", f"{_base(ve, 'all_10')}_vs_gigs_only", "auc_diff"),
+        "expand_v3_minus_v2": _get(ve, "all_10", "pairs", "v3_vs_v2", "auc_diff"),
+        "expand_unseen4_v3_minus_v2": _get(ve, "early_4_unseen", "pairs", "v3_vs_v2", "auc_diff"),
+        "expand_v2_all10": _get(ve, "all_10", "scorers", "v2", "auc"),
         "review_default": _get(sr, "mean_default"), "review_pick": _get(sr, "mean_pick"), "review_wins": _get(sr, "wins"),
         "same_basis_v2": _get(la, "D_untargeted_debut", "auc_v2"), "same_basis_cv": _get(la, "D_untargeted_debut", "auc_cv"),
         "signals": _get(meta, "rows", "signals"), "teams": _get(meta, "rows", "teams"), "outcomes": _get(meta, "rows", "outcomes"),
@@ -171,7 +189,9 @@ def _diff(a, b) -> str:
 def render_diff(before: dict, after: dict, results: Sequence[dict], day: str) -> str:
     lines = [f"# 성적 재측정 — 전 대비 달라진 숫자 ({day})", "",
              f"> 자동 생성: `bash scripts/remeasure_all.sh` (`scripts/remeasure.py`) · {summary_line(results)}. "
-             "'전'은 이번 재측정 직전 JSON 값, '후'는 재측정 뒤 값이다. 점수 정의·정답 등급은 바꾸지 않았다(제안만).", "",
+             "'전'은 이번 재측정 직전 JSON 값, '후'는 재측정 뒤 값이다. 점수 정의·정답 등급은 바꾸지 않았다(제안만).",
+             f"> 기본 점수 판: **{BASE}** (2026-12-01부터 v2 + 최근 12개월 발매 수, docs/score_v3_2026-12-01.md). "
+             "v3로 바뀐 뒤 첫 재측정이면 '전' 칸은 v2 숫자다.", "",
              "## 1. 지표", "", "| 지표 | 전 | 후 | 차이 |", "|---|---|---|---|"]
     for key, label in METRICS:
         a, b = before["metrics"].get(key), after["metrics"].get(key)

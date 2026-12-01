@@ -12,6 +12,14 @@
 --      + w_recent×ln(1+직전 180일 신호 수) + w_venues×ln(1+최근 venue_years년(기본 2년, 신호 보는 기간보다 길 수 없음) 서로 다른 공연장 수)
 --      + w_winner×(공연 당시 이미 정답을 받은 팀과 같은 날·같은 공연장)   ← 2021~ 정답이 있어 쓸 수 있음
 --      + w_collab×ln(1+기준일 전 신호 기간 안에 '기성 파트너'와 협업한 서로 다른 파트너 수)   ← 스포티파이 협업, 기본 0
+--      + w_release×release_z   ← 점수 v3 (2026-12-01 사용자 결정 "발매 수만 넣기", docs/score_v3_2026-12-01.md)
+--        rel12 = 기준일 전 1년(기준일 − 1년 ≤ 날짜 < 기준일) 발매한 날 수 — 출처 bugs·poclanos·muzeplatform, 신호 역할과 상관없이,
+--                같은 팀·같은 날은 1건(출처 둘이 같은 발매를 각각 실은 중복 제거, 2026-12-01).
+--                rel_transform 으로 표준화 전 변형: raw(그대로, 기본)·log(ln(1+n))·cap4(최대 4) — docs/score_v3_2026-12-01.md 6절
+--                (이 출처들은 '검증 대기'라 후보군·다른 특징엔 안 쓰임). scripts/score_options.py 의 (b)와 같은 정의.
+--        release_z = rel12 를 기준일마다 '기본 후보군'(신인 3년·유명 제외 규칙·kopis_only 제외·기준일 전 정답 없음, 장르 거르기 전)
+--                    평균 0·표준편차 1로 맞춘 값. 표준편차 0이면 0. 기본 후보군은 호출 인자(신인 기준·유명 제외·장르)와 상관없이
+--                    고정이라, 팀 상세(신인 50년 호출)·장르 필터에서도 같은 팀은 같은 점수. 매크로 인자 기본은 0(안 넘기면 v2와 같음).
 -- 신호 역할: signals.role = discovery 만 점수에 쓴다 (맥락·제외·검증 대기 출처 분류는 config/source_roles.json).
 -- 시점 누수 방지: 신호는 기준일 '전'만, 정답은 기준일 '이후'만. 선정 날짜는 기간의 마지막 날로 저장돼 있어 보수적.
 -- 유명 팀 판정(profile_status = famous)은 '지금' 팬 수(멜론, 2026-11-26부터 수집)라, 그보다 이른 기준일에는 쓰지 않는다
@@ -25,6 +33,8 @@ CREATE OR REPLACE MACRO lab_scored(cutoff, lookback_years, newcomer_years, exclu
                                    w_branch, w_stage, w_peer, w_dmz, w_gigs, w_outlets, outlet_cap,
                                    w_recent := 0, w_venues := 0, w_winner := 0, w_context := 0,
                                    w_collab := 0,            -- 안 넘기면 0
+                                   w_release := 0,           -- 점수 v3 발매 수 가중치 (기본값은 lab_sql.DEFAULTS·앱 state.js 가 넘김)
+                                   rel_transform := 'raw',   -- 발매 수 변형: raw(그대로)·log(ln(1+n))·cap4(최대 4건) — 표준화 전에 적용
                                    venue_years := 2) AS TABLE  -- 공연장 수를 세는 기간(년). 2026-11-28 사용자 결정: 최근 2년만
                                                                 --   (3년 그대로면 2024년에 돌고 멈춘 팀이 남음, docs/dormant_check.md)
 WITH sig_all AS (                               -- 발굴 + 맥락 신호 (제외·검증 대기 출처는 빼고, config/source_roles.json)
@@ -98,6 +108,12 @@ feat_all AS (                                   -- 맥락 매체에만 나온 �
     LEFT JOIN context_cnt cc USING (team_key)
     LEFT JOIN collab_cnt cb USING (team_key)
 ),
+rel_cnt AS (                                    -- 점수 v3: 기준일 전 1년 발매 수 (역할 무관, 미래 발매는 안 셈)
+    SELECT team_key, COUNT(DISTINCT signal_date) AS rel12 FROM signals   -- 같은 팀·같은 날은 1건(벅스·포크라노스 중복, 2026-12-01)
+    WHERE branch = '발매' AND source IN ('bugs', 'poclanos', 'muzeplatform')
+      AND signal_date < cutoff AND signal_date >= cutoff - INTERVAL 1 YEAR
+    GROUP BY team_key
+),
 outcome_ok AS (                                 -- 센 정답만, 정답 종류 필터, '같은 집안' 정답(점수에 쓰는 출처의 짝)은 적중으로 안 셈
     SELECT team_key, announced_date, weight FROM outcomes
     WHERE counted AND (outcome_tier = 'any' OR tier = outcome_tier)
@@ -112,24 +128,41 @@ after_cut AS (                                  -- 기준일 뒤 정답 + 가장
       AND announced_date < cutoff + to_months(CAST(horizon_months AS INTEGER))
     GROUP BY team_key
 ),
-pool AS (
+pool_all AS (                                   -- 신인·유명·kopis_only 거르기 전 (발매 수 표준화의 기본 후보군을 여기서 뽑음)
     SELECT f.*, t.display_name, t.first_seen, t.primary_genre, t.profile_status,
            t.newcomer_check,                                                              -- 신인 판정 확인 상태(표시용 — kopis_only 만 아래에서 뺌)
            CASE WHEN pe.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS peer_selected,
            CASE WHEN pw.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS peer_winner,
            CASE WHEN ac.team_key IS NOT NULL THEN 1 ELSE 0 END                            AS is_hit,
            COALESCE(ac.hit_weight, 0)                                                     AS hit_weight,
-           bc.team_key IS NOT NULL                                                        AS had_outcome
+           bc.team_key IS NOT NULL                                                        AS had_outcome,
+           COALESCE(rc.rel12, 0)                                                          AS rel12,
+           CASE rel_transform WHEN 'log' THEN LN(1 + COALESCE(rc.rel12, 0))
+                              WHEN 'cap4' THEN LEAST(COALESCE(rc.rel12, 0), 4)
+                              ELSE COALESCE(rc.rel12, 0) END                              AS rel_x,
+           COALESCE(t.first_release, t.first_seen) AS newcomer_from
     FROM feat_all f
     JOIN teams t USING (team_key)
     LEFT JOIN peer pe USING (team_key)
     LEFT JOIN peer_winner pw USING (team_key)
     LEFT JOIN after_cut ac USING (team_key)
     LEFT JOIN before_cut bc USING (team_key)
-    WHERE COALESCE(t.first_release, t.first_seen) >= cutoff - to_years(CAST(newcomer_years AS INTEGER))   -- 신인: 프로필 첫 발매일 우선, 없으면 우리 데이터 첫 등장
-      AND (NOT exclude_famous OR cutoff < fame_known_from() OR t.profile_status <> 'famous')   -- 과거 기준일엔 지금 팬 수로 안 뺌
-      AND COALESCE(t.newcomer_check, '') <> 'kopis_only'   -- KOPIS(검증 대기)에만 나오는 팀은 신인 후보 아님 (2026-11-29)
-      AND (genre = '' OR t.primary_genre = genre)
+    LEFT JOIN rel_cnt rc USING (team_key)
+    WHERE COALESCE(t.newcomer_check, '') <> 'kopis_only'   -- KOPIS(검증 대기)에만 나오는 팀은 신인 후보 아님 (2026-11-29)
+),
+rel_stats AS (                                  -- 발매 수 평균·표준편차: 기본 후보군(신인 3년·유명 제외·기준일 전 정답 없음) 고정
+    SELECT AVG(rel_x) AS rel_mean, STDDEV_POP(rel_x) AS rel_sd FROM pool_all
+    WHERE newcomer_from >= cutoff - INTERVAL 3 YEAR
+      AND (cutoff < fame_known_from() OR profile_status <> 'famous')
+      AND NOT had_outcome
+),
+pool AS (
+    SELECT p.* EXCLUDE (newcomer_from, rel_x),
+           COALESCE((p.rel_x - s.rel_mean) / NULLIF(s.rel_sd, 0), 0)                      AS release_z
+    FROM pool_all p CROSS JOIN rel_stats s
+    WHERE p.newcomer_from >= cutoff - to_years(CAST(newcomer_years AS INTEGER))   -- 신인: 프로필 첫 발매일 우선, 없으면 우리 데이터 첫 등장
+      AND (NOT exclude_famous OR cutoff < fame_known_from() OR p.profile_status <> 'famous')   -- 과거 기준일엔 지금 팬 수로 안 뺌
+      AND (genre = '' OR p.primary_genre = genre)
 )
 SELECT *,
        w_branch  * (n_branch - 1)                AS pts_branch,
@@ -143,8 +176,10 @@ SELECT *,
        w_winner  * peer_winner                   AS pts_winner,
        w_context * LEAST(context_outlets, outlet_cap) AS pts_context,
        w_collab  * LN(1 + collab_est)            AS pts_collab,
+       w_release * release_z                     AS pts_release,
        w_branch * (n_branch - 1) + w_stage * best_stage + w_peer * peer_selected + w_dmz * dmz
        + w_gigs * LN(1 + gigs_1y) + w_outlets * LEAST(outlets, outlet_cap)
        + w_recent * LN(1 + recent180) + w_venues * LN(1 + venues) + w_winner * peer_winner
-       + w_context * LEAST(context_outlets, outlet_cap) + w_collab * LN(1 + collab_est) AS score
+       + w_context * LEAST(context_outlets, outlet_cap) + w_collab * LN(1 + collab_est)
+       + w_release * release_z AS score
 FROM pool;

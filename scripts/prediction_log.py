@@ -2,7 +2,7 @@
 
 - 왜: 과거 기준일 검증(백테스트)은 이미 아는 결과로 고른 점수라 낙관적일 수 있다. 오늘 점수 상위 명단을 날짜와 함께
   고정해 두고, 고정한 '뒤에' 발표된 정답·큰 페스티벌 첫 출연과 맞춰 보면 속일 수 없는 검증이 된다.
-- 고정(freeze): 오늘 후보 순위(앱과 같은 SQL docs/lab/sql/candidates.sql, v2 기본 가중치) 상위 100(앞 50 포함)을
+- 고정(freeze): 오늘 후보 순위(앱과 같은 SQL docs/lab/sql/candidates.sql, 기본 가중치 — 2026-12-01부터 v3) 상위 100(앞 50 포함)을
   docs/predictions/<날짜>.json(+사람이 읽는 .md)에 쓴다. **한 번 쓰면 덮어쓰지 않는다.** 커밋 해시·데이터 기준일·점수 판·
   가중치·후보 전체 키(무작위 기대치 계산용)를 함께 남긴다. 이미 센 정답이 있는 팀은 후보에서 빠져 있다(앱과 같음).
 - 채점(score): 명단마다 고정일 '뒤'에 발표된 센 정답(outcomes.csv counted) 팀, 고정일 뒤 열린 큰 페스티벌(penta_main·gmf·bml)
@@ -34,14 +34,14 @@ KST = timezone(timedelta(hours=9))
 TOP_N = 100
 KS = (50, 100)
 BIG_FESTIVALS = ("penta_main", "gmf", "bml")
-SCORE_VERSION = "v2"
+from lab_sql import SCORE_VERSION  # noqa: E402  — 점수 판 이름(v3부터 발매 수 포함). 11-29·11-30 명단은 v2로 고정된 그대로 둔다
 POOL_LIMIT = "1000000"     # 후보 전체(무작위 기대치용)
 SHOW_HITS = 30             # README 에 적는 적중 팀 수 상한(명단마다)
 
 PTS_LABELS = {
     "pts_branch": "갈래 수", "pts_stage": "선정 단계", "pts_outlets": "발굴 매거진", "pts_venues": "공연장 다양성",
     "pts_winner": "수상 팀과 같은 무대", "pts_context": "맥락 매거진", "pts_recent": "최근 활동", "pts_gigs": "공연",
-    "pts_peer": "선정 팀과 같은 무대", "pts_dmz": "DMZ 피크닉",
+    "pts_peer": "선정 팀과 같은 무대", "pts_dmz": "DMZ 피크닉", "pts_release": "최근 1년 발매",
 }
 
 
@@ -49,7 +49,8 @@ PTS_LABELS = {
 
 def reason_line(row: dict) -> str:
     """점수에 가장 많이 보탠 구성 두 개 — '공연장 다양성 2.0 · 수상 팀과 같은 무대 2.0'."""
-    parts = sorted(((float(row.get(k) or 0), label) for k, label in PTS_LABELS.items()), key=lambda x: -x[0])
+    labels = {**PTS_LABELS, "pts_release": f"최근 1년 발매 {int(row.get('rel12') or 0)}건"}   # 점수 v3
+    parts = sorted(((float(row.get(k) or 0), label) for k, label in labels.items()), key=lambda x: -x[0])
     top = [f"{label} {v:.1f}" for v, label in parts[:2] if v > 0]
     return " · ".join(top) if top else "점수 구성 없음"
 

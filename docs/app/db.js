@@ -1,5 +1,5 @@
 import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm';
-import { ALL_BRANCHES, appState, DEFAULT_WEIGHTS } from './state.js';
+import { ALL_BRANCHES, appState, DEFAULT_REL_TRANSFORM, DEFAULT_WEIGHTS, REL_TRANSFORMS } from './state.js';
 import { parsePlayersRows } from './player_pick.js';
 import { easyAlertTypeLabel, easyText } from './easy_terms.js';
 import { fairnessLine, fairnessShort, festivalLine, festivalShort } from './score_fairness.js';
@@ -349,6 +349,8 @@ export function buildParams(overrides = {}, cfg = appState.cfg) {
     w_winner: sqlNum(c.w_winner, 0, 10, DEFAULT_WEIGHTS.w_winner),
     w_context: sqlNum(c.w_context, 0, 10, DEFAULT_WEIGHTS.w_context),
     w_collab: sqlNum(c.w_collab, 0, 10, DEFAULT_WEIGHTS.w_collab),
+    w_release: sqlNum(c.w_release, 0, 10, DEFAULT_WEIGHTS.w_release),
+    rel_transform: `'${REL_TRANSFORMS.includes(c.rel_transform) ? c.rel_transform : DEFAULT_REL_TRANSFORM}'`,
     k_list: sqlKList(c.k_list),
     only_no_outcome: sqlBool(overrides.only_no_outcome !== undefined ? overrides.only_no_outcome : c.only_no_outcome),
     limit: sqlInt(overrides.limit !== undefined ? overrides.limit : c.limit, 10, 1000, 100),
@@ -1502,11 +1504,12 @@ export async function queryTeamDetail(teamKey) {
            ROUND(pts_gigs, 2) AS pts_gigs, ROUND(pts_outlets, 2) AS pts_outlets,
            ROUND(pts_context, 2) AS pts_context, ROUND(pts_collab, 2) AS pts_collab,
            ROUND(pts_recent, 2) AS pts_recent, ROUND(pts_venues, 2) AS pts_venues,
-           ROUND(pts_winner, 2) AS pts_winner
+           ROUND(pts_winner, 2) AS pts_winner, ROUND(pts_release, 2) AS pts_release, rel12
     FROM lab_scored(DATE ${p.as_of}, ${p.lookback_years}, 50, false,
                     'any', 1, '', ${p.branches},
                     ${p.w_branch}, ${p.w_stage}, ${p.w_peer}, ${p.w_dmz}, ${p.w_gigs}, ${p.w_outlets}, ${p.outlet_cap},
-                    ${p.w_recent}, ${p.w_venues}, ${p.w_winner}, ${p.w_context}, ${p.w_collab})
+                    ${p.w_recent}, ${p.w_venues}, ${p.w_winner}, ${p.w_context}, ${p.w_collab},
+                    w_release := ${p.w_release}, rel_transform := ${p.rel_transform})
     WHERE team_key = ${keyLit}
     LIMIT 1
   `;
@@ -1645,7 +1648,8 @@ export async function queryWatchlistEnriched(watchItems) {
       FROM lab_scored(DATE ${p.as_of}, ${p.lookback_years}, 50, false,
                       'any', 1, '', ${p.branches},
                       ${p.w_branch}, ${p.w_stage}, ${p.w_peer}, ${p.w_dmz}, ${p.w_gigs}, ${p.w_outlets}, ${p.outlet_cap},
-                      ${p.w_recent}, ${p.w_venues}, ${p.w_winner}, ${p.w_context}, ${p.w_collab})
+                      ${p.w_recent}, ${p.w_venues}, ${p.w_winner}, ${p.w_context}, ${p.w_collab},
+                      w_release := ${p.w_release}, rel_transform := ${p.rel_transform})
       WHERE team_key IN (${keys})
     `),
     runRawSql(`

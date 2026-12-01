@@ -56,7 +56,7 @@ scored AS (                                     -- 점수 v2 (정렬 보조·표
     SELECT team_key, score
     FROM lab_scored(DATE {{as_of}}, {{lookback_years}}, 50, false, 'any', 1, '', {{branches}},
                     {{w_branch}}, {{w_stage}}, {{w_peer}}, {{w_dmz}}, {{w_gigs}}, {{w_outlets}}, {{outlet_cap}},
-                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}})
+                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}}, w_release := {{w_release}}, rel_transform := {{rel_transform}})
 )
 SELECT k.team_key, k.display_name, k.primary_genre, k.first_release, k.first_seen, k.newcomer_basis,
        p.w AS window_days, g.recent_n, g.prev_n, g.recent_branches,

@@ -30,7 +30,9 @@ TOP_K = 50
 REPS = 1000
 SEED = 20261129
 
-V2 = {k: float(lab_sql.DEFAULTS[k]) for k, _ in st.V0_WEIGHTS}
+V2 = {k: float(lab_sql.DEFAULTS[k]) for k, _ in st.V0_WEIGHTS}   # 점수 v2 (발매 수 없음 — 비교용)
+V3 = st.default_weights()                                          # 점수 v3 = 지금 기본 (v2 + 최근 12개월 발매 수)
+BASE = lab_sql.SCORE_VERSION                                       # 결과 JSON 에서 기본 점수 이름 ("v3")
 V0 = dict(st.V0_WEIGHTS)
 GIGS_ONLY = {k: (1.0 if k == "w_gigs" else 0.0) for k, _ in st.V0_WEIGHTS}
 RECENT_ONLY = {k: (1.0 if k == "w_recent" else 0.0) for k, _ in st.V0_WEIGHTS}
@@ -154,20 +156,24 @@ def load_rows(cutoffs: Sequence[str], con=None) -> Dict[str, List[dict]]:
 
 
 def evaluate(rows_by_cutoff: Dict[str, List[dict]], reps: int = REPS) -> dict:
-    """v2·v0·공연 수만·최근 활동만 각각의 구간과, v2와 짝 비교. 무작위 기준선은 계산식으로."""
+    """v3(지금 기본)·v2·v0·공연 수만·최근 활동만 각각의 구간과, 기본 점수(BASE)와 짝 비교. 무작위 기준선은 계산식으로.
+    옛 키(v2_vs_*)도 함께 남긴다 — 2026-12-01 전 결과와 견주기용."""
     teams = sorted({r["team_key"] for rows in rows_by_cutoff.values() for r in rows})
     index = {t: i for i, t in enumerate(teams)}
-    scorers = {"v2": V2, "v0": V0, "gigs_only": GIGS_ONLY, "recent_only": RECENT_ONLY}
+    scorers = {BASE: V3, "v2": V2, "v0": V0, "gigs_only": GIGS_ONLY, "recent_only": RECENT_ONLY}
     data = {name: scored_data(rows_by_cutoff, w, index) for name, w in scorers.items()}
     res = {name: cluster_bootstrap(d, len(teams), reps) for name, d in data.items()}
-    pairs = {f"v2_vs_{name}": paired_difference(data["v2"], data[name], len(teams), reps)
-             for name in scorers if name != "v2"}
+    pairs = {f"{BASE}_vs_{name}": paired_difference(data[BASE], data[name], len(teams), reps)
+             for name in scorers if name != BASE}
+    pairs.update({f"v2_vs_{name}": paired_difference(data["v2"], data[name], len(teams), reps)
+                  for name in ("v0", "gigs_only", "recent_only")})
     random = {}
     for c, rows in rows_by_cutoff.items():
         n, pos = len(rows), sum(int(r["is_hit"]) for r in rows)
         random[c] = {"n": n, "pos": pos, "expected_hits": round(random_top_k_expected(n, pos, TOP_K), 2),
-                     "p_v2_hits": random_top_k_pvalue(n, pos, TOP_K, res["v2"]["by_cutoff"][c]["hits"])}
-    return {"cutoffs": list(rows_by_cutoff), "teams": len(teams),
+                     "p_v2_hits": random_top_k_pvalue(n, pos, TOP_K, res["v2"]["by_cutoff"][c]["hits"]),
+                     f"p_{BASE}_hits": random_top_k_pvalue(n, pos, TOP_K, res[BASE]["by_cutoff"][c]["hits"])}
+    return {"base": BASE, "cutoffs": list(rows_by_cutoff), "teams": len(teams),
             "positives": sum(v["pos"] for v in random.values()), "rows": sum(v["n"] for v in random.values()),
             "scorers": res, "pairs": pairs, "random": random,
             "random_expected_hits": round(sum(v["expected_hits"] for v in random.values()), 1)}
@@ -187,9 +193,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.json:
         args.json.write_text(text, encoding="utf-8")
     for name, r in out.items():
-        v2 = r["scorers"]["v2"]
-        print(f"{name}: 기준일 {len(r['cutoffs'])} · 정답 행 {r['positives']} · v2 AUC {v2['auc']:.3f} {v2['auc_ci']} · "
-              f"상위50 {v2['hits']} {v2['hits_ci']} (무작위 기대 {r['random_expected_hits']})")
+        b, v2, d = r["scorers"][BASE], r["scorers"]["v2"], r["pairs"][f"{BASE}_vs_v2"]
+        print(f"{name}: 기준일 {len(r['cutoffs'])} · 정답 행 {r['positives']} · {BASE} AUC {b['auc']:.3f} {b['auc_ci']} · "
+              f"상위50 {b['hits']} {b['hits_ci']} (무작위 기대 {r['random_expected_hits']}) · v2 AUC {v2['auc']:.3f} 상위50 {v2['hits']} · "
+              f"{BASE}−v2 {d['auc_diff']:+.3f} {d['auc_diff_ci']}")
     return 0
 
 

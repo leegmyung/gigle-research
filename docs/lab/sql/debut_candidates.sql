@@ -27,7 +27,7 @@ scored AS (
     SELECT team_key, ROUND(score, 2) AS score
     FROM lab_scored(DATE {{as_of}}, {{lookback_years}}, 50, false, 'any', 1, '', {{branches}},
                     {{w_branch}}, {{w_stage}}, {{w_peer}}, {{w_dmz}}, {{w_gigs}}, {{w_outlets}}, {{outlet_cap}},
-                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}})
+                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}}, w_release := {{w_release}}, rel_transform := {{rel_transform}})
 ),
 post_mentions AS (
     SELECT f.team_key,

@@ -61,6 +61,22 @@ export const WATCH_STATUSES = [
 
 // Single source of truth for scoring weights (matches docs/lab/sql/features.sql & docs/score_tuning.md)
 export const WEIGHT_PRESETS = {
+  // v3 (2026-12-01 사용자 결정 "발매 수만 넣기"): v2 + 최근 12개월 발매 수(표준화) +1점/표준편차 — docs/score_v3_2026-12-01.md
+  v3: {
+    w_branch: 1,
+    w_stage: 1,
+    w_peer: 0,
+    w_dmz: 0,
+    w_gigs: 0,
+    w_outlets: 1,
+    outlet_cap: 3,
+    w_recent: 0,
+    w_venues: 1,
+    w_winner: 2,
+    w_context: 0.5,
+    w_collab: 0,
+    w_release: 1,
+  },
   v2: {
     w_branch: 1,
     w_stage: 1,
@@ -74,6 +90,7 @@ export const WEIGHT_PRESETS = {
     w_winner: 2,
     w_context: 0.5,
     w_collab: 0,
+    w_release: 0,
   },
   v1: {
     w_branch: 2,
@@ -88,6 +105,7 @@ export const WEIGHT_PRESETS = {
     w_winner: 1,
     w_context: 0,
     w_collab: 0,
+    w_release: 0,
   },
   v0: {
     w_branch: 2,
@@ -102,10 +120,15 @@ export const WEIGHT_PRESETS = {
     w_winner: 0,
     w_context: 0,
     w_collab: 0,
+    w_release: 0,
   },
 };
 
-export const DEFAULT_WEIGHTS = { ...WEIGHT_PRESETS.v2 };
+export const DEFAULT_WEIGHTS = { ...WEIGHT_PRESETS.v3 };
+
+// 발매 수 변형(features.sql rel_transform): raw(그대로)·log(ln(1+n))·cap4(최대 4건). 기본값은 사용자 결정 전까지 raw — docs/score_v3_2026-12-01.md
+export const REL_TRANSFORMS = ['raw', 'log', 'cap4'];
+export const DEFAULT_REL_TRANSFORM = 'cap4';   // 사용자 결정 2026-12-01: 1년 발매 4건까지만 셈
 
 export const WEIGHT_FIELDS = [
   { key: 'w_branch', label: '신호 종류 수 (종류−1)', min: 0, max: 5, step: 0.5, isInt: false },
@@ -113,6 +136,7 @@ export const WEIGHT_FIELDS = [
   { key: 'w_venues', label: '최근 2년 서로 다른 공연장 수', min: 0, max: 3, step: 0.5, isInt: false },
   { key: 'w_recent', label: '최근 6개월 활동', min: 0, max: 3, step: 0.5, isInt: false },
   { key: 'w_winner', label: '이미 상 받은 팀과 같은 무대', min: 0, max: 3, step: 0.5, isInt: false },
+  { key: 'w_release', label: '최근 1년 발매 수 (후보 평균 대비)', min: 0, max: 3, step: 0.5, isInt: false },
   { key: 'w_outlets', label: '신인 소개 매체 수', min: 0, max: 3, step: 0.5, isInt: false },
   { key: 'w_context', label: '큰 매거진 수 (약하게)', min: 0, max: 3, step: 0.1, isInt: false },
   { key: 'outlet_cap', label: '매체 수 상한', min: 1, max: 6, step: 1, isInt: true },

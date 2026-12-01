@@ -1,41 +1,41 @@
 {
-  "xref_untargeted_teams": 30578,
-  "xref_full_teams": 30547,
+  "xref_untargeted_teams": 30579,
+  "xref_full_teams": 30535,
   "reassign_scored": {
-    "moved": 495,
+    "moved": 506,
     "copied": 1,
-    "kept": 39677,
-    "unmatched": 106
+    "kept": 39665,
+    "unmatched": 107
   },
   "reassign_all": {
-    "moved": 495,
+    "moved": 506,
     "copied": 1,
-    "kept": 39677,
-    "unmatched": 78119
+    "kept": 39665,
+    "unmatched": 78120
   },
   "base": {
-    "rows": 15749,
-    "hits": 172,
-    "auc_v2": 0.8153760924106112,
+    "rows": 15295,
+    "hits": 174,
+    "auc_v2": 0.8565320205519305,
     "auc_v2_by_cutoff": {
-      "2023-01-01": 0.8434629138664528,
-      "2023-07-01": 0.7951388888888887,
-      "2024-01-01": 0.8071636994121875,
-      "2024-07-01": 0.7727828746177371,
-      "2025-01-01": 0.8126881720430107,
-      "2025-07-01": 0.8610200056353902
+      "2023-01-01": 0.8642157797698521,
+      "2023-07-01": 0.82743393928036,
+      "2024-01-01": 0.8661062351634473,
+      "2024-07-01": 0.8352694968822071,
+      "2025-01-01": 0.8492205078752814,
+      "2025-07-01": 0.8969461643404346
     },
-    "hits50_v2": 38,
-    "auc_cv": 0.8276587920637232,
+    "hits50_v2": 36,
+    "auc_cv": 0.8621087133653381,
     "auc_cv_by_cutoff": {
-      "2023-01-01": 0.8173438559713914,
-      "2023-07-01": 0.7942964480874316,
-      "2024-01-01": 0.8647502854484712,
-      "2024-07-01": 0.8147213727488956,
-      "2025-01-01": 0.8297013142174434,
-      "2025-07-01": 0.8451394759087069
+      "2023-01-01": 0.8573574289528897,
+      "2023-07-01": 0.8132261994002998,
+      "2024-01-01": 0.8966178103970206,
+      "2024-07-01": 0.85439480652601,
+      "2025-01-01": 0.8537367405978785,
+      "2025-07-01": 0.8973192943179301
     },
-    "hits50_cv": 36,
+    "hits50_cv": 40,
     "cv_picks": {
       "2023-01-01": {
         "w_branch": 0,
@@ -47,26 +47,28 @@
         "w_recent": 1,
         "w_venues": 1,
         "w_winner": 0,
-        "w_context": 0.5,
-        "w_collab": 0
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2023-07-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
-        "w_recent": 1,
+        "w_recent": 2,
         "w_venues": 0,
         "w_winner": 1,
-        "w_context": 0,
-        "w_collab": 0
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-01-01": {
-        "w_branch": 3,
+        "w_branch": 1,
         "w_stage": 1,
-        "w_peer": 1,
+        "w_peer": 0,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
@@ -74,7 +76,8 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-07-01": {
         "w_branch": 3,
@@ -87,79 +90,82 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-01-01": {
-        "w_branch": 3,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
         "w_recent": 1,
-        "w_venues": 1,
+        "w_venues": 0,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-07-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
-        "w_recent": 0,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
+        "w_recent": 1,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 0.25,
+        "w_collab": 0,
+        "w_release": 1.0
       }
     }
   },
   "lost_concentration": {
-    "rows": 15749,
-    "hits": 172,
-    "flag_rows": 271,
+    "rows": 15295,
+    "hits": 174,
+    "flag_rows": 282,
     "flag_hits": 7,
-    "hit_share": 0.040697674418604654,
-    "other_share": 0.016948064454002695,
-    "rate_flag": 0.025830258302583026,
-    "rate_rest": 0.01066029202739372
+    "hit_share": 0.040229885057471264,
+    "other_share": 0.018186627868527212,
+    "rate_flag": 0.024822695035460994,
+    "rate_rest": 0.011123692799573703
   },
   "profile_first_release_concentration": {
-    "rows": 15749,
-    "hits": 172,
-    "flag_rows": 6533,
-    "flag_hits": 161,
-    "hit_share": 0.936046511627907,
-    "other_share": 0.40906464659433783,
-    "rate_flag": 0.024644114495637533,
-    "rate_rest": 0.001193576388888889
+    "rows": 15295,
+    "hits": 174,
+    "flag_rows": 6898,
+    "flag_hits": 163,
+    "hit_share": 0.9367816091954023,
+    "other_share": 0.44540704979829376,
+    "rate_flag": 0.023630037692084663,
+    "rate_rest": 0.0013099916636894128
   },
   "A_untargeted_xref": {
-    "rows": 16184,
-    "hits": 165,
-    "auc_v2": 0.8177548787567978,
+    "rows": 15738,
+    "hits": 167,
+    "auc_v2": 0.8646889417164357,
     "auc_v2_by_cutoff": {
-      "2023-01-01": 0.8436406773001683,
-      "2023-07-01": 0.7992359932088287,
-      "2024-01-01": 0.8109112137133153,
-      "2024-07-01": 0.7742227533633911,
-      "2025-01-01": 0.8121662537847508,
-      "2025-07-01": 0.8663523811703319
+      "2023-01-01": 0.8657869552700987,
+      "2023-07-01": 0.8363053496293327,
+      "2024-01-01": 0.8763208453410183,
+      "2024-07-01": 0.8450838414634148,
+      "2025-01-01": 0.8533755942947703,
+      "2025-07-01": 0.9112610642999801
     },
-    "hits50_v2": 38,
-    "auc_cv": 0.8253646687248845,
+    "hits50_v2": 36,
+    "auc_cv": 0.8660524281572014,
     "auc_cv_by_cutoff": {
-      "2023-01-01": 0.8177016826723283,
-      "2023-07-01": 0.7886706740696555,
-      "2024-01-01": 0.8658918431247677,
-      "2024-07-01": 0.8107356908758399,
-      "2025-01-01": 0.8268648499862375,
-      "2025-07-01": 0.8423232716204775
+      "2023-01-01": 0.8581076349716403,
+      "2023-07-01": 0.811837778589697,
+      "2024-01-01": 0.9037420312636453,
+      "2024-07-01": 0.8627232142857144,
+      "2025-01-01": 0.8544453248811412,
+      "2025-07-01": 0.9054585849513703
     },
-    "hits50_cv": 35,
+    "hits50_cv": 41,
     "cv_picks": {
       "2023-01-01": {
         "w_branch": 0,
@@ -171,23 +177,39 @@
         "w_recent": 1,
         "w_venues": 1,
         "w_winner": 0,
-        "w_context": 0.5,
-        "w_collab": 0
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2023-07-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
-        "w_recent": 1,
+        "w_recent": 2,
         "w_venues": 0,
         "w_winner": 1,
-        "w_context": 0,
-        "w_collab": 0
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-01-01": {
+        "w_branch": 1,
+        "w_stage": 1,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 1,
+        "w_venues": 1,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2024-07-01": {
         "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
@@ -198,102 +220,94 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
-      },
-      "2024-07-01": {
-        "w_branch": 3,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 1,
-        "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-01-01": {
-        "w_branch": 3,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
         "w_recent": 1,
-        "w_venues": 1,
+        "w_venues": 0,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-07-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
-        "w_recent": 0,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
+        "w_recent": 1,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 0.25,
+        "w_collab": 0,
+        "w_release": 1.0
       }
     }
   },
   "B_no_profile_debut": {
-    "rows": 23836,
-    "hits": 206,
-    "auc_v2": 0.8094597236949111,
+    "rows": 23832,
+    "hits": 208,
+    "auc_v2": 0.850586931232412,
     "auc_v2_by_cutoff": {
-      "2023-01-01": 0.8045106584994361,
-      "2023-07-01": 0.8151950815795697,
-      "2024-01-01": 0.8150838147821383,
-      "2024-07-01": 0.7937724690345774,
-      "2025-01-01": 0.7905494505494506,
-      "2025-07-01": 0.837646867724295
+      "2023-01-01": 0.8278338137991542,
+      "2023-07-01": 0.8385568961438369,
+      "2024-01-01": 0.8633884448088178,
+      "2024-07-01": 0.8451836610272823,
+      "2025-01-01": 0.8349871109948818,
+      "2025-07-01": 0.8935716606204992
     },
-    "hits50_v2": 31,
-    "auc_cv": 0.834074857765828,
+    "hits50_v2": 34,
+    "auc_cv": 0.8630401486431958,
     "auc_cv_by_cutoff": {
-      "2023-01-01": 0.7572084160276402,
-      "2023-07-01": 0.8323953653345945,
-      "2024-01-01": 0.8702621168568746,
-      "2024-07-01": 0.8470965519583539,
-      "2025-01-01": 0.8245509662751042,
-      "2025-07-01": 0.8729357301424006
+      "2023-01-01": 0.8084194763472282,
+      "2023-07-01": 0.8406103619588363,
+      "2024-01-01": 0.8945594497961786,
+      "2024-07-01": 0.8728995198902607,
+      "2025-01-01": 0.8641872454888483,
+      "2025-07-01": 0.8975648383778224
     },
-    "hits50_cv": 33,
+    "hits50_cv": 41,
     "cv_picks": {
       "2023-01-01": {
-        "w_branch": 0,
-        "w_stage": 3,
+        "w_branch": 1,
+        "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
-        "w_outlets": 1,
-        "w_recent": 1,
+        "w_outlets": 2,
+        "w_recent": 2,
         "w_venues": 0,
         "w_winner": 0,
         "w_context": 0,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2023-07-01": {
         "w_branch": 0,
-        "w_stage": 3,
-        "w_peer": 1,
+        "w_stage": 1,
+        "w_peer": 0,
         "w_dmz": 0,
         "w_gigs": 0,
-        "w_outlets": 1,
-        "w_recent": 1,
+        "w_outlets": 2,
+        "w_recent": 2,
         "w_venues": 0,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-01-01": {
         "w_branch": 0,
-        "w_stage": 1,
+        "w_stage": 2,
         "w_peer": 0,
         "w_dmz": 0,
         "w_gigs": 0,
@@ -302,10 +316,11 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-07-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
@@ -315,88 +330,11 @@
         "w_venues": 1,
         "w_winner": 0,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-01-01": {
-        "w_branch": 0,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 1,
-        "w_collab": 0
-      },
-      "2025-07-01": {
-        "w_branch": 0,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 1,
-        "w_collab": 0
-      }
-    }
-  },
-  "C_both": {
-    "rows": 24138,
-    "hits": 199,
-    "auc_v2": 0.8106234764412129,
-    "auc_v2_by_cutoff": {
-      "2023-01-01": 0.8045095107187398,
-      "2023-07-01": 0.8173137916068508,
-      "2024-01-01": 0.8175992155053068,
-      "2024-07-01": 0.7951678769402762,
-      "2025-01-01": 0.7890562294610273,
-      "2025-07-01": 0.8400942344150774
-    },
-    "hits50_v2": 31,
-    "auc_cv": 0.83372112796149,
-    "auc_cv_by_cutoff": {
-      "2023-01-01": 0.7576513454744911,
-      "2023-07-01": 0.8302244945652949,
-      "2024-01-01": 0.8749826949700047,
-      "2024-07-01": 0.843509810721144,
-      "2025-01-01": 0.8224221222721969,
-      "2025-07-01": 0.8735362997658078
-    },
-    "hits50_cv": 33,
-    "cv_picks": {
-      "2023-01-01": {
-        "w_branch": 0,
-        "w_stage": 3,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 1,
-        "w_recent": 1,
-        "w_venues": 0,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
-      },
-      "2023-07-01": {
-        "w_branch": 0,
-        "w_stage": 3,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 1,
-        "w_recent": 1,
-        "w_venues": 0,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
-      },
-      "2024-01-01": {
-        "w_branch": 0,
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
@@ -406,36 +344,93 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
-      },
-      "2024-07-01": {
-        "w_branch": 0,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 1,
-        "w_collab": 0
-      },
-      "2025-01-01": {
-        "w_branch": 0,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 0,
-        "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-07-01": {
+        "w_branch": 1,
+        "w_stage": 1,
+        "w_peer": 1,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 0,
+        "w_context": 0,
+        "w_collab": 0,
+        "w_release": 1.0
+      }
+    }
+  },
+  "C_both": {
+    "rows": 24138,
+    "hits": 201,
+    "auc_v2": 0.856024987304353,
+    "auc_v2_by_cutoff": {
+      "2023-01-01": 0.8283019607330868,
+      "2023-07-01": 0.8433656772666991,
+      "2024-01-01": 0.8707141209044765,
+      "2024-07-01": 0.8526857722546284,
+      "2025-01-01": 0.8369756680101507,
+      "2025-07-01": 0.904106724657076
+    },
+    "hits50_v2": 33,
+    "auc_cv": 0.8635745494742438,
+    "auc_cv_by_cutoff": {
+      "2023-01-01": 0.8089787467506173,
+      "2023-07-01": 0.8404079724456403,
+      "2024-01-01": 0.8999365482233503,
+      "2024-07-01": 0.8745168653309662,
+      "2025-01-01": 0.855026869682042,
+      "2025-07-01": 0.9025802944128472
+    },
+    "hits50_cv": 39,
+    "cv_picks": {
+      "2023-01-01": {
+        "w_branch": 1,
+        "w_stage": 1,
+        "w_peer": 1,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 0,
+        "w_context": 0,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2023-07-01": {
         "w_branch": 0,
+        "w_stage": 1,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2024-01-01": {
+        "w_branch": 0,
+        "w_stage": 2,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 1,
+        "w_venues": 1,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2024-07-01": {
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
@@ -443,50 +438,66 @@
         "w_outlets": 2,
         "w_recent": 1,
         "w_venues": 1,
-        "w_winner": 0,
+        "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2025-01-01": {
+        "w_branch": 1,
+        "w_stage": 1,
+        "w_peer": 1,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 1,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2025-07-01": {
+        "w_branch": 1,
+        "w_stage": 1,
+        "w_peer": 1,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 0,
+        "w_context": 0,
+        "w_collab": 0,
+        "w_release": 1.0
       }
     }
   },
   "D_untargeted_debut": {
-    "rows": 26672,
-    "hits": 245,
-    "auc_v2": 0.8111695392680662,
+    "rows": 26666,
+    "hits": 247,
+    "auc_v2": 0.8436710093331801,
     "auc_v2_by_cutoff": {
-      "2023-01-01": 0.8052899910812934,
-      "2023-07-01": 0.8326830092983939,
-      "2024-01-01": 0.8383776645915867,
-      "2024-07-01": 0.7927413857554368,
-      "2025-01-01": 0.7783260327362185,
-      "2025-07-01": 0.8195991521454679
+      "2023-01-01": 0.8252180745515322,
+      "2023-07-01": 0.852631756985319,
+      "2024-01-01": 0.8742079979471152,
+      "2024-07-01": 0.8335011203845027,
+      "2025-01-01": 0.8134805916528672,
+      "2025-07-01": 0.8629865144777438
     },
-    "hits50_v2": 29,
-    "auc_cv": 0.8260094145665445,
+    "hits50_v2": 38,
+    "auc_cv": 0.8571515578016774,
     "auc_cv_by_cutoff": {
-      "2023-01-01": 0.7678953183445812,
-      "2023-07-01": 0.8401115807269655,
-      "2024-01-01": 0.8698434257687228,
-      "2024-07-01": 0.8358877381240336,
-      "2025-01-01": 0.8127439450495131,
-      "2025-07-01": 0.8295744793854503
+      "2023-01-01": 0.824893126822837,
+      "2023-07-01": 0.8562106758676679,
+      "2024-01-01": 0.8874460834814502,
+      "2024-07-01": 0.8640058887842477,
+      "2025-01-01": 0.8445086867439446,
+      "2025-07-01": 0.8658448851099168
     },
-    "hits50_cv": 30,
+    "hits50_cv": 38,
     "cv_picks": {
       "2023-01-01": {
-        "w_branch": 0,
-        "w_stage": 2,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 1,
-        "w_recent": 1,
-        "w_venues": 0,
-        "w_winner": 0,
-        "w_context": 0,
-        "w_collab": 0
-      },
-      "2023-07-01": {
         "w_branch": 0,
         "w_stage": 1,
         "w_peer": 1,
@@ -497,11 +508,40 @@
         "w_venues": 0,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2023-07-01": {
+        "w_branch": 0,
+        "w_stage": 1,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2024-01-01": {
         "w_branch": 0,
-        "w_stage": 1,
+        "w_stage": 2,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 1,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2024-07-01": {
+        "w_branch": 0,
+        "w_stage": 2,
         "w_peer": 0,
         "w_dmz": 0,
         "w_gigs": 0,
@@ -510,67 +550,57 @@
         "w_venues": 1,
         "w_winner": 1,
         "w_context": 1,
-        "w_collab": 0
-      },
-      "2024-07-01": {
-        "w_branch": 0,
-        "w_stage": 1,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 1,
-        "w_context": 1,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       },
       "2025-01-01": {
-        "w_branch": 0,
+        "w_branch": 1,
+        "w_stage": 2,
+        "w_peer": 0,
+        "w_dmz": 0,
+        "w_gigs": 0,
+        "w_outlets": 2,
+        "w_recent": 2,
+        "w_venues": 0,
+        "w_winner": 2,
+        "w_context": 1,
+        "w_collab": 0,
+        "w_release": 1.0
+      },
+      "2025-07-01": {
+        "w_branch": 1,
         "w_stage": 1,
         "w_peer": 1,
         "w_dmz": 0,
         "w_gigs": 0,
         "w_outlets": 2,
-        "w_recent": 1,
-        "w_venues": 1,
-        "w_winner": 1,
-        "w_context": 1,
-        "w_collab": 0
-      },
-      "2025-07-01": {
-        "w_branch": 0,
-        "w_stage": 3,
-        "w_peer": 1,
-        "w_dmz": 0,
-        "w_gigs": 0,
-        "w_outlets": 2,
-        "w_recent": 1,
+        "w_recent": 2,
         "w_venues": 0,
         "w_winner": 1,
         "w_context": 0,
-        "w_collab": 0
+        "w_collab": 0,
+        "w_release": 1.0
       }
     }
   },
   "D_debut_known_concentration": {
-    "rows": 26672,
-    "hits": 245,
+    "rows": 26666,
+    "hits": 247,
     "flag_rows": 9649,
     "flag_hits": 210,
-    "hit_share": 0.8571428571428571,
-    "other_share": 0.35717258864040563,
+    "hit_share": 0.8502024291497976,
+    "other_share": 0.3572807449184299,
     "rate_flag": 0.021763913358897297,
-    "rate_rest": 0.0020560418257651414
+    "rate_rest": 0.0021742962919433506
   },
   "B_added_concentration": {
-    "rows": 23836,
-    "hits": 206,
-    "flag_rows": 8764,
+    "rows": 23832,
+    "hits": 208,
+    "flag_rows": 9233,
     "flag_hits": 45,
-    "hit_share": 0.21844660194174756,
-    "other_share": 0.3689801100296234,
-    "rate_flag": 0.005134641716111364,
-    "rate_rest": 0.010682059447983014
+    "hit_share": 0.21634615384615385,
+    "other_share": 0.3889265154080596,
+    "rate_flag": 0.004873822159644752,
+    "rate_rest": 0.01116514829782862
   }
 }

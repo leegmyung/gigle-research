@@ -43,6 +43,8 @@ export function whyParts(r, ctx = {}) {
   if (n('recent180') >= 2 && n('pts_recent') > 0) parts.push({ key: 'recent', level: n('recent180'), text: `최근 6개월 ${r.recent180}건` });
   if (n('outlets') >= 1 && n('pts_outlets') > 0) parts.push({ key: 'outlets', level: n('outlets'), text: `신인 소개 매체 ${r.outlets}곳` });
   if (n('context_outlets') >= 1 && n('pts_context') > 0) parts.push({ key: 'context', level: n('context_outlets'), text: `큰 매거진 ${r.context_outlets}곳` });
+  // 점수 v3 (2026-12-01): 발매 수가 후보 평균보다 많아 점수가 오른 팀만
+  if (n('rel12') >= 1 && n('pts_release') > 0) parts.push({ key: 'release', level: n('rel12'), text: `최근 1년 발매 ${r.rel12}건` });
   if (n('n_branch') >= 2 && parts.length < MAX_PARTS) parts.push({ key: 'branch', level: n('n_branch'), text: `${r.n_branch}종류(공연·매거진·선정)에서 언급` });
 
   if (r.first_release && ctx.asOf) {

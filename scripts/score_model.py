@@ -1,6 +1,6 @@
 """학습 모델 비교 + 리드타임 + 점수 안정성 → docs/score_model.md
 
-1) 손 공식(점수 v2, lab_sql.DEFAULTS)과 학습 모델(로지스틱 회귀, numpy 경사하강 + L2)을
+1) 손 공식(지금 기본 점수 v3 = v2 + 최근 12개월 발매 수, lab_sql.DEFAULTS)과 학습 모델(로지스틱 회귀, numpy 경사하강 + L2)을
    score_tune 과 같은 기준일 6개·같은 후보군·같은 지표(등급 가중 AUC, 상위 20·50 적중)로 비교한다.
    '기준일 하나 빼고 학습 → 뺀 기준일 채점'. 특징 표준화와 L2 강도 고르기는 학습 기준일로만 한다(누수 금지).
 2) 리드타임: 정답 팀마다 '첫 신호 → 첫 정답' 개월 수를 출처·장르·정답 등급별로 (중앙값·사분위).
@@ -61,7 +61,8 @@ def feature_vector(r: dict) -> List[float]:
 
 
 def v2_weights() -> Dict[str, float]:
-    return {k: float(lab_sql.DEFAULTS[k]) for k, _ in st.V0_WEIGHTS}
+    """지금 기본 손 공식 가중치(점수 v3 = v2 + 발매 수). 학습 모델 특징(FEATURES)에는 발매 수가 없다 — weight_vector 는 v2 부분만."""
+    return st.default_weights()
 
 
 def fit_standardizer(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
@@ -234,10 +235,12 @@ def grid_table(data: Dict[str, List[dict]]) -> Tuple[List[dict], Dict[str, Dict[
     grid = [dict(zip(space, combo)) for combo in itertools.product(*space.values())]
     grid = [w for w in grid if any(w.values())]
     wmat = np.array([weight_vector(w) for w in grid]).T                       # 특징 × 후보
+    wrel = np.array([float(w.get(st.RELEASE_KEY, 0)) for w in grid])          # 점수 v3 발매 수 (격자에선 기본값 고정)
     table: Dict[str, Dict[str, Optional[float]]] = {str(i): {} for i in range(len(grid))}
     for c, rows in data.items():
         with np.errstate(all="ignore"):      # macOS Accelerate 의 가짜 경고 (값은 테스트로 손 공식과 같음을 확인)
-            s = np.round(np.array([feature_vector(r) for r in rows]) @ wmat, SCORE_DECIMALS)
+            rel = np.array([float(r.get("release_z") or 0) for r in rows])
+            s = np.round(np.array([feature_vector(r) for r in rows]) @ wmat + np.outer(rel, wrel), SCORE_DECIMALS)
         ties = np.array(st.tie_ranks([r["team_key"] for r in rows], [r.get("last_seen") for r in rows]))
         aucs = weighted_auc_matrix(s, np.array([float(r.get("hit_weight") or 0) for r in rows]), ties)
         for i, v in enumerate(aucs):
@@ -388,7 +391,7 @@ def festival_board_line(fv: Optional[dict]) -> str:
         return ""
     a2, acv, f2, fcv, fg = vals
     d = fe.get("v2_minus_gigs") or []
-    gap = (f", v2 − 공연 수만 {d[0]:+.3f} (95% 구간 {d[1]:+.3f} ~ {d[2]:+.3f})"
+    gap = (f", v3 − 공연 수만 {d[0]:+.3f} (95% 구간 {d[1]:+.3f} ~ {d[2]:+.3f})"
            if len(d) == 3 and all(isinstance(x, (int, float)) for x in d) else "")
     return (f"- **두 번째 검증 지표 — 수상·선정 판 {a2:.3f} (교차 검증 {acv:.3f}) · 페스티벌 판 {f2:.3f} (교차 검증 {fcv:.3f})** — "
             f"페스티벌 판은 큰 페스티벌 본무대 첫 출연만 정답으로 채점한 것(정답에는 섞지 않음). 기준선 공연 수만 {fg:.3f}{gap} "
@@ -516,39 +519,41 @@ def section_models(data: Dict[str, List[dict]]) -> Tuple[List[str], dict]:
         "## 1. 학습 모델 vs 손 공식 (기준일 하나 빼고 학습 → 뺀 기준일 채점)", "",
         f"기준일 6개({', '.join(cutoffs)}), 관찰 {st.HORIZON_MONTHS}개월. 후보군·특징·지표는 `score_tune`과 같다"
         f"(앱·[점수 교차 검증](score_tuning.md)·[방법론](methods.md)과 같은 계산). 6개 기준일을 합치면 후보 {n_total:,}행, 정답 {pos_total}행.", "",
-        "- **v2 (고정)**: 지금 기본 손 공식(`lab_sql.DEFAULTS`)을 그대로 채점. ⚠️ v2 가중치는 기준일 6개 **전부**를 보고 고른 값이라"
+        "- **v3 (고정)**: 지금 기본 손 공식(`lab_sql.DEFAULTS`)을 그대로 채점. ⚠️ v3의 v2 부분 가중치는 기준일 6개 **전부**를 보고 고른 값이라"
         " 이 열은 '시험 문제를 미리 본' 점수다(공정한 비교 상대가 아니라 참고용). "
-        f"지금 데이터로 6개 전부를 보고 다시 고르면 `{st._fmt_w(grid[best_all])}`(평균 {best_all_mean:.3f})이고 v2는 {mean['v2']:.3f}로 거의 최상위다.",
+        f"지금 데이터로 6개 전부를 보고 다시 고르면 `{st._fmt_w(grid[best_all])}`(평균 {best_all_mean:.3f})이고 v3는 {mean['v2']:.3f}로 거의 최상위다.",
         "- **손 공식 (교차 검증)**: `score_tune`과 같은 가중치 후보 1만여 가지 중, **뺀 기준일을 빼고** 평균 AUC가 가장 높은 것을 골라 채점. "
         "학습 모델과 **공정하게 견줄 상대**.",
+        "- **점수 v3 (2026-12-01)**: v2에 '최근 12개월 발매 수'(기준일마다 표준화, +1점/표준편차)를 더한 판. 손 공식(교차)의 격자도 "
+        "발매 수 가중치는 1로 고정하고 나머지만 고른다. 로지스틱 회귀는 아래 10개 특징만 써서 발매 수가 없다(비교가 v3에 조금 유리).",
         "- **로지스틱 회귀**: 같은 특징 10개(v2와 같은 변환)에 계수를 데이터로 맞춘 모델. numpy 경사하강 + L2 벌점(계수가 너무 커지지 않게 누름), "
         "정답 등급(S3·A2·B1)을 표본 가중치로 쓰고 정답 쪽 총 무게를 비정답 쪽과 같게 맞춤. "
         "특징 표준화(평균 0·표준편차 1)와 L2 강도 고르기는 **학습 기준일 5개로만** 했다 — L2는 그 5개 안에서 다시 하나 빼기로 골랐다(뺀 기준일은 끝까지 안 봄).",
         "- **기준선**: 공연 수만 · 갈래 수만.", "",
-        "| 뺀 기준일 | 후보 | 정답 | AUC v2(고정) | AUC 손 공식(교차) | AUC 로지스틱 | AUC 공연 수만 | AUC 갈래 수만 | 상위20 v2 / 손 / 로지 | 상위50 v2 / 손 / 로지 |",
+        "| 뺀 기준일 | 후보 | 정답 | AUC v3(고정) | AUC 손 공식(교차) | AUC 로지스틱 | AUC 공연 수만 | AUC 갈래 수만 | 상위20 v3 / 손 / 로지 | 상위50 v3 / 손 / 로지 |",
         "|---|---|---|---|---|---|---|---|---|---|", *rows_md, "",
         f"- **평균 AUC**: 손 공식(교차) **{mean['grid']:.3f}** · 로지스틱 **{mean['lr']:.3f}** · 공연 수만 {mean['g']:.3f} · "
-        f"갈래 수만 {mean['b']:.3f} · (참고: v2 고정 {mean['v2']:.3f})",
+        f"갈래 수만 {mean['b']:.3f} · (참고: v3 고정 {mean['v2']:.3f})",
         *([fair] if (fair := fair_baseline_line(_load_audit())) else []),
         *([fest] if (fest := festival_board_line(_load_festival_board())) else []),
         f"- **상위 20 / 50 적중 합계**: 손 공식(교차) {hits['grid'][0]} / {hits['grid'][1]} · 로지스틱 {hits['lr'][0]} / {hits['lr'][1]} · "
-        f"(참고: v2 고정 {hits['v2'][0]} / {hits['v2'][1]})",
-        f"- **로지스틱이 이긴 기준일**: 손 공식(교차)보다 {res['wins_lr_grid']}/{len(cutoffs)}, v2 고정보다 {res['wins_lr_v2']}/{len(cutoffs)}",
+        f"(참고: v3 고정 {hits['v2'][0]} / {hits['v2'][1]})",
+        f"- **로지스틱이 이긴 기준일**: 손 공식(교차)보다 {res['wins_lr_grid']}/{len(cutoffs)}, v3 고정보다 {res['wins_lr_v2']}/{len(cutoffs)}",
         f"- **평균 AUC 차이의 95% 구간** (기준일마다 정답·비정답 팀을 {BOOT_REPS}번 다시 뽑은 부트스트랩, 구간이 0을 지나면 '차이가 있다'고 말할 수 없음):",
         f"  - 로지스틱 − 손 공식(교차): {boot_g[0]:+.3f} ({boot_g[1]:+.3f} ~ {boot_g[2]:+.3f})",
-        f"  - 로지스틱 − v2 고정: {boot_v[0]:+.3f} ({boot_v[1]:+.3f} ~ {boot_v[2]:+.3f})", "",
+        f"  - 로지스틱 − v3 고정: {boot_v[0]:+.3f} ({boot_v[1]:+.3f} ~ {boot_v[2]:+.3f})", "",
         "### 1-1. 더 엄격하게: 과거로만 학습", "",
         "위 방식은 뒤 기준일로 학습해 앞 기준일을 채점하기도 한다(`score_tune`과 같은 한계). "
         f"그래서 **학습 기준일의 관찰 기간({st.HORIZON_MONTHS}개월)이 채점 기준일 전에 끝난 것만** 학습에 쓰는 경우를 따로 쟀다. "
         "학습에 쓸 수 있는 정답이 아주 적어 참고용이다.", "",
-        "| 채점 기준일 | 학습 기준일 | AUC v2(고정) | AUC 손 공식(과거로 고름) | AUC 로지스틱 | 상위50 v2 / 손 / 로지 |",
+        "| 채점 기준일 | 학습 기준일 | AUC v3(고정) | AUC 손 공식(과거로 고름) | AUC 로지스틱 | 상위50 v3 / 손 / 로지 |",
         "|---|---|---|---|---|---|", *fwd_md, "",
         f"### 1-2. 계수 (기준일 6개 전체로 학습, L2 {full_l2:g})", "",
         "계수 = 표준화된 특징이 1(표준편차 하나)만큼 클 때 정답 가능성(로그 오즈)이 얼마나 오르는지. "
         "'기준일별 범위'는 하나 빼고 학습한 6번의 계수 최소~최대이고, 부호가 바뀌면 그 특징의 방향은 믿기 어렵다. "
-        "'비중'은 |계수|를 합이 100%가 되게 나눈 것이고, v2 비중은 v2 가중치에 특징 표준편차를 곱해 같은 단위로 바꾼 것. "
+        "'비중'은 |계수|를 합이 100%가 되게 나눈 것이고, v3 비중은 v3 가중치(v2 부분)에 특징 표준편차를 곱해 같은 단위로 바꾼 것. "
         "DMZ는 '제외' 출처라 특징값이 늘 0이다.", "",
-        "| 특징 | 계수 | 기준일별 범위 | 부호 | 로지스틱 비중 | v2 비중 |", "|---|---|---|---|---|---|", *coef_md, "",
+        "| 특징 | 계수 | 기준일별 범위 | 부호 | 로지스틱 비중 | v3 비중 |", "|---|---|---|---|---|---|", *coef_md, "",
     ]
     summary = {"mean": mean, "hits": hits, "boot_g": boot_g, "boot_v": boot_v, "shares": coefs,
                "l2s": res["l2s"], "pos_total": pos_total, "best_all": grid[best_all]}
@@ -560,23 +565,23 @@ def section_models(data: Dict[str, List[dict]]) -> Tuple[List[str], dict]:
     return lines + interpret_models(summary), summary
 
 
-OPTIMISM_TOL = 0.005   # v2 고정과 교차 검증 차이가 이보다 작으면 '거의 같다'
+OPTIMISM_TOL = 0.005   # v3 고정과 교차 검증 차이가 이보다 작으면 '거의 같다'
 
 
 def _optimism_text(mean: dict, optimism: float, fair_gap: Optional[float]) -> str:
-    """해석 2번: v2 고정(고를 때 본 시점) vs 손 공식 교차(안 본 시점) — 방향에 맞게, 같은 기준 판 몫은 결과 파일 값으로."""
+    """해석 2번: v3 고정(고를 때 본 시점) vs 손 공식 교차(안 본 시점) — 방향에 맞게, 같은 기준 판 몫은 결과 파일 값으로."""
     v2, grid = mean["v2"], mean["grid"]
     if optimism > OPTIMISM_TOL:
-        head = (f"**v2 숫자는 부풀려져 있다**: 같은 손 공식이라도 고를 때 본 시점에서 채점하면(v2 고정 {v2:.3f}) "
+        head = (f"**v3 숫자는 부풀려져 있다**: 같은 손 공식이라도 고를 때 본 시점에서 채점하면(v3 고정 {v2:.3f}) "
                 f"안 본 시점에서 채점할 때(손 공식 교차 {grid:.3f})보다 **{optimism:.3f}** 높다. "
-                f"앱·문서의 v2 AUC는 새 시점에서 기대할 실제 성능보다 이만큼 높게 읽어야 한다(실제 기대치는 {grid:.2f} 안팎).")
+                f"앱·문서의 v3 AUC는 새 시점에서 기대할 실제 성능보다 이만큼 높게 읽어야 한다(실제 기대치는 {grid:.2f} 안팎).")
     elif optimism < -OPTIMISM_TOL:
-        head = (f"**지금 데이터에서는 v2 가중치가 최선이 아니다**: v2 고정({v2:.3f})이 기준일마다 다시 고른 손 공식(교차 {grid:.3f})보다 "
-                f"**{-optimism:.3f}** 낮다 — v2는 이전 데이터로 고른 가중치라, 데이터가 바뀐 뒤엔 새로 고른 가중치가 안 본 시점에서도 더 잘 맞는다"
+        head = (f"**지금 데이터에서는 v3 가중치가 최선이 아니다**: v3 고정({v2:.3f})이 기준일마다 다시 고른 손 공식(교차 {grid:.3f})보다 "
+                f"**{-optimism:.3f}** 낮다 — v3(v2 부분)는 이전 데이터로 고른 가중치라, 데이터가 바뀐 뒤엔 새로 고른 가중치가 안 본 시점에서도 더 잘 맞는다"
                 "(→ [점수 재검토](data/score_review.json) 변경 제안). 다만 상위 50 적중은 따로 본다(1절 표).")
     else:
-        head = f"**v2 고정({v2:.3f})과 손 공식 교차({grid:.3f})가 거의 같다** — 가중치를 다시 골라도 안 본 시점 성적은 비슷하다."
-    tail = (f" 여기에 더해 신인 판정을 모든 팀에 같은 기준으로 맞추면 v2 AUC가 {fair_gap:.3f} 더 내려간다(1절 '같은 기준 판')."
+        head = f"**v3 고정({v2:.3f})과 손 공식 교차({grid:.3f})가 거의 같다** — 가중치를 다시 골라도 안 본 시점 성적은 비슷하다."
+    tail = (f" 여기에 더해 신인 판정을 모든 팀에 같은 기준으로 맞추면 v3 AUC가 {fair_gap:.3f} 더 내려간다(1절 '같은 기준 판')."
             if isinstance(fair_gap, (int, float)) else "")
     return head + tail
 
@@ -597,7 +602,7 @@ def interpret_models(sm_: dict) -> List[str]:
     flips = [label[n] for n, (_, _, lo, hi) in sm_["shares"].items() if lo < 0 < hi]
     negs = [label[n] for n, (_, _, lo, hi) in sm_["shares"].items() if hi < 0]
     gaps = sorted(((lr - v2, n) for n, (lr, v2, _, _) in sm_["shares"].items() if abs(lr - v2) >= 0.10), reverse=True)
-    gap_txt = "; ".join(f"{label[n]} — 로지스틱 {sm_['shares'][n][0] * 100:.0f}% vs v2 {sm_['shares'][n][1] * 100:.0f}%"
+    gap_txt = "; ".join(f"{label[n]} — 로지스틱 {sm_['shares'][n][0] * 100:.0f}% vs v3 {sm_['shares'][n][1] * 100:.0f}%"
                         for _, n in gaps) or "없음"
     l2s = sm_["l2s"]
     return [
@@ -616,9 +621,9 @@ def interpret_models(sm_: dict) -> List[str]:
         f"5. **손 공식과 비중이 크게 다른 특징**(10%p 이상): {gap_txt}. "
         "로지스틱 쪽이 무조건 맞다는 뜻은 아니지만, 다음 가중치 점검 때 볼 곳이다.", "",
         "### 1-4. 권고 (바꾸지 않고 제안만)", "",
-        "- **기본 점수는 손 공식(v2)을 유지**한다. 학습 모델이 공정 비교에서 이기지 못했고, 손 공식은 발굴 담당자가 '왜 위에 있나'를 바로 읽을 수 있다.",
+        "- **기본 점수는 손 공식(v3 = v2 + 최근 12개월 발매 수)을 유지**한다. 학습 모델이 공정 비교에서 이기지 못했고, 손 공식은 발굴 담당자가 '왜 위에 있나'를 바로 읽을 수 있다.",
         "- 학습 모델은 **가중치 점검 도구**로 쓴다: 정답이 쌓일 때마다 이 스크립트를 돌려 계수 부호가 뒤집히거나 비중이 크게 벌어지는 특징을 찾는다.",
-        f"- 앱·문서에서 v2 성능을 말할 때는 고를 때 안 본 시점 기준({mean['grid']:.2f} 안팎)을 함께 적는 것을 제안한다.",
+        f"- 앱·문서에서 v3 성능을 말할 때는 고를 때 안 본 시점 기준({mean['grid']:.2f} 안팎)을 함께 적는 것을 제안한다.",
         *([f"- 최근 활동(최근 180일 신호)은 로지스틱에서 꾸준히 플러스이고"
            + (f", 지금 데이터로 전체를 다시 고른 손 공식에도 가중치 {sm_['best_all']['w_recent']:g}로 들어간다"
               if sm_["best_all"].get("w_recent") else "")

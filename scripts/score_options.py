@@ -1,11 +1,13 @@
-"""'점수에 넣을지' 후보 종합 비교 — 같은 확대 검증으로 v2 대비 한 장 (점수 정의는 바꾸지 않음, 메모리에서만)
+"""'점수에 넣을지' 후보 종합 비교 — 같은 확대 검증으로 기본 점수 대비 한 장 (점수 정의는 바꾸지 않음, 메모리에서만)
+
+2026-12-01: (b)가 본 점수(v3)에 들어갔다. 기준은 v3, (b)는 'v3 − v2'로 따로 잰다(같은 정의라 숫자가 예전 (b) 시험과 거의 같아야 함).
 
     .venv/bin/python scripts/score_options.py                 # 부트스트랩 1,000번 → docs/score_options_2026-11-29.md · docs/data/score_options.json
     .venv/bin/python scripts/score_options.py --reps 200 --no-write   # 빨리 보기
 
 후보 (2026-11-29까지 쌓인 것):
   (a) 트랙제로 = 발굴 출처 (메모리에서 signals.role 만 바꿈 — 후보군이 달라짐)
-  (b) 최근 12개월 발매 수 (벅스·포크라노스·뮤즈플랫폼 발매 신호, 기준일 전 1년)
+  (b) 최근 12개월 발매 수 (벅스·포크라노스·뮤즈플랫폼 발매 신호, 기준일 전 1년, 같은 팀·같은 날은 1건 — 12-01 중복 고침)
   (c) 오픈마이크·신인 무대 공연 수 (공연 제목에 오픈마이크·OPEN MIC·루키·rookie·신인·오디션, 기준일 전 3년)
       — 랩 신호에는 공연 제목이 없어 data/raw 공연 원본 제목으로 (팀, 날짜)를 찾아 붙인다
   (d) 추천 가중치 (docs/data/score_review.json recommended — 마지막 점수 재검토 결과를 그대로 읽음)
@@ -58,6 +60,7 @@ RISKS = {"a": "많은 팀을 실어 후보군이 커짐(11-27 시험에선 구�
          "d": "기준일 6개 전체로 고른 값 — 원래 6개 숫자는 낙관적",
          "e": "도시 아는 공연만 · 지방 공연 수집이 2026-11부터 늘어 옛 기준일엔 지방 팀이 적게 잡힘"}
 VERDICT_TEXT = {"now": "지금 바꿀 것", "later": "멜론 수집 뒤 다시 볼 것", "drop": "버릴 것"}
+BASE = lab_sql.SCORE_VERSION   # 비교 기준 = 지금 기본 점수 (2026-12-01부터 v3 = v2 + (b)). (b)는 v3 − v2 로 따로 보여 준다
 
 
 # ---------- 특징 (순수 계산) ----------
@@ -183,10 +186,10 @@ def feature_tables(con, cutoffs: Sequence[str]) -> Tuple[dict, dict]:
     import feature_lab as fl
     import foreign_teams as ft
     from feature_lab_release import _to_date, count_between
-    rel = defaultdict(list)
+    rel = defaultdict(set)   # 같은 팀·같은 날은 1건 (출처 둘이 같은 발매를 각각 실은 중복 제거, 2026-12-01 — features.sql 과 같음)
     q = f"SELECT team_key, signal_date FROM signals WHERE branch = '발매' AND source IN {tuple(RELEASE_SOURCES)}"
     for k, d in con.execute(q).fetchall():
-        rel[k].append(_to_date(d))
+        rel[k].add(_to_date(d))
     sigs, _ = fl.load_events(con)
     all_gigs = fl.gigs(sigs)
     disc_gigs = fl.gigs([s for s in sigs if s["role"] == "discovery"])
@@ -269,37 +272,42 @@ def run(reps: int = REPS) -> dict:
             rows[(b, tz)] = {c: st.features(con, c) for c in cutoffs}
     ftab, fstats = feature_tables(lab_sql.connect(), cutoffs)
     recommended = json.loads(SCORE_REVIEW.read_text(encoding="utf-8")).get("recommended", {})
-    v2 = dict(ve.V2)
-    rec_w = merged_weights(v2, recommended)
-    base_scores = {b: _scores(rows[(b, False)], v2, {}, ftab) for b in ("award", "festival")}
-    chosen = {f: _choose(rows[("award", False)], base_scores["award"], ftab, v2, f) for f in ("b", "c", "e")}
+    v2, base_w = dict(ve.V2), dict(ve.V3)          # 2026-12-01부터 기준 = 지금 기본 점수(v3 = v2 + (b))
+    rec_w = merged_weights(base_w, recommended)
+    v2_scores = {b: _scores(rows[(b, False)], v2, {}, ftab) for b in ("award", "festival")}
+    base_scores = {b: _scores(rows[(b, False)], base_w, {}, ftab) for b in ("award", "festival")}
+    chosen = {"b": _choose(rows[("award", False)], v2_scores["award"], ftab, v2, "b"),   # (b)는 v2 위에서 고른 기록(참고)
+              **{f: _choose(rows[("award", False)], base_scores["award"], ftab, base_w, f) for f in ("c", "e")}}
 
     def variant(trackzero: bool, weights: Dict[str, float], feats: Dict[str, float]) -> dict:
         return {b: _compare(rows[(b, False)], rows[(b, trackzero)], base_scores[b],
                             _scores(rows[(b, trackzero)], weights, feats, ftab), reps) for b in ("award", "festival")}
 
-    results = {}
-    singles = {"a": (True, v2, {}), "b": (False, v2, {"b": chosen["b"]["weight"]}),
-               "c": (False, v2, {"c": chosen["c"]["weight"]}), "d": (False, rec_w, {}),
-               "e": (False, v2, {"e": chosen["e"]["weight"]})}
+    results = {"b": {"label": LABELS["b"] + f" — {BASE}에 들어감 (v2 대비)", "risk": RISKS["b"], "in_base": True,
+                     "weights": {"w_release": base_w.get("w_release", 0)},
+                     **{b: _compare(rows[(b, False)], rows[(b, False)], v2_scores[b], base_scores[b], reps)
+                        for b in ("award", "festival")}}}
+    results["b"]["verdict"] = verdict(results["b"])
+    singles = {"a": (True, base_w, {}), "c": (False, base_w, {"c": chosen["c"]["weight"]}), "d": (False, rec_w, {}),
+               "e": (False, base_w, {"e": chosen["e"]["weight"]})}
     for k, (tz, w, feats) in singles.items():
         if feats and not any(feats.values()):
             results[k] = {"label": LABELS[k], "risk": RISKS[k], "verdict": "drop",
-                          "skipped": "원래 기준일 6개에서 어떤 가중치도 v2보다 낫지 않음(0 선택)"}
+                          "skipped": f"원래 기준일 6개에서 어떤 가중치도 {BASE}보다 낫지 않음(0 선택)"}
             continue
         results[k] = {"label": LABELS[k], "risk": RISKS[k], "weights": {f"w_{f}": v for f, v in feats.items()},
                       **variant(tz, w, feats)}
         results[k]["verdict"] = verdict(results[k])
-    keep = [k for k in "abcde" if results[k]["verdict"] in ("now", "later")]
+    keep = [k for k in "acde" if results[k]["verdict"] in ("now", "later")]   # (b)는 이미 기본 점수에 있어 조합에서 뺌
     for name, parts in combos_for(keep).items():
-        feats = {f: chosen[f]["weight"] for f in ("b", "c", "e") if f in parts}
+        feats = {f: chosen[f]["weight"] for f in ("c", "e") if f in parts}
         res = {"label": "조합 " + " + ".join(LABELS[p].split(" ")[0] for p in parts), "risk": "단독 위험을 모두 가짐",
                "weights": {f"w_{f}": v for f, v in feats.items()},
-               **variant("a" in parts, rec_w if "d" in parts else v2, feats)}
+               **variant("a" in parts, rec_w if "d" in parts else base_w, feats)}
         res["verdict"] = verdict(res)
         results[name] = res
     meta = json.loads((lab_sql.DATA_DIR / "meta.json").read_text(encoding="utf-8"))
-    return {"data_end": meta.get("data_end"), "reps": reps, "cutoffs": cutoffs, "chosen": chosen,
+    return {"base": BASE, "data_end": meta.get("data_end"), "reps": reps, "cutoffs": cutoffs, "chosen": chosen,
             "recommended": recommended, "feature_stats": fstats, "results": results,
             "positives": {b: int(sum(int(r["is_hit"]) for rs in rows[(b, False)].values() for r in rs))
                           for b in ("award", "festival")}}
@@ -315,7 +323,9 @@ def render(out: dict) -> str:
              f"부트스트랩 {out['reps']:,}번. **점수 정의는 바꾸지 않았다** — 모두 메모리 시험이고, 바꿀지는 사용자가 정한다.",
              f"> 정답 행(기준일 10개 합): 수상·선정 판 {p['award']} · 페스티벌 판 {p['festival']}. "
              "방법은 [확대 검증](validation_expand_2026-11-29.md)과 같다(기준일 10개, 안 본 2021~2022 기준일 4개 따로).", "",
-             "## 0. 한 장 표 (v2 대비 AUC 차이 [95% 구간])", "",
+             f"> 2026-12-01부터 비교 기준은 **지금 기본 점수({out.get('base', 'v2')})**다. (b) 최근 12개월 발매 수는 v3에 들어가 있어 "
+             "'v3 − v2'로 따로 적는다(조합에서도 뺀다).", "",
+             f"## 0. 한 장 표 ({out.get('base', 'v2')} 대비 AUC 차이 [95% 구간], (b)만 v3 − v2)", "",
              "| 후보 | 수상·선정 판 기준일 10개 | 안 본 기준일 4개 | 상위 50 적중 (10개 합) | 페스티벌 판 10개 | 위험 |",
              "|---|---|---|---|---|---|"]
     for k in order:
@@ -329,7 +339,7 @@ def render(out: dict) -> str:
     lines += ["", "규칙: '지금 바꿀 것'은 기준일 10개와 안 본 4개 모두 구간이 0 위이고 페스티벌 판이 분명히 나빠지지 않는 것. "
               f"'버릴 것'은 10개 차이가 0 이하이거나 안 본 4개에서 {UNSEEN_WORSE} 넘게 나빠지는 것. "
               "나머지는 데이터(멜론 프로필·발매 이력)가 늘면 다시 잰다.", "",
-              "## 2. 고른 가중치 (원래 기준일 6개 평균 AUC, 0 = v2)", ""]
+              f"## 2. 고른 가중치 (원래 기준일 6개 평균 AUC, 0 = 기준 그대로 — (b)는 v2 위에서, 나머지는 {out.get('base', 'v2')} 위에서)", ""]
     lines += [f"- {LABELS[f]}: **{c['weight']:+g}점/표준편차** · " + " · ".join(f"{k}: {v}" for k, v in c["fit_original6"].items())
               for f, c in out["chosen"].items()]
     fs = out["feature_stats"]
@@ -337,7 +347,7 @@ def render(out: dict) -> str:
               f"- (b) 발매 신호가 있는 팀 {fs['release_teams']:,} · (c) 신인 무대 공연 원본 (팀, 날짜) {fs['rookie_pairs']:,}쌍 → "
               f"랩 공연 신호와 맞은 것 {fs['rookie_matched_gigs']:,}건", "",
               "## 3. 자세한 숫자", "",
-              "| 후보 | 판 | 범위 | v2 AUC | 새 AUC | 정답 행 v2→새 | 상위 50 v2→새 |", "|---|---|---|---|---|---|---|"]
+              "| 후보 | 판 | 범위 | 기준 AUC | 새 AUC | 정답 행 기준→새 | 상위 50 기준→새 |", "|---|---|---|---|---|---|---|"]
     for k in order:
         r = res[k]
         if r.get("skipped"):
@@ -380,12 +390,12 @@ def promotion_sql(keys: Sequence[str]) -> List[str]:
 
 
 def run_promotion(reps: int = REPS) -> dict:
-    """검증 대기 출처를 메모리에서만 발굴로 바꿔(가중치는 v2 그대로) 수상·선정 판·페스티벌 판을 v2와 짝 비교."""
+    """검증 대기 출처를 메모리에서만 발굴로 바꿔(가중치는 기본 점수 그대로) 수상·선정 판·페스티벌 판을 기본 점수와 짝 비교."""
     import score_tune as st
     import validation_expand as ve
     cutoffs = ve.CUTOFFS_EARLY + ve.CUTOFFS_ORIGINAL
     fest = festival_rows()
-    v2 = dict(ve.V2)
+    v2 = dict(ve.V3)   # 이름은 옛 그대로 — 2026-12-01부터 지금 기본 점수(v3)
 
     def rows_for(board: str, keys: Sequence[str]) -> dict:
         con = board_con(board, False, fest)
@@ -413,9 +423,9 @@ def render_promotion(out: dict) -> str:
     lines = ["# 검증 대기 출처를 '발굴'로 바꾸면 — 확대 검증 (2026-11-29)", "",
              f"> 자동 생성: `scripts/score_options.py --promotion` (테스트 `tests/test_score_options_promotion.py`) · 랩 데이터 기준일 "
              f"{out['data_end']} · 부트스트랩 {out['reps']:,}번. 출처 역할·점수는 **바꾸지 않았다**(메모리 시험) — 승격은 제안만, 결정은 사용자.",
-             f"> 정답 행(기준일 10개 합): 수상·선정 판 {p['award']} · 페스티벌 판 {p['festival']}. 가중치는 v2 그대로, 바뀌는 것은 "
+             f"> 정답 행(기준일 10개 합): 수상·선정 판 {p['award']} · 페스티벌 판 {p['festival']}. 가중치는 기본 점수({BASE}) 그대로, 바뀌는 것은 "
              "발굴 신호(후보군·공연 수·공연장 수 등 특징)뿐. 출처별 성적은 [검증 대기 출처 성적표](pending_sources_2026-11-29.md).", "",
-             "## 0. 한 장 표 (v2 대비 AUC 차이 [95% 구간])", "",
+             f"## 0. 한 장 표 ({BASE} 대비 AUC 차이 [95% 구간])", "",
              "| 후보 | 수상·선정 판 기준일 10개 | 안 본 기준일 4개 | 상위 50 적중 (10개 합) | 페스티벌 판 10개 | 위험 |",
              "|---|---|---|---|---|---|"]
     lines += [table_row(k, res[k]) for k in PROMO_SETS]
@@ -427,7 +437,7 @@ def render_promotion(out: dict) -> str:
     lines += ["", "규칙은 [점수 후보 종합 비교](score_options_2026-11-29.md)와 같다 — '지금 바꿀 것'은 기준일 10개와 안 본 기준일 4개 "
               "모두 구간이 0 위이고 페스티벌 판이 분명히 나빠지지 않는 것.", "",
               "## 2. 자세한 숫자 (수상·선정 판 · 페스티벌 판, 안 본 기준일 따로)", "",
-              "| 후보 | 판 | 범위 | v2 AUC | 새 AUC | 정답 행 v2→새 | 상위 50 v2→새 |", "|---|---|---|---|---|---|---|"]
+              "| 후보 | 판 | 범위 | 기준 AUC | 새 AUC | 정답 행 기준→새 | 상위 50 기준→새 |", "|---|---|---|---|---|---|---|"]
     for k in PROMO_SETS:
         r = res[k]
         for b, bl in (("award", "수상·선정"), ("festival", "페스티벌")):

@@ -206,7 +206,7 @@ def variant_result(con, cv: bool) -> dict:
     import lab_sql
     import score_tune as st
     data = {c: st.features(con, c) for c in st.CUTOFFS}
-    w2 = {k: float(lab_sql.DEFAULTS[k]) for k, _ in st.V0_WEIGHTS}
+    w2 = st.default_weights()   # 지금 기본 점수(v3) — 키 이름 auc_v2 는 옛 이름 그대로
     ev = st.evaluate(data, w2)
     out = {"rows": sum(len(v) for v in data.values()), "hits": sum(int(r["is_hit"]) for v in data.values() for r in v),
            "auc_v2": mean_auc(ev), "auc_v2_by_cutoff": {c: ev[c]["auc"] for c in ev},

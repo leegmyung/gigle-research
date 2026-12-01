@@ -30,7 +30,7 @@ scored AS (
     FROM lab_scored(DATE {{as_of}}, {{lookback_years}}, {{newcomer_years}}, {{exclude_famous}},
                     'any', 1, '', {{branches}},
                     {{w_branch}}, {{w_stage}}, {{w_peer}}, {{w_dmz}}, {{w_gigs}}, {{w_outlets}}, {{outlet_cap}},
-                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}})
+                    {{w_recent}}, {{w_venues}}, {{w_winner}}, {{w_context}}, {{w_collab}}, w_release := {{w_release}}, rel_transform := {{rel_transform}})
 ),
 -- ↓ 발굴 단계: discovery_stage.sql 의 mention·ment·past_out·stage 와 같은 정의 (바꿀 땐 두 곳 같이)
 mention AS (

@@ -127,7 +127,7 @@ def main() -> int:
     res = st.tune()
     st.main(res)                                    # docs/score_tuning.md 같은 결과로 갱신
     defaults = default_weights(lab_sql.DEFAULTS, st.GRID)
-    cmp = compare(res, defaults, st.evaluate(res["data"], defaults), st.CUTOFFS)
+    cmp = compare(res, defaults, st.evaluate(res["data"], st.default_weights()), st.CUTOFFS)   # GRID 에 w_release(고정) 포함
     report = build_report(cmp, date.today().isoformat(), _load(OUT))
     fv = _load(FESTIVAL)
     report["festival_board"] = festival_section(fv)

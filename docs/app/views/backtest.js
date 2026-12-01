@@ -268,12 +268,13 @@ export async function renderBacktestView(root) {
         <div>
           <div class="small muted" style="font-weight:700;margin-bottom:6px;">점수 가중치 (전체 화면 공통 적용)</div>
           <div class="preset-bar" role="group" aria-label="점수 가중치 프리셋">
-            <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v2' ? 'btn-active' : ''}" data-weight-preset="v2">v2 (기본, 정제 후 교차 검증)</button>
+            <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v3' ? 'btn-active' : ''}" data-weight-preset="v3">v3 (기본, v2 + 최근 1년 발매 수)</button>
+            <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v2' ? 'btn-active' : ''}" data-weight-preset="v2">v2</button>
             <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v1' ? 'btn-active' : ''}" data-weight-preset="v1">v1</button>
             <button type="button" class="btn btn-sm ${getMatchingWeightPreset(c) === 'v0' ? 'btn-active' : ''}" data-weight-preset="v0">v0</button>
           </div>
           <p class="preset-note">
-            기본값 v2는 출처 정제 뒤 기준일 빼기 교차 검증으로 고른 가중치예요${tuningSummary?.aucLine ? ` (${escapeHtml(tuningSummary.aucLine)})` : ' (교차 검증 결과는 문서 참고)'}.
+            기본값 v3는 v2(출처 정제 뒤 기준일 빼기 교차 검증으로 고른 가중치)에 '최근 1년 발매 수'(후보 평균보다 많으면 +, 적으면 −)를 더한 판이에요${tuningSummary?.aucLine ? ` (${escapeHtml(tuningSummary.aucLine)})` : ' (교차 검증 결과는 문서 참고)'}.
             고정 v2를 전체 기준일에 다시 채점한 수치는 고를 때 본 기준일이 섞여 과장되므로, 고를 때 뺀 기준일 교차 검증 수치를 기준으로 보세요.
             ${tuningSummary?.fairLine ? `<br><strong>AUC 같은 기준 판:</strong> ${escapeHtml(tuningSummary.fairLine)}` : ''}
             ${tuningSummary?.festLine ? `<br><strong>두 번째 검증 지표:</strong> ${escapeHtml(tuningSummary.festLine)}` : ''}

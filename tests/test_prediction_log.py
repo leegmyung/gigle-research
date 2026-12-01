@@ -27,6 +27,19 @@ class ReasonTest(unittest.TestCase):
         self.assertEqual(pl.reason_line(ROWS[0]), "공연장 다양성 2.0 · 수상 팀과 같은 무대 2.0")
         self.assertEqual(pl.reason_line(_row("z", 0.0)), "점수 구성 없음")
 
+    def test_release_component_named_with_count(self):
+        """점수 v3: 발매 수 점수가 크면 '최근 1년 발매 N건'으로 (음수 점수는 이유가 아님)."""
+        row = {**_row("r", 4.0, venues=1.4, release=2.3), "rel12": 7}
+        self.assertEqual(pl.reason_line(row), "최근 1년 발매 7건 2.3 · 공연장 다양성 1.4")
+        self.assertEqual(pl.reason_line({**_row("s", 1.0, release=-0.4), "rel12": 0}), "점수 구성 없음")
+
+    def test_freeze_records_score_version_v3_by_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            meta = {k: v for k, v in META.items() if k != "score_version"}
+            pl.freeze(ROWS, ["a", "b", "c"], "2026-12-07", meta, Path(d))
+            data = json.loads((Path(d) / "2026-12-07.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["score_version"], "v3")
+
 
 class FreezeTest(unittest.TestCase):
     def test_writes_once_and_never_overwrites(self):

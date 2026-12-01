@@ -216,7 +216,7 @@ def connect(extra: Sequence[dict], replace: bool = False):
 
 
 def _feature_matrix(rows: Sequence[dict]):
-    """st.score 와 같은 변환을 한 특징 행렬 (열 = V0_WEIGHTS 순서)."""
+    """st.score 와 같은 변환을 한 특징 행렬 (열 = st.SCORE_KEYS 순서 — V0_WEIGHTS + 발매 수)."""
     import numpy as np
     cap = st.OUTLET_CAP
     cols = {"w_branch": lambda f: f["n_branch"] - 1, "w_stage": lambda f: f["best_stage"],
@@ -224,14 +224,15 @@ def _feature_matrix(rows: Sequence[dict]):
             "w_gigs": lambda f: np.log1p(f["gigs_1y"]), "w_outlets": lambda f: min(f["outlets"], cap),
             "w_recent": lambda f: np.log1p(f["recent180"]), "w_venues": lambda f: np.log1p(f["venues"]),
             "w_winner": lambda f: f["peer_winner"], "w_context": lambda f: min(f.get("context_outlets", 0) or 0, cap),
-            "w_collab": lambda f: np.log1p(f.get("collab_est", 0) or 0)}
-    return np.array([[float(cols[k](r)) for k, _ in st.V0_WEIGHTS] for r in rows])
+            "w_collab": lambda f: np.log1p(f.get("collab_est", 0) or 0),
+            st.RELEASE_KEY: lambda f: float(f.get("release_z") or 0)}   # 점수 v3 발매 수 (SQL 이 기준일별 표준화)
+    return np.array([[float(cols[k](r)) for k in st.SCORE_KEYS] for r in rows])
 
 
 def grid_eval(data: Dict[str, List[dict]], grid: Sequence[dict], chunk: int = 400):
     """가중치 후보 전체를 행렬로 한 번에 채점 — st.evaluate 와 같은 앱 순서 가중 AUC·상위 50 적중 (빠른 판)."""
     import numpy as np
-    keys = [k for k, _ in st.V0_WEIGHTS]
+    keys = list(st.SCORE_KEYS)
     W = np.array([[float(w.get(k, 0)) for k in keys] for w in grid])
     ties = st.data_ties(data)
     auc = {c: np.empty(len(grid)) for c in data}
@@ -277,7 +278,7 @@ def run_variant(con) -> dict:
     res = fast_tune(con)
     data, evals, picks, ref = res["data"], res["evals"], res["picks"], res["ref_evals"]
     ties = st.data_ties(data)
-    v2w = {k: float(lab_sql.DEFAULTS[k]) for k, _ in st.V0_WEIGHTS}
+    v2w = st.default_weights()   # 지금 기본 점수(v3) — JSON 키 이름 auc_v2 등은 옛 이름 그대로(remeasure·화면이 읽음)
     v2 = st.evaluate(data, v2w, ties)
     gigs_w = {k: (1.0 if k == "w_gigs" else 0.0) for k, _ in st.V0_WEIGHTS}
     per = {c: {"n": v2[c]["n"], "pos": v2[c]["pos"], "v2": v2[c]["auc"], "pick": evals[int(picks[c])][c]["auc"],

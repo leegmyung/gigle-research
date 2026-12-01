@@ -34,7 +34,7 @@ SOURCE_LABELS = {
 }
 STATUS_LABELS = {"newcomer": "신인", "established": "활동 중", "unknown": "프로필 없음"}
 
-# 점수 v2에서 쓰는 항목만 (가중치 0인 항목은 화면에 안 씀). 순서 = 화면 순서.
+# 점수 v3에서 쓰는 항목만 (가중치 0인 항목은 화면에 안 씀). 순서 = 화면 순서.
 COMPONENTS = (
     ("branch", "갈래 겹침", "공연·발매·선정·큐레이션 중 몇 갈래에서 보였나"),
     ("stage", "선정 단계", "선정·지원 프로그램에서 오른 가장 높은 단계"),
@@ -42,8 +42,10 @@ COMPONENTS = (
     ("winner", "수상 팀과 같은 무대", "이미 상을 받은 팀과 같은 공연에 섰나"),
     ("outlets", "발굴 매거진", "발굴형 매체(검증된 곳) 소개 수"),
     ("context", "맥락 매거진", "맥락 매체 소개 수 (약하게 반영)"),
+    ("release", "최근 1년 발매", "기준일 전 12개월 발매 수 — 후보 평균보다 많으면 +, 적으면 − (점수 v3)"),
 )
-FACT_KEYS = ("n_branch", "best_stage", "venues", "gigs_1y", "recent180", "outlets", "context_outlets", "peer_winner")
+FACT_KEYS = ("n_branch", "best_stage", "venues", "gigs_1y", "recent180", "outlets", "context_outlets", "peer_winner",
+             "rel12")
 
 
 def percentile(value: float, pool: Sequence[float]) -> int:
@@ -159,6 +161,7 @@ def _raw_text(key: str, facts: Dict[str, int]) -> str:
         "winner": "있음" if facts["peer_winner"] else "없음",
         "outlets": f"{facts['outlets']}곳",
         "context": f"{facts['context_outlets']}곳",
+        "release": f"{facts['rel12']}건",
     }[key]
 
 

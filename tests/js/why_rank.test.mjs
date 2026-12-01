@@ -73,3 +73,10 @@ test('whyFacts: 화면 상태(첫 발매·활동 도시·늦깎이 목록)로 �
   assert.deepEqual(r, { team_key: 'a', score: 1 });
   assert.deepEqual(whyFacts({ team_key: 'z', first_release: '2020-01-01' }, {}), { team_key: 'z', first_release: '2020-01-01', home_city: '', late_bloomer: false });
 });
+
+test("점수 v3: 최근 1년 발매 수가 후보 평균보다 많으면(pts_release > 0) '최근 1년 발매 N건' (2026-12-01)", () => {
+  const p = whyParts({ team_key: 'r', rel12: 6, pts_release: 1.8 }, CTX);
+  assert.deepEqual(p.map(x => [x.key, x.level, x.text]), [['release', 6, '최근 1년 발매 6건']]);
+  assert.equal(whyParts({ team_key: 'r', rel12: 1, pts_release: -0.2 }, CTX).length, 0, '평균보다 적으면 이유 아님');
+  assert.equal(whyParts({ team_key: 'r', rel12: 0, pts_release: 0 }, CTX).length, 0);
+});

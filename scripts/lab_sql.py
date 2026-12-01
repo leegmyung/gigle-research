@@ -31,12 +31,16 @@ VENUE_TIERS_DDL = "CREATE TABLE venue_tiers(venue VARCHAR, tier VARCHAR)"
 GENRE_SEEN_DDL = ("CREATE TABLE genre_seen(team_key VARCHAR, genre VARCHAR, confidence VARCHAR, first_seen DATE, "
                   "first_seen_source VARCHAR, known_from DATE, known_from_source VARCHAR, match VARCHAR)")
 
+SCORE_VERSION = "v3"   # 기본 가중치 판 이름 — v2(2026-11-27) + 최근 12개월 발매 수(2026-12-01). 예측 명단 고정에 적힘
 DEFAULTS: Dict[str, str] = {
     "lookback_years": "3", "newcomer_years": "3", "exclude_famous": "true", "outcome_tier": "'any'",
     "horizon_months": "24", "genre": "''", "branches": "['공연','선정·지원','발매','큐레이션']",
     # 점수 v2 기본 가중치 (2026-11-27): 발굴 신호만 + 맥락 매체 약하게, 정답 등급 가중 교차 검증(docs/score_tuning.md)
     "w_branch": "1", "w_stage": "1", "w_peer": "0", "w_dmz": "0", "w_gigs": "0", "w_outlets": "1",
     "outlet_cap": "3", "w_recent": "0", "w_venues": "1", "w_winner": "2", "w_context": "0.5", "w_collab": "0",
+    # 점수 v3 (2026-12-01 사용자 결정 "발매 수만 넣기"): 최근 12개월 발매 수(표준화) +1점/표준편차 — docs/score_v3_2026-12-01.md
+    "w_release": "1",
+    "rel_transform": "'cap4'",   # 발매 수 변형 raw·log·cap4 (features.sql) — 사용자 결정 2026-12-01: 4건까지만 세기
     "venue_years": "2",   # 공연장 수를 세는 기간(년) — features.sql lab_scored 기본값과 같게 (2026-11-28 사용자 결정, docs/dormant_check.md)
     "k_list": "[20,50,100,200]", "only_no_outcome": "true", "limit": "100",
     # 이웃 비교·떠오르는 팀 (docs/peer_rising.md)
@@ -44,7 +48,8 @@ DEFAULTS: Dict[str, str] = {
     "team": "''", "min_peers": "30", "window_days": "30", "min_recent": "2", "max_tier": "'M'", "max_fans": "10000",
 }
 V0_WEIGHTS: Dict[str, str] = {"w_branch": "2", "w_stage": "1", "w_peer": "1", "w_dmz": "0.5", "w_gigs": "0.5",
-                              "w_outlets": "1", "w_recent": "0", "w_venues": "0", "w_winner": "0", "w_context": "0"}
+                              "w_outlets": "1", "w_recent": "0", "w_venues": "0", "w_winner": "0", "w_context": "0",
+                              "w_release": "0"}
 
 
 def fill(sql: str, **params: str) -> str:

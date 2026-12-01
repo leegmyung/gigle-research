@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T09:31:27+09:00",
+ "generated_at": "2026-12-01T14:38:28+09:00",
  "as_of": "2026-12-01",
  "baseline": {
   "kind": "state",
@@ -38,7 +38,163 @@
   "past_outcome": 20,
   "past_festival_first": 20
  },
- "counts_found": {},
- "counts_shown": {},
- "alerts": []
+ "counts_found": {
+  "stage_up": 2,
+  "peer_winner": 2,
+  "new_gig": 1
+ },
+ "counts_shown": {
+  "stage_up": 2,
+  "peer_winner": 2,
+  "new_gig": 1
+ },
+ "alerts": [
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "phaseshifter",
+   "name": "Phase Shifter",
+   "date": "2026-12-01",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "musicy",
+     "program": "음악취향Y",
+     "date": "2026-11-09"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 107,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-01"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "스모킹리",
+   "name": "스모킹리",
+   "date": "2026-12-01",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@bcc_session",
+     "date": "2026-11-02"
+    },
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@festivalfestivalseoul",
+     "date": "2026-11-19",
+     "venue": "축제 (을지로)"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@bcc_session",
+     "date": "2026-11-19"
+    }
+   ],
+   "importance": 75,
+   "stage": 2,
+   "rank": 247,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-01"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "스모킹리",
+   "name": "스모킹리",
+   "date": "2026-11-22",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 리프, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-11-22",
+     "venue": "축제 (을지로)"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-11-22",
+     "venue": "축제 (을지로)"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-11-22",
+     "venue": "축제 (을지로)"
+    }
+   ],
+   "importance": 70,
+   "winners": [
+    "피치트럭하이재커스",
+    "리프",
+    "기나이직"
+   ],
+   "rank": 247,
+   "also": [
+    "stage_up"
+   ],
+   "stars": null,
+   "found_on": "2026-12-01"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "valentine",
+   "name": "Valentine",
+   "date": "2026-11-08",
+   "text": "같은 무대에 선 수상 팀: 염소의 뿔 개의 심장",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-11-08",
+     "venue": "고요의 방"
+    }
+   ],
+   "importance": 45,
+   "winners": [
+    "염소의뿔개의심장"
+   ],
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-01"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "세로",
+   "name": "세로",
+   "date": "2026-12-05",
+   "text": "예정 공연 2026-12-05 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-05",
+     "venue": "아지토 라이브 홀"
+    },
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-05",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 218,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-01"
+  }
+ ]
 }
