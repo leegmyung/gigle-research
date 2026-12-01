@@ -90,7 +90,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(state["t0"]["channel_id"], "UC" + "0" * 22)
         self.assertEqual(state["t1"], {"checked": "2026-11-28", "channel_id": "", "terms": ["팀이름1번"]})
         self.assertNotIn("t2", state)
-        self.assertEqual(client.calls, ["search", "search"])
+        self.assertEqual([c for c in client.calls if c == "search"], ["search", "search"])   # 채택 전 근거 확인(channels·playlistItems)은 따로
         again = FakeClient({})
         ys.run(targets, {}, state, again, date(2026, 12, 1), max_searches=10)
         self.assertEqual(again.calls.count("search"), 3)      # t0·t1 은 다시 안 찾음
@@ -167,3 +167,77 @@ class RateLimitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SecondEvidenceTest(unittest.TestCase):
+    """이름 같은 채널은 두 번째 근거가 있을 때만 자동 채택 (2026-12-01 — 이름만 맞춰 붙인 채널 오연결 약 12%)."""
+    refs = {"instagram": ["kurani_band"], "melon": ["4271374"], "spotify": ["5CTBbThNAgM0Nq2FtUtjgR"]}
+
+    def test_channel_about_names_team_account(self):
+        self.assertIn("인스타", ys.second_evidence(["쿠라니"], self.refs, "공연 문의 DM @kurani_band", []))
+        self.assertIn("멜론", ys.second_evidence(["쿠라니"], self.refs,
+                                                "https://www.melon.com/artist/detail.htm?artistId=4271374", []))
+        self.assertIn("스포티파이", ys.second_evidence(["쿠라니"], self.refs,
+                                                   "open.spotify.com/artist/5CTBbThNAgM0Nq2FtUtjgR", []))
+
+    def test_title_with_team_name_and_music_word(self):
+        self.assertTrue(ys.second_evidence(["규도", "KYUDO"], {}, "", ["규도 [KYUDO] - 사랑이 전부는 아녀도 MV"]))
+        self.assertTrue(ys.second_evidence(["Phase Shifter"], {}, "", ['"Mirage" from PHASE : ZERO', "Phase Shifter - Aftermath (Official Audio)"]))
+
+    def test_name_only_or_music_word_only_is_not_enough(self):
+        kia = ["HEV vs 전기차 나에게 맞는 차는?🤔 #스포티지 #기아 #기아이재규", "역대급 가성비 EV3🔋 #기아이재규"]
+        self.assertEqual(ys.second_evidence(["이재규"], {}, "기아 영업", kia), "")
+        self.assertEqual(ys.second_evidence(["CUTTY"], {}, "", ['Cutty:  "Long Live Sacred" Midnight RP']), "")
+        self.assertEqual(ys.second_evidence(["NO BULL", "노불"], {}, "", ["NOW LIVE: Outwork Flex‼️", "Strength Starts Here | NOBULL"]), "")
+        self.assertEqual(ys.second_evidence(["오피아", "opia"], {}, "", ["ꪮৎ 100% PRINCESS spoiled, adored"]), "")
+        self.assertEqual(ys.second_evidence(["성현"], {}, "", ["Cover, Moon River"]), "")
+
+
+class PendingTest(unittest.TestCase):
+    def test_single_name_match_without_evidence_is_kept_as_pending(self):
+        targets = [{"team_key": "t0", "display_name": "팀이름0번", "rank": 1}]
+        client = FakeClient({"팀이름0번": res("팀이름0번")})
+        client.get_titles = ["일상 브이로그"]
+        state = ys.run(targets, {}, {}, client, date(2026, 12, 1), max_searches=5, refs={})
+        e = state["t0"]
+        self.assertEqual(e["channel_id"], "UC" + "0" * 22)
+        self.assertTrue(e["pending"])
+        self.assertTrue(e["why"])
+
+    def test_single_name_match_with_music_title_is_adopted(self):
+        targets = [{"team_key": "t0", "display_name": "팀이름0번", "rank": 1}]
+        client = FakeClient({"팀이름0번": res("팀이름0번")})
+        client.get_titles = ["팀이름0번 - 첫 노래 (Official MV)"]
+        e = ys.run(targets, {}, {}, client, date(2026, 12, 1), max_searches=5, refs={})["t0"]
+        self.assertNotIn("pending", e)
+        self.assertIn("영상 제목", e["evidence"])
+
+    def test_recheck_marks_existing_picks(self):
+        state = {"a": {"channel_id": "UCa" + "0" * 21, "title": "규도 KYUDO", "checked": "2026-11-29", "topic": False},
+                 "b": {"channel_id": "UCb" + "0" * 21, "title": "KIA 이재규", "checked": "2026-11-30", "topic": False},
+                 "c": {"channel_id": "", "checked": "2026-11-30", "terms": ["x"]}}
+        names = {"a": ["규도"], "b": ["이재규"], "c": ["x"]}
+        titles = {"UCa" + "0" * 21: ["규도 (KYUDO) - Miracle (Live ver.)"], "UCb" + "0" * 21: ["#기아이재규 스포티지"]}
+        new, counts = ys.recheck(state, names, {}, {}, titles, blocked={("b", "UCb" + "0" * 21)})
+        self.assertIn("evidence", new["a"])
+        self.assertNotIn("pending", new["b"])           # 이미 막은 채널은 '막음'으로만 셈
+        self.assertEqual(new["c"], state["c"])
+        self.assertEqual(counts, {"checked": 2, "kept": 1, "pending": 0, "blocked": 1})
+
+
+class TeamRefsTest(unittest.TestCase):
+    def test_links_to_account_refs(self):
+        links = [{"team_key": "a", "platform": "instagram", "url": "https://www.instagram.com/Band_A/"},
+                 {"team_key": "a", "platform": "melon", "url": "https://www.melon.com/artist/detail.htm?artistId=123456"},
+                 {"team_key": "a", "platform": "spotify", "url": "https://open.spotify.com/artist/5CTBbThNAgM0Nq2FtUtjgR"},
+                 {"team_key": "a", "platform": "bugs", "url": "https://music.bugs.co.kr/artist/20236009"},
+                 {"team_key": "b", "platform": "youtube", "url": "https://www.youtube.com/@b"}]
+        self.assertEqual(ys.team_refs(links), {"a": {"instagram": ["band_a"], "melon": ["123456"],
+                                                     "spotify": ["5CTBbThNAgM0Nq2FtUtjgR"], "bugs": ["20236009"]}})
+
+
+class ReleaseOverlapEvidenceTest(unittest.TestCase):
+    def test_video_title_matching_our_release_title_is_evidence(self):
+        got = ys.second_evidence(["Phase Shifter"], {}, "", ['"Mirage" from PHASE : ZERO'], our_titles=["Mirage", "Aftermath"])
+        self.assertIn("발매", got)
+        self.assertEqual(ys.second_evidence(["Phase Shifter"], {}, "", ['"Mirage" from PHASE : ZERO'], our_titles=["다른 곡"]), "")

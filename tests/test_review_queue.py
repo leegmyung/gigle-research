@@ -266,3 +266,17 @@ class VenueTypeRowsTest(unittest.TestCase):
         rows, counts = rq.venue_type_rows(profiles, limit=10)
         self.assertNotIn("venue_type:새곳", [r["team_key"] for r in rows])
         self.assertEqual(counts["need"], 3)
+
+
+class YtPendingTest(unittest.TestCase):
+    def test_pending_search_channel_becomes_link_mid_row(self):
+        teams = {"a": {"display_name": "에이", "primary_genre": "록·밴드", "genre_confidence": "profile"}}
+        pending = {"a": {"channel_id": "UC" + "a" * 22, "title": "Ay Official", "pending": True, "why": "이름만 같음"},
+                   "b": {"channel_id": "UC" + "b" * 22, "title": "B", "pending": True, "why": "이름만 같음"},   # 대상 밖
+                   "c": {"channel_id": "UC" + "c" * 22, "title": "C", "evidence": "영상 제목"}}
+        rows = rq.build_queue({"a": 1}, teams, set(), {}, [], [], [], {}, key_of=str, yt_pending=pending)
+        mid = [r for r in rows if r["reason"] == "link_mid"]
+        self.assertEqual(len(mid), 1)
+        self.assertIn("유튜브 채널 'Ay Official'", mid[0]["detail"])
+        self.assertEqual(mid[0]["evidence_url"], "https://www.youtube.com/channel/UC" + "a" * 22)
+        self.assertEqual(mid[0]["key_hash"], rq.key_hash("link_mid", "youtube:uc" + "a" * 22))

@@ -36,6 +36,7 @@ STATE_FILE = ROOT / "data" / "raw" / "state" / "yt_search.json"
 XREF_FILE = ROOT / "data" / "raw" / "state" / "artist_xref.json"
 DATA_DIR = ROOT / "docs" / "lab" / "data"
 COST_SEARCH = 100
+RELEASE_KEY_MIN = 3          # 영상 제목 안에 든 발매곡 제목 키 최소 길이 (짧은 낱말 우연 겹침 막기)
 BLOCKED_STATUS = (403, 429)   # 너무 많은 요청·하루 한도 — 그 회차는 멈추고 받은 데까지 저장 (쉬지 않음)
 DEFAULT_MAX_SEARCHES = 20
 MAX_RANK = 300
@@ -46,6 +47,10 @@ TOPIC_SUFFIX = re.compile(r"\s*-\s*topic\s*$", re.I)
 NOISE_WORDS = re.compile(r"\b(?:official|offical|channel|youtube)\b|오피셜|공식|채널", re.I)
 PARENS = re.compile(r"[\(\[（【]([^\)\]）】]*)[\)\]）】]")
 SCRIPT_RUN = re.compile(r"[가-힣ㄱ-ㅎㅏ-ㅣ][가-힣ㄱ-ㅎㅏ-ㅣ0-9\s]*|[A-Za-z][A-Za-z0-9\s.&'!-]*")
+# 두 번째 근거용 음악 낱말 — 'live' 하나만으로는 안 됨('NOW LIVE'·'Long Live' 같은 오연결이 있었음, 2026-12-01)
+STRICT_MUSIC_WORDS = re.compile(r"\bm/?v\b|music video|뮤직\s?비디오|official\s*(?:audio|video|mv|music|lyric|visuali[sz]er)|"
+                                r"lyric video|가사|visuali[sz]er|live\s*(?:clip|session|ver|at |in |@)|라이브\s*클립|"
+                                r"[\(\[]live[\)\]]|\bsession\b|세션|full\s*(?:ep|album)|\bteaser\b", re.I)
 MUSIC_WORDS = re.compile(r"\bm/?v\b|music video|official (?:audio|video)|\blive\b|session|라이브|세션|lyric|visuali[sz]er", re.I)
 
 
@@ -60,6 +65,72 @@ def channel_name_keys(title: str) -> Tuple[Set[str], bool]:
 
 def _music_like(titles: List[str], keys: Set[str]) -> bool:
     return any(MUSIC_WORDS.search(t) or any(k in artist_key(t) for k in keys if len(k) >= 3) for t in titles)
+
+
+def second_evidence(names: Iterable[str], refs: Optional[Dict[str, List[str]]], about: str, titles: Iterable[str],
+                    our_titles: Iterable[str] = ()) -> str:
+    """이름 같은 채널을 그 팀 채널로 받아들일 두 번째 근거 (없으면 ''). 틀린 값보다 빈칸 — 근거가 없으면 '연결 애매'로 보류.
+    1) 채널 소개에 우리 연결표(links.csv)의 팀 인스타 계정·멜론·스포티파이·벅스 번호가 적힘
+    2) 최신 영상 제목 하나에 팀 이름과 음악 낱말(MV·Official Audio·Live Clip·Session…)이 함께 있음
+    3) 최신 영상 제목이 우리 발매 기록(raw_kr_release)의 그 팀 곡 제목과 겹침 (Topic 채널 확인과 같은 규칙)"""
+    text = (about or "").lower()
+    labels = {"instagram": "인스타", "melon": "멜론", "spotify": "스포티파이", "bugs": "벅스"}
+    for kind, values in (refs or {}).items():
+        for v in values or []:
+            v = str(v).strip().lower().lstrip("@")
+            if len(v) >= 4 and (re.search(rf"(?<![a-z0-9_.]){re.escape(v)}(?![a-z0-9_])", text) if kind == "instagram" else v in text):
+                return f"채널 소개에 팀 {labels.get(kind, kind)} {'@' if kind == 'instagram' else ''}{v}"
+    keys = {k for k in name_keys(list(names)) if len(k) >= 2}
+    for title in titles or []:
+        if STRICT_MUSIC_WORDS.search(title or "") and any(k in artist_key(title) for k in keys):
+            return f"영상 제목에 팀 이름+음악 낱말: {title[:40]}"
+    ours, titles = list(our_titles or []), list(titles or [])
+    rel = {k for k in (artist_key(o) for o in ours) if len(k) >= RELEASE_KEY_MIN}
+    if titles_overlap(ours, titles) or any(k in artist_key(vt) for vt in titles for k in rel):
+        return "영상 제목이 우리 발매 기록 곡 제목과 겹침"
+    return ""
+
+
+def _about(client, channel_id: str) -> str:
+    """채널 소개(설명) — channels.list snippet 1단위. 못 받으면 ''."""
+    try:
+        items = client.get("channels", {"part": "snippet", "id": channel_id}, cv.COST_LIST).get("items") or []
+    except cv.YouTubeError:
+        return ""
+    return ((items[0].get("snippet") or {}).get("description") or "") if items else ""
+
+
+def _judge(entry: dict, names: List[str], refs: Optional[Dict[str, List[str]]], about: str, titles: List[str],
+           our_titles: Iterable[str] = ()) -> dict:
+    """검색으로 고른 채널 항목에 근거(evidence) 또는 보류(pending·why)를 붙인 새 항목."""
+    out = {k: v for k, v in entry.items() if k not in ("evidence", "pending", "why")}
+    if entry.get("topic"):                                  # Topic 은 발매곡 제목 겹침(verified)이 이미 두 번째 근거
+        return {**out, "evidence": "발매곡 제목 겹침(Topic)"} if entry.get("verified") else out
+    ev = second_evidence(names, refs, about, titles, our_titles)
+    if ev:
+        return {**out, "evidence": ev}
+    return {**out, "pending": True, "why": "이름만 같음 — 채널 소개에 팀 계정 없고, 팀 이름+음악 낱말이 함께 든 영상 제목 없음"}
+
+
+def recheck(state: Dict[str, dict], names: Dict[str, List[str]], refs: Dict[str, Dict[str, List[str]]],
+            about: Dict[str, str], titles: Dict[str, List[str]], blocked: Iterable[Tuple[str, str]] = (),
+            releases: Optional[Dict[str, List[str]]] = None) -> Tuple[Dict[str, dict], dict]:
+    """이미 붙인 검색 채널 전체를 같은 기준으로 다시 본다. 막은 채널(link_blocklist)은 '막음'으로만 센다.
+    (새 상태, {checked, kept, pending, blocked})"""
+    blocked = set(blocked)
+    out, counts = dict(state), {"checked": 0, "kept": 0, "pending": 0, "blocked": 0}
+    for team, e in state.items():
+        cid = (e or {}).get("channel_id") or ""
+        if not cid or ((e or {}).get("topic") and not (e or {}).get("verified")):
+            continue
+        counts["checked"] += 1
+        if (team, cid) in blocked:
+            counts["blocked"] += 1
+            continue
+        out[team] = _judge(e, names.get(team) or [e.get("title") or team], refs.get(team), about.get(cid, ""), titles.get(cid, []),
+                           (releases or {}).get(team, []))
+        counts["pending" if out[team].get("pending") else "kept"] += 1
+    return out, counts
 
 
 def choose_channel(names: List[str], results: List[dict], latest_titles: Callable[[str], List[str]],
@@ -134,7 +205,8 @@ def _terms(name: str, en: List[str], prev: Optional[dict], today: date) -> List[
 
 def run(targets: List[dict], aliases: Dict[str, List[str]], state: Dict[str, dict], client, today: date,
         max_searches: int = DEFAULT_MAX_SEARCHES, max_rank: int = MAX_RANK, skip: Set[str] = frozenset(),
-        releases: Optional[Dict[str, List[str]]] = None, en_names: Optional[Dict[str, List[str]]] = None) -> Dict[str, dict]:
+        releases: Optional[Dict[str, List[str]]] = None, en_names: Optional[Dict[str, List[str]]] = None,
+        refs: Optional[Dict[str, Dict[str, List[str]]]] = None) -> Dict[str, dict]:
     out, searched, en_names = dict(state), 0, en_names or {}
     for t in targets:
         key, name, rank = t.get("team_key") or "", t.get("display_name") or "", t.get("rank")
@@ -176,7 +248,16 @@ def run(targets: List[dict], aliases: Dict[str, List[str]], state: Dict[str, dic
         if blocked:
             break
         if tried and tried != list((prev or {}).get("terms") or []):
-            out[key] = _entry(picked, today, tried)
+            entry = _entry(picked, today, tried)
+            if picked and not picked.get("topic"):
+                try:
+                    entry = _judge(entry, names, (refs or {}).get(key), _about(client, picked["id"]),
+                                   _latest_titles(client)(picked["id"]), (releases or {}).get(key, []))
+                except cv.QuotaExceeded:
+                    entry = {**entry, "pending": True, "why": "한도에 닿아 두 번째 근거를 못 봄"}
+            elif picked:
+                entry = _judge(entry, names, None, "", [])
+            out[key] = entry
         if searched >= max_searches:
             break
     return out
@@ -197,6 +278,47 @@ def _aliases(path: Path = XREF_FILE) -> Dict[str, List[str]]:
         return {}
 
 
+REF_PATTERNS = (("instagram", re.compile(r"instagram\.com/([A-Za-z0-9_.]+)")),
+                ("melon", re.compile(r"melon\.com/artist/detail\.htm\?artistId=(\d+)")),
+                ("spotify", re.compile(r"open\.spotify\.com/artist/([A-Za-z0-9]{22})")),
+                ("bugs", re.compile(r"music\.bugs\.co\.kr/artist/(\d+)")))
+
+
+def team_refs(links: Iterable[dict]) -> Dict[str, Dict[str, List[str]]]:
+    """links.csv → 팀 → {instagram: [계정 소문자], melon: [번호], spotify: [번호], bugs: [번호]} (채널 소개 대조용)."""
+    out: Dict[str, Dict[str, List[str]]] = {}
+    for r in links:
+        for kind, pat in REF_PATTERNS:
+            m = pat.search(r.get("url") or "") if r.get("platform") == kind else None
+            if m and r.get("team_key"):
+                v = m.group(1).lower() if kind == "instagram" else m.group(1)
+                vals = out.setdefault(r["team_key"], {}).setdefault(kind, [])
+                if v not in vals:
+                    vals.append(v)
+    return out
+
+
+def _abouts(client, channel_ids: List[str]) -> Dict[str, str]:
+    """채널 소개를 50개씩 묶어 받기 (묶음마다 1단위)."""
+    out: Dict[str, str] = {}
+    for i in range(0, len(channel_ids), 50):
+        body = client.get("channels", {"part": "snippet", "id": ",".join(channel_ids[i:i + 50]), "maxResults": 50}, cv.COST_LIST)
+        for it in body.get("items") or []:
+            out[it.get("id") or ""] = (it.get("snippet") or {}).get("description") or ""
+    return out
+
+
+def _stored_titles(raw_dir: Path) -> Dict[str, List[str]]:
+    """collect_yt_channels 가 받아 둔 공식 채널 최신 영상 제목 (채널 번호 → 제목들)."""
+    out: Dict[str, List[str]] = {}
+    for path in sorted(raw_dir.glob("raw_video_*_channels.csv")):
+        for r in _csv(path):
+            t = r.get("title") or ""
+            if r.get("channel_id") and t not in out.setdefault(r["channel_id"], []):
+                out[r["channel_id"]].append(t)
+    return out
+
+
 def skip_keys(players: Iterable[dict], links: Iterable[dict], images: Iterable[dict] = (), photo_gaps: bool = False) -> Set[str]:
     """찾지 않을 팀. 기본 = 바로 듣기(players.csv)가 있거나 유튜브 링크가 있는 팀.
     photo_gaps = 사진(images.csv)이 있거나 유튜브 링크가 있는 팀 — 바로 듣기는 있지만 사진이 없는 팀도 채널 아바타를 찾는다."""
@@ -208,6 +330,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="유튜브 채널 검색으로 팀 공식 채널 찾기 (하루 상한)")
     ap.add_argument("--max-searches", type=int, default=DEFAULT_MAX_SEARCHES)
     ap.add_argument("--photo-gaps", action="store_true", help="사진이 없는 팀 기준으로 찾기 (바로 듣기가 있어도)")
+    ap.add_argument("--recheck", action="store_true", help="이미 붙인 검색 채널 전체를 두 번째 근거 기준으로 다시 보기 (검색 안 함)")
     args = ap.parse_args(argv)
     targets = coverage_targets.load_targets()
     if not targets:
@@ -224,14 +347,48 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     state = cv.load_state(STATE_FILE)
     before = len(state)
+    links = _csv(DATA_DIR / "links.csv")
+    if args.recheck:
+        return _run_recheck(state, client, links, targets)
     import collect_itunes                                   # 발매 기록 제목 (Topic 채널 확인용)
     import en_names as en_mod                               # 영문 활동명 (검색 전용, scripts/en_names.py)
     en_state = en_mod.load()
     state = run(targets, _aliases(), state, client, date.today(), max_searches=args.max_searches, skip=skip,
-                releases=collect_itunes._releases(), en_names={k: en_mod.names_for(en_state, k) for k in en_state})
+                releases=collect_itunes._releases(), en_names={k: en_mod.names_for(en_state, k) for k in en_state},
+                refs=team_refs(links))
     cv.save_state(STATE_FILE, state)
     found = sum(1 for v in state.values() if v.get("channel_id"))
     print(f"✅ 유튜브 채널 검색: 이번 {len(state) - before}팀 · 누적 {len(state)}팀 중 채널 찾음 {found} · 사용 {client.quota.used}/{budget}단위")
+    return 0
+
+
+def _run_recheck(state: Dict[str, dict], client, links: List[dict], targets: List[dict]) -> int:
+    import en_names as en_mod
+    en_state = en_mod.load()
+    display = {t.get("team_key"): t.get("display_name") for t in targets}
+    aliases = _aliases()
+    names = {k: [display.get(k) or (e or {}).get("title") or k] + aliases.get(k, []) + en_mod.names_for(en_state, k)
+             for k, e in state.items()}
+    blocked = set()
+    for b in json.loads((ROOT / "config" / "link_blocklist.json").read_text(encoding="utf-8")).get("blocked", []):
+        m = re.search(r"channel/(UC[A-Za-z0-9_-]{22})", b.get("ref") or "") if b.get("platform") == "youtube" else None
+        if m:
+            blocked.add((b.get("team_key"), m.group(1)))
+    ids = sorted({(e or {}).get("channel_id") for e in state.values() if (e or {}).get("channel_id")})
+    try:
+        about = _abouts(client, ids)
+    except (cv.QuotaExceeded, cv.YouTubeError) as e:
+        print(f"⏹ 채널 소개를 못 받아 다시 보기를 멈춤 ({e})")
+        return 1
+    import collect_itunes                                   # 발매 기록 제목
+    new, counts = recheck(state, names, team_refs(links), about, _stored_titles(ROOT / "data" / "raw"), blocked,
+                          releases=collect_itunes._releases())
+    cv.save_state(STATE_FILE, new)
+    print(f"✅ 검색 채널 다시 보기: 점검 {counts['checked']} · 유지 {counts['kept']} · 보류 {counts['pending']} · 막음 {counts['blocked']}"
+          f" · 사용 {client.quota.used}단위")
+    for k, e in sorted(new.items()):
+        if e.get("pending"):
+            print(f"  보류 {k}: {e.get('title')}")
     return 0
 
 

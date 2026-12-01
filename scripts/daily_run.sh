@@ -67,7 +67,7 @@ NEW_RAW="$(find data/raw -maxdepth 1 -name "*.csv" -newer "$RUN_MARK" | sort)"
 "$PY" scripts/collect_videos.py || echo "⚠️ 유튜브 무대 영상 수집 일부 실패 (하루 한도에 걸리면 다음 날 이어서)"
 [ "$ODD" = 1 ] && { $T --limit 600 --skip-after 22:50 musicbrainz "$PY" scripts/collect_musicbrainz.py --max-requests 600 || echo "⚠️ MusicBrainz 링크 일부 실패"; }
 "$PY" scripts/en_names.py || echo "⚠️ 영문 활동명 모으기 실패"
-"$PY" scripts/yt_channel_search.py --max-searches 30 || echo "⚠️ 유튜브 채널 검색 일부 실패"
+"$PY" scripts/yt_channel_search.py --max-searches 30 $([ "$ODD" = 1 ] && echo --photo-gaps) || echo "⚠️ 유튜브 채널 검색 일부 실패"   # 홀수일: 사진 빈칸 팀 · 짝수일: 바로 듣기 빈칸 팀 (횟수는 그대로)
 "$PY" scripts/collect_yt_channels.py --budget 400 || echo "⚠️ 유튜브 공식 채널 일부 실패"
 "$PY" scripts/build_site_data.py || echo "⚠️ 진행판 데이터 갱신 실패"
 case "$(TZ=Asia/Seoul date +%m)" in 01|02|03) "$PY" scripts/collect_outcome_pages.py --site khha || echo "⚠️ 한국힙합어워즈 후보·수상 수집 실패" ;; esac   # 1~3월만 (정답)

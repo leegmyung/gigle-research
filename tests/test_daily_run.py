@@ -76,5 +76,18 @@ class DailyRunCollectorsTest(unittest.TestCase):
         self.assertFalse(monday < i < monday_end)              # 월요일만이 아니라 매일
 
 
+class DailyRunYtSearchTest(unittest.TestCase):
+    """유튜브 채널 검색(하루 30번, search.list 100단위)은 횟수는 그대로, 홀수일은 사진 빈칸 팀(--photo-gaps)·짝수일은 바로 듣기 빈칸 팀 (2026-12-01)."""
+
+    def test_yt_search_alternates_photo_gaps_on_odd_days(self):
+        lines = [l for l in SCRIPT.read_text(encoding="utf-8").splitlines()
+                 if "scripts/yt_channel_search.py" in l and not l.lstrip().startswith("#")]
+        self.assertEqual(len(lines), 1)
+        line = lines[0]
+        self.assertIn("--max-searches 30", line)
+        self.assertRegex(line, r'\[ "\$ODD" = 1 \] && echo --photo-gaps')
+        self.assertRegex(line, r'\|\| echo "⚠️ ')
+
+
 if __name__ == "__main__":
     unittest.main()

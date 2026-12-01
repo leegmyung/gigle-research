@@ -206,7 +206,7 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
                 links: Mapping[str, str], artists: Iterable[Mapping], review: Iterable[Mapping],
                 dups: Iterable[Tuple[str, str, str, str]], old: Mapping[str, object],
                 key_of: Callable[[str], str], ig_confirmed: Iterable[Tuple[str, str]] = (),
-                debut_known: Iterable[str] = ()) -> List[dict]:
+                debut_known: Iterable[str] = (), yt_pending: Optional[Mapping[str, Mapping]] = None) -> List[dict]:
     """scope = {팀 키: 상위 순위 또는 None(정답 팀만)}. 같은 팀·같은 이유는 한 줄로(근거 문장을 ' · '로 잇는다).
     ig_confirmed = 두 번째 출처가 같은 계정을 적은 (팀, 인스타 계정 소문자) — 그 연결은 확인된 것으로 보고 넣지 않는다."""
     ig_ok = set(ig_confirmed)
@@ -264,6 +264,12 @@ def build_queue(scope: Mapping[str, Optional[int]], teams: Mapping[str, Mapping]
                 if (key, h.lower()) in ig_ok:
                     continue
                 add(key, "link_mid", f"인스타 @{h} 연결 확신 보통(mid)", f"https://www.instagram.com/{h}/", core=f"instagram:{h.lower()}")
+    for key, e in sorted((yt_pending or {}).items()):        # 채널 검색으로 찾았지만 두 번째 근거가 없어 보류한 유튜브 채널
+        cid = str((e or {}).get("channel_id") or "")
+        if not (e or {}).get("pending") or not cid:
+            continue
+        add(key, "link_mid", f"유튜브 채널 '{(e or {}).get('title') or cid}' 연결 확신 낮음 — 검색으로만 찾음, {(e or {}).get('why') or '두 번째 근거 없음'}",
+            f"https://www.youtube.com/channel/{cid}", core=f"youtube:{cid.lower()}")
     for item in review:
         subj = review_subject(item)
         if not subj:
@@ -384,7 +390,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = (scope, teams, outcomes, best_links(links_rows), artists, review, dups, old, key_of)
     before = len(build_queue(*args))                       # 데이터로 풀기 전 줄 수 (비교용)
     debut_known = set((_json(ROOT / "config" / "debut_overrides.json", {}).get("teams") or {}))
-    rows = build_queue(*args, ig_confirmed=ig_ok, debut_known=debut_known)
+    yt_pending = _json(STATE / "yt_search.json", {})        # yt_channel_search: 두 번째 근거 없이 보류한 채널
+    rows = build_queue(*args, ig_confirmed=ig_ok, debut_known=debut_known, yt_pending=yt_pending)
     after_links = len(rows)
     rows += venue_rows(_json(VENUE_REVIEW, []))   # 공연장 짝 확인 (팀이 아니라 공연장 — 앱은 공연장으로 연결)
     vt_rows, vt_counts = venue_type_rows((_json(LAB / "venue_profiles.json", {}) or {}).get("venues", {}))

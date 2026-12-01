@@ -196,3 +196,38 @@ class WriteRowsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PendingSearchTest(unittest.TestCase):
+    def test_pending_search_channel_is_not_a_candidate(self):
+        import collect_yt_channels as cyc
+        ys = {"a": {"channel_id": "UC" + "a" * 22, "pending": True, "why": "근거 없음"},
+              "b": {"channel_id": "UC" + "b" * 22, "evidence": "영상 제목"}}
+        got = cyc.candidate_channels([], {}, {}, ys)
+        self.assertNotIn("a", got)
+        self.assertEqual(got["b"][1], "yt_search")
+
+
+class ConfirmedPendingTest(unittest.TestCase):
+    def test_pending_channel_confirmed_in_review_is_used_again(self):
+        import collect_yt_channels as cyc
+        cid = "UC" + "a" * 22
+        ys = {"a": {"channel_id": cid, "pending": True, "why": "근거 없음"}}
+        self.assertNotIn("a", cyc.candidate_channels([], {}, {}, ys))
+        self.assertEqual(cyc.candidate_channels([], {}, {}, ys, confirmed={("a", cid)})["a"][1], "yt_search")
+
+    def test_confirmed_pairs_from_review_confirmed_need_matching_key_hash(self):
+        import collect_yt_channels as cyc
+        import review_queue as rq
+        cid = "UC" + "a" * 22
+        ys = {"a": {"channel_id": cid, "pending": True}, "b": {"channel_id": "UC" + "b" * 22, "pending": True}}
+        conf = {"a|link_mid": {"key_hash": rq.key_hash("link_mid", "youtube:" + cid.lower())},
+                "b|link_mid": {"key_hash": "deadbeef"}}
+        self.assertEqual(cyc.confirmed_pending(ys, conf), {("a", cid)})
+
+    def test_confirmed_entry_can_name_the_channel_directly(self):
+        import collect_yt_channels as cyc
+        cid = "UC" + "c" * 22
+        ys = {"c": {"channel_id": cid, "pending": True}}
+        self.assertEqual(cyc.confirmed_pending(ys, {"c|link_mid": {"key_hash": "merged00", "youtube": cid}}), {("c", cid)})
+        self.assertEqual(cyc.confirmed_pending(ys, {"c|link_mid": {"key_hash": "merged00"}}), set())

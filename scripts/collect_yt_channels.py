@@ -76,7 +76,8 @@ def sameas_channel(same_as: List[str]) -> Optional[str]:
 
 def candidate_channels(links: List[dict], musicbrainz: dict, ig_links: dict,
                        yt_search: Optional[dict] = None,
-                       sameas: Optional[List[Tuple[str, dict]]] = None) -> Dict[str, Tuple[str, str]]:
+                       sameas: Optional[List[Tuple[str, dict]]] = None,
+                       confirmed: Optional[Set[Tuple[str, str]]] = None) -> Dict[str, Tuple[str, str]]:
     """팀 → (채널 주소, 출처). 출처 우선순위 links > musicbrainz > sameas(인디스트릿 → 인디고) > instagram > yt_search,
     같은 출처 안에서는 처음 것."""
     out: Dict[str, Tuple[str, str]] = {}
@@ -114,8 +115,24 @@ def candidate_channels(links: List[dict], musicbrainz: dict, ig_links: dict,
         cid = (entry or {}).get("channel_id") or ""
         if (entry or {}).get("topic") and not (entry or {}).get("verified"):
             continue                                              # 발매곡 겹침 확인 안 된 Topic 채널은 안 씀 (동명 위험)
+        if (entry or {}).get("pending") and (team, cid) not in (confirmed or set()):
+            continue                                              # 두 번째 근거 없는 검색 채널은 보류('연결 애매' 검수) — 쓰지 않음
         if re.fullmatch(r"UC[A-Za-z0-9_-]{22}", cid):
             out.setdefault(team, (f"https://www.youtube.com/channel/{cid}", "yt_search"))
+    return out
+
+
+def confirmed_pending(yt_search: dict, confirmed: dict) -> Set[Tuple[str, str]]:
+    """보류한 검색 채널 중 사람이 검수 목록에서 '맞음'으로 확인한 것 (config/review_confirmed.json — 핵심 값 지문이 그 채널이거나
+    확인 항목의 youtube 칸이 그 채널 번호일 때만)."""
+    import review_queue as rq
+    out = set()
+    for team, e in (yt_search or {}).items():
+        cid = (e or {}).get("channel_id") or ""
+        c = (confirmed or {}).get(f"{team}|link_mid") or {}
+        same = c.get("key_hash") == rq.key_hash("link_mid", f"youtube:{cid.lower()}") or c.get("youtube") == cid
+        if cid and (e or {}).get("pending") and same:   # youtube 칸 = 다른 '연결 애매'와 한 줄로 합쳐져 지문이 다를 때 채널을 직접 적은 확인
+            out.add((team, cid))
     return out
 
 
@@ -256,8 +273,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     with open(LINKS_FILE, encoding="utf-8") as f:
         links = list(csv.DictReader(f))
-    candidates = candidate_channels(links, _read_json(MUSICBRAINZ_FILE), _read_json(IG_LINKS_FILE), _read_json(YT_SEARCH_FILE),
-                                    [(name, _read_json(path)) for name, path in SAMEAS_FILES])
+    yt_search = _read_json(YT_SEARCH_FILE)
+    confirmed = confirmed_pending(yt_search, _read_json(ROOT / "config" / "review_confirmed.json").get("confirmed") or {})
+    candidates = candidate_channels(links, _read_json(MUSICBRAINZ_FILE), _read_json(IG_LINKS_FILE), yt_search,
+                                    [(name, _read_json(path)) for name, path in SAMEAS_FILES], confirmed=confirmed)
     linked = {k for k, (_, src) in candidates.items() if src == "links"}
     env = cv.load_env(cv.ENV_FILE)
     try:
