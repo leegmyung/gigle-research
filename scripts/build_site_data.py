@@ -31,6 +31,16 @@ NAME_PRIORITY = ["선정·지원", "큐레이션", "발매", "공연"]   # 겹�
 KST = timezone(timedelta(hours=9))
 BASELINE_DAYS = 7                                          # 급감 비교 기준: 최근 7일 같은 수집기 하루치 중앙값
 BACKFILL_TAGS = {"history", "backfill"}                    # 과거 기록을 한꺼번에 받은 파일 표시 (…_indistreet_history.csv)
+SPIKE_FACTOR = 5                                           # 다른 날 중앙값의 이 배가 넘는 날 = 밀린 기간을 한꺼번에 받은 날 → 기준에서 뺌
+# 새 글·새 행만 받는 수집기(이미 본 글·공연은 상태 파일로 건너뜀): 조용한 날엔 하루치가 확 줄어도 정상이라 급감 기준을 안 붙인다.
+# 같은 기간을 매일 다시 읽는 수집기(indiego·indistreet 다가오는 공연)만 급감 비교. 새 수집기는 넣기 전까지 비교 대상(경고 쪽이 안전).
+# 2026-12-01 확인: docs/collect_alert_2026-12-01.md (각 collect_*.py 설명·records/daily_run.log '새 행 n개')
+NEW_ONLY_SOURCES = frozenset({
+    "izm", "weiv", "visla", "rhythmer", "musicy", "overtone",        # collect_webzines.py (webzines_seen.json)
+    "hiphople", "trackzero", "the", "instagram",                      # 힙합엘·트랙제로·웹진 인스타 (…_seen.json, insta_state.json)
+    "kopis", "regional", "sangsangmadang", "festival",                # 공연: 새 행만 씀
+    "poclanos", "muzeplatform", "bugs", "melon", "genie", "flo",      # 발매: 새 앨범만
+})
 
 
 def _file_meta(path):
@@ -95,17 +105,27 @@ def _cross_summary(cross, limit):
     return out[:limit]
 
 
+def _without_spikes(values):
+    """다른 날 중앙값의 SPIKE_FACTOR 배가 넘는 날(이름표 없는 백필·밀린 기간 몰아 받기)을 뺀다. 값이 하나면 그대로."""
+    if len(values) < 2:
+        return list(values)
+    keep = [v for i, v in enumerate(values)
+            if v <= SPIKE_FACTOR * statistics.median(values[:i] + values[i + 1:])]
+    return keep or list(values)
+
+
 def _baseline(history, day):
-    """day 이전 BASELINE_DAYS 일 안의 평소 하루치 행 수 중앙값 (없으면 None)."""
+    """day 이전 BASELINE_DAYS 일 안의 평소 하루치 행 수 중앙값 (몰아 받은 날 빼고, 없으면 None)."""
     start = (datetime.fromisoformat(day) - timedelta(days=BASELINE_DAYS)).date().isoformat()
-    window = [n for d, n in history if start <= d < day]
+    window = _without_spikes([n for d, n in history if start <= d < day])
     return int(round(statistics.median(window))) if window else None
 
 
 def _merge_runs(runs):
     """같은 날 다시 돌려 생긴 파일(…_201156.csv)은 (날짜, 표, 소스) 하나로 합친다.
     prev_rows(수집량 급감 감지 기준) = 최근 7일 같은 수집기 평소 하루치 중앙값.
-    과거 기록 일괄 파일(_history·_backfill)과 수집기 첫 실행일(밀린 기간을 한꺼번에 받는 날)은 기준에서 뺀다."""
+    과거 기록 일괄 파일(_history·_backfill)과 수집기 첫 실행일(밀린 기간을 한꺼번에 받는 날)은 기준에서 뺀다.
+    새 글만 받는 수집기(NEW_ONLY_SOURCES)는 줄어드는 게 정상이라 기준을 안 붙인다(None)."""
     merged, daily = {}, {}
     for r in runs:
         key = (r["date"], r["table"], r["source"])
@@ -121,7 +141,7 @@ def _merge_runs(runs):
         day, table, source = key
         first = (table, source) not in history
         past = history.setdefault((table, source), [])
-        merged[key]["prev_rows"] = _baseline(past, day)
+        merged[key]["prev_rows"] = None if source in NEW_ONLY_SOURCES else _baseline(past, day)
         if key in daily and not first:
             past.append((day, daily[key]))
     return sorted(merged.values(), key=lambda x: (x["date"], x["source"]), reverse=True)

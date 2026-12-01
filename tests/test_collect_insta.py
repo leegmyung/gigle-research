@@ -294,3 +294,55 @@ class BackoffTest(unittest.TestCase):
     def test_update_streak(self):
         self.assertEqual(ci.update_streak({"a": 2}, "a", 0), {"a": 3})
         self.assertEqual(ci.update_streak({"a": 2}, "a", 5), {"a": 0})
+
+
+class LoginWallTest(unittest.TestCase):
+    """2026-11-30: 로그인 벽으로 게시물 목록이 안 보였는데 254계정 모두 '새 게시물 0개'로 적혔다.
+    막힌 계정은 0으로 세지 않고(주기·연속 0행 그대로), 연달아 막히면 그날은 멈춘다."""
+
+    def test_profile_blocked(self):
+        meta = "12K Followers, 300 Following, 1,234 Posts - See Instagram photos and videos from 매거진 (@mag)"
+        self.assertTrue(ci.profile_blocked({"meta": meta, "n_links": 0}))           # 게시물이 있다는데 하나도 안 보임
+        self.assertTrue(ci.profile_blocked({"meta": "팔로워 1천명, 팔로잉 3명, 게시물 56개 - ...", "n_links": 0}))
+        self.assertTrue(ci.profile_blocked({"meta": meta, "n_links": 9, "login_wall": True}))
+        self.assertFalse(ci.profile_blocked({"meta": meta, "n_links": 12}))         # 다 본 게시물이라 새것만 0개 = 정상
+        self.assertFalse(ci.profile_blocked({"meta": "10 Followers, 1 Following, 0 Posts - ...", "n_links": 0}))
+        self.assertFalse(ci.profile_blocked({"meta": meta}))                       # 예전 결과 모양(n_links 없음)
+
+    def test_blocked_accounts_keep_schedule_and_run_stops_after_streak(self):
+        import json as _json
+        import tempfile as _tf
+        accounts = [{"handle": f"a{i}", "role": "magazine", "every_days": 1} for i in range(8)]
+        old_day = "2026-11-20"
+        start = {"last_checked": {a["handle"]: old_day for a in accounts}, "seen": {"a1": ["p_old"]},
+                 "zero_streak": {"a1": 2}}
+        calls = []
+
+        def fake_collect(handle, seen, collected_at, oldest, role="magazine", **kw):
+            calls.append(handle)
+            if handle != "a0":
+                raise ci.LoginWall(handle)
+            return [], [], ["p_a0"]
+
+        with _tf.TemporaryDirectory() as d:
+            d = Path(d)
+            cfg, state = d / "cfg.json", d / "state.json"
+            cfg.write_text(_json.dumps({"accounts": accounts}), encoding="utf-8")
+            state.write_text(_json.dumps(start), encoding="utf-8")
+            old = (ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account)
+            ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account = cfg, state, d, fake_collect
+            try:
+                _, n_rows, _, report = ci.collect()
+            finally:
+                ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account = old
+            saved = _json.loads(state.read_text(encoding="utf-8"))
+        self.assertEqual(n_rows, 0)
+        self.assertEqual(len(calls), 1 + ci.WALL_STOP)                 # a0 + 막힌 계정 WALL_STOP 개에서 멈춤
+        self.assertNotIn("a7", calls)
+        self.assertEqual(saved["last_checked"]["a1"], old_day)        # 막힌 계정은 '확인함'으로 안 적음 → 다음 실행에 다시
+        self.assertEqual(saved["zero_streak"]["a1"], 2)               # 연속 0행도 안 늘림
+        self.assertEqual(saved["seen"]["a1"], ["p_old"])
+        self.assertNotEqual(saved["last_checked"]["a0"], old_day)     # 읽힌 계정은 평소대로
+        text = "\n".join(report)
+        self.assertIn("로그인 벽", text)
+        self.assertIn("멈춤", text)

@@ -166,7 +166,7 @@ class PrevRowsTest(unittest.TestCase):
                                 for d, n in rows.items()]
                                + [{"date": "2026-11-27", "table": "raw_kr_gig", "source": "x", "rows": 30, "file_ok": True}])
         by = {r["date"]: r for r in runs}
-        self.assertEqual(by["2026-11-27"]["prev_rows"], 110)           # 11-20~11-25 다섯 날 중앙값 (11-18은 7일 밖)
+        self.assertEqual(by["2026-11-27"]["prev_rows"], 105)           # 11-20~11-25 중 5000(몰아 받은 날)을 뺀 네 날 중앙값 (11-18은 7일 밖)
 
     def test_first_run_of_collector_not_used_as_baseline(self):
         """새것만 받는 수집기(발매 등)의 첫 실행은 밀린 기간을 한꺼번에 받는 날이라 기준에서 뺀다 (flo 39→5 같은 오경고 방지)."""
@@ -185,6 +185,25 @@ class PrevRowsTest(unittest.TestCase):
             {"date": "2026-11-27", "table": "raw_kr_gig", "source": "x", "rows": 40, "file_ok": True, "backfill": False},
         ])
         self.assertIsNone({r["date"]: r for r in runs}["2026-11-27"]["prev_rows"])
+
+    def test_new_only_collectors_get_no_drop_baseline(self):
+        """새 글·새 행만 받는 수집기(웹진·인스타·상상마당 등)는 하루치가 줄어도 정상 → 비교 기준을 안 붙인다
+        (2026-11-30 overtone 614→4·musicy 794→5 오경고)."""
+        self.assertIn("overtone", bsd.NEW_ONLY_SOURCES)
+        self.assertNotIn("indistreet", bsd.NEW_ONLY_SOURCES)   # 같은 기간을 매일 다시 읽는 수집기는 비교 대상
+        runs = bsd._merge_runs([
+            {"date": d, "table": "raw_press", "source": "overtone", "rows": n, "file_ok": True}
+            for d, n in [("2026-11-27", 503), ("2026-11-29", 614), ("2026-11-30", 4)]])
+        self.assertTrue(all(r["prev_rows"] is None for r in runs))
+
+    def test_catch_up_spike_day_not_used_as_baseline(self):
+        """평소의 SPIKE_FACTOR 배가 넘는 날(밀린 기간을 한꺼번에 받은 날)은 기준에서 뺀다 — 이름표 없는 백필 대비."""
+        rows = [("2026-11-25", 999), ("2026-11-26", 317), ("2026-11-27", 16936), ("2026-11-28", 680), ("2026-11-29", 289)]
+        runs = bsd._merge_runs([{"date": d, "table": "raw_kr_gig", "source": "x", "rows": n, "file_ok": True}
+                                for d, n in rows])
+        by = {r["date"]: r for r in runs}
+        self.assertEqual(by["2026-11-29"]["prev_rows"], 498)           # (317, 680) 중앙값 — 16936 은 뺌
+        self.assertEqual(bsd._baseline([("2026-11-20", 100)], "2026-11-21"), 100)   # 하나뿐이면 그대로
 
     def test_build_marks_history_and_backfill_files(self):
         self.assertTrue(bsd._is_backfill(Path("raw_kr_gig_2026-11-26_indistreet_history.csv")))

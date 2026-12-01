@@ -1,5 +1,5 @@
 import { appState, registerChart, setExportContext } from '../state.js';
-import { COLLECT_TABLE_LABELS, DROP_CHECK_TABLES, fetchJson, isRunDropped, loadDashboardJson } from '../db.js';
+import { COLLECT_TABLE_LABELS, fetchJson, isRunDropped, isRunZeroAlarm, loadDashboardJson } from '../db.js';
 import { SCORECARD_JSON, scorecardBlockHtml } from '../quality_scorecard.js';
 import {
   ensureChartJs, escapeHtml, fmtInt,
@@ -114,8 +114,7 @@ export async function renderQualityView(root) {
             </thead>
             <tbody>
               ${collectRuns.map(r => {
-                const isDailyFull = DROP_CHECK_TABLES.has(String(r.table || ''));
-                const bad = r.file_ok === false || (isDailyFull && Number(r.rows) === 0);
+                const bad = r.file_ok === false || isRunZeroAlarm(r);   // 잘 돈 날의 '새 행 0개'는 정상 (collect_health.js)
                 const dropped = !bad && isRunDropped(r);
                 const tblLabel = COLLECT_TABLE_LABELS[String(r.table || '')] || '';
                 let prevCell = '';

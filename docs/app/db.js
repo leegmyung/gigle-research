@@ -5,6 +5,7 @@ import { easyAlertTypeLabel, easyText } from './easy_terms.js';
 import { fairnessLine, fairnessShort, festivalLine, festivalShort } from './score_fairness.js';
 import { parseVenueTierRows, venueTierValuesSql } from './venue_tiers.js';
 import { appSlimOk, signalsParquetOk, slimPaths } from './boot_files.js';
+import { DROP_CHECK_TABLES, isRunDropped } from './collect_health.js';
 
 const DUCKDB_CDN = 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/dist';
 const MANUAL_BUNDLES = {
@@ -633,7 +634,7 @@ function indexVideosRows(rows) {
   return map;
 }
 
-export const DROP_CHECK_TABLES = new Set(['raw_kr_gig', 'raw_press', 'raw_kr_release']);
+export { DROP_CHECK_TABLES, isRunDropped, isRunZeroAlarm } from './collect_health.js';
 
 export const COLLECT_TABLE_LABELS = {
   raw_kr_gig: '공연 수집',
@@ -650,12 +651,6 @@ export function formatRunLabel(r) {
   return tbl ? `${tbl}(${src})` : src;
 }
 
-export function isRunDropped(r) {
-  if (!r || r.prev_rows === null || r.prev_rows === undefined) return false;
-  const prev = Number(r.prev_rows);
-  const cur = Number(r.rows);
-  return DROP_CHECK_TABLES.has(String(r.table || '')) && prev >= 20 && cur < prev * 0.3;
-}
 
 /**
  * 자동 데이터 이상 점검 (collect.json + dashboard.json + meta.json).
@@ -671,7 +666,8 @@ export function computeDataHealth(meta = appState.meta, collect = appState.colle
   };
 
   // 1) collect.json runs check (per table+source: file_ok === false, rows === 0, or prev_rows sudden drop)
-  //    - 매일 전체 적재 표(raw_kr_gig, raw_press, raw_kr_release): 0행 즉시 주의 + prev_rows ≥ 20 & <30% 급감 판정
+  //    - 공연·기사·발매 표(raw_kr_gig, raw_press, raw_kr_release): 0행 즉시 주의(잘 돈 날의 '새 행 0개'는 제외) + 급감 판정
+  //      (규칙은 collect_health.js — 새 글만 받는 수집기는 prev_rows 가 비어 급감 판정 안 함)
   //    - 증분/수동 표(raw_artist_profile, raw_outcome 등): 급감 판정 제외, 0행이 3일 연속일 때만 주의
   const runs = Array.isArray(collect?.runs) ? collect.runs : [];
   let totalSources = 0;
@@ -698,7 +694,9 @@ export function computeDataHealth(meta = appState.meta, collect = appState.colle
       if (latest.file_ok === false) {
         failed.push(label);
       } else if (Number(latest.rows) === 0) {
-        if (isDailyFull) {
+        if (latest.ran) {
+          okSources += 1;   // 수집기가 잘 돌았고 새 행만 없음 (조용한 날)
+        } else if (isDailyFull) {
           zeroRows.push(label);
         } else {
           // 증분/수동 표는 최근 3회 연속 0행일 때만 주의

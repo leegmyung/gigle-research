@@ -9,6 +9,9 @@
 - 캡션에 태그된 @계정마다 1행. 이름은 '이름(@계정)' 형태일 때만 쓰고 아니면 계정 이름을 쓴다.
 - @태그가 없는 캡션은 data/raw/review/insta_unparsed_<날짜>.json 에 모아 2단계에서 검수한다.
 - 이미 본 게시물과 마지막 확인일은 data/raw/state/insta_state.json (비공개)
+- 로그인 벽(로그인 화면으로 넘어가거나, 게시물이 있다는 프로필인데 게시물이 하나도 안 보임)은 '새 게시물 0개'로 세지 않는다.
+  그 계정의 확인일·연속 0행·본 게시물은 그대로 두어 다음 실행에 다시 보고, WALL_STOP 계정 연달아 막히면 그날은 멈춘다
+  (2026-11-30: 막혔는데 254계정 모두 0개로 적혀 '수집량 급감' 경고만 뜸 — docs/collect_alert_2026-12-01.md).
 """
 import argparse
 import csv
@@ -41,6 +44,8 @@ ZERO_STREAK_STEP = 3        # 이만큼 연속으로 0행(팀을 하나도 못 �
 MAX_EVERY_DAYS = 28         # 늘어나는 주기의 상한
 CHECKPOINT_EVERY = 20       # 이만큼 계정을 볼 때마다 행·상태 저장 (2026-11-26 수집이 도중에 멈춰 그날 본 계정이 모두 사라진 일 대비)
 ACCOUNT_PAUSE_SEC = 0   # 일부러 쉬지 않음 (사용자 지시). 로그인 요구 화면으로 막히면 다시 늘린다
+WALL_STOP = 5               # 로그인 벽이 이만큼 연달아 나오면 그날 인스타 수집을 멈춘다 (남은 계정은 다음 실행)
+POSTS_RE = re.compile(r"([\d][\d,.]*\s*[KkMm천만]?)\s*(?:Posts|posts|게시물)|게시물\s*([\d][\d,.]*\s*[천만]?)\s*개")
 
 MONTHS = {m: i for i, m in enumerate(
     ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -56,7 +61,8 @@ await (async () => {
   const prof = await t.evaluate(() => ({
     meta: document.querySelector('meta[name="description"]')?.content || '',
     gone: /isn't available|페이지를 사용할 수 없습니다/.test(document.body.innerText),
-    links: [...new Set([...document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]')].map(a => a.getAttribute('href')))]
+    links: [...new Set([...document.querySelectorAll('a[href*="/p/"],a[href*="/reel/"]')].map(a => a.getAttribute('href')))],
+    login_wall: location.pathname.startsWith('/accounts/login') || !!document.querySelector('input[name="username"]')
   }));
   const seen = new Set(%(seen)s);
   const fresh = prof.links.filter(h => !seen.has(h.split('/').filter(Boolean).pop())).slice(0, %(max_new)d);
@@ -67,9 +73,37 @@ await (async () => {
     posts.push({ url: 'https://www.instagram.com' + h, og });
   }
   await closeTab(t);
-  console.log('RESULT ' + JSON.stringify({ meta: prof.meta, gone: prof.gone || !prof.meta, posts }));
+  console.log('RESULT ' + JSON.stringify({ meta: prof.meta, gone: prof.gone || (!prof.meta && !prof.login_wall),
+    login_wall: prof.login_wall, n_links: prof.links.length, posts }));
 })();
 """
+
+
+class LoginWall(Exception):
+    """프로필이 로그인 벽에 막혀 게시물 목록을 못 봄 (0개로 세면 안 됨)."""
+
+
+def meta_post_count(meta):
+    """프로필 설명 글의 게시물 수 ('1,234 Posts' · '게시물 56개' · '1.2K posts'). 못 읽으면 None."""
+    m = POSTS_RE.search(meta or "")
+    if not m:
+        return None
+    raw = (m.group(1) or m.group(2) or "").replace(",", "").replace(" ", "")
+    mult = {"K": 1000, "k": 1000, "M": 10 ** 6, "m": 10 ** 6, "천": 1000, "만": 10 ** 4}.get(raw[-1:], 1)
+    try:
+        return int(float(raw.rstrip("KkMm천만")) * mult)
+    except ValueError:
+        return None
+
+
+def profile_blocked(res):
+    """로그인 벽인지: 로그인 화면 표시가 있거나, 게시물이 있다는 프로필인데 게시물 주소가 하나도 안 보임.
+    n_links 가 없는 예전 결과 모양은 막힘으로 보지 않는다."""
+    if res.get("login_wall"):
+        return True
+    if "n_links" not in res or res["n_links"]:
+        return False
+    return (meta_post_count(res.get("meta")) or 0) > 0
 
 
 def parse_og(og):
@@ -241,6 +275,8 @@ def _collect_account(handle, seen, collected_at, oldest, role="magazine", max_ne
     res = run_repl(PROFILE_JS % {"handle": handle, "seen": json.dumps(seen), "max_new": max_new})
     if res.get("gone"):
         return None
+    if profile_blocked(res):
+        raise LoginWall(handle)
     if venue_handles is None:
         venue_handles = insta_lineup.cached_venue_handles()   # 공연장 계정 목록 (마스터 instagram 칸 ∪ venue_showcase)
     rows, review, ids = [], [], []
@@ -272,6 +308,7 @@ def collect(check_all=False, history=False, limit=None, offset=0):
         targets = accounts if check_all else due_accounts(accounts, state["last_checked"], today,
                                                           limit=MAX_ACCOUNTS_PER_RUN, zero_streak=state["zero_streak"])
     pending, review, report = [], [], []
+    walls = {"total": 0, "streak": 0}
     written = {"path": None, "rows": 0}
     written_keys: set = set()
 
@@ -298,9 +335,19 @@ def collect(check_all=False, history=False, limit=None, offset=0):
             try:
                 result = _collect_account(handle, skip, now.isoformat(), oldest_for(seen, now, history),
                                           a.get("role", "magazine"), max_new=HISTORY_POSTS if wide else MAX_NEW_POSTS)
+            except LoginWall:                    # 막힌 계정은 확인일·연속 0행·본 게시물을 그대로 → 다음 실행에 다시
+                walls["total"] += 1
+                walls["streak"] += 1
+                report.append(f"⏸ @{handle}: 로그인 벽 — 게시물 목록을 못 봄 (0개로 세지 않음)")
+                if walls["streak"] >= WALL_STOP:
+                    report.append(f"⛔ 로그인 벽 {WALL_STOP}계정 연속 → 오늘 인스타 수집 멈춤 "
+                                  f"(못 본 계정 {len(targets) - n + 1}개는 다음 실행에)")
+                    break
+                continue
             except (RuntimeError, subprocess.TimeoutExpired, ValueError, KeyError) as e:   # 계정 하나 실패해도 계속
                 report.append(f"⚠️ @{handle}: 읽기 실패 ({e})")
                 continue
+            walls["streak"] = 0
             if result is None:
                 report.append(f"❌ @{handle}: 계정이 없거나 볼 수 없음 → config 확인 필요")
                 continue
@@ -317,6 +364,8 @@ def collect(check_all=False, history=False, limit=None, offset=0):
             time.sleep(ACCOUNT_PAUSE_SEC)
     finally:
         flush()                                  # 끝났든 도중에 멈췄든 받은 만큼은 남긴다
+    if walls["total"]:
+        report.append(f"⚠️ 인스타 로그인 벽 {walls['total']}계정 — 이번엔 확인 못 함(0개로 안 셈), 다음 실행에 다시 봄")
     return written["path"], written["rows"], len(review), report
 
 
