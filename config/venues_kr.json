@@ -3774,7 +3774,7 @@
    "city": "서울",
    "district": "송파구",
    "address": "서울 송파구 석촌호수로 191",
-   "type": "",
+   "type": "theater",
    "capacity": null,
    "status": "open",
    "sources": [
@@ -3793,12 +3793,13 @@
    "checked": "2026-11-27",
    "our_venue": "석촌호수 아뜰리에",
    "in_our_data": true,
-   "type_basis": "",
+   "type_basis": "수동: 웹 검색 — 서울시 미디어허브 '연면적 452.83㎡ 지상 1층, 소규모 공연장·카페·옥상정원'(옛 고고스카페 리모델링, 2021 개관) (https://mediahub.seoul.go.kr/archives/2001907) · 서울신문 '소규모 음악회나 연극을 올릴 수 있는 시설'(https://m.seoul.co.kr/news/2024/12/20/20241220030001, 2026-12-01 확인) — 구립 문화공간 소극장, 좌석 수 공개 안 함",
    "geo_checked": "2026-11-27",
    "lat": 37.506807,
    "lon": 127.098225,
    "geo_confidence": "high",
-   "geo_method": "address"
+   "geo_method": "address",
+   "type_confidence": "mid"
   },
   {
    "name": "성수율 뮤직 3F",

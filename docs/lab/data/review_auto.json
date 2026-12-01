@@ -1,18 +1,18 @@
 {
  "as_of": "2026-12-01",
  "counts": {
-  "before": 529,
-  "after": 241,
-  "instagram_confirmed": 100,
-  "confirmed_by_human": 127,
-  "folded_profileless": 75,
-  "newcomer_hints": 16,
+  "before": 509,
+  "after": 194,
+  "instagram_confirmed": 104,
+  "confirmed_by_human": 150,
+  "folded_profileless": 74,
+  "newcomer_hints": 13,
   "established": 21,
   "established_sure": 1,
   "today": 20,
-  "web_checked": 146,
-  "web_unchecked": 95,
-  "auto_by_rule": 9,
+  "web_checked": 194,
+  "web_unchecked": 0,
+  "auto_by_rule": 10,
   "auto_rule_audit": 3,
   "venue_type_need": 539,
   "venue_type_missing": 295,
@@ -80,6 +80,12 @@
     "rule": "genre:confidence=inferred",
     "verdict": "right",
     "n": 36
+   },
+   {
+    "key": "큐더블유이알|genre",
+    "rule": "genre:genre=록·밴드",
+    "verdict": "right",
+    "n": 30
    },
    {
     "key": "하프하운드|genre",

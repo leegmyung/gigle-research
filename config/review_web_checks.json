@@ -1,7 +1,15 @@
 {
  "_설명": "검수 줄을 사람에게 넘기기 전에 웹 검색으로 먼저 확인한 기록 (scripts/review_queue.py 가 읽어 줄마다 web_checked·web_note·web_links 로 붙임, 앱 #/review 가 보여 줌). 키 = 팀 키|이유 코드(공연장은 검수 목록의 team_key 그대로), checked = 검색한 날, note = 검색 결과 한 줄('검색했지만 근거 없음' 포함), links = 본 곳, key_hash(선택) = 검색 당시 핵심 값 지문 — 값이 바뀌면 기록을 붙이지 않는다. 풀린 줄은 여기가 아니라 각 설정 파일에 근거와 함께 옮긴다.",
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "checks": {
+  "404|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 검색 결과는 KiiiKiii 곡 '404' 등 — 장르 근거 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=404%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "b802d348"
+  },
   "404|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2012년, 근거 2곳 → debut_overrides 반영",
@@ -34,6 +42,15 @@
    ],
    "key_hash": "d5096e64"
   },
+  "99네스티키즈|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 hiphop → config/genre_overrides.json (힙합 그룹 99' 네스티 키즈 — 벅스 '장르 랩/힙합' · 네이버 '장르 랩/힙합' (위키백과 음악 그룹 문서)). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=99%27%20%EB%84%A4%EC%8A%A4%ED%8B%B0%20%ED%82%A4%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
+    "https://ko.wikipedia.org/wiki/99'_네스티_키즈"
+   ],
+   "key_hash": "b802d348"
+  },
   "99네스티키즈|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2019-01-01 → config/debut_overrides.json (연도만 확인 — 99' 네스티 키즈 2019년 싱글 [I Gotta Sauce]로 데뷔(위키백과) · 벅스 '그룹 데뷔 2019'(드레인케이·히피쿤다))",
@@ -50,6 +67,23 @@
     "https://www.cjazit.org/support/tune-up/entry/72/28048"
    ],
    "key_hash": "55b9f5c4"
+  },
+  "analogsummer|duplicate": {
+   "checked": "2026-12-01",
+   "note": "팀 쌍이 아님 — @analogsummer.official(소개 'Analog Summer | 아날로그썸머')이 계정명 규칙으로 '팀 아님'에 들어가 생긴 줄 → 계정명을 Analog Summer 별칭으로 반영(적재 후 풀림)",
+   "links": [
+    "https://www.instagram.com/analogsummer.official/",
+    "https://www.melon.com/artist/detail.htm?artistId=4635578"
+   ],
+   "key_hash": "ff27c0e6"
+  },
+  "annaerise|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 사람 — 같은 날·같은 공연장, 연결 인스타 @annalafrance 이름 'Anna Elise LaFrance'(=안나엘리스) → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/annalafrance/"
+   ],
+   "key_hash": "21bc9217"
   },
   "appi|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -139,6 +173,12 @@
    ],
    "key_hash": "2f28c874"
   },
+  "bbalegunjohde|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'bbalegunjohde'는 '빨래건조대' 발음 표기로 보이나 검색은 생활용품만 나옴, 공연 1번·링크 없음",
+   "links": [],
+   "key_hash": "6367fea4"
+  },
   "beatniq|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 'Beatniq 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -154,6 +194,12 @@
     "https://www.instagram.com/mr.bendersea/"
    ],
    "key_hash": "d942b066"
+  },
+  "blasterkid|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Blaster Kid band Korea/Seoul' 검색에 이 팀 글 없음, 링크 없음 — 데뷔·장르 확인 못 함",
+   "links": [],
+   "key_hash": "ddf32a86"
   },
   "blight|established": {
    "checked": "2026-11-29",
@@ -195,6 +241,14 @@
    ],
    "key_hash": "d16e818f"
   },
+  "choha|genre": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — 연결된 멜론 3622564 Choha는 웹툰 OST 한 장(2023-12-07, 발라드·게임)뿐인 솔로라 우리 CHOHA(2026-11-29 공연 1번)와 같은 사람인지 근거 없음",
+   "links": [
+    "https://www.melon.com/artist/album.htm?artistId=3622564"
+   ],
+   "key_hash": "eac71536"
+  },
   "chunkyandthepinknoise|duplicate": {
    "checked": "2026-11-29",
    "note": "같은 팀 — 한글·영문 표기가 같은 인스타 계정 @chunkyandthepinknoise 하나를 씀 → artist_aliases 에 별칭으로 반영",
@@ -211,6 +265,14 @@
     "https://search.daum.net/search?q=CHUNKY%20AND%20THE%20PINK%20NOISE%20%EA%B0%80%EC%88%98"
    ],
    "key_hash": "af89d8b5"
+  },
+  "colors|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'COLORS 컬러즈 밴드 오방가르드 부산' 검색에 이 팀 글 없음(해외 동명 팀·BURSTERS 곡만), 인스타·멜론 연결 없음",
+   "links": [
+    "https://indistreet.com/live/5233"
+   ],
+   "key_hash": "624c1258"
   },
   "cosmos|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -244,6 +306,14 @@
    ],
    "key_hash": "2acaf366"
   },
+  "delaycat|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Delaycat 딜레이캣 밴드' 검색에 이 팀 글 없음. 멜론 2856505 Delaycat은 장르·소개 없는 솔로라 같은 팀 근거로 못 씀",
+   "links": [
+    "https://www.melon.com/artist/detail.htm?artistId=2856505"
+   ],
+   "key_hash": "df684be4"
+  },
   "dineon|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2021-01-01 → config/debut_overrides.json (연도만 확인 — Dine On(다인온) 데뷔 2021 디지털 싱글 [Relax](네이버 인물정보) · 2021-01 유튜브 흔적(docs/early_traces_2026-11-29.md))",
@@ -259,6 +329,12 @@
     "https://search.naver.com/search.naver?query=DJ%20COSI%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "11aecf28"
+  },
+  "djgagi|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'DJ GAGI DJ Seoul' 검색에 이 이름 글 없음(공연 1번, 링크 없음). 같은 날 공연 DJ로 보이나 국적·데뷔 확인 못 함",
+   "links": [],
+   "key_hash": "be687a7a"
   },
   "djmuin|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -341,6 +417,15 @@
    ],
    "key_hash": "39c49733"
   },
+  "exhibita|genre": {
+   "checked": "2026-12-01",
+   "note": "장르 확인 — 밴드캠프 exhibit a(서울) 태그 alternative·midwest emo, 인스타 계정명 exhibitapunk → genre_overrides rock",
+   "links": [
+    "https://exhibitapunk.bandcamp.com/",
+    "https://www.instagram.com/exhibitapunk/"
+   ],
+   "key_hash": "e96d8143"
+  },
   "flashflooddarlings|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -381,6 +466,14 @@
    ],
    "key_hash": "28d355d1"
   },
+  "getbetter|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'getbetter·겟베러 밴드 홍대' 검색은 미국 Get Better 듀오·레이블만 나옴, 인스타·멜론 연결도 없어 같은 팀인지 못 가림",
+   "links": [
+    "https://www.marmosetmusic.com/artists/get-better"
+   ],
+   "key_hash": "ebd04bc9"
+  },
   "gwamegi|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 'Gwamegi 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -388,6 +481,15 @@
     "https://search.naver.com/search.naver?query=Gwamegi%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "d537048d"
+  },
+  "hangmanstree|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 'Hangman’s Tree 김예성' · 벅스 Hangman's Tree(남성 솔로, 첫 싱글 2026-04-26 = 우리 첫 발매) — 김예성은 솔로 본인 이름으로 보임 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/p___r.k/",
+    "https://music.bugs.co.kr/artist/20258789"
+   ],
+   "key_hash": "15324678"
   },
   "hofe|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -485,6 +587,12 @@
    ],
    "key_hash": "62d97f32"
   },
+  "kurl|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Kurl band Korea/Seoul' 검색에 이 팀 글 없음, 링크 없음 — 데뷔·장르 확인 못 함",
+   "links": [],
+   "key_hash": "53638791"
+  },
   "lazarusvendetta|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 'LAZARUS VENDETTA 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -492,6 +600,29 @@
     "https://search.naver.com/search.naver?query=LAZARUS%20VENDETTA%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "33e6ee42"
+  },
+  "lur|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "해외 팀 — 인스타 @lur_band.cn 프로필 '录耳Lur:'(중국 시안) · last.fm '录耳' 페이지. 신인 판정 대상 아님 → 해외 팀 목록 후보(사람 확인)",
+   "links": [
+    "https://www.instagram.com/lur_band.cn/",
+    "https://www.last.fm/ja/music/%E5%BD%95%E8%80%B3/_/%E4%B8%80%E5%9C%BA%E9%80%83%E4%BA%A1"
+   ],
+   "key_hash": "a342f962"
+  },
+  "mariedelta|established": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Marie Delta DJ Seoul' 검색에 이 이름 없음(비슷한 Delta Funktionen 공연만). iTunes 2021 기록이 같은 사람인지 못 가림",
+   "links": [
+    "https://ra.co/events/2549895"
+   ],
+   "key_hash": "c79f1c3d"
+  },
+  "mariedelta|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Marie Delta DJ Seoul' 검색에 이 이름 글 없음(공연 1번, 링크 없음). 같은 날 공연 DJ로 보이나 국적·데뷔 확인 못 함",
+   "links": [],
+   "key_hash": "9563d4ca"
   },
   "marv|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -508,6 +639,22 @@
     "https://search.naver.com/search.naver?query=MOANZY%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "90f77c60"
+  },
+  "musicmantra|duplicate": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — '뮤직 만트라'에 연결된 인스타 @count.kim 은 공연 '관용의 시간'을 여는 김진평 개인 계정으로 보임(팀 계정 아님). 두 이름이 같은 팀이라는 글은 못 찾음",
+   "links": [
+    "https://www.instagram.com/count.kim/"
+   ],
+   "key_hash": "23aa788c"
+  },
+  "musicmantra|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — 연결 인스타 @count.kim 은 공연 '관용의 시간' 기획자 개인 계정으로 보이고, Music Mantra 이름의 발매·소개 글은 못 찾음",
+   "links": [
+    "https://www.instagram.com/count.kim/"
+   ],
+   "key_hash": "378bc7cf"
   },
   "myy|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -557,6 +704,12 @@
     "https://search.naver.com/search.naver?query=neverandno%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "5d64ad74"
+  },
+  "ngel004|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Ångel 004 DJ Seoul' 검색에 이 이름 글 없음(공연 1번, 링크 없음). 같은 날 공연 DJ로 보이나 국적·데뷔 확인 못 함",
+   "links": [],
+   "key_hash": "9563d4ca"
   },
   "nobull|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -614,6 +767,14 @@
    ],
    "key_hash": "85dcba0c"
   },
+  "palecistus|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 metal → config/genre_overrides.json (스크리모·포스트 하드코어, 나무위키·네이버). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=palecistus%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "palecistus|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2024-01-15 → config/debut_overrides.json (페일시스터스(palecistus) 2024년 결성, 데뷔 2024-01-15 데모(나무위키) · 우리 첫 신호 2024-12-14)",
@@ -622,6 +783,15 @@
     "https://namu.wiki/w/%ED%8E%98%EC%9D%BC%EC%8B%9C%EC%8A%A4%ED%84%B0%EC%8A%A4"
    ],
    "key_hash": "19a6b2d4"
+  },
+  "phaseshifter|link_mid": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 음악취향Y '페이즈시프터 (Phase Shifter) 「PHASE : ZERO」' = 멜론 4837869 EP 2026-10-30, 인디고 '페이즈쉬프터'는 같은 공연 → artist_aliases 반영(적재 후 풀림)",
+   "links": [
+    "http://musicy.kr/?c=review&s=1&gbn=view&ix=9477",
+    "https://www.melon.com/artist/album.htm?artistId=4837869"
+   ],
+   "key_hash": "14f89e64"
   },
   "pl|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -647,6 +817,26 @@
     "https://search.naver.com/search.naver?query=ProfandatoryEvisceration%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "e9b69954"
+  },
+  "quri|duplicate": {
+   "checked": "2026-12-01",
+   "note": "Quri 한글 이름은 규리(인스타 'Quri 규리'·BOKEH 인터뷰). 그러나 우리 '규리' 팀엔 벅스 다른 규리 2명(20218749 「청」·20209916 「걸어온 길」)이 섞여 묶으면 동명이인이 합쳐짐 — 2021~22 공연이 누구인지 못 가려 사람 판단",
+   "links": [
+    "https://www.instagram.com/qurimusic/",
+    "https://music.bugs.co.kr/artist/20218749",
+    "https://music.bugs.co.kr/artist/20209916",
+    "https://maily.so/bokehinkr/posts/8do7qeqyrgq"
+   ],
+   "key_hash": "2a5b2268"
+  },
+  "quri|established": {
+   "checked": "2026-12-01",
+   "note": "기성 아님 — 2021-02-19는 Quri가 있는 밴드 모스크바서핑클럽 정규 「저공비행」. Quri 이름 첫 발매는 EP 2024-06-25(멜론 앨범 목록·BOKEH 인터뷰) → 지금 이름 기준 신인, 사람이 '틀림'으로",
+   "links": [
+    "https://www.melon.com/artist/album.htm?artistId=2922116",
+    "https://maily.so/bokehinkr/posts/8do7qeqyrgq"
+   ],
+   "key_hash": "64db5061"
   },
   "rawmnincage|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -680,6 +870,15 @@
    ],
    "key_hash": "11aecf28"
   },
+  "roxy|duplicate": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — 록시(멜론 243101, 2000년대 혼성 록 그룹, 첫 발매 2008)와 roxy(인스타 @seo_seo_seo_seo_seo 'Seo Hyuna')가 둘 다 채널1969 공연. 같은 팀인지·멜론 연결이 맞는지 근거 없음",
+   "links": [
+    "https://www.melon.com/artist/detail.htm?artistId=243101",
+    "https://www.instagram.com/seo_seo_seo_seo_seo/"
+   ],
+   "key_hash": "c456690b"
+  },
   "sema|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "다음 인물정보에 데뷔 연도 없음 — SEMA 가수 멤버 태혁, 세마 소속사 몬스터리퍼블릭이엔티",
@@ -704,6 +903,20 @@
    ],
    "key_hash": "e0802f4f"
   },
+  "sleepingwalkers|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'sleeping walkers band Korea/Seoul' 검색에 이 팀 글 없음, 링크 없음 — 데뷔·장르 확인 못 함",
+   "links": [],
+   "key_hash": "0c1a64db"
+  },
+  "suai|genre": {
+   "checked": "2026-11-29",
+   "note": "벅스 '장르 인디, 락/메탈' 1곳뿐 — 갈래 확정 못 함",
+   "links": [
+    "https://search.naver.com/search.naver?query=SUAI%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "suai|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2019-04-11 → config/debut_overrides.json (SUAI 데뷔 2019-04-11 '우리의 순간'(음원 사이트 아티스트 정보) · 벅스 '데뷔 2019')",
@@ -712,6 +925,16 @@
    ],
    "key_hash": "95c0d752"
   },
+  "summersnow|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — '썸머스노우' 인스타 @somewheresnow 이름이 'summersnow', 멜론·벅스 summersnow 일렉트로닉 듀오 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/somewheresnow/",
+    "https://www.melon.com/artist/detail.htm?artistId=3747941",
+    "https://music.bugs.co.kr/artist/20207788"
+   ],
+   "key_hash": "0970c7e8"
+  },
   "tayan|established": {
    "checked": "2026-11-29",
    "note": "TAYAN — 김트와친구들 리더 출신 솔로(인터뷰). 사용자 결정(2026-11-29) 지금 활동하는 이름 기준 → TAYAN 첫 발매 [터널] 2024-09-26(멜론·벅스)을 config/debut_overrides.json 에 넣음",
@@ -719,6 +942,22 @@
     "https://search.naver.com/search.naver?query=TAYAN%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "479b81e3"
+  },
+  "teamexpress|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 같은 날·같은 공연장, '팀 익스프레스' 인스타 @expressandyou 소개 'Team EXPRESS' → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/expressandyou/"
+   ],
+   "key_hash": "298c8925"
+  },
+  "tomoreraw|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 데뷔 2024-10-04 → config/debut_overrides.json (To More Raw 데뷔 2024-10-04 싱글 [Trip] — 네이버 인물정보(본인 관리) · 우리 첫 신호(발매·공연) 2024-10-04 와 일치)",
+   "links": [
+    "https://search.naver.com/search.naver?query=To%20More%20Raw%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "7a78eb6e"
   },
   "unitkai|established": {
    "checked": "2026-11-29",
@@ -736,6 +975,17 @@
    ],
    "key_hash": "8f525bd2"
   },
+  "valentine|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — '발렌타인' 인스타 @ourvltine 이름 'Valentine'(혼성 3인조), 멜론 831343 '발렌타인'은 뉴에이지 솔로(다른 사람) → aliases·platform_ids 반영",
+   "links": [
+    "https://www.instagram.com/ourvltine/",
+    "https://music.bugs.co.kr/artist/20174301",
+    "https://www.melon.com/artist/detail.htm?artistId=3176597",
+    "https://www.melon.com/artist/detail.htm?artistId=831343"
+   ],
+   "key_hash": "19497044"
+  },
   "venue:FC004798|venue": {
    "checked": "2026-11-29",
    "note": "다른 공연장 — 일러스타 스테이지는 유플렉스 12층, 언플러그드 신촌점은 11층. venue_aliases '묶지 않음'에 적음",
@@ -751,6 +1001,14 @@
     "https://kopis.or.kr/por/db/prfplc/prfplcView.do?menuId=MNU_00021&mt10Id=FC003882"
    ],
    "key_hash": "7a9707a4"
+  },
+  "venue_type:H.O.Ë|venue_type": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'H.O.Ë 서울 공연장' 검색은 큰 공연장 안내만 나오고 이곳 소개·수용 인원 글이 없음(공식 인스타만 있음). 크기 칸은 빈칸 유지",
+   "links": [
+    "https://www.instagram.com/h.o.e.seoul/"
+   ],
+   "key_hash": "30f5d98d"
   },
   "venue_type:OL'55|venue_type": {
    "checked": "2026-11-29",
@@ -793,6 +1051,14 @@
    ],
    "key_hash": "c0063735"
   },
+  "venue_type:락클럽 Bar 레드제플린|venue_type": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — '락클럽 레드제플린 Bar' 검색은 해외 레드 제플린 트리뷰트 공연만 나옴. 크기 칸은 빈칸 유지",
+   "links": [
+    "https://indistreet.com/gigs/hi03snwrzutjgdyxfvpwyk39"
+   ],
+   "key_hash": "882fba68"
+  },
   "venue_type:로컬다움 롴돰|venue_type": {
    "checked": "2026-11-29",
    "note": "크기 찾음 — KOPIS 등록 객석 150석(포항 레코드바·라이브펍) → venue_capacity 반영",
@@ -809,6 +1075,15 @@
    ],
    "key_hash": "167d93b6"
   },
+  "venue_type:문씨어터|venue_type": {
+   "checked": "2026-12-01",
+   "note": "좌석 수 공개 안 함 — 진주 문기타&문씨어터(석갑로155번길) 소개 글·예매 안내에 숫자가 없음. 크기 칸은 빈칸 유지",
+   "links": [
+    "https://brunch.co.kr/@acdcrock/1150",
+    "https://popga.co.kr/popup/12181"
+   ],
+   "key_hash": "d2c37933"
+  },
   "venue_type:벤더|venue_type": {
    "checked": "2026-11-29",
    "note": "이름 연결 문제 — 마스터의 'Bender'(와우산로14길 지하 라이브하우스)와 같은 곳이라 한글 표기 '벤더'를 이었음. 수용 인원은 못 찾음(KOPIS 객석 0석)",
@@ -824,6 +1099,15 @@
     "https://search.naver.com/search.naver?query=%EB%B6%81%EB%91%90%EC%B9%A0%EC%84%B1%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%95%84%ED%8A%B8%ED%9B%8C%20%EC%88%98%EC%9A%A9%EC%9D%B8%EC%9B%90%20%EC%A2%8C%EC%84%9D%20%EC%8A%A4%ED%83%A0%EB%94%A9%20%EB%8C%80%EA%B4%80"
    ],
    "key_hash": "b613e6e6"
+  },
+  "venue_type:석촌호수 아뜰리에|venue_type": {
+   "checked": "2026-12-01",
+   "note": "종류 찾음 — 송파구 석촌호수 문화공간, 소규모 공연장(452㎡, 2021 개관, 서울시 미디어허브·서울신문) → 소극장(확신 보통) 반영. 좌석 수 공개 안 함",
+   "links": [
+    "https://mediahub.seoul.go.kr/archives/2001907",
+    "https://m.seoul.co.kr/news/2024/12/20/20241220030001"
+   ],
+   "key_hash": "1fa1500f"
   },
   "venue_type:스케치홀|venue_type": {
    "checked": "2026-11-29",
@@ -929,6 +1213,16 @@
    ],
    "key_hash": "ffb818a8"
   },
+  "vinxen|duplicate": {
+   "checked": "2026-12-01",
+   "note": "다른 사람 — VINXEN 본명 이병재(위키백과·나무위키), 빈세진(BINSEJIN)은 그룹 여름방학 멤버(멜론 2942395) → artist_aliases distinct 반영",
+   "links": [
+    "https://en.wikipedia.org/wiki/Vinxen",
+    "https://namu.moe/w/%EB%B9%88%EC%B2%B8",
+    "https://www.melon.com/artist/detail.htm?artistId=2942395"
+   ],
+   "key_hash": "b0cd56ae"
+  },
   "weego|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -965,6 +1259,14 @@
    ],
    "key_hash": "9f7c939b"
   },
+  "겟베러|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'getbetter·겟베러 밴드 홍대' 검색은 미국 Get Better 듀오·레이블만 나옴, 인스타·멜론 연결도 없어 같은 팀인지 못 가림",
+   "links": [
+    "https://www.marmosetmusic.com/artists/get-better"
+   ],
+   "key_hash": "ebd04bc9"
+  },
   "겨울에서봄|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '겨울에서봄 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -972,6 +1274,23 @@
     "https://search.naver.com/search.naver?query=%EA%B2%A8%EC%9A%B8%EC%97%90%EC%84%9C%EB%B4%84%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "b25e695c"
+  },
+  "고슴도치클럽|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "연결은 맞음(인스타 '고슴도치클럽 gosumdoczi.klub', 서울, 11/29 관용의 시간 록집) — 발매·데뷔 근거는 못 찾아 신인 판정은 그대로",
+   "links": [
+    "https://www.instagram.com/doczi.klub/"
+   ],
+   "key_hash": "4eae9590"
+  },
+  "고요이|link_mid": {
+   "checked": "2026-12-01",
+   "note": "인스타 프로필 이름은 팀 이름과 같지만 멜론 아티스트 검색에 없고(발매 전이거나 이름 다름) 벅스 검색은 접속 제한 — 두 번째 출처가 없어 보류",
+   "links": [
+    "https://www.instagram.com/band_goyoee/",
+    "https://www.melon.com/search/artist/index.htm?q=고요이"
+   ],
+   "key_hash": "204d3a94"
   },
   "공|established": {
    "checked": "2026-11-29",
@@ -989,6 +1308,14 @@
    ],
    "key_hash": "52541cb6"
   },
+  "구텐버즈|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 인물정보: 3인조 밴드(보컬·기타/베이스/드럼) 데뷔 2012-05-29 — 장르 표기 없음(밴드라 록으로 보이나 출처 1곳)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B5%AC%ED%85%90%EB%B2%84%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
+  },
   "구텐버즈|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2012년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -996,6 +1323,23 @@
     "http://www.musicy.kr/?c=review&gbn=viewok&ix=5489"
    ],
    "key_hash": "16a0f13c"
+  },
+  "규도|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 'KYUDO 규도' · 벅스 규도 첫 싱글 2024-09-23 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/band_kyudo/",
+    "https://music.bugs.co.kr/artist/20219602"
+   ],
+   "key_hash": "f34ba834"
+  },
+  "그레이풀오션|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 인물정보 '분야 모던 메탈코어, 젠트' 1곳뿐 — 두 번째 출처 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B7%B8%EB%A0%88%EC%9D%B4%ED%92%80%EC%98%A4%EC%85%98%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
   },
   "그레이풀오션|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1005,6 +1349,15 @@
    ],
    "key_hash": "59191490"
   },
+  "그리고윤성혁|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '그리고윤성혁 AndYoun' · 벅스 그리고윤성혁 정규 「반숙」 2024-07-17 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/andyounofficial/",
+    "https://music.bugs.co.kr/artist/20215555"
+   ],
+   "key_hash": "c7cd953a"
+  },
   "기도라|link_mid": {
    "checked": "2026-11-29",
    "note": "맞는 연결 — 인스타 @gghidora 프로필 이름이 팀 이름과 같음 → 확인 완료 표에 반영",
@@ -1012,6 +1365,15 @@
     "https://www.instagram.com/gghidora/"
    ],
    "key_hash": "36ddf44e"
+  },
+  "기쿠하시|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 같은 인스타 @0primetime 의 프로필 이름이 따로 팀으로 잡힘, 벅스 정규 2026-07-26과 인스타 소개 일치 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/0primetime/",
+    "https://music.bugs.co.kr/artist/20216178"
+   ],
+   "key_hash": "d438a950"
   },
   "김명국|established": {
    "checked": "2026-11-29",
@@ -1045,6 +1407,15 @@
    ],
    "key_hash": "b25e695c"
   },
+  "김오키럽럽|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "기성 음악인의 프로젝트 — 김오키(2013 데뷔, 2020 한대음 올해의 음악인)가 보컬 아라와 하는 밴드 활동명. 이 이름 첫 발매일은 못 찾아 데뷔일은 빈칸, 신인으로 볼지 사람 판단",
+   "links": [
+    "https://en.wikipedia.org/wiki/Kim_Oki",
+    "https://thewiki.kr/w/김오키"
+   ],
+   "key_hash": "23685768"
+  },
   "김지혜|genre": {
    "checked": "2026-11-29",
    "note": "검색 결과는 캣츠 출신 김지혜(2006) — 우리 팀 장르 근거 아님",
@@ -1052,6 +1423,14 @@
     "https://search.naver.com/search.naver?query=%EA%B9%80%EC%A7%80%ED%98%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "43de4535"
+  },
+  "김태춘|genre": {
+   "checked": "2026-11-29",
+   "note": "벅스 '장르 인디, 락/메탈'인데 1집 [가축병원블루스]는 블루스·포크 쪽 — 출처가 엇갈려 못 정함",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%83%9C%EC%B6%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "57a8365f"
   },
   "김태춘|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1102,6 +1481,31 @@
    ],
    "key_hash": "e3055891"
   },
+  "네스트블루림|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 hiphop → config/genre_overrides.json (익스페리멘탈 힙합, 나무위키·네이버). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%84%A4%EC%8A%A4%ED%8A%B8%20%EB%B8%94%EB%A3%A8%EB%A6%BC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "57a8365f"
+  },
+  "네스트블루림|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 데뷔 2025-11-13 → config/debut_overrides.json (Nest blurim(박선호, 2006년생) 데뷔 2025-11-13 믹스테입 'medley 1'(나무위키) · 우리 첫 신호 2026-08-16)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%84%A4%EC%8A%A4%ED%8A%B8%20%EB%B8%94%EB%A3%A8%EB%A6%BC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
+    "https://namu.wiki/w/Nest%20blurim"
+   ],
+   "key_hash": "00e8fef5"
+  },
+  "노리플라이|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 음악 정보 '장르 Rock'(해피로봇), 데뷔 2008-03-11 — 장르 출처 1곳",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%85%B8%EB%A6%AC%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "4981fb0c"
+  },
   "노리플라이|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2011년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1109,6 +1513,14 @@
     "https://www.genie.co.kr/detail/albumInfo?axnm=80262251"
    ],
    "key_hash": "6aabb071"
+  },
+  "노불|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "해외 팀 의심 — 연결 인스타 @nobullband 는 호주 밴드 No Bull(팔로워 2.5만, 12월 호주 공연). 우리 기록은 11-20~22 국내 3곳 공연이라 내한 투어로 보이나 내한 안내 글을 못 찾음 → 사람 확인",
+   "links": [
+    "https://www.instagram.com/nobullband/"
+   ],
+   "key_hash": "7dfd765d"
   },
   "노선|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1142,6 +1554,14 @@
    ],
    "key_hash": "721ecd06"
   },
+  "더스트라이커스|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 락/메탈' · 한국대중음악상 최우수 록 싱글 수상(음반 소개)). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%8D%94%20%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "더스트라이커스|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2006-01-01 → config/debut_overrides.json (연도만 확인 — 더 스트라이커스 2006년 데뷔 앨범 [Untouchable Territories](음반 소개), 벅스 '그룹 데뷔 2006'(원성일·방영민·썬로우)) · 늦깎이 표시",
@@ -1158,6 +1578,12 @@
    ],
    "key_hash": "ce7badf2"
   },
+  "데드페인츠|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — '데드페인츠' 밴드·싱어송라이터 검색에 이 팀 글 없음(비슷한 이름 우효·OurR만), 링크 없음",
+   "links": [],
+   "key_hash": "c4766809"
+  },
   "데이먼스이어|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2017년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1165,6 +1591,15 @@
     "https://namu.wiki/w/데이먼스%20이어"
    ],
    "key_hash": "e3055891"
+  },
+  "데이쿠든|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 '밴드 데이쿠든 Band D’ykdn' = 벅스 데이쿠든(Dy'kdn) 정규 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/bandykdn/",
+    "https://music.bugs.co.kr/artist/20230420"
+   ],
+   "key_hash": "c691de68"
   },
   "도그라스트페이지|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1183,6 +1618,25 @@
    ],
    "key_hash": "e96d8143"
   },
+  "디지먼지|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 'dizzymunzzy 디지먼지' · 벅스 아티스트 이름 'dizzymunzzy'(혼성 밴드) 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/dizzymunzzy/",
+    "https://music.bugs.co.kr/artist/20235383"
+   ],
+   "key_hash": "24067477"
+  },
+  "딘|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rnb → config/genre_overrides.json (DEAN(권혁) 얼터너티브 R&B 싱어송라이터(위키백과 영문) · 힙합/알앤비 음악가(한국학 위키))",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%94%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
+    "https://en.wikipedia.org/wiki/Dean_(South_Korean_singer)",
+    "https://dh.aks.ac.kr/Edu/wiki/index.php/%EA%B6%8C%ED%98%81"
+   ],
+   "key_hash": "b802d348"
+  },
   "딘|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2016년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1191,6 +1645,14 @@
    ],
    "key_hash": "6e7853a5"
   },
+  "딜레이캣|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'Delaycat 딜레이캣 밴드' 검색에 이 팀 글 없음. 멜론 2856505 Delaycat은 장르·소개 없는 솔로라 같은 팀 근거로 못 씀",
+   "links": [
+    "https://www.melon.com/artist/detail.htm?artistId=2856505"
+   ],
+   "key_hash": "df684be4"
+  },
   "램씨|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2015년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1198,6 +1660,23 @@
     "https://namu.wiki/w/램씨"
    ],
    "key_hash": "8ced15fc"
+  },
+  "러브이즈사이클|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "데뷔 확인 — 첫 EP 2024-03-25(멜론 3748664·벅스 20207952 일치) → debut_overrides, 멜론 번호 platform_ids, 장르 rnb",
+   "links": [
+    "https://www.melon.com/artist/album.htm?artistId=3748664",
+    "https://music.bugs.co.kr/artist/20207952"
+   ],
+   "key_hash": "36fe6013"
+  },
+  "로니추|genre": {
+   "checked": "2026-11-29",
+   "note": "벅스 '장르 인디'로만 표기 — 갈래 못 정함",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A1%9C%EB%8B%88%20%EC%B6%94%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
   },
   "로니추|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1215,6 +1694,15 @@
    ],
    "key_hash": "45c2eec9"
   },
+  "록시|duplicate": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — 록시(멜론 243101, 2000년대 혼성 록 그룹, 첫 발매 2008)와 roxy(인스타 @seo_seo_seo_seo_seo 'Seo Hyuna')가 둘 다 채널1969 공연. 같은 팀인지·멜론 연결이 맞는지 근거 없음",
+   "links": [
+    "https://www.melon.com/artist/detail.htm?artistId=243101",
+    "https://www.instagram.com/seo_seo_seo_seo_seo/"
+   ],
+   "key_hash": "c456690b"
+  },
   "롤링쿼츠|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2020년, 근거 2곳 → debut_overrides 반영",
@@ -1224,6 +1712,14 @@
    ],
    "key_hash": "0342ea08"
   },
+  "루즌도어즈|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 @loosendoors 프로필 이름이 따로 팀으로 잡힘 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/loosendoors/"
+   ],
+   "key_hash": "2ed4237c"
+  },
   "루즌도어즈|genre": {
    "checked": "2026-11-29",
    "note": "네이버 '루즌도어즈 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1231,6 +1727,14 @@
     "https://search.naver.com/search.naver?query=%EB%A3%A8%EC%A6%8C%EB%8F%84%EC%96%B4%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "e96d8143"
+  },
+  "루즌도어즈|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 'loosendoors ㅣ루즌도어즈'(팀 본인 계정) · '루즌도어스'는 3차 점검에서 같은 팀 별칭으로 확인된 표기 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/loosendoors/"
+   ],
+   "key_hash": "9e789c05"
   },
   "리메이|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1240,6 +1744,22 @@
     "https://search.daum.net/search?q=%EB%A6%AC%EB%A9%94%EC%9D%B4%20%EA%B0%80%EC%88%98"
    ],
    "key_hash": "b9b8df51"
+  },
+  "리벨돔|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "네이버 '리벨돔 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A6%AC%EB%B2%A8%EB%8F%94%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "fe7807e5"
+  },
+  "리브포레버|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 @the_liveforever('LiveForeverCrew 누메탈 밴드') 하나를 씀 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/the_liveforever/"
+   ],
+   "key_hash": "93f97f17"
   },
   "릴체리|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1281,6 +1801,14 @@
    ],
    "key_hash": "002072a2"
   },
+  "메스그램|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '메스그램 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%A9%94%EC%8A%A4%EA%B7%B8%EB%9E%A8%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "메스그램|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2014년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1305,6 +1833,14 @@
    ],
    "key_hash": "0af56413"
   },
+  "뮤직만트라|duplicate": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — '뮤직 만트라'에 연결된 인스타 @count.kim 은 공연 '관용의 시간'을 여는 김진평 개인 계정으로 보임(팀 계정 아님). 두 이름이 같은 팀이라는 글은 못 찾음",
+   "links": [
+    "https://www.instagram.com/count.kim/"
+   ],
+   "key_hash": "23aa788c"
+  },
   "민주|established": {
    "checked": "2026-11-29",
    "note": "검색 결과는 ILLIT 민주 등 동명 — 우리 팀(R&B) 데뷔 근거 못 찾음",
@@ -1312,6 +1848,32 @@
     "https://search.naver.com/search.naver?query=%EB%AF%BC%EC%A3%BC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "589b96e7"
+  },
+  "바니쉬|link_mid": {
+   "checked": "2026-12-01",
+   "note": "인스타 프로필 이름은 팀 이름과 같지만 멜론 아티스트 검색에 없고(발매 전이거나 이름 다름) 벅스 검색은 접속 제한 — 두 번째 출처가 없어 보류",
+   "links": [
+    "https://www.instagram.com/varnish_band/",
+    "https://www.melon.com/search/artist/index.htm?q=바니쉬"
+   ],
+   "key_hash": "86b4fd44"
+  },
+  "바니쉬|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "못 풂 — 인스타 'Varnish 바니쉬'만 있고 멜론 아티스트 검색에 없음(발매 전으로 보임). 첫 공연 2024-10-19 외 데뷔 근거 없음",
+   "links": [
+    "https://www.instagram.com/varnish_band/",
+    "https://www.melon.com/search/artist/index.htm?q=바니쉬"
+   ],
+   "key_hash": "ff1391b0"
+  },
+  "바버렛츠|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 인물정보 데뷔 2014-05-27 — 장르 표기 없음(복고 보컬 그룹)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B0%94%EB%B2%84%EB%A0%9B%EC%B8%A0%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
   },
   "바버렛츠|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1329,6 +1891,17 @@
    ],
    "key_hash": "71b04e59"
   },
+  "발렌타인|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — '발렌타인' 인스타 @ourvltine 이름 'Valentine'(혼성 3인조), 멜론 831343 '발렌타인'은 뉴에이지 솔로(다른 사람) → aliases·platform_ids 반영",
+   "links": [
+    "https://www.instagram.com/ourvltine/",
+    "https://music.bugs.co.kr/artist/20174301",
+    "https://www.melon.com/artist/detail.htm?artistId=3176597",
+    "https://www.melon.com/artist/detail.htm?artistId=831343"
+   ],
+   "key_hash": "19497044"
+  },
   "발로|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '발로 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1336,6 +1909,16 @@
     "https://search.naver.com/search.naver?query=%EB%B0%9C%EB%A1%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "605bcdb5"
+  },
+  "배가영|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '배가영 GaYoung Bae · Latin Jazz Pianist' · 포크라노스 'GaYoung Bae (배가영)' 재즈 앨범 3장(2020·2021·2025)·음악취향Y 재즈 리뷰 일치. 멜론 2114226(일렉트로니카)은 다를 수 있음",
+   "links": [
+    "https://www.instagram.com/gbaejazz/",
+    "https://poclanos.com/album/latin-jazz-in-seoul/",
+    "http://musicy.kr/?c=review&s=1&gbn=view&ix=9146"
+   ],
+   "key_hash": "4e51dfc6"
   },
   "밴드88|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1345,6 +1928,23 @@
    ],
    "key_hash": "e3055891"
   },
+  "벙커프로덕션|link_mid": {
+   "checked": "2026-12-01",
+   "note": "인스타 프로필 이름은 팀 이름과 같지만 멜론 아티스트 검색에 없고(발매 전이거나 이름 다름) 벅스 검색은 접속 제한 — 두 번째 출처가 없어 보류",
+   "links": [
+    "https://www.instagram.com/bunkerproduction_/",
+    "https://www.melon.com/search/artist/index.htm?q=벙커프로덕션"
+   ],
+   "key_hash": "e2b16cee"
+  },
+  "보이드|genre": {
+   "checked": "2026-11-29",
+   "note": "신인 보이밴드 V01D 소개만 있고 장르 표기 없음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "보이드|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2026-01-01 → config/debut_overrides.json (연도만 확인 — V01D(보이드) 신인 보이밴드 2026 데뷔: 네이버 인물정보 · 블로그 '신인밴드 V01D 데뷔'(2026-03). 우리 첫 신호 2026-03-31)",
@@ -1352,6 +1952,14 @@
     "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "8cc11029"
+  },
+  "보이즈인더키친|genre": {
+   "checked": "2026-11-29",
+   "note": "음악 정보 '장르 Rock' 1곳뿐 — 두 번째 출처 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EC%A6%88%EC%9D%B8%EB%8D%94%ED%82%A4%EC%B9%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
   },
   "보이즈인더키친|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1361,6 +1969,14 @@
    ],
    "key_hash": "13c95456"
   },
+  "복밴드|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 네이버 '장르 모던/록'). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%B5%EB%B0%B4%EB%93%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
+  },
   "복밴드|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2024-01-01 → config/debut_overrides.json (연도만 확인 — 복밴드 벅스 '그룹 데뷔 2024'(멤버 이기태·임준호·복·건우) · 지니 음반 2024-10-22)",
@@ -1368,6 +1984,23 @@
     "https://search.naver.com/search.naver?query=%EB%B3%B5%EB%B0%B4%EB%93%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "186677fd"
+  },
+  "복숭아를던져라|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '복숭아를 던져라 / PITCH THE PEACH' · 유튜브 채널 @pitchthepeach — 두 계정이 한영 두 이름을 같이 씀 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/peach3slash7pitch/",
+    "https://www.youtube.com/@pitchthepeach"
+   ],
+   "key_hash": "493f177c"
+  },
+  "볼빨간사춘기|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '볼빨간사춘기 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EB%B3%BC%EB%B9%A8%EA%B0%84%EC%82%AC%EC%B6%98%EA%B8%B0%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "7ee50d6c"
   },
   "볼빨간사춘기|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1384,6 +2017,14 @@
     "https://search.naver.com/search.naver?query=%EB%B6%84%ED%99%8D7%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "893bb292"
+  },
+  "브론|duplicate": {
+   "checked": "2026-12-01",
+   "note": "팀 쌍이 아님 — '__non_artist__'는 팀 아닌 계정 묶음. 인스타 @bron.jiz 가 계정명 규칙으로 '팀 아님'에 들어가 생긴 줄. 계정에 표시 이름·소개가 없어 브론 본인 계정인지 확인 못 함",
+   "links": [
+    "https://www.instagram.com/bron.jiz/"
+   ],
+   "key_hash": "df3b6610"
   },
   "블랙테일|established": {
    "checked": "2026-11-29",
@@ -1425,6 +2066,16 @@
    ],
    "key_hash": "e467c762"
   },
+  "빈세진|duplicate": {
+   "checked": "2026-12-01",
+   "note": "다른 사람 — VINXEN 본명 이병재(위키백과·나무위키), 빈세진(BINSEJIN)은 그룹 여름방학 멤버(멜론 2942395) → artist_aliases distinct 반영",
+   "links": [
+    "https://en.wikipedia.org/wiki/Vinxen",
+    "https://namu.moe/w/%EB%B9%88%EC%B2%B8",
+    "https://www.melon.com/artist/detail.htm?artistId=2942395"
+   ],
+   "key_hash": "b0cd56ae"
+  },
   "빌리카터|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '빌리카터 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1441,6 +2092,29 @@
    ],
    "key_hash": "a3a21efd"
   },
+  "빨래건조대|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'bbalegunjohde'는 '빨래건조대' 발음 표기로 보이나 검색은 생활용품만 나옴, 공연 1번·링크 없음",
+   "links": [],
+   "key_hash": "6367fea4"
+  },
+  "살포시|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '살포시 Salposy'(정규 [살포시집] 2025.10.31) · 벅스 정규 「살포시집」 2025-10-31 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/salposy__/",
+    "https://music.bugs.co.kr/artist/20231818"
+   ],
+   "key_hash": "b38278f3"
+  },
+  "서동현|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "네이버 '서동현 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%84%9C%EB%8F%99%ED%98%84%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "f648a77c"
+  },
   "서보경|genre": {
    "checked": "2026-11-29",
    "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1448,6 +2122,15 @@
     "https://maily.so/jazzdocent/posts/xyow3lg9r28"
    ],
    "key_hash": "e96d8143"
+  },
+  "서스픽스|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '서스픽스 SUSPIX'(서울 뉴웨이브 밴드) · 벅스 서스픽스 첫 싱글 2025-08-25 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/band_suspix/",
+    "https://music.bugs.co.kr/artist/20242777"
+   ],
+   "key_hash": "f17842e0"
   },
   "서울상경음악단|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1457,6 +2140,15 @@
    ],
    "key_hash": "03f6cd6c"
   },
+  "선수|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "데뷔 확인 — SuN'Soo 첫 싱글 2025-04-01(벅스), 인스타 'Since Aug 2023' → debut_overrides. 멜론 4164753 '선수'는 솔로로 나와 듀오와 다를 수 있음",
+   "links": [
+    "https://music.bugs.co.kr/artist/20232774",
+    "https://www.instagram.com/band_sunsoo/"
+   ],
+   "key_hash": "94b96f57"
+  },
   "성현|established": {
    "checked": "2026-11-29",
    "note": "네이버 인물정보: 성현(1992년생) 밴드 플렉션 와일드로 2016 데뷔, 솔로 첫 음반 2025-10-22. 사용자 결정(2026-11-29) 지금 활동하는 이름 기준 → 솔로 첫 EP 2025-10-22(포크라노스·네이버)를 config/debut_overrides.json 에 넣음",
@@ -1464,6 +2156,15 @@
     "https://search.naver.com/search.naver?query=%EC%84%B1%ED%98%84%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "2dd46c57"
+  },
+  "세로|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 '그룹사운드 세로'(11.19 새 싱글) = 벅스 세로 「물어봐 줄래」 2026-11-19 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/groupsound_sero/",
+    "https://music.bugs.co.kr/artist/20204294"
+   ],
+   "key_hash": "dde2148f"
   },
   "소금|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1522,6 +2223,14 @@
    ],
    "key_hash": "cb0fab5f"
   },
+  "스모킹리|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 한글·영문 표기가 같은 인스타 @smokin_lee('Smokin' Lee') 하나를 씀 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/smokin_lee/"
+   ],
+   "key_hash": "b8b08e32"
+  },
   "스모킹리|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '스모킹리 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1537,6 +2246,15 @@
     "https://search.naver.com/search.naver?query=%EC%8A%A4%ED%8A%B8%EB%A6%BF%20%EB%B2%A0%EC%9D%B4%EB%B9%84%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "1dc7ee45"
+  },
+  "스티커몬어드벤처|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '스티커몬어드벤처 STICKERMON ADVENTURE' · 벅스 EP 2024-08-22 = 우리 첫 발매. 참고: 인스타 소개에 '활동 종료' → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/stickermonadventure/",
+    "https://music.bugs.co.kr/artist/20217520"
+   ],
+   "key_hash": "e530e5be"
   },
   "스티커몬어드벤처|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1571,6 +2289,15 @@
    ],
    "key_hash": "4e0c2157"
   },
+  "시아나|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '시아나(SIANA)' · 벅스 시아나 첫 싱글 2025-09-18 = 우리 첫 발매 · 유튜브 '시아나SIANA' → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/siana_em/",
+    "https://music.bugs.co.kr/artist/20244166"
+   ],
+   "key_hash": "46d541c0"
+  },
   "시온|namesake": {
    "checked": "2026-11-29",
    "note": "이름이 나오는 글은 있지만 데뷔 시기·장르를 확정할 근거 없음(동명·다른 글이 섞임)",
@@ -1586,6 +2313,14 @@
     "https://search.naver.com/search.naver?query=%EC%8B%9C%ED%81%AC%EB%A6%BF%EC%95%84%EC%8B%9C%EC%95%88%EB%A9%98%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "022290d7"
+  },
+  "신유미|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '신유미 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%8B%A0%EC%9C%A0%EB%AF%B8%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
   },
   "신유미|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1603,6 +2338,24 @@
    ],
    "key_hash": "3e336668"
   },
+  "썸머스노우|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — '썸머스노우' 인스타 @somewheresnow 이름이 'summersnow', 멜론·벅스 summersnow 일렉트로닉 듀오 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/somewheresnow/",
+    "https://www.melon.com/artist/detail.htm?artistId=3747941",
+    "https://music.bugs.co.kr/artist/20207788"
+   ],
+   "key_hash": "0970c7e8"
+  },
+  "씨없는수박김대중|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '장르 포크/어쿠스틱', 붕가붕가레코드 데뷔 2013-05-20 — 장르 출처 1곳",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%94%A8%20%EC%97%86%EB%8A%94%20%EC%88%98%EB%B0%95%20%EA%B9%80%EB%8C%80%EC%A4%91%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
+  },
   "씨없는수박김대중|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2013년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1610,6 +2363,15 @@
     "https://www.izm.co.kr/detail/artist?id=4630"
    ],
    "key_hash": "827268fb"
+  },
+  "아나키컬쳐|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '아나키 컬쳐 ANARKI CULTURE' · 멜론 5325395 '아나키 컬쳐'(데뷔 2026-11-17 「소년」) = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/anarkiculture/",
+    "https://www.melon.com/artist/detail.htm?artistId=5325395"
+   ],
+   "key_hash": "f6f4403e"
   },
   "아디오스오디오|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1628,6 +2390,22 @@
    ],
    "key_hash": "e96d8143"
   },
+  "아모크|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 네이버 '장르 얼터너티브'). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EB%AA%A8%ED%81%AC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
+  "아모크|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 데뷔 2023-01-01 → config/debut_overrides.json (연도만 확인 — 아모크(AMOK) 벅스 '그룹 데뷔 2023'(인디·록) · 우리 첫 신호 2024-02-17)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%EB%AA%A8%ED%81%AC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "80998bd2"
+  },
   "아벨abel|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '아벨 ABEL 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1644,6 +2422,22 @@
    ],
    "key_hash": "144b49ae"
   },
+  "아토|established": {
+   "checked": "2026-11-29",
+   "note": "신인 맞음 — 데뷔 2024-02-21 싱글 [낮술](네이버 음악인 정보·나무위키, 멜론 첫 발매와 일치). 2018년부터의 신호는 벅스 '아토(Atto)'(2016 데뷔 듀오, 멤버 다름) 같은 동명 팀 것으로 의심 → 옛 신호 분리는 사람 확인",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%ED%86%A0%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "24cee064"
+  },
+  "아폴로18|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 인물정보만 있고 장르 표기 없음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%95%84%ED%8F%B4%EB%A1%9C18%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
+  },
   "아폴로18|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2009년, 근거 2곳 → debut_overrides 반영",
@@ -1652,6 +2446,14 @@
     "https://search.naver.com/search.naver?query=%EC%95%84%ED%8F%B4%EB%A1%9C18%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EB%8D%B0%EB%B7%94%20%EC%8B%B1%EA%B8%80%20%EB%B0%9C%EB%A7%A4"
    ],
    "key_hash": "e3b8fed6"
+  },
+  "안나엘리스|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 사람 — 같은 날·같은 공연장, 연결 인스타 @annalafrance 이름 'Anna Elise LaFrance'(=안나엘리스) → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/annalafrance/"
+   ],
+   "key_hash": "21bc9217"
   },
   "안예은|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1702,6 +2504,15 @@
    ],
    "key_hash": "2307b036"
   },
+  "언더독|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 한글·영문 표기가 같은 인스타 @rockingunderdog('UNDERDOG') 하나를 씀 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/rockingunderdog/",
+    "https://www.melon.com/artist/detail.htm?artistId=4163997"
+   ],
+   "key_hash": "a1a8b255"
+  },
   "언더독|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "검색 결과는 아이돌 그룹 언더독(2014) — 우리 팀과 다른 팀으로 보임",
@@ -1717,6 +2528,32 @@
     "https://www.melon.com/musicstory/inform.htm?mstorySeq=9023"
    ],
    "key_hash": "6e9a27ea"
+  },
+  "에브리데이먼데이|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 프로필 이름이 따로 팀으로 잡힘, 벅스 Everyday Monday 「Desire」와 인스타 소개 일치 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/everyday_monday_band/",
+    "https://music.bugs.co.kr/artist/20223073"
+   ],
+   "key_hash": "5078403a"
+  },
+  "에이치얼랏|link_mid": {
+   "checked": "2026-12-01",
+   "note": "'halot' 이 조규현에도 붙음 — 조규현은 H a lot 보컬·기타(멜론 2203654 멤버 목록·kprofiles). 개인 공연과 밴드는 따로 → artist_aliases distinct 반영(적재 후 풀림)",
+   "links": [
+    "https://www.melon.com/artist/detail.htm?artistId=2203654",
+    "https://kprofiles.com/?p=171078"
+   ],
+   "key_hash": "1d01ccfe"
+  },
+  "에조와난쟁이들|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 @ejoandthemidgets('Ejo & The Midgets') 하나를 씀 → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/ejoandthemidgets/"
+   ],
+   "key_hash": "f46a247b"
   },
   "엑스하츠|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1734,6 +2571,15 @@
    ],
    "key_hash": "e3055891"
   },
+  "영록|genre": {
+   "checked": "2026-12-01",
+   "note": "장르 확인 — 벅스 '포크/어쿠스틱·락/메탈', 멜론 '록/메탈' — 두 곳이 같이 적은 록 → genre_overrides rock",
+   "links": [
+    "https://music.bugs.co.kr/artist/20211811",
+    "https://www.melon.com/artist/detail.htm?artistId=3805941"
+   ],
+   "key_hash": "e96d8143"
+  },
   "예서|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '예서 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1741,6 +2587,12 @@
     "https://search.naver.com/search.naver?query=%EC%98%88%EC%84%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "44fa41d0"
+  },
+  "오구름|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — '오구름' 밴드·싱어송라이터 검색에 이 팀 글 없음(비슷한 이름 우효·OurR만), 링크 없음",
+   "links": [],
+   "key_hash": "1fd77b2a"
   },
   "오늘도무사히|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1757,6 +2609,15 @@
     "https://search.naver.com/search.naver?query=%EC%98%A4%EC%89%BD%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "e860c779"
+  },
+  "오예본|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '오예본 Yebon Oh' · 멜론 3810290 오예본(솔로·포크, 2024 유재하 동상) 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/y_e_b_o_n/",
+    "https://www.melon.com/artist/detail.htm?artistId=3810290"
+   ],
+   "key_hash": "06af2c41"
   },
   "오이글리|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1789,6 +2650,15 @@
     "https://search.naver.com/search.naver?query=%EC%98%A5%EB%AF%BC%EA%B3%BC%EB%95%A1%EC%97%AC%EC%82%AC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "12b6b2d3"
+  },
+  "올드카콜렉션|link_mid": {
+   "checked": "2026-12-01",
+   "note": "인스타 프로필 이름은 팀 이름과 같지만 멜론 아티스트 검색에 없고(발매 전이거나 이름 다름) 벅스 검색은 접속 제한 — 두 번째 출처가 없어 보류",
+   "links": [
+    "https://www.instagram.com/0ldcarcollection/",
+    "https://www.melon.com/search/artist/index.htm?q=올드카콜렉션"
+   ],
+   "key_hash": "46b7f763"
   },
   "올키드|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1824,6 +2694,15 @@
    ],
    "key_hash": "f2811b93"
   },
+  "요시자와케이스케|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "해외 음악가 — 인스타 'KEISUKE YOSHIZAWA 작곡·키보드, Tokyo⇄London' · SoundBetter 프로필(도쿄→런던). 신인 판정 대상 아님 → 해외 팀 목록 후보(사람 확인)",
+   "links": [
+    "https://www.instagram.com/yoshizawakeisuke33/",
+    "https://soundbetter.com/profiles/690177-keisuke-yoshizawa-(ksk)"
+   ],
+   "key_hash": "8da991ff"
+  },
   "우린이치|link_mid": {
    "checked": "2026-11-29",
    "note": "맞는 연결 — 인스타 @woorin_each 프로필 이름이 팀 이름과 같음 → 확인 완료 표에 반영",
@@ -1840,6 +2719,14 @@
    ],
    "key_hash": "e3055891"
   },
+  "워나|genre": {
+   "checked": "2026-11-29",
+   "note": "벅스 '장르 알앤비/소울' 1곳뿐 — 두 번째 출처 못 찾음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9B%8C%EB%82%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "b802d348"
+  },
   "워나|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2016-01-06 → config/debut_overrides.json (워나(WANNA, 황준원) 데뷔 2016-01-06 싱글 [Sign](네이버 인물정보) · 벅스 '솔로 데뷔 2016'(WAEB)) · 늦깎이 표시",
@@ -1847,6 +2734,15 @@
     "https://search.naver.com/search.naver?query=%EC%9B%8C%EB%82%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "0ccceb20"
+  },
+  "원종현오디세이|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "연결은 맞음(인스타 '원종현 Jonghyun Won … 원종현 오디세이') — 멜론 '원종현' 3명은 이 프로젝트와 이어지는 근거 없고 발매 기록도 못 찾아 그대로",
+   "links": [
+    "https://www.instagram.com/jonghyun_won_/",
+    "https://www.melon.com/search/artist/index.htm?q=원종현"
+   ],
+   "key_hash": "80fe0db1"
   },
   "웨이브투어스|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1856,6 +2752,15 @@
     "https://music.apple.com/us/artist/wave-to-earth/1477295619"
    ],
    "key_hash": "3196ad09"
+  },
+  "웰컴투초초랜드|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '웰컴투 초초랜드 WELCOME TO CHOCHOLAND' · 벅스 EP 「WELCOME TO CHOCHOLAND」 2026-03-06 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/chcho.land/",
+    "https://music.bugs.co.kr/artist/20239123"
+   ],
+   "key_hash": "c4b3f935"
   },
   "위아영|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1873,6 +2778,15 @@
    ],
    "key_hash": "eac71536"
   },
+  "유웬타|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 'Uwenta 유웬타 ユウェンタ' · 멜론 4271374 '유웬타 (Uwenta)'(데뷔 2025-05-02) = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/uwenta___/",
+    "https://www.melon.com/artist/detail.htm?artistId=4271374"
+   ],
+   "key_hash": "6a5ccfad"
+  },
   "유종의미|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '유종의 미 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -1880,6 +2794,14 @@
     "https://search.naver.com/search.naver?query=%EC%9C%A0%EC%A2%85%EC%9D%98%20%EB%AF%B8%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "5b804bef"
+  },
+  "유키카|genre": {
+   "checked": "2026-11-29",
+   "note": "일본 출신 K-팝 솔로(우분트엔터테인먼트) — 장르 표기 없음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%9C%A0%ED%82%A4%EC%B9%B4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "7ee50d6c"
   },
   "유키카|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -1905,6 +2827,15 @@
    ],
    "key_hash": "ab135f91"
   },
+  "이만총총|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '이만총총 So Chon Chon' · 벅스 이만총총 첫 싱글 2025-11-03 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/so_chonchon/",
+    "https://music.bugs.co.kr/artist/20247126"
+   ],
+   "key_hash": "012ca78f"
+  },
   "이무진|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2021년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1912,6 +2843,15 @@
     "https://www.melon.com/musicstory/inform.htm?mstorySeq=11341"
    ],
    "key_hash": "478924bd"
+  },
+  "이예신|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '이예신 Eyeshyne' · 벅스 이예신(솔로·포크) 첫 싱글 2025-12-11 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/eyeshyyyne/",
+    "https://music.bugs.co.kr/artist/20250105"
+   ],
+   "key_hash": "aab70625"
   },
   "이종후|genre": {
    "checked": "2026-11-29",
@@ -1938,6 +2878,25 @@
    ],
    "key_hash": "b8c714cb"
   },
+  "일명월|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '일명월 日明月' · 벅스·멜론(4099856) 아티스트 이름 '일명월 日明月' 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/ilmyeongwol/",
+    "https://music.bugs.co.kr/artist/20229626",
+    "https://www.melon.com/artist/detail.htm?artistId=4099856"
+   ],
+   "key_hash": "83acb9f0"
+  },
+  "일명월|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "데뷔 확인 — 2025-02-19 EP 「月麒宇宙」(멜론 4099856 데뷔 정보·벅스 일치) → debut_overrides, 멜론 번호 platform_ids, 장르 rock",
+   "links": [
+    "https://www.melon.com/artist/album.htm?artistId=4099856",
+    "https://music.bugs.co.kr/artist/20229626"
+   ],
+   "key_hash": "072866e8"
+  },
   "임진모|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "검색 결과는 평론가 임진모 — 우리 팀 근거 못 찾음",
@@ -1962,6 +2921,15 @@
    ],
    "key_hash": "372cae93"
   },
+  "잔류파|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '잔류파 (殘留波)' · 벅스 잔류파 첫 싱글 「꿈의 결정」 2025-05-16 = 우리 첫 발매 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/zanryupa_official/",
+    "https://music.bugs.co.kr/artist/20236009"
+   ],
+   "key_hash": "0cc25369"
+  },
   "재키|genre": {
    "checked": "2026-11-29",
    "note": "장르 확인 → genre_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1970,6 +2938,14 @@
    ],
    "key_hash": "e96d8143"
   },
+  "제이유나|genre": {
+   "checked": "2026-11-29",
+   "note": "검색 결과가 박준하·포코 등과 섞임 — 장르 못 정함",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%A0%9C%EC%9D%B4%EC%9C%A0%EB%82%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "4981fb0c"
+  },
   "제이유나|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2019년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -1977,6 +2953,15 @@
     "http://www.melon.com/musicstory/detail.htm?mstorySeq=11118"
    ],
    "key_hash": "0b2e07f4"
+  },
+  "제인과산호초|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '제인과 산호초 Jane Coral' · 벅스 소개의 영문 이름 'Jane Coral' 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/jane_coral.official/",
+    "https://music.bugs.co.kr/artist/20231946"
+   ],
+   "key_hash": "9da37b87"
   },
   "조광일|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2001,6 +2986,14 @@
     "https://search.naver.com/search.naver?query=%EC%A5%AC%EC%9D%B4%EC%95%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "dea9dd52"
+  },
+  "지혜지수|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '지혜지수 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%A7%80%ED%98%9C%EC%A7%80%EC%88%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "43de4535"
   },
   "지혜지수|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2042,6 +3035,32 @@
    ],
    "key_hash": "5d64ad74"
   },
+  "철근콘크리트|link_mid": {
+   "checked": "2026-12-01",
+   "note": "인스타 프로필 이름은 팀 이름과 같지만 멜론 아티스트 검색에 없고(발매 전이거나 이름 다름) 벅스 검색은 접속 제한 — 두 번째 출처가 없어 보류",
+   "links": [
+    "https://www.instagram.com/r.concrete_real/",
+    "https://www.melon.com/search/artist/index.htm?q=철근콘크리트"
+   ],
+   "key_hash": "8ffd8846"
+  },
+  "청록|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '청록 CHEONG ROCK'(2026.09.24 망월) · 벅스 싱글 「망월(望月)」 2026-09-24 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/band_cheongrock/",
+    "https://music.bugs.co.kr/artist/20255126"
+   ],
+   "key_hash": "bbd4b515"
+  },
+  "청키앤더핑크노이즈|newcomer_unverified": {
+   "checked": "2026-11-29",
+   "note": "네이버 '청키앤더핑크노이즈 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B2%AD%ED%82%A4%EC%95%A4%EB%8D%94%ED%95%91%ED%81%AC%EB%85%B8%EC%9D%B4%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "6b4f1b7d"
+  },
   "최서정|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "네이버 '최서정 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
@@ -2049,6 +3068,24 @@
     "https://search.naver.com/search.naver?query=%EC%B5%9C%EC%84%9C%EC%A0%95%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "1f8dca46"
+  },
+  "최춘목밴드|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '최춘목밴드 Ⲓ BandCMC'(1st EP [소금빵]) · 벅스 최춘목밴드 EP 「소금빵」 2026-09-28 일치. '초춘목 밴드'는 오타 표기 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/bandcmc/",
+    "https://music.bugs.co.kr/artist/20261854"
+   ],
+   "key_hash": "1831988e"
+  },
+  "칠보장|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rock → config/genre_overrides.json (하드 록·블루스 록 밴드 칠보장(나무위키 '장르 록 음악, 메탈, 하드 록') · 우리 공연 기록도 록 무대). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%EC%B9%A0%EB%B3%B4%EC%9E%A5%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94",
+    "https://namu.wiki/w/%EC%B9%A0%EB%B3%B4%EC%9E%A5"
+   ],
+   "key_hash": "eac71536"
   },
   "칠보장|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2058,6 +3095,25 @@
     "https://namu.wiki/w/%EC%B9%A0%EB%B3%B4%EC%9E%A5"
    ],
    "key_hash": "d3c8498f"
+  },
+  "커서|established": {
+   "checked": "2026-12-01",
+   "note": "기성 아님(동명 섞임) — 2020-08-25 포크라노스는 R&B 솔로 Kursor 「WAVE」. 밴드 CURSOR(커서) 첫 싱글 2024-06-13(벅스·멜론) → distinct·record_splits·link_blocklist·장르 rock 반영, 적재 후 풀림",
+   "links": [
+    "https://poclanos.com/album/wave-4/",
+    "https://music.bugs.co.kr/artist/20213311",
+    "https://music.bugs.co.kr/artist/80282383",
+    "https://www.instagram.com/band_cursor/"
+   ],
+   "key_hash": "287361d6"
+  },
+  "컬러즈|duplicate": {
+   "checked": "2026-12-01",
+   "note": "검색했지만 근거 없음 — 'COLORS 컬러즈 밴드 오방가르드 부산' 검색에 이 팀 글 없음(해외 동명 팀·BURSTERS 곡만), 인스타·멜론 연결 없음",
+   "links": [
+    "https://indistreet.com/live/5233"
+   ],
+   "key_hash": "624c1258"
   },
   "콩코드|genre": {
    "checked": "2026-11-29",
@@ -2074,6 +3130,24 @@
     "https://www.aomgofficial.com/coogie"
    ],
    "key_hash": "b8e3036f"
+  },
+  "쿠라니|link_mid": {
+   "checked": "2026-12-01",
+   "note": "맞는 연결 — 인스타 '쿠라니 KURANI'('표창장' OUT NOW) · 벅스 싱글 「표창장」 2026-06-29 일치 → 확인 완료 표에 반영",
+   "links": [
+    "https://www.instagram.com/kurani_band/",
+    "https://music.bugs.co.kr/artist/20215487"
+   ],
+   "key_hash": "822b1642"
+  },
+  "큐더블유이알|newcomer_unverified": {
+   "checked": "2026-12-01",
+   "note": "데뷔 확인 — QWER 데뷔 2023-10-18(데뷔 기사·위키백과) → debut_overrides, 장르 rock → genre_overrides",
+   "links": [
+    "https://v.daum.net/v/20231018151208014",
+    "https://en.wikipedia.org/wiki/QWER"
+   ],
+   "key_hash": "6f017b5a"
   },
   "크램|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2115,6 +3189,22 @@
    ],
    "key_hash": "b5a262c0"
   },
+  "테스토스테론|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 인스타 @band_ttt('Rockband Testosterone', 소개 '테스토스테론 공식계정') → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/band_ttt/"
+   ],
+   "key_hash": "854979eb"
+  },
+  "텔레플라이|genre": {
+   "checked": "2026-11-29",
+   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 음악취향Y 2011 올해의 신인 리뷰(록 밴드)). 다음 적재 뒤 이 줄은 빠짐",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%85%94%EB%A0%88%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
+  },
   "텔레플라이|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "풀림 — 데뷔 2011-01-01 → config/debut_overrides.json (연도만 확인 — 텔레플라이(Telefly) 벅스 '그룹 데뷔 2011'(김인후·오형석·허정현) · 음악취향Y 2011 올해의 신인 후보(우리 정답 기록)) · 늦깎이 표시",
@@ -2138,6 +3228,14 @@
     "https://search.naver.com/search.naver?query=%ED%8A%B8%EB%A6%AC%ED%94%8C%EC%97%90%EC%8A%A4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "dc5ef432"
+  },
+  "팀익스프레스|duplicate": {
+   "checked": "2026-12-01",
+   "note": "같은 팀 — 같은 날·같은 공연장, '팀 익스프레스' 인스타 @expressandyou 소개 'Team EXPRESS' → artist_aliases 반영",
+   "links": [
+    "https://www.instagram.com/expressandyou/"
+   ],
+   "key_hash": "298c8925"
   },
   "파리아|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2178,6 +3276,14 @@
     "https://search.naver.com/search.naver?query=%ED%8E%B8%ED%9E%98%EC%B0%AC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "62d97f32"
+  },
+  "폰부스|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '폰부스 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%8F%B0%EB%B6%80%EC%8A%A4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "e96d8143"
   },
   "폰부스|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2220,6 +3326,14 @@
    ],
    "key_hash": "d5c19dfc"
   },
+  "하이미스터메모리|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 인물정보(박기혁)만 — 장르 표기 없음",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A9%94%EB%AA%A8%EB%A6%AC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "14de340d"
+  },
   "하이미스터메모리|newcomer_unverified": {
    "checked": "2026-11-29",
    "note": "기성 확인 — 데뷔 2007년 근거 찾음 → debut_overrides 에 있음(다음 적재 때 이 줄 빠짐)",
@@ -2235,6 +3349,14 @@
     "https://search.naver.com/search.naver?query=%ED%95%98%EC%B8%A0%EC%9B%A8%EC%9D%B4%EB%B8%8C%20%EC%9D%B8%EB%94%94%20%EB%AE%A4%EC%A7%80%EC%85%98%20%EC%86%8C%EC%86%8D"
    ],
    "key_hash": "94d7101f"
+  },
+  "하프하운드|genre": {
+   "checked": "2026-11-29",
+   "note": "네이버 '하프하운드 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
+   "links": [
+    "https://search.naver.com/search.naver?query=%ED%95%98%ED%94%84%ED%95%98%EC%9A%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
+   ],
+   "key_hash": "eac71536"
   },
   "해일|newcomer_unverified": {
    "checked": "2026-11-29",
@@ -2283,315 +3405,6 @@
     "https://search.naver.com/search.naver?query=%ED%99%8D%ED%95%B4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
    ],
    "key_hash": "39bb50f5"
-  },
-  "아토|established": {
-   "checked": "2026-11-29",
-   "note": "신인 맞음 — 데뷔 2024-02-21 싱글 [낮술](네이버 음악인 정보·나무위키, 멜론 첫 발매와 일치). 2018년부터의 신호는 벅스 '아토(Atto)'(2016 데뷔 듀오, 멤버 다름) 같은 동명 팀 것으로 의심 → 옛 신호 분리는 사람 확인",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%95%84%ED%86%A0%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "24cee064"
-  },
-  "서동현|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "네이버 '서동현 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%84%9C%EB%8F%99%ED%98%84%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "f648a77c"
-  },
-  "네스트블루림|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 데뷔 2025-11-13 → config/debut_overrides.json (Nest blurim(박선호, 2006년생) 데뷔 2025-11-13 믹스테입 'medley 1'(나무위키) · 우리 첫 신호 2026-08-16)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%84%A4%EC%8A%A4%ED%8A%B8%20%EB%B8%94%EB%A3%A8%EB%A6%BC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
-    "https://namu.wiki/w/Nest%20blurim"
-   ],
-   "key_hash": "00e8fef5"
-  },
-  "tomoreraw|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 데뷔 2024-10-04 → config/debut_overrides.json (To More Raw 데뷔 2024-10-04 싱글 [Trip] — 네이버 인물정보(본인 관리) · 우리 첫 신호(발매·공연) 2024-10-04 와 일치)",
-   "links": [
-    "https://search.naver.com/search.naver?query=To%20More%20Raw%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "7a78eb6e"
-  },
-  "청키앤더핑크노이즈|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "네이버 '청키앤더핑크노이즈 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%B2%AD%ED%82%A4%EC%95%A4%EB%8D%94%ED%95%91%ED%81%AC%EB%85%B8%EC%9D%B4%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "6b4f1b7d"
-  },
-  "리벨돔|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "네이버 '리벨돔 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%A6%AC%EB%B2%A8%EB%8F%94%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "fe7807e5"
-  },
-  "아모크|newcomer_unverified": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 데뷔 2023-01-01 → config/debut_overrides.json (연도만 확인 — 아모크(AMOK) 벅스 '그룹 데뷔 2023'(인디·록) · 우리 첫 신호 2024-02-17)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%95%84%EB%AA%A8%ED%81%AC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "80998bd2"
-  },
-  "404|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 검색 결과는 KiiiKiii 곡 '404' 등 — 장르 근거 못 찾음",
-   "links": [
-    "https://search.naver.com/search.naver?query=404%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "b802d348"
-  },
-  "구텐버즈|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 인물정보: 3인조 밴드(보컬·기타/베이스/드럼) 데뷔 2012-05-29 — 장르 표기 없음(밴드라 록으로 보이나 출처 1곳)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EA%B5%AC%ED%85%90%EB%B2%84%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "노리플라이|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 음악 정보 '장르 Rock'(해피로봇), 데뷔 2008-03-11 — 장르 출처 1곳",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%85%B8%EB%A6%AC%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "4981fb0c"
-  },
-  "딘|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rnb → config/genre_overrides.json (DEAN(권혁) 얼터너티브 R&B 싱어송라이터(위키백과 영문) · 힙합/알앤비 음악가(한국학 위키))",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%94%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
-    "https://en.wikipedia.org/wiki/Dean_(South_Korean_singer)",
-    "https://dh.aks.ac.kr/Edu/wiki/index.php/%EA%B6%8C%ED%98%81"
-   ],
-   "key_hash": "b802d348"
-  },
-  "메스그램|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '메스그램 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%A9%94%EC%8A%A4%EA%B7%B8%EB%9E%A8%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "바버렛츠|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 인물정보 데뷔 2014-05-27 — 장르 표기 없음(복고 보컬 그룹)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%B0%94%EB%B2%84%EB%A0%9B%EC%B8%A0%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "볼빨간사춘기|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '볼빨간사춘기 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%B3%BC%EB%B9%A8%EA%B0%84%EC%82%AC%EC%B6%98%EA%B8%B0%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "7ee50d6c"
-  },
-  "신유미|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '신유미 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%8B%A0%EC%9C%A0%EB%AF%B8%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "씨없는수박김대중|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '장르 포크/어쿠스틱', 붕가붕가레코드 데뷔 2013-05-20 — 장르 출처 1곳",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%94%A8%20%EC%97%86%EB%8A%94%20%EC%88%98%EB%B0%95%20%EA%B9%80%EB%8C%80%EC%A4%91%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "아폴로18|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 인물정보만 있고 장르 표기 없음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%95%84%ED%8F%B4%EB%A1%9C18%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "유키카|genre": {
-   "checked": "2026-11-29",
-   "note": "일본 출신 K-팝 솔로(우분트엔터테인먼트) — 장르 표기 없음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%9C%A0%ED%82%A4%EC%B9%B4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "7ee50d6c"
-  },
-  "제이유나|genre": {
-   "checked": "2026-11-29",
-   "note": "검색 결과가 박준하·포코 등과 섞임 — 장르 못 정함",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%A0%9C%EC%9D%B4%EC%9C%A0%EB%82%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "4981fb0c"
-  },
-  "지혜지수|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '지혜지수 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%A7%80%ED%98%9C%EC%A7%80%EC%88%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "43de4535"
-  },
-  "폰부스|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '폰부스 가수 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%ED%8F%B0%EB%B6%80%EC%8A%A4%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "하이미스터메모리|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 인물정보(박기혁)만 — 장르 표기 없음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%ED%95%98%EC%9D%B4%EB%AF%B8%EC%8A%A4%ED%84%B0%EB%A9%94%EB%AA%A8%EB%A6%AC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "14de340d"
-  },
-  "하프하운드|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 '하프하운드 밴드 데뷔' 검색 — 우리 팀으로 확인되는 데뷔·장르 정보 없음(결과가 없거나 동명·무관 글뿐)",
-   "links": [
-    "https://search.naver.com/search.naver?query=%ED%95%98%ED%94%84%ED%95%98%EC%9A%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "99네스티키즈|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 hiphop → config/genre_overrides.json (힙합 그룹 99' 네스티 키즈 — 벅스 '장르 랩/힙합' · 네이버 '장르 랩/힙합' (위키백과 음악 그룹 문서)). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=99%27%20%EB%84%A4%EC%8A%A4%ED%8B%B0%20%ED%82%A4%EC%A6%88%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94",
-    "https://ko.wikipedia.org/wiki/99'_네스티_키즈"
-   ],
-   "key_hash": "b802d348"
-  },
-  "칠보장|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rock → config/genre_overrides.json (하드 록·블루스 록 밴드 칠보장(나무위키 '장르 록 음악, 메탈, 하드 록') · 우리 공연 기록도 록 무대). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%B9%A0%EB%B3%B4%EC%9E%A5%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94",
-    "https://namu.wiki/w/%EC%B9%A0%EB%B3%B4%EC%9E%A5"
-   ],
-   "key_hash": "eac71536"
-  },
-  "텔레플라이|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 음악취향Y 2011 올해의 신인 리뷰(록 밴드)). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%ED%85%94%EB%A0%88%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "복밴드|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 네이버 '장르 모던/록'). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%B3%B5%EB%B0%B4%EB%93%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "더스트라이커스|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 락/메탈' · 한국대중음악상 최우수 록 싱글 수상(음반 소개)). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%8D%94%20%EC%8A%A4%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "아모크|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 rock → config/genre_overrides.json (벅스 '장르 인디, 락/메탈' · 네이버 '장르 얼터너티브'). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%95%84%EB%AA%A8%ED%81%AC%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "suai|genre": {
-   "checked": "2026-11-29",
-   "note": "벅스 '장르 인디, 락/메탈' 1곳뿐 — 갈래 확정 못 함",
-   "links": [
-    "https://search.naver.com/search.naver?query=SUAI%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "김태춘|genre": {
-   "checked": "2026-11-29",
-   "note": "벅스 '장르 인디, 락/메탈'인데 1집 [가축병원블루스]는 블루스·포크 쪽 — 출처가 엇갈려 못 정함",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EA%B9%80%ED%83%9C%EC%B6%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "57a8365f"
-  },
-  "로니추|genre": {
-   "checked": "2026-11-29",
-   "note": "벅스 '장르 인디'로만 표기 — 갈래 못 정함",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%A1%9C%EB%8B%88%20%EC%B6%94%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "보이즈인더키친|genre": {
-   "checked": "2026-11-29",
-   "note": "음악 정보 '장르 Rock' 1곳뿐 — 두 번째 출처 못 찾음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EC%A6%88%EC%9D%B8%EB%8D%94%ED%82%A4%EC%B9%9C%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "e96d8143"
-  },
-  "워나|genre": {
-   "checked": "2026-11-29",
-   "note": "벅스 '장르 알앤비/소울' 1곳뿐 — 두 번째 출처 못 찾음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EC%9B%8C%EB%82%98%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "b802d348"
-  },
-  "보이드|genre": {
-   "checked": "2026-11-29",
-   "note": "신인 보이밴드 V01D 소개만 있고 장르 표기 없음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%B3%B4%EC%9D%B4%EB%93%9C%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "그레이풀오션|genre": {
-   "checked": "2026-11-29",
-   "note": "네이버 인물정보 '분야 모던 메탈코어, 젠트' 1곳뿐 — 두 번째 출처 못 찾음",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EA%B7%B8%EB%A0%88%EC%9D%B4%ED%92%80%EC%98%A4%EC%85%98%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "palecistus|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 metal → config/genre_overrides.json (스크리모·포스트 하드코어, 나무위키·네이버). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=palecistus%20%EB%B0%B4%EB%93%9C%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "eac71536"
-  },
-  "네스트블루림|genre": {
-   "checked": "2026-11-29",
-   "note": "풀림 — 장르 hiphop → config/genre_overrides.json (익스페리멘탈 힙합, 나무위키·네이버). 다음 적재 뒤 이 줄은 빠짐",
-   "links": [
-    "https://search.naver.com/search.naver?query=%EB%84%A4%EC%8A%A4%ED%8A%B8%20%EB%B8%94%EB%A3%A8%EB%A6%BC%20%EA%B0%80%EC%88%98%20%EB%8D%B0%EB%B7%94"
-   ],
-   "key_hash": "57a8365f"
   }
  }
 }

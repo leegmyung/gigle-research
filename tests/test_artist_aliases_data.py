@@ -134,3 +134,51 @@ class UserReview20261129Test(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WebCheck20261201Test(unittest.TestCase):
+    """2026-12-01 웹 확인(검수 목록 4차)으로 옮긴 같은 팀·다른 팀·원본 줄 분리가 설정에 들어 있는지."""
+
+    # 같은 인스타 계정의 프로필 이름이 따로 팀으로 잡힌 쌍 · 같은 날 같은 공연장 한영 표기 쌍 (인스타·벅스·멜론으로 확인)
+    SAME = [
+        ("기쿠하시", "기쿠하시gikuhasi517"), ("언더독", "underdog"), ("루즌도어즈", "loosendoorsㅣ루즌도어즈"),
+        ("세로", "그룹사운드세로"), ("에브리데이먼데이", "밴드에브리데이먼데이everydaymonday"), ("스모킹리", "smokinlee"),
+        ("데이쿠든", "밴드데이쿠든"), ("리브포레버", "liveforevercrew"), ("에조와난쟁이들", "ejothemidgets"),
+        ("테스토스테론", "rockbandtestosterone"), ("annaerise", "안나엘리스"), ("teamexpress", "팀익스프레스"),
+        ("summersnow", "썸머스노우"), ("valentine", "발렌타인"),
+        ("phaseshifter", "페이즈쉬프터"), ("phaseshifter", "페이즈시프터"),
+    ]
+    # 다른 사람·다른 팀 (첫 이름을 따로 둔다)
+    DIFFERENT = [("vinxen", "빈세진"), ("조규현", "에이치얼랏"), ("kursor", "커서")]
+
+    def setUp(self):
+        import json
+        self.cfg = json.loads(PATH.read_text(encoding="utf-8"))
+        self.cur = artist_xref.load_curation(PATH)
+
+    def test_checked_pairs_leave_duplicate_list(self):
+        keys = sorted({k for pair in self.SAME + self.DIFFERENT for k in pair})
+        left = {tuple(sorted((a, b))) for _, a, b, _ in dc.duplicate_candidates(keys, (), self.cur)}
+        for a, b in self.SAME + self.DIFFERENT:
+            self.assertNotIn(tuple(sorted((a, b))), left, f"{a} ↔ {b} 가 아직 중복 의심에 남음")
+
+    def test_same_pairs_are_one_team_and_different_pairs_are_not(self):
+        same = [{artist_xref.artist_key(n) for n in [e["main"], *e["aliases"]]} for e in self.cur["aliases"]]
+        for a, b in self.SAME:
+            self.assertTrue(any(a in g and b in g for g in same), f"{a} ↔ {b} 같은 팀 묶음 없음")
+        distinct = [[artist_xref.artist_key(n) for n in e["names"]] for e in self.cur["distinct"]]
+        for a, b in self.DIFFERENT:
+            self.assertIn([a, b], distinct, f"{a} ≠ {b} 표시 없음(첫 이름이 따로 둘 쪽)")
+            self.assertFalse(any(a in g and b in g for g in same), f"{a} ↔ {b} 가 같은 팀으로도 묶여 있음")
+
+    def test_kursor_records_are_split_from_band_cursor(self):
+        # R&B 솔로 Kursor(림정호)의 글이 이름 키 '커서'로 밴드 CURSOR(커서)에 붙던 줄
+        splits = {(e["url"], e["artist_text"]): e["as"] for e in self.cfg["record_splits"]}
+        self.assertEqual(splits.get(("http://musicy.kr/?c=review&s=1&gbn=view&ix=8720", "커서 (Kursor)")), "Kursor")
+        for n in ("22950325", "23514742", "24411832", "25284819"):
+            self.assertEqual(splits.get((f"https://hiphople.com/news_kr/{n}", "커서")), "Kursor")
+
+    def test_valentine_melon_namesake_is_blocked(self):
+        e = next(x for x in self.cfg["platform_ids"] if x["team"] == "Valentine")
+        self.assertEqual((e["platform"], e["id"]), ("melon", "3176597"))
+        self.assertIn("831343", e["not"])
