@@ -21,6 +21,8 @@ import { aggregateBySido, mountRegionMap, sidoOfCity, sumRecentMonths } from '..
 import { kopisCreditHtml } from '../components/source_credit.js';
 import { loadSigungu } from '../components/district_layer.js';
 import { baseCandidates, cityTrend, venueLadder } from '../city_trend.js';
+import { PREVIEW_ROWS, seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 
 const RECENT_DAYS = 90;
 const UPCOMING_DAYS = 30;
@@ -37,11 +39,18 @@ function teamItem(key, name) {
   return `<span class="team-cell-inline">${avatarHtml(key, name || key, 22, { shape: 'circle' })}${teamLink(key, name)}${playButtonHtml(key, name || key, { variant: 'icon' })}</span>`;
 }
 
-function listOrEmpty(items, emptyText, render) {
+/**
+ * 목록 + 넘치면 '외 N건'. seeAll(주소·글자)이 있으면 맛보기 — '외 N건' 대신 진짜 목록으로 가는 '모두 보기 →' 하나 (2단계 2026-12-01).
+ * @param {{max?: number, seeAll?: {href: string, label: string, unit?: string}|null}} [opts]
+ */
+function listOrEmpty(items, emptyText, render, { max = LIST_MAX, seeAll = null } = {}) {
   if (!items.length) return `<p class="small muted" style="margin:0;">${escapeHtml(emptyText)}</p>`;
-  const shown = items.slice(0, LIST_MAX);
+  const shown = items.slice(0, max);
   const more = items.length - shown.length;
-  return `<ul class="city-list">${shown.map(render).join('')}</ul>${more > 0 ? `<p class="small muted">외 ${fmtInt(more)}건</p>` : ''}`;
+  const tail = seeAll
+    ? seeAllHtml(seeAll.href, seeAll.label, { total: more > 0 ? items.length : 0, unit: seeAll.unit || '건' })
+    : (more > 0 ? `<p class="small muted">외 ${fmtInt(more)}건</p>` : '');
+  return `<ul class="city-list">${shown.map(render).join('')}</ul>${tail}`;
 }
 
 /** 기준 달까지 최근 n달 'YYYY-MM' */
@@ -176,7 +185,7 @@ export async function renderCityPage(host, city) {
       </div>`;
   const upcomingHtml = `
     <section class="block"><div class="block-head"><h2>다가오는 공연 (${UPCOMING_DAYS}일)</h2><span class="block-meta">${fmtInt(byGig.size)}건</span></div>
-      ${listOrEmpty([...byGig.values()].sort((a, b) => a.signal_date.localeCompare(b.signal_date)), '30일 안에 잡힌 공연 기록이 없어요.', g => `<li><span class="mono small">${escapeHtml(formatNextGigText(g))}</span> — ${g.teams.slice(0, 4).map(t => `<span class="team-cell-inline">${avatarHtml(t.team_key, t.display_name, 18, { shape: 'circle' })}${teamLink(t.team_key, t.display_name)}</span>`).join(' · ')}${g.teams.length > 4 ? ` <span class="small muted">외 ${fmtInt(g.teams.length - 4)}</span>` : ''}</li>`)}
+      ${listOrEmpty([...byGig.values()].sort((a, b) => a.signal_date.localeCompare(b.signal_date)), '30일 안에 잡힌 공연 기록이 없어요.', g => `<li><span class="mono small">${escapeHtml(formatNextGigText(g))}</span> — ${g.teams.slice(0, 4).map(t => `<span class="team-cell-inline">${avatarHtml(t.team_key, t.display_name, 18, { shape: 'circle' })}${teamLink(t.team_key, t.display_name)}</span>`).join(' · ')}${g.teams.length > 4 ? ` <span class="small muted">외 ${fmtInt(g.teams.length - 4)}</span>` : ''}</li>`, { max: PREVIEW_ROWS, seeAll: { href: gigsHref({ city }), label: '공연 일정에서 모두 보기' } })}
     </section>`;
 
   host.innerHTML = `
@@ -203,10 +212,10 @@ export async function renderCityPage(host, city) {
     </section>
     <div class="city-grid">
       <section class="block"><div class="block-head"><h3>이 도시에서 뜨는 후보</h3><span class="block-meta">최근 3년 이 도시에서 공연한 팀 중 점수 상위</span></div>
-        ${listOrEmpty(c.top_candidates || [], '기록이 없어요.', r => `<li>${teamItem(r.team_key, r.name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점 · 마지막 ${escapeHtml(r.last_here || '')}</span></li>`)}
+        ${listOrEmpty(c.top_candidates || [], '기록이 없어요.', r => `<li>${teamItem(r.team_key, r.name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점 · 마지막 ${escapeHtml(r.last_here || '')}</span></li>`, { max: PREVIEW_ROWS })}
       </section>
       <section class="block"><div class="block-head"><h3>이 도시 기반 신인 후보</h3><span class="block-meta">후보 상위 300 중 ${fmtInt(homeCands.length)}팀 · ${city === '서울' ? '서울 기반' : '지방 기반'}</span></div>
-        ${listOrEmpty(homeCands, appState.teamCitiesByTeam.size ? `${city === '서울' ? '서울' : '이 도시'}에 기반을 둔 후보가 없어요.` : '팀별 활동 도시 자료(team_cities.csv)가 아직 없어요.', r => `<li>${teamItem(r.team_key, r.display_name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점${r.cityInfo?.nights_2y ? ` · 최근 2년 ${fmtInt(r.cityInfo.nights_2y)}회 중 ${Math.round((r.cityInfo.home_share_2y || 0) * 100)}% 여기` : ''}</span></li>`)}
+        ${listOrEmpty(homeCands, appState.teamCitiesByTeam.size ? `${city === '서울' ? '서울' : '이 도시'}에 기반을 둔 후보가 없어요.` : '팀별 활동 도시 자료(team_cities.csv)가 아직 없어요.', r => `<li>${teamItem(r.team_key, r.display_name)} <span class="small muted">#${fmtInt(r.rank)} · ${fmtNum(r.score, 2)}점${r.cityInfo?.nights_2y ? ` · 최근 2년 ${fmtInt(r.cityInfo.nights_2y)}회 중 ${Math.round((r.cityInfo.home_share_2y || 0) * 100)}% 여기` : ''}</span></li>`, { max: PREVIEW_ROWS, seeAll: { href: `#/charts/city/${encodeURIComponent(city)}`, label: '도시 차트에서 모두 보기', unit: '팀' } })}
         <p class="small muted" style="margin:6px 0 0;">기반 = 최근 2년 공연 도시 분포로 정함(그 도시 2번 이상 · 40% 이상, 또는 3번 이상 · 서울보다 많음). 어느 도시도 앞서지 않는 팀은 빠져요.</p>
       </section>
       ${city === '서울' ? '' : `<section class="block"><div class="block-head"><h3>서울 팀의 원정 공연</h3><span class="block-meta">최근 1년 · 서울 기반 ${fmtInt(visitors?.teams || 0)}팀</span></div>

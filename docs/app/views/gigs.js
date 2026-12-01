@@ -25,7 +25,7 @@ import {
   GIGS_AHEAD_DAYS, GIGS_DEFAULTS, GIGS_PAST_DAYS, GIGS_PERIODS, GIG_KINDS, GIG_SCENES, buildGigRows, filterGigRows,
   gigsCsv, gigsEmptyText, gigsQsString, hasActiveGigFilters, parseGigsQs, placeOptions, sortGigRows,
 } from '../gigs_filters.js';
-import { gigRowHtml, gigsTableHtml } from './gigs_rows.js';
+import { gigRowHtml, gigsTableHtml, pinnedFiltersHtml } from './gigs_rows.js';
 
 const ROWS_FIRST = 50;     // 처음 보이는 줄 수 ('더 보기'로 50줄씩)
 const GENRES_SHOWN = 30;   // 장르 고르기 목록 길이
@@ -58,6 +58,8 @@ async function loadGigsData() {
     rows: buildGigRows(gigRows, festItems),
     venueInfo: new Map(Object.entries(venues)),
     venueName: name => venues[name]?.display_name || name,
+    cityOf: name => String(venues[name]?.city || ''),
+    festName: key => fp?.festivals?.[key]?.label || key,
     placeOf,
     candRank: new Map((cands || []).map((r, i) => [r.team_key, { rank: Number(r.rank) || i + 1 }])),
   };
@@ -75,6 +77,7 @@ function sidebarHtml(st, data) {
   const genreList = st.genre && !genres.includes(st.genre) ? [st.genre, ...genres] : genres;
   return `
     <form class="vl-filter" role="search" aria-label="공연 일정 거르기" data-gg-form>
+      ${pinnedFiltersHtml(st, data)}
       <div class="vl-f">
         <label class="vl-f-lbl" for="ggQ">검색어</label>
         <input id="ggQ" type="search" class="input" data-gg-q value="${escapeHtml(st.q)}" placeholder="팀·공연장·페스티벌 이름" autocomplete="off">
@@ -120,6 +123,7 @@ function sidebarHtml(st, data) {
       </div>
       <div class="vl-f">
         <label class="vl-check" title="지금 점수 상위 ${CAND_LIMIT} 신인이 한 팀이라도 서는 공연만"><input type="checkbox" data-gg-cand${st.cand ? ' checked' : ''}> <span>우리 후보 출연만</span><span class="vl-f-n">${fmtInt(count({ cand: true }))}</span></label>
+        <label class="vl-check" title="공연장 이름 대신 인스타 기획·레이블 계정(@…)만 적힌 공연 — 공연장 목록처럼 기본으로 숨김"><input type="checkbox" data-gg-acct${st.acct ? ' checked' : ''}> <span>계정으로만 적힌 공연도 보기</span><span class="vl-f-n">${fmtInt(count({ acct: true }) - count({ acct: false }))}</span></label>
       </div>
       ${hasActiveGigFilters(st) ? '<button type="button" class="btn btn-sm vl-reset" data-gg-reset>조건 모두 지우기</button>' : ''}
     </form>`;
@@ -217,6 +221,8 @@ export async function renderGigsPage(target) {
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-gg-reset]')) { st = { ...GIGS_DEFAULTS, limit: ROWS_FIRST }; repaint('#ggQ'); return; }
     if (e.target.closest('[data-gg-more]')) { appendMore(); return; }
+    const pin = e.target.closest('[data-gg-unpin]');
+    if (pin) { st = { ...st, [pin.dataset.ggUnpin]: '' }; repaint('#ggQ'); return; }
     if (e.target.closest('[data-gg-csv]')) downloadCsv();
   });
   root.addEventListener('submit', e => e.preventDefault());
@@ -230,6 +236,7 @@ export async function renderGigsPage(target) {
     if (el.matches('[data-gg-size]')) { st = { ...st, size: el.value }; return repaint('[data-gg-size]'); }
     if (el.matches('[data-gg-genre]')) { st = { ...st, genre: el.value }; return repaint('[data-gg-genre]'); }
     if (el.matches('[data-gg-cand]')) { st = { ...st, cand: el.checked }; return repaint('[data-gg-cand]'); }
+    if (el.matches('[data-gg-acct]')) { st = { ...st, acct: el.checked }; return repaint('[data-gg-acct]'); }
     return undefined;
   });
   let qTimer = null;

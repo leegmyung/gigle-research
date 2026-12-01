@@ -5,6 +5,8 @@
 import { escapeHtml, fmtInt } from '../ui.js';
 import { venueSizeLabel } from '../easy_terms.js';
 import { sidoOfCity } from '../components/region_map.js';
+import { PREVIEW_ROWS, seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 
 export const REGION_UNKNOWN = '지역 모름';
 const DAY_MS = 86400000;
@@ -54,9 +56,10 @@ export function soonCandidateStages(events, asOf, days = 14) {
 /**
  * 무대 표 — 날짜 · 공연장(도시·크기) · 서는 후보(순위) · 함께 서는 팀 수.
  * @param {ReturnType<typeof soonCandidateStages>} items
+ * 2단계(2026-12-01): 진짜 목록은 공연 일정(#/gigs) — 여기는 5줄 맛보기 + '공연 일정에서 모두 보기 →'(우리 후보 출연만 걸림).
  * @param {{ profiles?: Object<string, {city?: string, tier?: string}>, limit?: number }} [opts]
  */
-export function soonStagesHtml(items, { profiles = {}, limit = 12 } = {}) {
+export function soonStagesHtml(items, { profiles = {}, limit = PREVIEW_ROWS } = {}) {
   if (!Array.isArray(items) || !items.length) return '';
   const md = d => String(d).slice(5).replace('-', '/');
   const rows = items.slice(0, limit).map((e) => {
@@ -81,7 +84,7 @@ export function soonStagesHtml(items, { profiles = {}, limit = 12 } = {}) {
         <thead><tr><th class="col-fit">날짜</th><th>공연장</th><th>서는 후보 (후보 순위)</th><th class="num">함께 서는 팀</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-    </div>${items.length > limit ? `<p class="small muted">외 ${fmtInt(items.length - limit)}건 — <a href="#/scene">씬 보기의 다가오는 공연 달력</a>에서 모두 볼 수 있어요.</p>` : ''}`;
+    </div>${seeAllHtml(gigsHref({ cand: true }), '공연 일정에서 모두 보기', { total: items.length > limit ? items.length : 0 })}`;
 }
 
 /** 공연장 목록 보기 전환 [표 | 지도] — 같은 화면(#/venues) 안에서 바뀜. 씬은 메뉴 '씬 지도'(#/scene) (메뉴 A안 2026-12-01) */

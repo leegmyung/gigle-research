@@ -16,8 +16,10 @@ import { placeQaHtml } from '../components/place_qa.js';
 import { firstTimerCardHtml, headKpiHtml } from '../venue_overview.js';
 import { isMapOnly, mapOnlyNightsText, mapOnlyNote } from '../venue_map_only.js';
 import { easyNotes, venueSizeLabel, venueSizeTip } from '../easy_terms.js';
-import { confidenceLabel, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
+import { confidenceLabel, isInstaAccountName, venueStatusBadge, venueTypeLabel } from '../components/venue_info.js';
 import { venueGenreTags } from '../components/venue_genre.js';
+import { PREVIEW_ROWS, seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 import {
   emitToast, escapeHtml, fmtInt, fmtNum, gradeBadgeHtml,
   DATA_REPORT_LABEL, DATA_REPORT_TITLE, recentMonths, renderActionBanner,
@@ -269,8 +271,10 @@ export async function renderVenueView(root, venueName) {
     `;
   }
 
+  // 2단계(2026-12-01): 팀 순위의 진짜 목록은 팀·차트, 이 공연장에 선 팀 전부는 '출연 팀' 탭 — 여기는 5줄 맛보기
   function renderTopCandidatesInner() {
     const cands = Array.isArray(profile?.top_candidates) ? profile.top_candidates : [];
+    const teamsTabHref = `#/venue/${encodeURIComponent(cleanVenue)}/teams`;
     return `
       <div class="block-head">
         <div>
@@ -281,7 +285,7 @@ export async function renderVenueView(root, venueName) {
       </div>
       ${cands.length ? `
         <ul class="venue-cand-profile-list">
-          ${cands.map(c => `
+          ${cands.slice(0, PREVIEW_ROWS).map(c => `
             <li class="venue-cand-profile-row">
               <a class="row-team-cell venue-cand-main" href="#/team/${encodeURIComponent(c.team_key)}">
                 ${c.rank ? `<span class="rank-pill">#${fmtInt(c.rank)}</span>` : ''}
@@ -296,6 +300,7 @@ export async function renderVenueView(root, venueName) {
             </li>
           `).join('')}
         </ul>
+        ${seeAllHtml(teamsTabHref, '출연 팀 탭에서 모두 보기', { total: cands.length > PREVIEW_ROWS ? cands.length : 0, unit: '팀' })}
       ` : '<p class="muted small" style="margin:0;">최근 3년 이 공연장에 선 현재 후보 순위권 팀이 없어요.</p>'}
     `;
   }
@@ -428,12 +433,15 @@ ${headKpiHtml(profile, { asOf: effectiveAsOf })}` : `
       </div>
     </section>`;
 
-  const upcoming = showGroups.filter(g => g.isUpcoming).sort((x, y) => x.date.localeCompare(y.date)).slice(0, 6);
+  // 2단계(2026-12-01): 다가오는 공연의 진짜 목록은 공연 일정 — 5줄 맛보기 + 이 공연장이 걸린 #/gigs (기간 90일)
+  const upcomingAll = showGroups.filter(g => g.isUpcoming);
+  const upcoming = [...upcomingAll].sort((x, y) => x.date.localeCompare(y.date)).slice(0, PREVIEW_ROWS);
   const upcomingHtml = `
     <section class="block">
-      <div class="block-head"><h2>다가오는 공연</h2><span class="block-meta">${fmtInt(showGroups.filter(g => g.isUpcoming).length)}일</span></div>
+      <div class="block-head"><h2>다가오는 공연</h2><span class="block-meta">${fmtInt(upcomingAll.length)}일</span></div>
       ${upcoming.length ? `<ul class="venue-upcoming-list">${upcoming.map(g => `
-        <li><span class="mono">${escapeHtml(g.date)}</span> ${g.teams.map(t => `<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.display_name)}</a>`).join(' · ')}</li>`).join('')}</ul>`
+        <li><span class="mono">${escapeHtml(g.date)}</span> ${g.teams.map(t => `<a href="#/team/${encodeURIComponent(t.team_key)}">${escapeHtml(t.display_name)}</a>`).join(' · ')}</li>`).join('')}</ul>
+        ${seeAllHtml(gigsHref({ venue: cleanVenue, period: 'd90', acct: isInstaAccountName(cleanVenue) }), '공연 일정에서 모두 보기', { total: upcomingAll.length > PREVIEW_ROWS ? upcomingAll.length : 0, unit: '일' })}`
         : '<p class="muted small" style="margin:0;">잡힌 공연 기록이 없어요.</p>'}
     </section>`;
 

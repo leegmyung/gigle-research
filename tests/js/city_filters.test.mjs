@@ -21,7 +21,7 @@ test('주소 읽기: 알 수 없는 값은 기본값으로, 이름은 길이 제
 
 test('주소 쓰기: 기본값은 빼고, 읽으면 같은 상태 (왕복)', () => {
   assert.equal(cityQsString({ ...DEFAULT_FILTERS, sido: '', gu: '', sub: '', tab: 'upcoming', scope: '' }), '');
-  const st = { sido: '경남', gu: '창원시', sub: '의창구', tab: 'venues', period: 'month', genre: '', size: 'M', scene: 'mainstream', cand: true, scope: 'all' };
+  const st = { sido: '경남', gu: '창원시', sub: '의창구', tab: 'recent', period: 'month', genre: '', size: 'M', scene: 'mainstream', cand: true, scope: 'all' };
   const qs = cityQsString(st);
   assert.match(qs, /sido=%EA%B2%BD%EB%82%A8/);
   assert.doesNotMatch(qs, /genre=/);

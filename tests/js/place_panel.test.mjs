@@ -80,14 +80,14 @@ const VENUE_INFO = new Map([
 ]);
 const CAND = new Map([['b', { rank: 11 }]]);
 
-test('패널: 맨 위 한 줄 요약 · 탭 3개(숫자) · 고른 지역이 먼저, 가까운 지역은 아래', () => {
+test('패널: 맨 위 한 줄 요약 · 탭 2개(숫자) + 이 지역 공연장 보기 링크 · 고른 지역이 먼저, 가까운 지역은 아래', () => {
   const gigs = splitGigs(groupGigs(ROWS), ASOF);
   const html = panelHtml({ areas: AREAS, tab: 'upcoming', gigs, venueInfo: VENUE_INFO, candRank: CAND });
   assert.match(html, /앞으로 30일 볼 만한 공연 <strong>2<\/strong>건/);
   assert.match(html, /우리 후보 <strong>1<\/strong>팀 출연/);
   assert.match(html, /data-pp-tab="upcoming"[^>]*aria-selected="true"[^>]*>다가오는 공연 <span[^>]*>2</);
   assert.match(html, /data-pp-tab="recent"[^>]*>최근 공연 <span[^>]*>1</);
-  assert.match(html, /data-pp-tab="venues"[^>]*>공연장 <span[^>]*>2</);
+  assert.match(html, /<a class="pp-tab is-link" href="#\/venues\?[^"]*view=map"[^>]*>이 지역 공연장 보기 <span[^>]*>2</);   // 2단계: 공연장 탭 → 공연장 목록 지도
   assert.ok(html.indexOf('마포구') < html.indexOf('가까운 지역'));
   assert.ok(html.indexOf('가까운 지역') < html.indexOf('먼 곳'));
 });
@@ -97,16 +97,16 @@ test('이름 = 링크: 공연장·팀 이름 자체가 링크, 옆에 단추·�
   const html = panelHtml({ areas: AREAS, tab: 'upcoming', gigs, venueInfo: VENUE_INFO, candRank: CAND });
   assert.match(html, /<a class="pp-link pp-venue" href="#\/venue\/Club%20FF">Club FF<\/a>/);
   assert.match(html, /<a class="pp-link" href="#\/team\/b">팀B<\/a><span class="pp-rank"[^>]*>#11<\/span>/);
-  assert.doesNotMatch(html, /▶|보기 →|class="btn/);
+  assert.doesNotMatch(html, /▶|class="btn/);
+  assert.equal((html.match(/→/g) || []).length, 2, "화살표는 '이 지역 공연장 보기'와 '공연 일정에서 모두 보기' 둘뿐 — 이름 옆엔 없음");
   assert.match(html, /data-pv="Club FF"/);   // 줄에 올리면 지도 점 강조
 });
 
-test('공연장 탭: 크기는 소형·중형 말로, 최근 12개월 공연 날짜 · 이름표 escape', () => {
+test('옛 공연장 탭(tab=venues)은 다가오는 공연으로 열고, 이름표는 escape', () => {
   const gigs = splitGigs(groupGigs(ROWS), ASOF);
   const html = panelHtml({ areas: AREAS, tab: 'venues', gigs, venueInfo: VENUE_INFO, candRank: CAND });
-  assert.match(html, /소형 · 라이브클럽 · 최근 12개월 166일/);
-  assert.match(html, /중형/);
-  assert.doesNotMatch(html, /체급|크기 S/);
+  assert.match(html, /data-pp-tab="upcoming"[^>]*aria-selected="true"/);
+  assert.doesNotMatch(html, /data-pp-tab="venues"/);
   const recent = panelHtml({ areas: AREAS, tab: 'recent', gigs, venueInfo: VENUE_INFO, candRank: CAND });
   assert.match(recent, /&lt;팀D&gt;/);
 });
@@ -131,7 +131,7 @@ test('상태 꼬리표: 오늘 공연이 다가오는 공연 맨 위 + 오늘, �
   assert.match(panelHtml({ ...BASE, tab: 'recent', gigs: G() }), /pp-status is-past">지남</);
 });
 
-test('필터 줄: 기간 3개·장르·크기·인디/대형·우리 후보만 — 고른 값이 반영되고, 공연장 탭엔 크기·인디/대형만', () => {
+test('필터 줄: 기간 3개·장르·크기·인디/대형·우리 후보만 — 고른 값이 반영되고, 공연장 수는 크기 필터를 따른다', () => {
   const html = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), filters: { period: 'week', genre: '', size: '', scene: '', cand: false }, genres: ['힙합', '록·밴드'] });
   assert.match(html, /data-pp-f="period" data-v="week" aria-pressed="true"[^>]*>이번 주</);
   assert.match(html, /<select class="pp-select" data-pp-f="genre" aria-label="장르">/);
@@ -141,9 +141,9 @@ test('필터 줄: 기간 3개·장르·크기·인디/대형·우리 후보만 �
   const cand = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), filters: { period: 'd30', genre: '', size: '', scene: '', cand: true } });
   assert.match(cand, /data-pp-tab="upcoming"[^>]*>다가오는 공연 <span[^>]*>1</);   // 팀B(#11) 나오는 공연만
   assert.match(cand, /data-pp-reset/);                                                // 고른 게 있으면 초기화
-  const venues = panelHtml({ ...BASE, tab: 'venues', gigs: G(), filters: { period: 'd30', genre: '', size: 'S', scene: '', cand: false } });
-  assert.doesNotMatch(venues, /data-pp-f="period"|data-pp-f="genre"|data-pp-f="cand"/);
-  assert.match(venues, /data-pp-tab="venues"[^>]*>공연장 <span[^>]*>1</);
+  const venues = panelHtml({ ...BASE, tab: 'upcoming', gigs: G(), filters: { period: 'd30', genre: '', size: 'S', scene: '', cand: false } });
+  assert.match(venues, /이 지역 공연장 보기 <span[^>]*>1</);
+  assert.match(venues, /size=S/);
 });
 
 test('최근 업데이트 줄: 24시간 넘으면 흐린 경고색', () => {

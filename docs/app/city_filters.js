@@ -6,7 +6,8 @@
 
 // 장르는 cgenre — 'genre' 는 앱 전체 후보 필터(state.js cfg.genre) 주소 이름이라 겹치지 않게
 export const CITY_QS_KEYS = Object.freeze(['sido', 'gu', 'sub', 'tab', 'period', 'cgenre', 'size', 'scene', 'cand', 'scope']);
-export const CITY_TABS = Object.freeze(['upcoming', 'recent', 'venues']);
+// '공연장' 탭은 2단계(2026-12-01)에 없앰 → 패널의 '이 지역 공연장 보기'가 공연장 목록(지도 보기)을 연다. 옛 주소 tab=venues 는 다가오는 공연으로.
+export const CITY_TABS = Object.freeze(['upcoming', 'recent']);
 /** 기간 — 다가오는 공연은 오늘부터 앞으로, 최근 공연은 어제부터 뒤로 */
 export const PERIODS = Object.freeze({
   week: { label: '이번 주', tip: '오늘부터 7일 (최근 공연은 지난 7일)' },

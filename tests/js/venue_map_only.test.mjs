@@ -43,7 +43,9 @@ test('공연장 머리 숫자: map_only 면 0일 대신 대형 공연 N일, 발�
   assert.match(headKpiHtml(NORMAL, { asOf: '2026-11-29' }), /30일/);   // 일반 공연장은 그대로
 });
 
-test('도시 지도 공연장 탭: map_only 는 최근 12개월 0일 대신 대형 공연·예정 공연', () => {
+// 2단계(2026-12-01): 도시 지도 '공연장' 탭은 없애고 공연장 목록(지도 보기)으로 — 가벼운 프로필 공연장도 그 링크의 수에 들어간다.
+// '대형 공연 N일'·'예정 공연 N일' 글자는 공연장 목록(venues_list.js)이 그대로 쓴다(위 mapOnlyNightsText 시험).
+test('도시 지도 패널: map_only 공연장도 이 지역 공연장 보기 수에 들어간다', () => {
   const areas = { primary: { key: 'x', label: '송파구', venues: new Set(['체육관', '새클럽', 'Club FF']) }, neighbors: [] };
   const venueInfo = new Map([
     ['체육관', { name: '체육관', tier: 'XL', type: '홀·공연장', nights12: 0, mapOnly: 'kopis_major', majorNights: 12, majorUpcoming: 2, upcoming: 0 }],
@@ -51,9 +53,7 @@ test('도시 지도 공연장 탭: map_only 는 최근 12개월 0일 대신 대�
     ['Club FF', { name: 'Club FF', tier: 'S', type: '라이브클럽', nights12: 166 }],
   ]);
   const html = panelHtml({ areas, tab: 'venues', gigs: { upcoming: [], recent: [] }, venueInfo, candRank: new Map() });
-  assert.match(html, /대형 공연 12일 · 예정 2일/);
-  assert.match(html, /예정 공연 3일/);
-  assert.match(html, /최근 12개월 166일/);
+  assert.match(html, /이 지역 공연장 보기 <span[^>]*>3</);
   assert.doesNotMatch(html, /최근 12개월 0일/);
 });
 

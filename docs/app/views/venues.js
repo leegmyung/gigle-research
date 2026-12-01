@@ -15,6 +15,8 @@ import { renderCitiesList } from './city.js';
 import { renderCityPage } from './city_page.js';
 import { renderFestivalsList } from './festivals.js';
 import { renderFestivalPage } from './festival_page.js';
+import { PREVIEW_ROWS, seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 
 /**
  * 공연장 목록 #/venues (보기: 표·지도) · 씬 지도 #/scene (메뉴 A안 '탐색 › 씬 지도' — 씬 네트워크 그림 +
@@ -112,7 +114,6 @@ export async function renderVenuesView(root) {
     appState.focusSceneId = null;
   }
   let calMode = appState.venuesCalMode === 'all' ? 'all' : 'cand';
-  let calLimit = 8;
   let chartRendered = false;
   let sceneGraphHandle = null;
 
@@ -178,10 +179,10 @@ export async function renderVenuesView(root) {
     `;
   }
 
+  // 2단계(2026-12-01): 진짜 목록은 공연 일정(#/gigs) — 여기는 무대 5개 맛보기 + '공연 일정에서 모두 보기 →'(후보 출연이면 cand=1)
   function renderCalendarSection() {
     const sourceEvents = calMode === 'cand' ? candUpcomingEvents : allUpcomingEvents;
-    const visEvents = sourceEvents.slice(0, calLimit);
-    const remEvents = sourceEvents.length - visEvents.length;
+    const visEvents = sourceEvents.slice(0, PREVIEW_ROWS);
 
     // Group visible events by date
     const byDate = new Map();
@@ -252,17 +253,7 @@ export async function renderVenuesView(root) {
         </div>
         ${dayGroupsHtml}
         <div class="player-slot" id="venueCalPlayerSlot" data-player-slot></div>
-        ${remEvents > 0
-          ? `<div class="more-row" style="margin-top:10px;">
-               <span>${fmtInt(visEvents.length)} / ${fmtInt(sourceEvents.length)}개 무대</span>
-               <button type="button" class="btn btn-sm" id="btnMoreCal">${fmtInt(Math.min(12, remEvents))}건 더 보기</button>
-             </div>`
-          : (calLimit > 8 && sourceEvents.length > 8
-              ? `<div class="more-row" style="margin-top:10px;">
-                   <span>전체 ${fmtInt(sourceEvents.length)}개 무대 표시 중</span>
-                   <button type="button" class="btn btn-sm" id="btnLessCal">접기</button>
-                 </div>`
-              : '')}
+        ${seeAllHtml(gigsHref({ cand: calMode === 'cand' }), '공연 일정에서 모두 보기', { total: sourceEvents.length > visEvents.length ? sourceEvents.length : 0, unit: '개 무대' })}
       </section>
     `;
   }
@@ -548,20 +539,11 @@ export async function renderVenuesView(root) {
       btn.addEventListener('click', () => {
         calMode = btn.dataset.calMode === 'all' ? 'all' : 'cand';
         appState.venuesCalMode = calMode;
-        calLimit = 8;
         syncHash(true);
         paint();
       });
     });
 
-    root.querySelector('#btnMoreCal')?.addEventListener('click', () => {
-      calLimit += 12;
-      paint();
-    });
-    root.querySelector('#btnLessCal')?.addEventListener('click', () => {
-      calLimit = 8;
-      paint();
-    });
 
     const cumFold = root.querySelector('#venueCumFold');
     if (cumFold) {

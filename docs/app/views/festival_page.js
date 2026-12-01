@@ -16,6 +16,8 @@ import { festivalQuestions } from '../insight_text.js';
 import { easyText } from '../easy_terms.js';
 import { placeQaHtml } from '../components/place_qa.js';
 import { updatedLine } from '../venue_filters.js';
+import { seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 
 const SCORE_BANDS = [[6, '6점 이상'], [4, '4~6점'], [0, '4점 미만']];
 
@@ -127,6 +129,7 @@ export async function renderFestivalPage(host, name) {
           <tbody>${eds.map(([y, e]) => editionRowHtml(y, e)).join('')}</tbody>
         </table>
       </div>
+      ${done.length < eds.length ? seeAllHtml(gigsHref({ fest: key, period: 'd90' }), '공연 일정에서 이 페스티벌 일정 보기') : ''}
     </section>`;
 
   host.innerHTML = `

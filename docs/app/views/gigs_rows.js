@@ -76,3 +76,16 @@ export function gigsTableHtml(rows, ctx) {
       </table>
     </div>`;
 }
+
+const PINS = Object.freeze([['venue', '공연장'], ['fest', '페스티벌'], ['city', '도시']]);
+
+/**
+ * 다른 화면의 '공연 일정에서 모두 보기 →'가 걸고 온 공연장·페스티벌·도시 — 지울 수 있는 칩 (2단계 2026-12-01).
+ * @param {{venue?: string, fest?: string, city?: string}} st
+ * @param {{venueName?: (v: string) => string, festName?: (k: string) => string}} names
+ */
+export function pinnedFiltersHtml(st, { venueName = v => v, festName = k => k } = {}) {
+  const shown = { venue: venueName, fest: festName, city: c => c };
+  const chips = PINS.filter(([k]) => st[k]).map(([k, label]) => `<span class="gg-pin">${label}: <strong>${esc(shown[k](st[k]))}</strong><button type="button" class="gg-pin-x" data-gg-unpin="${k}" aria-label="${label} 조건 지우기">✕</button></span>`);
+  return chips.length ? `<div class="vl-f gg-pins" role="group" aria-label="걸린 조건">${chips.join('')}</div>` : '';
+}

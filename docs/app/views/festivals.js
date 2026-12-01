@@ -1,6 +1,6 @@
 /**
  * 페스티벌 목록 #/festivals (정보 구조 v2 묶음 E) — 위에서부터
- *   ① 다가오는 페스티벌(기준일부터 90일, 라인업 속 지금 후보) ② 라인업 있는 페스티벌 회차 표(연도마다 국내 N / 공식 M)
+ *   ① 다가오는 페스티벌(기준일부터 90일, 라인업 속 지금 후보 — 5줄 맛보기, 진짜 목록은 공연 일정 #/gigs?kind=fest, 2단계 2026-12-01) ② 라인업 있는 페스티벌 회차 표(연도마다 국내 N / 공식 M)
  *   ③ 날짜·장소만 있는 페스티벌(페스티벌라이프 목록, 라인업 페스티벌과 연결된 곳은 뺌).
  * 줄을 누르면 페스티벌 페이지 #/festival/<키> (views/festival_page.js). 표 그리기는 festival_rows.js(node 테스트).
  * 자료: festival_profiles.json · 지금 후보(상위 300)
@@ -12,6 +12,8 @@ import { escapeHtml, fmtInt, naCell } from '../ui.js';
 import { catalogTableHtml, dateOnlyRows, editionMatrixHtml, upcomingHtml, upcomingItems } from './festival_rows.js';
 import { collapseItems } from '../place_more.js';
 import { updatedLine } from '../venue_filters.js';
+import { PREVIEW_ROWS, seeAllHtml } from '../see_all.js';
+import { gigsHref } from '../gigs_filters.js';
 
 export { editionRowHtml, festivalKindLabel, pctText } from './festival_rows.js';
 
@@ -42,7 +44,8 @@ export async function renderFestivalsList(host) {
     <section class="block fest-upcoming">
       <div class="block-head"><h2>다가오는 페스티벌</h2><span class="block-meta">앞으로 ${fmtInt(UPCOMING_DAYS)}일 · ${fmtInt(upcoming.length)}곳 · 날짜 순</span></div>
       ${upcoming.length
-        ? `<p class="small muted">라인업이 나온 곳은 그 안의 지금 후보(상위 300)를 후보 순위 순으로 보여 줘요. 후보 = 아직 크게 알려지지 않은 신인 중 점수가 높은 팀.</p>${upcomingHtml(upcoming, candByKey)}`
+        ? `<p class="small muted">라인업이 나온 곳은 그 안의 지금 후보(상위 300)를 후보 순위 순으로 보여 줘요. 후보 = 아직 크게 알려지지 않은 신인 중 점수가 높은 팀.</p>${upcomingHtml(upcoming.slice(0, PREVIEW_ROWS), candByKey)}
+          ${seeAllHtml(gigsHref({ kind: 'fest', period: 'd90' }), '공연 일정에서 모두 보기', { total: upcoming.length > PREVIEW_ROWS ? upcoming.length : 0, unit: '곳' })}`
         : naCell(`앞으로 ${UPCOMING_DAYS}일 안에 열리는 페스티벌 기록이 없어요`, { block: true })}
     </section>
     <section class="block fest-matrix">

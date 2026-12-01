@@ -11,7 +11,7 @@ const ASOF = '2026-12-01';
 
 test('주소 → 필터: 모르는 값은 기본값, 시·군·구는 시·도가 있을 때만', () => {
   const f = parseGigsQs('period=week&sido=서울&gu=마포구&size=s&scene=indie&gg=록&kind=fest&cand=1&q=클럽');
-  assert.deepEqual(f, { period: 'week', sido: '서울', gu: '마포구', size: 'S', scene: 'indie', genre: '록', kind: 'fest', cand: true, q: '클럽' });
+  assert.deepEqual(f, { ...GIGS_DEFAULTS, period: 'week', sido: '서울', gu: '마포구', size: 'S', scene: 'indie', genre: '록', kind: 'fest', cand: true, q: '클럽' });
   const bad = parseGigsQs('period=year&gu=마포구&size=Z&scene=x&kind=all&cand=yes');
   assert.deepEqual(bad, { ...GIGS_DEFAULTS });
   assert.equal(parseGigsQs('?period=today').period, 'today');
@@ -26,7 +26,7 @@ test('필터 → 주소: 기본값은 빼고, 읽으면 같은 필터', () => {
 });
 
 test('기간: 오늘·이번 주·이번 달·30일·지난 60일', () => {
-  assert.deepEqual(Object.keys(GIGS_PERIODS), ['today', 'week', 'month', 'd30', 'past60']);
+  assert.deepEqual(Object.keys(GIGS_PERIODS), ['today', 'week', 'month', 'd30', 'd90', 'past60']);   // d90 = 2단계(다른 화면 90일 목록에서 넘어올 때)
   assert.equal(GIGS_DEFAULTS.period, 'd30');
   assert.deepEqual(gigsPeriodRange('today', ASOF), [ASOF, ASOF]);
   assert.deepEqual(gigsPeriodRange('week', ASOF), [ASOF, '2026-12-07']);
