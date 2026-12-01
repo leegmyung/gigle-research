@@ -43,6 +43,7 @@ GENRE_REF = RAW_DIR / "reference" / "press_genres.csv"   # 이미 받은 글의 
 GENRE_SOURCES = ("musicy", "overtone", "visla")           # 리뷰에 장르 표시가 있는 매체
 GENRE_REF_FIELDS = ["url", "source", "genre", "checked_at"]
 USER_AGENT = "gigle-research/0.1 (+https://github.com/leegmyung/gigle-research)"
+BLOCKED_CODES = {401, 403}   # 서버가 자동 요청을 막음 — 실패로 적고 이어받기 안내는 안 함
 KST = timezone(timedelta(hours=9))
 COLUMNS = [f.name for f in TABLES["raw_press"]["fields"]]
 TIMEOUT_SEC = 30
@@ -743,6 +744,15 @@ def collect(only=None, since_override=None, sitemap_file=None):
 
         try:
             n_rows, review, _, (first, last), in_scope = collect_outlet(code, cfg, since, seen, now.isoformat(), on_batch)
+        except urllib.error.HTTPError as e:
+            if e.code not in BLOCKED_CODES:
+                report.append(f"⚠️ {cfg['name']}: 중간에 실패 ({e}) → 받은 데까지 저장, 다시 돌리면 이어서"
+                              + (f" ({out.path.name})" if out.path else ""))
+                continue
+            # 서버가 자동 요청을 막음 (weiv 2026-11-29~: 우리 수집 이름에만 403, robots.txt 는 허용) — 다시 돌려도 같음
+            report.append(f"⛔ {cfg['name']}: 사이트가 자동 수집 요청을 막았어요 (HTTP {e.code}) — 다시 돌려도 같음, "
+                          "robots가 막은 곳처럼 aside로 읽을 대상 (docs/collect_alert_2026-12-01.md)")
+            continue
         except (urllib.error.URLError, OSError, ValueError, KeyError) as e:   # 매체 하나 실패해도 계속
             report.append(f"⚠️ {cfg['name']}: 중간에 실패 ({e}) → 받은 데까지 저장, 다시 돌리면 이어서"
                           + (f" ({out.path.name})" if out.path else ""))

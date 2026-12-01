@@ -26,6 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from collect_gigs import parse_repl_output
+import run_log
 from csv_schema import TABLES
 from normalize import artist_key, title_key
 
@@ -366,7 +367,10 @@ def fetch_details(platform, album_ids):
 
 def collect_platform(platform, seen, today, days):
     """한 플랫폼 → (행 목록, 새로 본 앨범 번호). 목록에 날짜가 있으면 기간 밖 앨범은 상세를 열지 않는다."""
-    albums = [a for a in unique_albums(fetch_list(platform)) if a["album_id"] not in seen]
+    listed = unique_albums(fetch_list(platform))
+    if not listed:   # 최신 앨범 목록은 늘 수십 장 — 0장은 페이지를 못 읽은 것 ('✅ 새 앨범 0개'로 숨지 않게, 2026-12-01)
+        raise RuntimeError("최신 앨범 목록이 0장 — 페이지를 못 읽었어요")
+    albums = [a for a in listed if a["album_id"] not in seen]
     skipped = [a["album_id"] for a in albums if a["released_at"] and not in_window(a["released_at"], today, days)]
     todo = [a for a in albums if a["album_id"] not in skipped][:MAX_DETAILS]
     details = fetch_details(platform, [a["album_id"] for a in todo]) if todo else {}
@@ -409,6 +413,7 @@ def collect(platforms, days):
         if rows:
             paths.append(write_csv(rows, RAW_DIR, today, p))
         report.append(f"✅ {p}: 새 앨범 {len(new_ids)}개 확인 → 최근 {days}일 발매 {len(rows)}행")
+        run_log.record_run(p, "raw_kr_release", len(rows), today)   # 새 앨범 0개인 조용한 날도 '잘 돈 날'
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
     return paths, report, failed

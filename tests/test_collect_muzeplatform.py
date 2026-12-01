@@ -81,3 +81,36 @@ class CollectTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RunLogTest(unittest.TestCase):
+    """새 앨범 0장인 조용한 날도 run_log 에 남기고, 목록 읽기 실패는 안 남긴다 (2026-12-01)."""
+
+    def _main(self, collect_list):
+        import json as _json
+        import tempfile
+        import run_log
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            log = d / "collect_runs.json"
+            old = (cm.collect_list, cm.STATE, run_log.RUN_LOG)
+            cm.collect_list, cm.STATE, run_log.RUN_LOG = collect_list, d / "seen.json", log
+            try:
+                code = cm.main([])
+            finally:
+                cm.collect_list, cm.STATE, run_log.RUN_LOG = old
+            return code, (_json.loads(log.read_text(encoding="utf-8")) if log.exists() else {})
+
+    def test_quiet_day_recorded(self):
+        code, runs = self._main(lambda fetch, seen, stop_on_seen=True: [])
+        self.assertEqual(code, 0)
+        self.assertEqual(runs["muzeplatform(raw_kr_release)"]["last_rows"], 0)
+
+    def test_failure_not_recorded(self):
+        import urllib.error
+
+        def broken(fetch, seen, stop_on_seen=True):
+            raise urllib.error.URLError("연결 실패")
+
+        code, runs = self._main(broken)
+        self.assertEqual((code, runs), (1, {}))

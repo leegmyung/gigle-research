@@ -172,3 +172,35 @@ class YearOnlyReleaseTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RunLogTest(unittest.TestCase):
+    """새 앨범 0건인 조용한 날도 매일 수집은 run_log 에 남긴다. 과거 되짚기(--since)와 실패한 날은 안 남긴다 (2026-12-01)."""
+
+    def _main(self, argv, result=None, error=None):
+        import json as _json
+        import run_log
+
+        def fake_collect(days, out_dir, since=None, until=None):
+            if error:
+                raise RuntimeError(error)
+            return result
+
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "collect_runs.json"
+            old = (cp.collect, run_log.RUN_LOG)
+            cp.collect, run_log.RUN_LOG = fake_collect, log
+            try:
+                code = cp.main(argv)
+            finally:
+                cp.collect, run_log.RUN_LOG = old
+            return code, (_json.loads(log.read_text(encoding="utf-8")) if log.exists() else {})
+
+    def test_quiet_day_recorded(self):
+        code, runs = self._main([], result=(None, 0, 0, []))
+        self.assertEqual(code, 0)
+        self.assertEqual(runs["poclanos(raw_kr_release)"]["last_rows"], 0)
+
+    def test_backfill_and_failure_not_recorded(self):
+        self.assertEqual(self._main(["--since", "2026-01-01"], result=(None, 0, 0, []))[1], {})
+        self.assertEqual(self._main([], error="요청 실패")[1], {})

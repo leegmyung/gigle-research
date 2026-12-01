@@ -221,3 +221,33 @@ class BugsHistoryTest(unittest.TestCase):
         self.assertGreater(n_rows, 0)
         self.assertEqual(saved["next_page"], 3)             # 다음 실행은 3쪽부터(빈 쪽이라 끝으로 표시)
         self.assertTrue(saved["done"])
+
+
+class QuietDayAndEmptyListTest(unittest.TestCase):
+    """2026-12-01: 새 앨범이 없는 조용한 날도 run_log 에 남기고, 최신 목록 자체가 0건이면(페이지를 못 읽음) 실패로 본다."""
+
+    def _run(self, listed):
+        import json as _json
+        import run_log
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            log = d / "collect_runs.json"
+            with mock.patch.object(cp, "RAW_DIR", d), mock.patch.object(cp, "STATE", d / "seen.json"), \
+                    mock.patch.object(cp, "ERROR_LOG", d / "err.log"), mock.patch.object(run_log, "RUN_LOG", log), \
+                    mock.patch.object(cp, "fetch_list", lambda p: listed), \
+                    mock.patch.object(cp, "_load_seen", lambda: {"melon": ["a1"]}):
+                paths, report, failed = cp.collect(["melon"], 3)
+            return failed, report, (_json.loads(log.read_text(encoding="utf-8")) if log.exists() else {})
+
+    def test_all_seen_is_quiet_day_recorded(self):
+        album = {"album_id": "a1", "released_at": "2026-11-30", "artist_text": "A", "title": "T"}
+        with mock.patch.object(cp, "unique_albums", lambda xs: xs):
+            failed, report, runs = self._run([album])
+        self.assertEqual(failed, [])
+        self.assertEqual(runs["melon(raw_kr_release)"]["last_rows"], 0)
+
+    def test_empty_list_is_failure_not_recorded(self):
+        failed, report, runs = self._run([])
+        self.assertEqual(failed, ["melon"])
+        self.assertIn("⚠️ melon", "\n".join(report))
+        self.assertEqual(runs, {})

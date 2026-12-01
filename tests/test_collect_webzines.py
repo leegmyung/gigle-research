@@ -418,3 +418,37 @@ class RunLogTest(unittest.TestCase):
         self.assertEqual(runs["izm(raw_press)"]["last_rows"], 0)
         self.assertNotIn("weiv(raw_press)", runs)
         self.assertTrue(any("weiv" in line and "실패" in line for line in report))
+
+
+class BlockedReportTest(unittest.TestCase):
+    """weiv(2026-11-29~): 서버가 우리 수집 이름(User-Agent)을 403으로 막음 — 주소는 그대로, 브라우저 이름이면 200.
+    '다시 돌리면 이어서'가 아니라 '막힘'으로 정확히 적고, run_log 에도 안 남긴다."""
+
+    def test_403_reported_as_blocked_not_resume(self):
+        import json as _json
+        import urllib.error
+        import run_log
+
+        def forbidden(cfg, since):
+            raise urllib.error.HTTPError(cfg.get("api", "https://x"), 403, "Forbidden", None, None)
+
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            cfg = d / "webzines.json"
+            cfg.write_text(_json.dumps({"outlets": {"weiv": {"name": "weiv", "enabled": True, "api": "https://x"}}}),
+                           encoding="utf-8")
+            old = (cw.CONFIG, cw.STATE, cw.RAW_DIR, dict(cw.FETCHERS), run_log.RUN_LOG)
+            cw.CONFIG, cw.STATE, cw.RAW_DIR, run_log.RUN_LOG = cfg, d / "seen.json", d, d / "collect_runs.json"
+            cw.FETCHERS.update({"weiv": forbidden})
+            try:
+                report = cw.collect()
+            finally:
+                cw.CONFIG, cw.STATE, cw.RAW_DIR, fetchers, run_log.RUN_LOG = old
+                cw.FETCHERS.clear()
+                cw.FETCHERS.update(fetchers)
+            logged = (d / "collect_runs.json").exists()
+        line = "\n".join(report)
+        self.assertIn("막", line)
+        self.assertIn("403", line)
+        self.assertNotIn("이어서", line)
+        self.assertFalse(logged)

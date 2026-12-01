@@ -308,6 +308,7 @@
       "name": "weiv",
       "enabled": true,
       "robots": "허용 (/wp-admin/ 만 막음)",
+      "blocked": "2026-11-29~ 서버가 우리 수집 이름(User-Agent)에만 403 — robots.txt는 허용, 주소 그대로(브라우저 이름이면 200). aside로 읽을 대상 (docs/collect_alert_2026-12-01.md)",
       "api": "https://www.weiv.co.kr/wp-json/wp/v2/posts",
       "delay_sec": 1.0
     },

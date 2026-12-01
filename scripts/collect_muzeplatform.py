@@ -31,6 +31,7 @@ from typing import Callable, Dict, Iterable, List, Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from csv_schema import TABLES  # noqa: E402
 from normalize import artist_key, title_key  # noqa: E402
+import run_log  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://www.muzeplatform.com"
@@ -171,6 +172,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"seen": sorted(seen | {i["upc"] for i in items})}), encoding="utf-8")
     skipped = len(items) - len(rows)
+    run_log.record_run("muzeplatform", "raw_kr_release", len(rows), f"{now:%Y-%m-%d}")   # 새 앨범 0장인 조용한 날도 '잘 돈 날'
     print(f"✅ 뮤즈플랫폼 새 앨범 {len(items)}장 → {len(rows)}행" + (f" (음악 아닌 장르 {skipped}장 뺌)" if skipped else "")
           + (f" → {path}" if path else ""))
     return 0

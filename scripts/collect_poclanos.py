@@ -22,6 +22,7 @@ from pathlib import Path
 
 from csv_schema import TABLES
 from normalize import artist_key, title_key
+import run_log
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://poclanos.com/wp-json/wp/v2/download"
@@ -213,6 +214,8 @@ def main(argv):
     except RuntimeError as e:
         print(f"❌ 수집 실패: {e}", file=sys.stderr)
         return 1
+    if not args.since:
+        run_log.record_run("poclanos", "raw_kr_release", n_rows)   # 새 앨범 0건인 조용한 날도 '잘 돈 날' (되짚기는 안 남김)
     print(f"✅ 새 앨범 {n_items}건 → {n_rows}행" + (f" 저장: {path}" if path else " (새 파일 없음)")
           + (f" (상세 실패 {len(failed)}건)" if failed else ""))
     return 0
