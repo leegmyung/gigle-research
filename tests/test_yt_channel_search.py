@@ -135,5 +135,35 @@ class RunTest(unittest.TestCase):
         self.assertEqual(state["sw"]["title"], "SWELL CITY")
 
 
+class SkipKeysTest(unittest.TestCase):
+    """찾지 않을 팀 — 기본은 바로 듣기가 있거나 유튜브 링크가 있는 팀, --photo-gaps 는 사진이 있거나 유튜브 링크가 있는 팀 (2026-12-01)."""
+    players = [{"team_key": "a"}, {"team_key": "b"}]
+    links = [{"team_key": "c", "platform": "youtube"}, {"team_key": "d", "platform": "spotify"}]
+    images = [{"team_key": "a"}]
+
+    def test_default_skips_played_and_youtube_linked(self):
+        self.assertEqual(ys.skip_keys(self.players, self.links, self.images), {"a", "b", "c"})
+
+    def test_photo_gaps_searches_played_teams_without_photo(self):
+        self.assertEqual(ys.skip_keys(self.players, self.links, self.images, photo_gaps=True), {"a", "c"})
+
+
+class RateLimitTest(unittest.TestCase):
+    def test_rate_limited_search_stops_and_keeps_what_was_found(self):
+        targets = [{"team_key": f"t{i}", "display_name": f"팀이름{i}번", "rank": i + 1} for i in range(3)]
+
+        class Limited(FakeClient):
+            def get(self, endpoint, params, cost):
+                if endpoint == "search" and params["q"] == "팀이름1번":
+                    raise cv.YouTubeError("search 실패 (HTTP 429 rateLimitExceeded)", 429, "rateLimitExceeded")
+                return super().get(endpoint, params, cost)
+
+        client = Limited({"팀이름0번": res("팀이름0번")})
+        state = ys.run(targets, {}, {}, client, date(2026, 12, 1), max_searches=10)
+        self.assertEqual(state["t0"]["channel_id"], "UC" + "0" * 22)   # 막히기 전 결과는 남김
+        self.assertNotIn("t1", state)                                   # 막힌 팀은 '못 찾음'으로 적지 않음
+        self.assertNotIn("t2", state)                                   # 그 회차는 멈춤
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -36,6 +36,7 @@ STATE_FILE = ROOT / "data" / "raw" / "state" / "yt_search.json"
 XREF_FILE = ROOT / "data" / "raw" / "state" / "artist_xref.json"
 DATA_DIR = ROOT / "docs" / "lab" / "data"
 COST_SEARCH = 100
+BLOCKED_STATUS = (403, 429)   # 너무 많은 요청·하루 한도 — 그 회차는 멈추고 받은 데까지 저장 (쉬지 않음)
 DEFAULT_MAX_SEARCHES = 20
 MAX_RANK = 300
 RECHECK_DAYS = 90
@@ -146,13 +147,18 @@ def run(targets: List[dict], aliases: Dict[str, List[str]], state: Dict[str, dic
             continue
         names = [name] + [a for a in aliases.get(key, []) if a != name] + en
         tried = list((prev or {}).get("terms") or []) if _fresh(prev, today) else []
-        picked = None
+        picked, blocked = None, False
         for term in todo:
             if searched >= max_searches or not client.quota.can(COST_SEARCH):
                 break
             try:
                 results = _search(client, term)
             except cv.QuotaExceeded:
+                break
+            except cv.YouTubeError as e:
+                if e.status not in BLOCKED_STATUS:
+                    raise
+                blocked = True                      # 429·403(한도): 이 팀은 '못 찾음'으로 적지 않고 회차를 멈춘다
                 break
             searched += 1
             tried.append(term)
@@ -161,8 +167,14 @@ def run(targets: List[dict], aliases: Dict[str, List[str]], state: Dict[str, dic
                                         (releases or {}).get(key, []))
             except cv.QuotaExceeded:
                 picked = None
-            if picked:
+            except cv.YouTubeError as e:
+                if e.status not in BLOCKED_STATUS:
+                    raise
+                picked, blocked = None, True
+            if picked or blocked:
                 break
+        if blocked:
+            break
         if tried and tried != list((prev or {}).get("terms") or []):
             out[key] = _entry(picked, today, tried)
         if searched >= max_searches:
@@ -185,16 +197,24 @@ def _aliases(path: Path = XREF_FILE) -> Dict[str, List[str]]:
         return {}
 
 
+def skip_keys(players: Iterable[dict], links: Iterable[dict], images: Iterable[dict] = (), photo_gaps: bool = False) -> Set[str]:
+    """찾지 않을 팀. 기본 = 바로 듣기(players.csv)가 있거나 유튜브 링크가 있는 팀.
+    photo_gaps = 사진(images.csv)이 있거나 유튜브 링크가 있는 팀 — 바로 듣기는 있지만 사진이 없는 팀도 채널 아바타를 찾는다."""
+    have = {r["team_key"] for r in (images if photo_gaps else players)}
+    return have | {r["team_key"] for r in links if r.get("platform") == "youtube"}
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="유튜브 채널 검색으로 팀 공식 채널 찾기 (하루 상한)")
     ap.add_argument("--max-searches", type=int, default=DEFAULT_MAX_SEARCHES)
+    ap.add_argument("--photo-gaps", action="store_true", help="사진이 없는 팀 기준으로 찾기 (바로 듣기가 있어도)")
     args = ap.parse_args(argv)
     targets = coverage_targets.load_targets()
     if not targets:
         print("⏭ 대상 목록이 없어요 (먼저 .venv/bin/python scripts/coverage_targets.py)")
         return 0
-    skip = {r["team_key"] for r in _csv(DATA_DIR / "players.csv")}
-    skip |= {r["team_key"] for r in _csv(DATA_DIR / "links.csv") if r.get("platform") == "youtube"}
+    skip = skip_keys(_csv(DATA_DIR / "players.csv"), _csv(DATA_DIR / "links.csv"), _csv(DATA_DIR / "images.csv"),
+                     photo_gaps=args.photo_gaps)
     env = cv.load_env(cv.ENV_FILE)
     budget = args.max_searches * (COST_SEARCH + 3 * cv.COST_LIST)
     try:
