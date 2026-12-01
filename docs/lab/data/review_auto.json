@@ -1,22 +1,22 @@
 {
  "as_of": "2026-12-01",
  "counts": {
-  "before": 371,
+  "before": 342,
   "after": 161,
-  "instagram_confirmed": 92,
-  "confirmed_by_human": 97,
-  "folded_profileless": 32,
+  "instagram_confirmed": 90,
+  "confirmed_by_human": 95,
+  "folded_profileless": 16,
   "newcomer_hints": 24,
-  "established": 17,
+  "established": 19,
   "established_sure": 0,
   "today": 20,
-  "web_checked": 111,
-  "web_unchecked": 50,
-  "auto_by_rule": 12,
-  "auto_rule_audit": 3,
-  "venue_type_need": 539,
+  "web_checked": 110,
+  "web_unchecked": 51,
+  "auto_by_rule": 3,
+  "auto_rule_audit": 2,
+  "venue_type_need": 540,
   "venue_type_missing": 294,
-  "venue_size_missing": 482,
+  "venue_size_missing": 483,
   "venue_type_low": 5
  },
  "debut_candidates": [],
@@ -29,61 +29,7 @@
     "n": 36
    },
    {
-    "key": "bluewhaill|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "개화|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "나중에|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "노리플라이|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
     "key": "루즌도어즈|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "메스그램|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "볼빨간사춘기|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "시오|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
-   {
-    "key": "이선|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "이스트블루보이즈|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -97,13 +43,7 @@
   ],
   "audit": [
    {
-    "key": "suai|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
-    "key": "디지먼지|genre",
+    "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
