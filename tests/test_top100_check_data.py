@@ -75,7 +75,10 @@ class Top100CheckDataTest(unittest.TestCase):
         conf = load("review_confirmed.json")["confirmed"]
         queue = ROOT / "docs" / "lab" / "data" / "review_queue.csv"
         rows = {f"{r['team_key']}|{r['reason']}": r for r in csv.DictReader(open(queue, encoding="utf-8"))}
-        stale = [k for k, v in conf.items() if k in rows and not rq._is_confirmed(rows[k], v)]
+        # 짐작 장르·첫 포착일은 적재마다 바뀔 수 있다 → 바뀌면 다시 보여 주는 게 맞는 동작(2026-12-01). 나머지 이유는 핵심 값이 고정이어야 함.
+        volatile = {"genre", "newcomer_unverified"}
+        stale = [k for k, v in conf.items() if k in rows and not rq._is_confirmed(rows[k], v)
+                 and k.rpartition("|")[2] not in volatile]
         self.assertEqual(stale, [], f"근거 문장이 바뀐 확인 {len(stale)}줄")
 
     def test_top100_confirmations_use_data_is_right_reasons(self):

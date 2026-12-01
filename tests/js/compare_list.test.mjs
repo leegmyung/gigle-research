@@ -5,10 +5,12 @@ import {
   COMPARE_MAX, compareHash, compareKeysFromQuery, parseCompareKeys, toggleCompareKey,
 } from '../../docs/app/compare_list.js';
 
-test('주소의 teams 값 읽기: 빈칸·중복 빼고 최대 4팀', () => {
-  assert.equal(COMPARE_MAX, 4);
+const TEN = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
+
+test('주소의 teams 값 읽기: 빈칸·중복 빼고 최대 10팀', () => {
+  assert.equal(COMPARE_MAX, 10);
   assert.deepEqual(parseCompareKeys('a,b,,a, c'), ['a', 'b', 'c']);
-  assert.deepEqual(parseCompareKeys('a,b,c,d,e'), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(parseCompareKeys([...TEN, 'k'].join(',')), TEN);
   assert.deepEqual(parseCompareKeys(''), []);
   assert.deepEqual(parseCompareKeys(null), []);
 });
@@ -21,14 +23,16 @@ test('담기·빼기는 새 배열을 돌려주고 원래 배열은 그대로', 
   assert.deepEqual(toggleCompareKey(base, 'a'), { list: ['b'], added: false, full: false });
 });
 
-test('4팀이 차 있으면 더 담지 않고 full', () => {
-  assert.deepEqual(toggleCompareKey(['a', 'b', 'c', 'd'], 'e'), { list: ['a', 'b', 'c', 'd'], added: false, full: true });
+test('10팀이 차 있으면 더 담지 않고 full', () => {
+  assert.deepEqual(toggleCompareKey(TEN, 'k'), { list: TEN, added: false, full: true });
   assert.deepEqual(toggleCompareKey(['a'], ''), { list: ['a'], added: false, full: false });
 });
 
 test('비교 주소: 팀 이름은 한 칸씩 인코딩, 쉼표로 이어 붙임', () => {
   assert.equal(compareHash(['포져군단', 'a,b']), `#/compare?teams=${encodeURIComponent('포져군단')},${encodeURIComponent('a,b')}`);
   assert.equal(compareHash([]), '#/compare');
+  assert.equal(compareHash(['a'], 'm=venues&p=all'), '#/compare?teams=a&m=venues&p=all');
+  assert.equal(compareHash([], 'm=venues'), '#/compare?m=venues');
 });
 
 test('주소 쿼리 → 팀 키: 칸마다 풀어서 키 안의 쉼표도 지킴', () => {

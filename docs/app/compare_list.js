@@ -1,15 +1,15 @@
 /**
- * 팀 나란히 비교 — '비교에 담기' 목록 (Chartmetric '비교'처럼, 최대 4팀).
+ * 팀 나란히 비교 — '비교에 담기' 목록 (Chartmetric '비교'처럼, 최대 10팀 — 그래프에서 색으로 가를 수 있는 한도).
  * 규칙 함수는 순수(tests/js/compare_list.test.mjs), 저장은 브라우저(localStorage, 막히면 이 탭 메모리).
  */
 
-export const COMPARE_MAX = 4;
+export const COMPARE_MAX = 10;
 const KEY = 'gr_compare_v1';
 export const COMPARE_STORAGE_KEY = KEY;   // key_aliases.js 가 팀 키 바뀜을 옮길 때도 씀
 let memory = [];
 
 /**
- * 주소의 teams 값('a,b,c') → 팀 키 배열 (빈칸·중복 빼고 최대 4팀). 각 칸은 이미 decode 된 값이어야 함.
+ * 주소의 teams 값('a,b,c') → 팀 키 배열 (빈칸·중복 빼고 최대 COMPARE_MAX팀). 각 칸은 이미 decode 된 값이어야 함.
  * @param {string|null} raw
  * @returns {string[]}
  */
@@ -36,10 +36,12 @@ export function toggleCompareKey(list, key) {
   return { list: [...cur, key], added: true, full: false };
 }
 
-/** 비교 화면 주소. 팀 키는 하나씩 인코딩(키 안 쉼표도 %2C 로). */
-export function compareHash(keys) {
+/** 비교 화면 주소. 팀 키는 하나씩 인코딩(키 안 쉼표도 %2C 로). extraQs = 지표·기간 등 다른 값(compare_series.compareOptsQs) */
+export function compareHash(keys, extraQs = '') {
   const ks = (keys || []).filter(Boolean);
-  return ks.length ? `#/compare?teams=${ks.map(encodeURIComponent).join(',')}` : '#/compare';
+  const base = ks.length ? `#/compare?teams=${ks.map(encodeURIComponent).join(',')}` : '#/compare';
+  if (!extraQs) return base;
+  return `${base}${base.includes('?') ? '&' : '?'}${extraQs}`;
 }
 
 /** 주소 쿼리의 teams 원문(인코딩된 채) → 팀 키 배열. URLSearchParams 는 %2C 를 쉼표로 풀어 버리므로 원문을 먼저 나눈 뒤 칸마다 푼다. */

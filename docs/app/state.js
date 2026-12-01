@@ -183,6 +183,7 @@ export const appState = {
   chartParam: '',
   mineTab: 'watch', // MINE_TABS — #/mine?tab=
   compareKeys: [], // 팀 나란히 비교 #/compare?teams= (compare_list.js)
+  compareQs: '', // 비교 그래프 지표·기간·값 방식·사건 등 (#/compare?teams=…&m=…&p=… — compare_series.js)
   searchQuery: '', // #/search?q=
   reviewTeam: '', // #/review?team= — 사람 검수 화면에서 한 팀만
   festivalName: '', // #/festival/<이름>
@@ -506,6 +507,10 @@ function parseHashString(hash) {
   } else if (head === 'compare') {
     appState.route = 'compare';
     appState.compareKeys = compareKeysFromQuery(queryPart);   // 키 안 쉼표를 지키려고 원문에서 직접 나눔
+    const cq = new URLSearchParams(p);
+    cq.delete('teams');
+    cq.delete('peek');
+    appState.compareQs = cq.toString().replace(/%2C/g, ',');
   } else if (head === 'search') {
     appState.route = 'search';
     appState.searchQuery = String(p.get('q') || '').slice(0, 100);
@@ -783,7 +788,7 @@ export function buildHashUrl(route = appState.route, param = appState.routeParam
   const qs = p.toString();
   if (normRoute === 'compare') {
     // teams 는 팀마다 따로 인코딩해 쉼표로 잇는다(URLSearchParams 로 넣으면 쉼표가 %2C 가 돼 키 안 쉼표와 구별이 안 됨)
-    const base = compareHash(appState.compareKeys || []);
+    const base = compareHash(appState.compareKeys || [], appState.compareQs || '');
     return qs ? `${base}${base.includes('?') ? '&' : '?'}${qs}` : base;
   }
   return qs ? `${basePath}?${qs}` : basePath;
