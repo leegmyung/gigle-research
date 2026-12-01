@@ -1,13 +1,13 @@
 {
- "today": "2026-11-30",
- "generated": "2026-11-30T23:42+09:00",
- "summary": "통과 26 · 경고 3 · 실패 0",
+ "today": "2026-12-01",
+ "generated": "2026-12-01T09:31+09:00",
+ "summary": "통과 24 · 경고 4 · 실패 0",
  "checks": [
   {
    "key": "meta_fresh",
    "name": "랩 데이터 갱신 시각",
    "rule": "1일 넘게 안 바뀌면 실패",
-   "value": "2026-11-30 23:27 (0일 전)",
+   "value": "2026-12-01 09:31 (0일 전)",
    "status": "pass",
    "fix": "daily_run.sh의 export_lab_data.py 줄이 실패했는지 records/daily_run.log 확인",
    "details": []
@@ -25,7 +25,7 @@
    "key": "row_change",
    "name": "전날 대비 행 수",
    "rule": "어제 20행 이상인 표가 30% 넘게 줄면 실패, 50% 넘게 늘면 경고",
-   "value": "변화: signals 118,060→118,291, teams 31,076→31,092, outcomes 1,379→1,380, links 25,682→27,325, videos 8,542→9,449, images 494→528, players 2,703→2,886",
+   "value": "어제와 같음",
    "status": "pass",
    "fix": "줄었으면 그날 수집·적재 로그 확인(수집 실패·연결표 오류), 늘었으면 같은 행이 두 번 들어갔는지 확인",
    "details": []
@@ -34,7 +34,7 @@
    "key": "collect_fresh",
    "name": "출처별 마지막 수집",
    "rule": "성공 수집이 2일 넘으면 경고, 7일 넘으면 실패",
-   "value": "출처 37개 중 오래된 것 2개: trackzero(raw_press) 3일, superrookie(raw_kr_selection) 3일 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
+   "value": "출처 37개 중 오래된 것 6개: trackzero(raw_press) 4일, superrookie(raw_kr_selection) 4일, weiv(raw_press) 3일, visla(raw_press) 3일, rhythmer(raw_press) 3일, izm(raw_press) 3일 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
    "status": "warn",
    "fix": "records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다",
    "details": []
@@ -43,8 +43,8 @@
    "key": "signal_recency",
    "name": "출처별 가장 최근 신호",
    "rule": "공연·발매·큐레이션 출처의 오늘 이전 마지막 신호가 14일 넘으면 경고, 45일 넘거나 없으면 실패 (선정·지원은 제외)",
-   "value": "출처 21개 중 오래된 것 0개",
-   "status": "pass",
+   "value": "출처 21개 중 오래된 것 1개: 큐레이션:weiv 15일",
+   "status": "warn",
    "fix": "그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다",
    "details": []
   },
@@ -352,7 +352,7 @@
    "key": "snapshot",
    "name": "점수 스냅샷",
    "rule": "오늘 스냅샷이 있어야 하고, 제외 목록 팀이나 팀 표에 없는 팀이 들어 있으면 경고",
-   "value": "2026-11-30 · 300팀",
+   "value": "2026-12-01 · 300팀",
    "status": "pass",
    "fix": "export_lab_data.py → lab_snapshot.py 순서로 다시 돌린다 (스냅샷이 옛 팀 표로 계산된 것)",
    "details": []
@@ -361,7 +361,7 @@
    "key": "extras",
    "name": "앱 보조 데이터 8개",
    "rule": "meta.json extras 목록에 다 있고, 파일이 있고 비어 있지 않아야 함 — 하나라도 빠지면 실패",
-   "value": "모두 있음 (갱신 2026-11-30 23:42)",
+   "value": "모두 있음 (갱신 2026-12-01 09:31)",
    "status": "pass",
    "fix": "daily_run.sh의 앱 보조 데이터 묶음(build_app_extras.sh)이 실패했는지 records/daily_run.log 확인 후 다시 돌린다",
    "details": []
@@ -379,8 +379,8 @@
    "key": "alerts",
    "name": "알림 날짜·중복",
    "rule": "공연·선정 기반 알림 말고는 미래 날짜면 경고, 어떤 알림도 365일 넘게 뒤면 경고, 같은 종류·팀·날짜가 두 번이면 경고",
-   "value": "알림 86건 · 이상한 미래 날짜 0건 · 중복 0건",
-   "status": "pass",
+   "value": "알림 파일 없음",
+   "status": "skip",
    "fix": "미래 날짜는 build_alerts.py의 날짜 고르기, 중복은 공연장 표기 차이('대구 제임스레코드'/'제임스레코드' 등)를 config/venue_aliases.json에 묶는다",
    "details": []
   },

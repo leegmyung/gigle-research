@@ -1,6 +1,6 @@
 # 정답 발표 일정표
 
-> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-11-30. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
+> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-12-01. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
 
 ## 일정 (다음 예상 순)
 
@@ -25,8 +25,8 @@
 
 ## 지금 볼 것
 
-- 곧 발표: 음악취향Y 올해의 신인 (예상 12~1월)
-- 곧 발표: IZM 올해의 신인 (예상 12월)
+- 발표 시기: 음악취향Y 올해의 신인 (예상 12~1월)
+- 발표 시기: IZM 올해의 신인 (예상 12월)
 - 곧 발표: 한대음 장르 부문 후보·수상 (예상 1~3월)
 - 곧 발표: 한국힙합어워즈 올해의 신인 (예상 1~3월)
 
