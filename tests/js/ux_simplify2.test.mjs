@@ -78,7 +78,7 @@ test('옛 주소: 발굴 안 갓 데뷔·떠오르는 순위 → 차트로 (조�
   assert.equal(legacyToNew('discover/rising', ''), '#/charts/rising');
   assert.equal(legacyToNew('debut', ''), '#/charts/debut');
   assert.equal(legacyToNew('rising', ''), '#/charts/rising');
-  assert.equal(legacyToNew('discover', 'preset=rising'), null);
+  assert.equal(legacyToNew('discover', 'preset=rising'), '#/teams?preset=rising');   // 메뉴 A안: 발굴 → 팀(조건은 그대로)
   assert.equal(legacyToNew('candidates', 'ctab=debut'), '#/charts/debut');
 });
 

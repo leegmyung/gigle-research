@@ -586,3 +586,23 @@
     height: 44px;   /* 손가락으로 누르는 곳 44px (m375 규칙) */
   }
 }
+
+/* 공연 일정 #/gigs (views/gigs.js) — 표는 공연장 목록 vl- 틀, 날짜·순위 꼬리표는 위 pp- 글자를 같이 씀 */
+.gg-kind {
+  margin-left: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.gg-table td {
+  vertical-align: top;
+}
+
+.gg-table td:first-child {
+  white-space: nowrap;
+}

@@ -312,7 +312,7 @@ function baseCandsCell(sido, s) {
   if (!s?.base_cands) return '<span class="muted">—</span>';
   if (sido === '서울') return fmt(s.base_cands);
   const city = s.cities?.length === 1 ? `&hcity=${encodeURIComponent(s.cities[0])}` : '';
-  return `<a href="#/discover?region=non_seoul${city}" class="rm-cand-link" title="발굴 '지방 씬'에서 보기">${fmt(s.base_cands)}</a>`;
+  return `<a href="#/teams?region=non_seoul${city}" class="rm-cand-link" title="팀 목록 '지방 씬'에서 보기">${fmt(s.base_cands)}</a>`;
 }
 
 /** 시·도 표 (지도 옆) — 고른 숫자 큰 순, 줄을 누르면 지도가 확대된다 */

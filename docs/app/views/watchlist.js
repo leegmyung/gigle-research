@@ -204,10 +204,10 @@ export async function renderWatchlistView(root) {
       // ⑦ 빈 내 목록 = 할 일: 추천 5팀을 바로 담거나, 발굴 프리셋으로 찾기
       return `${renderEmptyState({
         title: '아직 담은 팀이 없어요',
-        message: '팀·공연장·발굴 조건 어디서든 ☆ 담기를 누르면 여기와 홈·알림에 모여요. 아래 추천 팀을 바로 담아 보세요.',
+        message: '팀·공연장·팀 목록 조건 어디서든 ☆ 담기를 누르면 여기와 홈·알림에 모여요. 아래 추천 팀을 바로 담아 보세요.',
         showReset: false,
-        actionLabel: '발굴 빠른 조건으로 찾기',
-        actionHref: '#/discover',
+        actionLabel: '팀 목록 빠른 조건으로 찾기',
+        actionHref: '#/teams',
       })}
       ${picks.length ? `${weeklyPicksHtml(picks, pickWhy)}
         <p class="mine-picks-all"><button type="button" class="btn btn-sm btn-primary" id="btnWatchAllPicks">☆ 추천 ${fmtInt(picks.length)}팀 모두 담기</button></p>` : ''}`;
@@ -336,7 +336,7 @@ export async function renderWatchlistView(root) {
     if (activeTab === 'watch') {
       leadHtml = rows.length
         ? `관심 팀 <strong>${fmtInt(rows.length)}팀</strong> 중 최근 7일 새 신호가 들어온 팀은 <strong>${fmtInt(recentActive)}팀</strong>이에요.`
-        : '☆ 담기로 담은 팀(관심 팀)·공연장(구독)·발굴 조건(저장한 필터)을 한곳에 모아요.';
+        : '☆ 담기로 담은 팀(관심 팀)·공연장(구독)·팀 목록 조건(저장한 필터)을 한곳에 모아요.';
       buttonsHtml = rows.length
         ? `<div class="view-mode-switch" role="group" aria-label="보기 방식">
             <button type="button" class="btn btn-sm ${viewMode === 'table' ? 'btn-active' : ''}" data-wmode="table">표</button>
@@ -351,8 +351,8 @@ export async function renderWatchlistView(root) {
     } else {
       leadHtml = filterCount
         ? `저장한 필터 <strong>${fmtInt(filterCount)}개</strong> — 매주 기준일 대비 새로 맞는 팀을 계산해요.`
-        : '발굴 조건을 저장해 두면 매주 조건에 새로 들어온 팀을 자동으로 확인해요.';
-      buttonsHtml = '<a class="btn btn-sm" href="#/discover">발굴 열기 →</a>';
+        : '팀 목록 조건을 저장해 두면 매주 조건에 새로 들어온 팀을 자동으로 확인해요.';
+      buttonsHtml = '<a class="btn btn-sm" href="#/teams">팀 목록 열기 →</a>';
     }
 
     const headHtml = renderActionBanner({

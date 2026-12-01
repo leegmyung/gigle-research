@@ -96,8 +96,16 @@ function _span(dates) {
  * @returns {{name: string, festival: string|null, year: string, dates: string[], venue: string, url: string, teams: object[]}[]}
  */
 export function upcomingItems(fp, asOf, days = 90) {
-  const end = _addDays(asOf, days);
-  const inWindow = sp => sp && sp[1] >= asOf && sp[0] <= end;
+  return festivalItemsInRange(fp, asOf, _addDays(asOf, days));
+}
+
+/**
+ * from~to(양 끝 포함)에 하루라도 걸치는 페스티벌 회차 — 다가오는 페스티벌(위)과 공연 일정 화면(gigs.js, 지난 공연 포함)이 같이 씀.
+ * 라인업 표 회차를 먼저, 페스티벌라이프 목록에만 있는 회차는 라인업 없이. 같은 페스티벌·같은 해는 한 줄. 첫날 순.
+ * @returns {{name: string, festival: string|null, year: string, dates: string[], venue: string, url: string, teams: object[], start: string}[]}
+ */
+export function festivalItemsInRange(fp, from, to) {
+  const inWindow = sp => sp && sp[1] >= from && sp[0] <= to;
   const out = [];
   const seen = new Set();
   for (const [key, f] of Object.entries(fp?.festivals || {})) {

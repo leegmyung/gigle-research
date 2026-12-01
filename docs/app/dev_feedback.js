@@ -21,7 +21,8 @@ const CUT_NOTE = "\n\n…(길어서 잘림 — 전체는 '모아 둔 피드백 �
 const VIA_LABELS = { github: 'GitHub', saved: '브라우저에 저장' };
 
 const SCREEN_LABELS = {
-  '': '홈', home: '홈', today: '홈', discover: '발굴', candidates: '발굴', charts: '차트',
+  '': '홈', home: '홈', today: '홈', teams: '팀 목록', discover: '팀 목록', candidates: '팀 목록', charts: '차트',
+  scene: '씬 지도', gigs: '공연 일정',
   venues: '공연장 목록', venue: '공연장', cities: '도시', city: '도시', festivals: '페스티벌', festival: '페스티벌',
   team: '팀', alerts: '알림', review: '검수', mine: '내 목록', watchlist: '내 목록', compare: '비교',
   search: '검색', help: '사용 안내', verify: '검증', quality: '데이터 품질', sql: 'SQL',

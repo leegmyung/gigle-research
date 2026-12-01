@@ -73,7 +73,7 @@ export function briefItems({ alerts = null, health = null, review = null, releas
   if (rel.length) {
     items.push({ kind: 'release', tone: 'focus',
       text: `이번 주 새로 발매한 상위 후보 ${rel.length}팀 — ${names(rel)}`,
-      evidence: { href: '#/discover', label: '후보 목록' }, teams: shownTeams(rel),
+      evidence: { href: '#/teams', label: '후보 목록' }, teams: shownTeams(rel),
       go: { href: `#/team/${encodeURIComponent(rel[0].team_key)}/events`, label: '맨 위 팀 보기' } });
   }
 

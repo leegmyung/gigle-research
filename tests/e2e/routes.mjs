@@ -2,13 +2,15 @@
 // 문자열 = 주소(#/ 뒤)만, 객체 = { route, label, act } — 화면이 뜬 뒤 act(페이지 안 식)를 실행하고 다시 잰다.
 
 export const ROUTES = [
-  'home', 'discover', 'charts', 'venues', 'cities', 'festivals', 'alerts', 'mine',
+  // 메뉴 A안(2026-12-01): 발굴 → teams, 씬 → scene, 공연 일정 gigs 새로
+  'home', 'teams', 'charts', 'venues', 'cities', 'festivals', 'alerts', 'mine',
   'verify/backtest', 'verify/forward', 'verify/signals', 'verify/evidence', 'verify/scorecard', 'verify/grades', 'verify/quality', 'verify/sql',
   `team/${encodeURIComponent('포져군단')}`,
   `compare?teams=${encodeURIComponent('포져군단')},pcr`,
-  // 2026-11-28 추가: 씬 네트워크(캔버스) · 공연장 전후 흐름 탭 · 도시 지도 시·도 확대
-  'venues/network',
+  // 2026-11-28 추가: 씬 지도(캔버스) · 공연장 전후 흐름 탭 · 도시 지도 시·도 확대
+  'scene',
   'review',   // 2026-11-29 사람 검수
+  'gigs',     // 2026-12-01 공연 일정 (A안 탐색 › 공연 일정)
   `venue/${encodeURIComponent('Club FF')}/flow`,
   {
     route: 'cities',

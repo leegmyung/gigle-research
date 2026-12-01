@@ -3,6 +3,7 @@ import { readMineSection, writeMineSection } from './mine_store.js';
 import { CITY_QS_KEYS } from './city_filters.js';
 import { downloadBlob } from './util.js';
 import { VL_KEYS } from './venue_filters.js';
+import { GIGS_QS_KEYS } from './gigs_filters.js';
 export const ALL_BRANCHES = ['공연', '선정·지원', '발매', '큐레이션'];
 export const PRESET_CUTOFFS = ['2022-01-01', '2023-01-01', '2024-01-01', '2024-07-01', '2025-01-01', '2025-07-01'];
 export const PRESET_KS = [10, 20, 30, 50, 100, 200];
@@ -27,6 +28,7 @@ export const ROUTES = [
   'help',
   'compare',
   'review',
+  'gigs',
 ];
 
 // ---------- 정보 구조 v2 (docs/app_structure_v2.md) ----------
@@ -201,6 +203,7 @@ export const appState = {
   venuesCity: '', // 도시 탭에서 고른 도시
   cityMapQs: '', // 도시 지도·목록 상태 (#/cities?sido=…&gu=…&tab=… — city_filters.js)
   venueListQs: '', // 공연장 목록 필터 (#/venues?q=…&sido=… — venue_filters.js)
+  gigsQs: '', // 공연 일정 필터 (#/gigs?period=…&sido=… — gigs_filters.js GIGS_QS_KEYS)
   teamTab: 'overview', // TEAM_TABS — #/team/<키>/<탭>
   venueTab: 'overview', // VENUE_TABS — #/venue/<이름>/<탭>
   chartKind: 'all', // CHART_KINDS — #/charts/<종류>[/<장르·도시>]
@@ -387,8 +390,14 @@ const VALID_RELEASE_MONTHS = new Set([6, 12, 18, 24, 36]);
 const VALID_REGIONS = new Set(['non_seoul']);
 const VALID_PRESETS = new Set(['debut12', 'blank', 'selected', 'regional', 'rising']);
 const VALID_CAND_VIEWS = new Set(['heat']);
-const VENUES_TABS = new Set(['overview', 'list', 'city', 'festival', 'network']);
 const VALID_SN_LIMITS = new Set([100, 150, 250, 300]);
+
+/** 쿼리에서 아는 키만 골라 문자열로 (화면 필터를 주소에 남길 때) */
+function pickQs(params, keys) {
+  const q = new URLSearchParams();
+  for (const k of keys) if (params.get(k)) q.set(k, params.get(k));
+  return q.toString();
+}
 
 function _dec(seg) {
   try { return decodeURIComponent(seg); } catch (_) { return seg; }
@@ -405,11 +414,20 @@ export function legacyToNew(pathPart, queryPart) {
   } else if (LEGACY_ROUTES[head]) {
     next = LEGACY_ROUTES[head];
   } else if (head === 'candidates') {
-    next = (segs[1] === 'debut' || p.get('ctab') === 'debut') ? 'charts/debut' : 'discover';
+    next = (segs[1] === 'debut' || p.get('ctab') === 'debut') ? 'charts/debut' : 'teams';
     p.delete('ctab');
-  } else if (head === 'discover' && (segs[1] === 'debut' || segs[1] === 'rising' || p.get('ctab') === 'debut')) {
-    next = segs[1] === 'rising' ? 'charts/rising' : 'charts/debut';   // 발굴 안의 순위 화면 → 차트
+  } else if (head === 'discover') {
+    // 메뉴 A안(2026-12-01): 발굴 → 팀(#/teams). 필터 주소 칸은 그대로 이어받음. 발굴 안의 순위 화면은 차트로.
+    if (segs[1] === 'debut' || segs[1] === 'rising' || p.get('ctab') === 'debut') {
+      next = segs[1] === 'rising' ? 'charts/rising' : 'charts/debut';
+    } else {
+      next = 'teams';
+    }
     p.delete('ctab');
+  } else if (head === 'venues' && (segs[1] === 'overview' || segs[1] === 'list')) {
+    next = 'venues';                                // 같은 공연장 목록 주소 3개 → #/venues 하나 (메뉴 A안)
+  } else if (head === 'venues' && segs[1] === 'network') {
+    next = 'scene';                                 // 공연장 › 씬 → 탐색 › 씬 지도 (메뉴 A안)
   } else if (head === 'venues' && (p.has('vmode') || p.get('tab') === 'city' || p.get('tab') === 'festival' || segs[1] === 'city' || segs[1] === 'festival')) {
     const tabParam = p.get('tab') === 'city' || p.get('tab') === 'festival' ? p.get('tab') : '';
     const mode = segs[1] === 'city' || segs[1] === 'festival' ? segs[1] : (tabParam || p.get('vmode'));
@@ -422,7 +440,7 @@ export function legacyToNew(pathPart, queryPart) {
     } else if (mode === 'festival') {
       next = 'festivals';
     } else {
-      next = VENUES_TABS.has(mode) ? `venues/${mode}` : 'venues';
+      next = mode === 'network' ? 'scene' : 'venues';
     }
   } else if (head === 'verify' && (!segs[1] || p.has('vtab'))) {
     const vt = p.get('vtab');
@@ -485,9 +503,15 @@ function parseHashString(hash) {
     else appState.venueTab = tab;
   } else if (head === 'home') {
     appState.route = 'today';
-  } else if (head === 'discover') {
-    appState.route = 'candidates';
+  } else if (head === 'teams') {
+    appState.route = 'candidates';                // 라이브러리 › 팀 (옛 발굴, 안쪽 경로 이름은 그대로)
     appState.candTab = 'all';
+  } else if (head === 'gigs') {
+    appState.route = 'gigs';                      // 탐색 › 공연 일정 (views/gigs.js)
+    appState.gigsQs = pickQs(p, GIGS_QS_KEYS);    // 필터는 주소에 남긴다 — syncHash 가 불려도 안 지워지게
+  } else if (head === 'scene') {
+    appState.route = 'venues';                    // 탐색 › 씬 지도 (옛 #/venues/network)
+    appState.venuesTab = 'network';
   } else if (head === 'charts') {
     const kind = CHART_KINDS.includes(segs[1]) ? segs[1] : 'all';
     if (kind === 'debut') {
@@ -500,8 +524,7 @@ function parseHashString(hash) {
     }
   } else if (head === 'venues') {
     appState.route = 'venues';
-    if (['overview', 'list', 'network'].includes(segs[1])) appState.venuesTab = segs[1];
-    else appState.venuesTab = (p.has('genre') && p.get('genre')) ? 'network' : 'overview';
+    appState.venuesTab = 'overview';              // 옛 /overview·/list·/network 는 legacyToNew 가 먼저 넘김
     // 공연장 목록 필터는 주소에 남긴다 (2026-11-29 공연장 탭 정리)
     const vq = new URLSearchParams();
     for (const k of VL_KEYS) if (p.get(k)) vq.set(k, p.get(k));
@@ -667,13 +690,13 @@ function publicPath(normRoute, param, verifyTab, p) {
   const withTab = (base, tab, tabs) => (tab && tab !== 'overview' && tabs.includes(tab) ? `${base}/${tab}` : base);
   switch (normRoute) {
     case 'team':
-      return param ? withTab(`#/team/${enc(param)}`, appState.teamTab, TEAM_TABS) : '#/discover';
+      return param ? withTab(`#/team/${enc(param)}`, appState.teamTab, TEAM_TABS) : '#/teams';
     case 'venue':
       return param ? withTab(`#/venue/${enc(param)}`, appState.venueTab, VENUE_TABS) : '#/venues';
     case 'today':
       return '#/home';
     case 'candidates':
-      return appState.candTab === 'debut' ? '#/charts/debut' : '#/discover';
+      return appState.candTab === 'debut' ? '#/charts/debut' : '#/teams';
     case 'charts': {
       const kind = CHART_KINDS.includes(appState.chartKind) ? appState.chartKind : 'all';
       if (kind === 'all') return '#/charts';
@@ -683,8 +706,8 @@ function publicPath(normRoute, param, verifyTab, p) {
       const vt = appState.venuesTab;
       if (vt === 'city') return appState.venuesCity ? `#/city/${enc(appState.venuesCity)}` : '#/cities';
       if (vt === 'festival') return appState.festivalName ? `#/festival/${enc(appState.festivalName)}` : '#/festivals';
-      if (vt === 'list' || vt === 'network') return `#/venues/${vt}`;
-      return appState.cfg.genre ? '#/venues/overview' : '#/venues';   // 장르가 있으면 '씬 네트워크'로 해석되지 않게 탭을 적음
+      if (vt === 'network') return '#/scene';
+      return '#/venues';
     }
     case 'watchlist':
       if (appState.mineTab && appState.mineTab !== 'watch' && MINE_TABS.includes(appState.mineTab)) p.set('tab', appState.mineTab);
@@ -752,6 +775,12 @@ export function buildHashUrl(route = appState.route, param = appState.routeParam
   // Serialize active view-specific filter & sort state so refresh/share preserves exact view
   if (normRoute === 'venues' && ['overview', 'list'].includes(appState.venuesTab) && appState.venueListQs) {
     for (const [k, v] of new URLSearchParams(appState.venueListQs)) p.set(k, v);
+  }
+  if (normRoute === 'gigs') {
+    // 공연 일정 화면(views/gigs.js)은 필터를 바꿀 때 주소를 직접 고쳐 쓰므로, 지금 주소가 #/gigs 면 그걸 먼저 믿는다
+    const cur = typeof window !== 'undefined' ? String(window.location.hash || '') : '';
+    const live = cur.split('?')[0] === '#/gigs' ? pickQs(new URLSearchParams(cur.split('?')[1] || ''), GIGS_QS_KEYS) : null;
+    for (const [k, v] of new URLSearchParams(live ?? appState.gigsQs)) p.set(k, v);
   }
   if (normRoute === 'venues' && appState.venuesTab === 'city' && !appState.venuesCity && appState.cityMapQs) {
     for (const [k, v] of new URLSearchParams(appState.cityMapQs)) p.set(k, v);

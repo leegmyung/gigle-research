@@ -258,10 +258,10 @@ export async function renderAlertsView(root) {
           if (state.mineOnly && watchKeys.size === 0 && subVenues.size === 0) {
             feedBodyHtml = renderEmptyState({
               title: '아직 관심 팀이나 구독 공연장이 없어요',
-              message: '발굴 화면에서 팀에 ☆ 관심을 누르거나 공연장을 구독하면 관련 알림만 모아 볼 수 있어요.',
+              message: '팀 목록에서 팀을 ☆ 담거나 공연장을 구독하면 관련 알림만 모아 볼 수 있어요.',
               showReset: false,
-              actionLabel: '발굴에서 팀 둘러보기',
-              actionHref: '#/discover',
+              actionLabel: '팀 목록 둘러보기',
+              actionHref: '#/teams',
             });
           } else {
             feedBodyHtml = renderEmptyState({
@@ -375,7 +375,7 @@ export async function renderAlertsView(root) {
                     </div>
                   </div>
                   <div class="alerts-rule-actions">
-                    <button type="button" class="btn btn-sm" data-rule-apply="${escapeHtml(it.id)}">발굴에서 열기</button>
+                    <button type="button" class="btn btn-sm" data-rule-apply="${escapeHtml(it.id)}">팀 목록에서 열기</button>
                   </div>
                 </li>
               `;
@@ -384,10 +384,10 @@ export async function renderAlertsView(root) {
         `
         : renderEmptyState({
             title: '저장한 필터 알림이 없어요',
-            message: '발굴 화면에서 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 알려 줘요.',
+            message: '팀 목록에서 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 알려 줘요.',
             showReset: false,
-            actionLabel: '발굴에서 필터 저장',
-            actionHref: '#/discover',
+            actionLabel: '팀 목록에서 조건 저장',
+            actionHref: '#/teams',
           });
 
       const venueRulesHtml = venueSubs.length

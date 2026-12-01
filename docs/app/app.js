@@ -23,7 +23,7 @@ import { needsFullData } from './boot_files.js';
 import { isFirstPaintShown, verifyFirstPaint } from './first_paint.js';
 import './dev_feedback.js'; // 개발 중 임시 피드백 단추 — 지울 때 이 줄·dev_feedback.js·css/dev_feedback.css
 
-const ADVANCED_ROUTES = new Set(['verify', 'backtest', 'signals', 'evidence', 'scorecard', 'quality', 'sql']);
+const VERIFY_ROUTES = new Set(['verify', 'backtest', 'signals', 'evidence', 'scorecard']);
 
 const VIEW_LOADERS = {
   today: () => import('./views/today.js').then(m => m.renderTodayView),
@@ -42,40 +42,61 @@ const VIEW_LOADERS = {
   help: () => import('./views/help.js').then(m => m.renderHelpView),
   review: () => import('./views/review.js').then(m => m.renderReviewView),   // 사람 검수 (scripts/review_queue.py)
   compare: () => import('./views/compare.js').then(m => m.renderCompareView),
+  gigs: loadGigsView,   // 탐색 › 공연 일정 — 화면 파일이 아직 없으면 '준비 중'
 };
 
-// 왼쪽 메뉴 키(data-route) — 안쪽 경로 이름과 다를 수 있음 (docs/app_structure_v2.md 2-1)
+/** 공연 일정 화면(views/gigs.js, 다른 작업에서 만드는 중). 파일이 없거나 그리기 함수가 없으면 '준비 중' 빈 화면. */
+function loadGigsView() {
+  return import('./views/gigs.js')
+    .then(m => m.renderGigsView || m.default || renderGigsSoon)
+    .catch(() => renderGigsSoon);
+}
+
+function renderGigsSoon(root) {
+  root.innerHTML = `
+    <div class="placeholder-view">
+      <h1 class="view-title">공연 일정</h1>
+      <p class="muted">다가오는 공연을 날짜순으로 한곳에 모으는 화면을 준비 중이에요.</p>
+      <p class="placeholder-links"><a class="btn btn-sm" href="#/cities">도시 지도에서 다가오는 공연 보기</a> <a class="btn btn-sm" href="#/venues">공연장 목록</a></p>
+    </div>`;
+}
+
+// 왼쪽 메뉴 키(data-route) — 안쪽 경로 이름과 다를 수 있음 (메뉴 A안, docs/ux/2026-12-01/ia/ia_audit.md)
 const NAV_TARGETS = {
   home: () => ({ route: 'today' }),
-  discover: () => { appState.candTab = 'all'; return { route: 'candidates' }; },
-  charts: () => { appState.chartKind = 'all'; appState.chartParam = ''; return { route: 'charts' }; },
+  teams: () => { appState.candTab = 'all'; return { route: 'candidates' }; },
   venues: () => { appState.venuesTab = 'overview'; return { route: 'venues' }; },
-  cities: () => { appState.venuesTab = 'city'; return { route: 'venues' }; },
   festivals: () => { appState.venuesTab = 'festival'; appState.festivalName = ''; return { route: 'venues' }; },
-  alerts: () => ({ route: 'alerts' }),
+  cities: () => { appState.venuesTab = 'city'; appState.venuesCity = ''; return { route: 'venues' }; },
+  charts: () => { appState.chartKind = 'all'; appState.chartParam = ''; return { route: 'charts' }; },
+  gigs: () => ({ route: 'gigs' }),
+  scene: () => { appState.venuesTab = 'network'; return { route: 'venues' }; },
+  compare: () => ({ route: 'compare' }),
   mine: () => { appState.mineTab = 'watch'; return { route: 'watchlist' }; },
+  alerts: () => ({ route: 'alerts' }),
+  review: () => { appState.reviewTeam = ''; return { route: 'review' }; },
   verify: () => ({ route: 'verify' }),
   quality: () => ({ route: 'quality' }),
-  sql: () => ({ route: 'sql' }),
 };
 
-/** 지금 화면이 왼쪽 메뉴의 어느 칸인가. 팀 상세는 메뉴에 없음. */
+/** 지금 화면이 왼쪽 메뉴의 어느 칸인가. 팀·공연장 상세는 목록 칸에 불을 켬, 검색 결과는 메뉴에 없음. */
 function currentNavKey() {
   const r = appState.route;
   if (r === 'today') return 'home';
-  if (r === 'candidates') return appState.candTab === 'debut' ? 'charts' : 'discover';
+  if (r === 'candidates') return appState.candTab === 'debut' ? 'charts' : 'teams';
+  if (r === 'team') return 'teams';
   if (r === 'charts') return 'charts';
   if (r === 'venues') {
     if (appState.venuesTab === 'city') return 'cities';
     if (appState.venuesTab === 'festival') return 'festivals';
+    if (appState.venuesTab === 'network') return 'scene';
     return 'venues';
   }
   if (r === 'venue') return 'venues';
+  if (r === 'gigs' || r === 'compare' || r === 'alerts' || r === 'review') return r;
   if (r === 'watchlist') return 'mine';
-  if (r === 'alerts') return 'alerts';
-  if (r === 'review') return 'review';
-  if (r === 'quality' || r === 'sql') return r;
-  if (ADVANCED_ROUTES.has(r)) return 'verify';
+  if (r === 'quality' || r === 'sql') return 'quality';   // SQL 은 데이터 품질 안
+  if (VERIFY_ROUTES.has(r)) return 'verify';
   return '';
 }
 const loadedViews = new Map();
@@ -129,7 +150,7 @@ function setGlobalError(msg, rawErr = null) {
       <p class="global-err-msg">${escapeHtml(msg)}</p>
       <div class="global-err-actions">
         <button type="button" class="btn btn-sm btn-primary" data-action="retry-view">다시 불러오기</button>
-        <a class="btn btn-sm" href="#/verify/quality">데이터 수집·품질 보기</a>
+        <a class="btn btn-sm" href="#/verify/quality">데이터 품질 보기</a>
       </div>
       ${rawText ? `
         <details class="global-err-details">
@@ -163,17 +184,7 @@ function renderAnomalyBanner() {
   el.hidden = false;
 }
 
-function setAdvancedNavOpen(open) {
-  const list = document.getElementById('navAdvList');
-  const toggle = document.getElementById('navAdvToggle');
-  if (!list || !toggle) return;
-  list.hidden = !open;
-  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  toggle.classList.toggle('is-open', open);
-}
-
 function updateNavActive() {
-  const route = appState.route;
   const navRoute = currentNavKey();
   document.querySelectorAll('.nav-link[data-route]').forEach(a => {
     const active = a.dataset.route === navRoute;
@@ -181,10 +192,6 @@ function updateNavActive() {
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-
-  if (ADVANCED_ROUTES.has(route)) {
-    setAdvancedNavOpen(true);
-  }
 
   const wc = document.getElementById('navWatchCount');
   if (wc) {
@@ -201,11 +208,6 @@ function updateNavActive() {
   const healthBadge = document.getElementById('navHealthBadge');
   if (healthBadge) healthBadge.textContent = hasIssue ? '확인' : '';
 
-  const advBadge = document.getElementById('navAdvBadge');
-  if (advBadge) {
-    advBadge.textContent = hasIssue ? '!' : (customW ? '수정' : '');
-  }
-
   const reviewSuggestions = Array.isArray(appState.sourceReviewJson?.suggestions)
     ? appState.sourceReviewJson.suggestions
     : [];
@@ -220,9 +222,15 @@ function updateNavActive() {
     }
   }
 
+  const wAlerts = getWatchlistAlerts(appState.alertsJson, getWatchlist());
+  const navAlert = document.getElementById('navAlertCount');
+  if (navAlert) {
+    navAlert.textContent = wAlerts.length > 0 ? fmtInt(wAlerts.length) : '';
+    navAlert.title = wAlerts.length > 0 ? `관심 팀의 최근 알림 ${fmtInt(wAlerts.length)}건` : '';
+  }
+
   const alertBadge = document.getElementById('topWatchAlertsBadge');
   if (alertBadge) {
-    const wAlerts = getWatchlistAlerts(appState.alertsJson, getWatchlist());
     if (wAlerts.length > 0) {
       alertBadge.hidden = false;
       alertBadge.textContent = `관심 알림 ${fmtInt(wAlerts.length)}`;
@@ -414,11 +422,11 @@ function initTheme() {
 
 /**
  * 화면 폭 종류(넓은 화면 정리): 표·목록 화면은 넓게, 읽는 화면은 적당히 (css/shell.css body[data-layout]).
- * table = 발굴·차트·공연장 목록·씬·검증 표·SQL·데이터 품질 / read = 홈·팀·공연장·도시·페스티벌·알림·내 목록·검색
+ * table = 팀 목록·차트·공연장 목록·씬 지도·공연 일정·검증 표·SQL·데이터 품질 / read = 홈·팀·공연장·도시·페스티벌·알림·내 목록·검색
  */
 function layoutKind() {
   const r = appState.route;
-  if (r === 'candidates' || r === 'charts' || r === 'sql' || r === 'quality') return 'table';
+  if (r === 'candidates' || r === 'charts' || r === 'gigs' || r === 'sql' || r === 'quality') return 'table';
   if (r === 'verify') return 'table';
   if (r === 'venues' && appState.venuesTab !== 'city' && appState.venuesTab !== 'festival') return 'table';
   if (r === 'venues' && !appState.venuesCity && !appState.festivalName) return 'table';   // 도시·페스티벌 목록
@@ -500,18 +508,6 @@ function wireGlobalEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMobileNav();
-  });
-
-  // Collapsible Advanced sidebar group
-  const advToggle = document.getElementById('navAdvToggle');
-  const advList = document.getElementById('navAdvList');
-  advToggle?.addEventListener('click', () => {
-    if (!advList) return;
-    const willOpen = advList.hidden;
-    setAdvancedNavOpen(willOpen);
-    if (willOpen) {
-      loadSourceReview().then(() => updateNavActive()).catch(() => {});
-    }
   });
 
   // Left nav links keep current query params
@@ -659,6 +655,8 @@ async function boot() {
     await renderCurrentView();
     verifyFirstPaint(document.getElementById('viewRoot'));   // 미리 만든 첫 화면과 숫자가 다르면 콘솔 경고 (화면은 엔진 값)
     scheduleFullDataLoad();   // 첫 화면을 그린 뒤 한가할 때 나머지 데이터(rest)
+    // 검증 메뉴 점(출처 재분류 검토 제안) — 예전엔 접힌 '검증 (고급)'을 열 때 읽었음. 메뉴가 늘 펼쳐져서 첫 화면 뒤 한 번 읽음
+    setTimeout(() => { loadSourceReview().then(() => updateNavActive()).catch(() => {}); }, 3000);
   } catch (err) {
     console.error(err);
     setStatus('초기화 실패', false);

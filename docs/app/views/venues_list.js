@@ -7,7 +7,7 @@
 import { appState } from '../state.js';
 import { isInstaAccountName, matchesVenueQuery, UNKNOWN_TYPE, venueTypeLabel, venueTypeOptions, venueStatusBadge } from '../components/venue_info.js';
 import { fetchText, groupUpcomingEvents, loadVenueProfiles, parseCsvObjects, queryCandidates, queryUpcomingGigs } from '../db.js';
-import { isClosedVenue, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
+import { isClosedVenue, renderVenueViewSwitch, soonCandidateStages, soonStagesHtml } from './venue_list_parts.js';
 import { entityCellHtml } from '../components/entity_cell.js';
 import { matchesVenueGenre, venueGenreOptions, venueGenreTags } from '../components/venue_genre.js';
 import { alignMatrix, boundaryPaths, sidoOfCity } from '../components/region_map.js';
@@ -39,20 +39,12 @@ const SORTS = {
 let st = { ...parseVenueFilters(''), limit: CARDS_FIRST };
 const SOON_DAYS = 14;   // '앞으로 14일 우리 후보가 서는 무대'
 
-/** 보기 전환 [표 | 지도 | 씬] — 표·지도는 이 화면 안에서, 씬은 #/venues/network (정보 구조 v2 묶음 D) */
+/** 보기 전환 [표 | 지도] — 이 화면 안에서. 씬은 메뉴 '탐색 › 씬 지도'(#/scene)로 옮김 (메뉴 A안) */
 export function setVenueListMode(mode) {
   st.view = mode === 'map' ? 'map' : 'table';
 }
 
-export function renderVenueViewSwitch(active) {
-  const cur = key => (active === key ? ' is-active' : '');
-  const aria = key => (active === key ? ' aria-current="page"' : '');
-  return `<nav class="vl-view-switch" aria-label="공연장 보기 전환">
-    <a class="vl-view-btn${cur('table')}" href="#/venues/list" data-venue-view="table"${aria('table')}>표</a>
-    <a class="vl-view-btn${cur('map')}" href="#/venues/list" data-venue-view="map"${aria('map')}>지도</a>
-    <a class="vl-view-btn${cur('scene')}" href="#/venues/network"${aria('scene')}>씬</a>
-  </nav>`;
-}
+export { renderVenueViewSwitch };
 
 /** 보기 전환 링크를 누르면 표·지도 상태를 먼저 정한다(같은 화면이면 onLocalChange 로 다시 그림, 아니면 링크가 이동) */
 export function wireVenueViewSwitch(container, onLocalChange = null) {
@@ -285,7 +277,7 @@ function moreRowHtml(shownN, total) {
     : '';
 }
 
-/** 공연장 목록 화면(#/venues · #/venues/list) — 제목·보기 전환 + 목록 */
+/** 공연장 목록 화면(#/venues) — 제목·보기 전환 + 목록 */
 export async function renderVenueListPage(root) {
   root.innerHTML = '<div id="venueListHost"></div>';
   await renderVenueListTab(root.querySelector('#venueListHost'));

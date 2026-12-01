@@ -107,10 +107,10 @@ export function renderMineFiltersPanelHtml({ renamingId = '', notice = '' } = {}
   if (!list.length) {
     return renderEmptyState({
       title: '저장한 필터가 없어요',
-      message: '발굴 화면에서 원하는 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 이곳과 홈에서 모아 봐요.',
+      message: '팀 목록에서 원하는 조건을 고르고 "☆ 이 조건 담기"를 누르면 매주 새로 맞는 팀을 이곳과 홈에서 모아 봐요.',
       showReset: false,
-      actionLabel: '발굴에서 필터 만들기',
-      actionHref: '#/discover',
+      actionLabel: '팀 목록에서 조건 만들기',
+      actionHref: '#/teams',
     });
   }
   return `
@@ -120,7 +120,7 @@ export function renderMineFiltersPanelHtml({ renamingId = '', notice = '' } = {}
           <h2>저장한 필터</h2>
           <span class="block-meta" id="mineFiltersMeta">${fmtInt(list.length)} / ${fmtInt(SAVED_MAX)}개 · 최근 7일 새로 맞는 팀 계산 중…</span>
         </div>
-        <a class="btn btn-sm" href="#/discover">+ 발굴에서 새 필터 저장</a>
+        <a class="btn btn-sm" href="#/teams">+ 팀 목록에서 새 조건 저장</a>
       </div>
       ${notice ? `<p class="mine-notice small muted" role="status">${escapeHtml(notice)}</p>` : ''}
       <ul class="mine-filter-list">
@@ -144,7 +144,7 @@ export function renderMineFiltersPanelHtml({ renamingId = '', notice = '' } = {}
                 </div>
                 ${isRenaming ? '' : `
                   <div class="mine-filter-actions">
-                    <button type="button" class="btn btn-sm btn-primary" data-mine-apply="${escapeHtml(it.id)}">발굴에서 열기</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-mine-apply="${escapeHtml(it.id)}">팀 목록에서 열기</button>
                     <button type="button" class="btn btn-sm" data-mine-rename="${escapeHtml(it.id)}">이름 변경</button>
                     <button type="button" class="btn btn-sm" data-mine-remove="${escapeHtml(it.id)}">지우기</button>
                   </div>

@@ -60,7 +60,7 @@ export async function renderBacktestView(root) {
   const bannerHtml = renderActionBanner({
     title: '점수 검증 (백테스트)',
     lead: leadText,
-    todo: '아래 가중치 슬라이더를 바꾸면 백테스트와 홈·발굴·차트·팀 페이지 점수가 함께 다시 계산돼요.',
+    todo: '아래 가중치 슬라이더를 바꾸면 백테스트와 홈·팀 목록·차트·팀 페이지 점수가 함께 다시 계산돼요.',
     buttonsHtml: '<button type="button" class="btn" id="btResetWeights">가중치·조건 기본값</button>',
   });
 

@@ -15,8 +15,8 @@ const enc = encodeURIComponent;
 const TEAM = enc('포져군단');
 const TEAM_TABS = ['', '/score', '/events', '/gigs', '/network', '/videos', '/precedents'];
 export const M375_ROUTES = [
-  'home', 'discover', 'charts', 'charts/debut',
-  'venues', 'venues/list', `venue/${enc('Club FF')}`, `venue/${enc('Club FF')}/teams`,
+  'home', 'teams', 'charts', 'charts/debut',
+  'venues', 'scene', `venue/${enc('Club FF')}`, `venue/${enc('Club FF')}/teams`,
   'cities', `city/${enc('부산')}`, 'festivals', 'festival/burock_rookies',
   ...TEAM_TABS.map(t => `team/${TEAM}${t}`),
   'alerts', 'mine', 'mine?tab=venues', 'mine?tab=filters',
@@ -24,7 +24,7 @@ export const M375_ROUTES = [
 ];
 // 화면 아래 고정 띠(미니 플레이어 + 비교 담기)를 연 채로 다시 보는 화면
 // 공연장 상세는 2026-11-29부터 목록 속 이름 옆에 ▶·비교 단추를 두지 않아(사용자 요구) 띠를 열 수 없음 — 빼 둠
-const BAR_ROUTES = ['home', 'discover', `team/${TEAM}`, 'charts'];
+const BAR_ROUTES = ['home', 'teams', `team/${TEAM}`, 'charts'];
 const OPEN_BARS_EXPR = `(async () => {
   const keys = [...new Set([...document.querySelectorAll('[data-compare-team]')].map(b => b.dataset.compareTeam))].slice(0, 2);
   for (const k of keys) document.querySelector('[data-compare-team="' + CSS.escape(k) + '"]:not(.is-on)')?.click();

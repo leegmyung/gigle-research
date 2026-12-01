@@ -25,7 +25,7 @@ const MEANING = {
 
 /** ⓘ 안에 넣는 자세한 정의 (예전 '이 차트의 정의' 상자 글) */
 const DETAIL = {
-  all: { what: '신인 후보 점수 순위예요. 기준일 전 3년 기록, 신인 3년 이내, 유명 팀과 이미 수상·선정된 팀은 빼요. 공연장 수만 최근 2년이에요.', period: '기준일 전 3년(공연장 수는 2년)', compare: '내 조건과 상관없이 늘 같은 기준 — 바꾸려면 발굴에서' },
+  all: { what: '신인 후보 점수 순위예요. 기준일 전 3년 기록, 신인 3년 이내, 유명 팀과 이미 수상·선정된 팀은 빼요. 공연장 수만 최근 2년이에요.', period: '기준일 전 3년(공연장 수는 2년)', compare: '내 조건과 상관없이 늘 같은 기준 — 바꾸려면 팀 목록에서' },
   genre: { what: "'전체'와 같은 점수로 대표 장르가 이 장르인 팀만 모아요. 장르를 기록에서 짐작한 팀은 이름 옆에 '추정'이 붙어요.", period: '기준일 전 3년', compare: '같은 장르 팀끼리' },
   city: { what: "'전체' 상위 300팀 중 활동 도시(공연한 날이 가장 많은 도시)가 이 도시인 팀이에요.", period: '최근 2년 공연 도시', compare: '같은 도시 팀끼리' },
   rising: { what: '유명 팀은 빼고, 가장 큰 무대가 중형 이하이고 멜론 팬 1만 이하인 팀 중에서 최근 30일 다른 곳(공연장·매체·선정)의 언급이 그 전 30일보다 많은 팀이에요. 늘어난 만큼 순서예요.', period: '최근 30일 vs 그 전 30일', compare: '조건에 맞는 팀끼리' },
@@ -51,7 +51,7 @@ export function renderChartTabsHtml(kind, param = '', o = {}) {
     <div class="chart-head">
       <div class="chart-head-top">
         <h1 class="discover-title">차트</h1>
-        <a class="btn btn-sm chart-to-discover" href="${escapeHtml(o.discoverHref || '#/discover')}">이 조건을 발굴에서 바꿔 보기 →</a>
+        <a class="btn btn-sm chart-to-discover" href="${escapeHtml(o.discoverHref || '#/teams')}">이 조건을 팀 목록에서 바꿔 보기 →</a>
       </div>
       <p class="small muted chart-role">늘 같은 기준으로 매긴 순위표예요 · 매주 지난주와 비교해요</p>
       <div class="chart-kind-row">

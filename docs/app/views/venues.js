@@ -10,15 +10,15 @@ import {
 } from '../ui.js';
 import { mountSceneNetworkBlock } from './graph.js';
 import { readVizTokens, vizBar, vizLegend, vizScales } from '../chart_theme.js';
-import { renderVenueListPage, renderVenueViewSwitch, wireVenueViewSwitch } from './venues_list.js';
+import { renderVenueListPage } from './venues_list.js';
 import { renderCitiesList } from './city.js';
 import { renderCityPage } from './city_page.js';
 import { renderFestivalsList } from './festivals.js';
 import { renderFestivalPage } from './festival_page.js';
 
 /**
- * 공연장 메뉴(정보 구조 v2 묶음 D): #/venues · #/venues/list = 공연장 목록(보기: 표·지도),
- * #/venues/network = 씬 보기(씬 네트워크 그림 + 이번 달 신인 많은 공연장 · 씬 묶음 · 다가오는 공연 달력).
+ * 공연장 목록 #/venues (보기: 표·지도) · 씬 지도 #/scene (메뉴 A안 '탐색 › 씬 지도' — 씬 네트워크 그림 +
+ * 이번 달 신인 많은 공연장 · 씬 묶음 · 다가오는 공연 달력). 안쪽 탭 이름은 그대로 venuesTab 'overview' · 'network'.
  * 도시(#/cities·#/city/<이름>)·페스티벌(#/festivals·#/festival/<이름>)도 안쪽 경로는 venues 라 여기서 나눠 준다.
  */
 export async function renderVenuesView(root) {
@@ -426,16 +426,14 @@ export async function renderVenuesView(root) {
   root.innerHTML = `
     <div class="vl-page-head">
       <div>
-        <h1 class="vl-title">공연장 · 씬</h1>
-        <p class="small muted">같은 무대에 함께 선 팀·공연장의 연결 — 이번 달 신인이 많이 선 곳 · 씬 묶음 · 다가오는 공연</p>
+        <h1 class="vl-title">씬 지도</h1>
+        <p class="small muted">같은 무대에 함께 선 팀·공연장의 연결 — 이번 달 신인이 많이 선 곳 · 씬 묶음 · 다가오는 공연 · 공연장 하나씩 보기는 <a href="#/venues">공연장</a></p>
       </div>
-      ${renderVenueViewSwitch('scene')}
     </div>
     ${bannerHtml}
     <div id="sceneNetworkHost"></div>
     <div id="venueSceneSections"></div>
   `;
-  wireVenueViewSwitch(root);
   const graphHost = root.querySelector('#sceneNetworkHost');
   if (graphHost) {
     sceneGraphHandle = mountSceneNetworkBlock(graphHost, {

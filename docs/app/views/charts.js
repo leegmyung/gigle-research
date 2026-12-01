@@ -53,11 +53,11 @@ function pickerHtml(kind, param, cities) {
 }
 
 function discoverHref(kind, param) {
-  if (kind === 'genre' && param) return `#/discover?genre=${encodeURIComponent(param)}`;
-  if (kind === 'city' && param) return `#/discover?hcity=${encodeURIComponent(param)}`;
-  if (kind === 'rising') return '#/discover?preset=rising';
-  if (kind === 'debut') return '#/discover?rm=12';
-  return '#/discover';
+  if (kind === 'genre' && param) return `#/teams?genre=${encodeURIComponent(param)}`;
+  if (kind === 'city' && param) return `#/teams?hcity=${encodeURIComponent(param)}`;
+  if (kind === 'rising') return '#/teams?preset=rising';
+  if (kind === 'debut') return '#/teams?rm=12';
+  return '#/teams';
 }
 
 /** 주목 이유 — 점수 차트는 발굴과 같이 이 목록에서 드문 이유가 앞(why_rank.js), 떠오르는 차트는 언급 종류 수 */

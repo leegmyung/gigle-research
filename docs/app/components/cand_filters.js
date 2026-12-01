@@ -54,7 +54,7 @@ export { matchesReleaseMonths, subtractMonthsIso } from './saved_match.js';
 
 /** 발굴 ↔ 차트 역할 (docs/ux_simplify_2026-11-28.md ④) — 머리말에 한 줄씩 */
 export const ROLE_LINES = Object.freeze({
-  discover: '발굴 = 내 조건으로 신인 후보를 거르는 도구 (빠른 조건은 자주 쓰는 조건 묶음)',
+  discover: '팀 = 내 조건으로 신인 후보를 거르는 목록 (빠른 조건은 자주 쓰는 조건 묶음)',
   charts: '차트 = 정의가 고정된 순위표 · 매주 지난주와 비교 · 필터 없음',
 });
 
@@ -211,7 +211,7 @@ function group(key, title, body, { active = 0, openState = {}, tipHtml = '' } = 
 }
 
 /**
- * 발굴(#/discover) 왼쪽 필터 — 팀(장르·추정 장르·지역·도시) · 단계(발굴 단계)는 늘 펼침,
+ * 팀 목록(#/teams, 옛 발굴) 왼쪽 필터 — 팀(장르·추정 장르·지역·도시) · 단계(발굴 단계)는 늘 펼침,
  * 첫 발매 N개월 · 신호(갈래·가장 큰 무대 크기) · 변화(최근 활동·새로 들어옴/상승/예정 공연) · 세부 기준은 고른 값이 있을 때만 펼침.
  * openState = {묶음 키: 열림?} — 사용자가 직접 여닫은 상태(다시 그려도 유지). 프리셋은 '빠른 조건'(renderPresetRowHtml).
  * 버튼·입력의 data-·id 는 예전 필터 줄과 같아 candidates.js 의 연결을 그대로 쓴다. 항목마다 해당 팀 수.
@@ -292,6 +292,8 @@ export function renderCandResultsBarHtml({ appState, regionCities = [] }) {
   const activeChips = buildActiveFilterChips(appState);
   const removableCount = activeChips.filter(ch => ch.removable).length;
   const isHeat = appState.candView === 'heat';
+  const sortCol = appState.candSort?.col || 'score';
+  const sortBtn = (col, label) => `<button type="button" class="cf-view-btn${sortCol === col ? ' is-active' : ''}" data-cand-sort="${col}" aria-pressed="${sortCol === col ? 'true' : 'false'}">${label}</button>`;
   const chipsHtml = activeChips.map(ch => (ch.removable
     ? `<span class="cf-chip" data-chip-key="${escapeHtml(ch.key)}"><span>${escapeHtml(ch.label)}</span><button type="button" class="cf-chip-x" data-remove-filter="${escapeHtml(ch.key)}" aria-label="${escapeHtml(ch.label)} 필터 지우기">×</button></span>`
     : `<span class="cf-chip is-derived" title="빠른 조건에 들어 있는 조건이에요">${escapeHtml(ch.label)}</span>`)).join('');
@@ -301,6 +303,9 @@ export function renderCandResultsBarHtml({ appState, regionCities = [] }) {
       <div class="cf-view-switch" role="group" aria-label="보기 전환">
         <button type="button" class="cf-view-btn${isHeat ? '' : ' is-active'}" data-cand-view="" aria-pressed="${isHeat ? 'false' : 'true'}">표</button>
         <button type="button" class="cf-view-btn${isHeat ? ' is-active' : ''}" data-cand-view="heat" aria-pressed="${isHeat ? 'true' : 'false'}" title="팀 × 신호 8개를 진하기(1~5단계)로 보기">색 지도</button>
+      </div>
+      <div class="cf-view-switch cf-sort-switch" role="group" aria-label="정렬">
+        ${sortBtn('score', '점수순')}${sortBtn('display_name', '이름순')}
       </div>
     </div>
     ${chipsHtml ? `<div class="cf-chips dr-chips" aria-label="적용된 조건">${chipsHtml}${removableCount > 0 ? '<button type="button" class="cf-clear-btn" data-action="reset-filters">모두 지우기</button>' : ''}</div>` : ''}

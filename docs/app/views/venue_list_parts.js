@@ -81,5 +81,15 @@ export function soonStagesHtml(items, { profiles = {}, limit = 12 } = {}) {
         <thead><tr><th class="col-fit">날짜</th><th>공연장</th><th>서는 후보 (후보 순위)</th><th class="num">함께 서는 팀</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-    </div>${items.length > limit ? `<p class="small muted">외 ${fmtInt(items.length - limit)}건 — <a href="#/venues/network">씬 보기의 다가오는 공연 달력</a>에서 모두 볼 수 있어요.</p>` : ''}`;
+    </div>${items.length > limit ? `<p class="small muted">외 ${fmtInt(items.length - limit)}건 — <a href="#/scene">씬 보기의 다가오는 공연 달력</a>에서 모두 볼 수 있어요.</p>` : ''}`;
+}
+
+/** 공연장 목록 보기 전환 [표 | 지도] — 같은 화면(#/venues) 안에서 바뀜. 씬은 메뉴 '씬 지도'(#/scene) (메뉴 A안 2026-12-01) */
+export function renderVenueViewSwitch(active) {
+  const cur = key => (active === key ? ' is-active' : '');
+  const aria = key => (active === key ? ' aria-current="page"' : '');
+  return `<nav class="vl-view-switch" aria-label="공연장 보기 전환">
+    <a class="vl-view-btn${cur('table')}" href="#/venues" data-venue-view="table"${aria('table')}>표</a>
+    <a class="vl-view-btn${cur('map')}" href="#/venues" data-venue-view="map"${aria('map')}>지도</a>
+  </nav>`;
 }

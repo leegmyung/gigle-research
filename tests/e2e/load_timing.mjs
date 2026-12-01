@@ -1,6 +1,6 @@
 // 첫 진입 시간·받은 양 재기 (수동 실행) — 느린 망(기본 12Mbps·지연 40ms), 캐시 끔, 경로마다 새로 열기.
 //   node tests/e2e/load_timing.mjs                                  # 홈·발굴·팀·공연장·도시, 2번씩 가운데 값
-//   node tests/e2e/load_timing.mjs --runs 3 --mbps 12 --out 결과.json --routes home,discover
+//   node tests/e2e/load_timing.mjs --runs 3 --mbps 12 --out 결과.json --routes home,teams
 //   node tests/e2e/load_timing.mjs --base https://leegmyung.github.io/gigle-research/dashboard.html   # 배포본
 //   node tests/e2e/load_timing.mjs --no-slim     # 날씬한 파일(meta.app_slim)을 안 쓰는 예전 방식으로 (전후 비교, 파일은 안 건드림)
 //   node tests/e2e/load_timing.mjs --no-first-paint   # 미리 만든 첫 화면(meta.extras 의 first_paint)을 안 쓰는 예전 방식으로
@@ -16,7 +16,7 @@ import { BOOT_LIMIT_MS, MIN_TEXT, READY_EXPR, connectChrome, findChrome, removeP
 import { median, networkProfile, summarizeTransfers } from './load_rules.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const DEFAULT_ROUTES = ['home', 'discover', `team/${encodeURIComponent('포져군단')}`, 'venues', 'cities'];
+const DEFAULT_ROUTES = ['home', 'teams', `team/${encodeURIComponent('포져군단')}`, 'venues', 'cities'];
 const AFTER_READY_MS = 3000;
 const POLL_MS = 50;
 // '첫 글자' = 본문에 글자가 채워짐(뼈대 아님) — 미리 만든 첫 화면(app/first_paint.js)이어도 셈. '다 그림' = READY_EXPR(엔진으로 그림)

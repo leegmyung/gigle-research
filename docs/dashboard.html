@@ -49,44 +49,29 @@
       </div>
 
       <nav class="nav-list">
-        <!-- 정보 구조 v2 (docs/app_structure_v2.md 2-1): 홈 / 찾기 / 내 것 / 검증 -->
-        <a class="nav-link active" href="#/home" data-route="home" aria-current="page"><span>홈</span></a>
+        <!-- 메뉴 A안 (2026-12-01 사용자 결정, docs/ux/2026-12-01/ia/ia_audit.md): 홈 / 라이브러리 / 탐색 / 도구 / 관리 -->
+        <a class="nav-link active" href="#/home" data-route="home" aria-current="page"><span class="nav-ico" aria-hidden="true">⌂</span><span class="nav-label">홈</span></a>
 
-        <div class="nav-group-label">찾기</div>
-        <a class="nav-link" href="#/discover" data-route="discover"><span>발굴</span></a>
-        <a class="nav-link" href="#/charts" data-route="charts"><span>차트</span></a>
-        <a class="nav-link" href="#/venues" data-route="venues"><span>공연장</span></a>
-        <a class="nav-link" href="#/cities" data-route="cities"><span>도시</span></a>
-        <a class="nav-link" href="#/festivals" data-route="festivals"><span>페스티벌</span></a>
+        <div class="nav-group-label">라이브러리</div>
+        <a class="nav-link" href="#/teams" data-route="teams"><span class="nav-ico" aria-hidden="true">♪</span><span class="nav-label">팀</span></a>
+        <a class="nav-link" href="#/venues" data-route="venues"><span class="nav-ico" aria-hidden="true">▦</span><span class="nav-label">공연장</span></a>
+        <a class="nav-link" href="#/festivals" data-route="festivals"><span class="nav-ico" aria-hidden="true">★</span><span class="nav-label">페스티벌</span></a>
+        <a class="nav-link" href="#/cities" data-route="cities"><span class="nav-ico" aria-hidden="true">◎</span><span class="nav-label">도시</span></a>
 
-        <div class="nav-group-label">내 것</div>
-        <a class="nav-link" href="#/alerts" data-route="alerts"><span>알림</span></a>
-        <a class="nav-link" href="#/review" data-route="review"><span>검수</span></a>
-        <a class="nav-link" href="#/mine" data-route="mine">
-          <span>내 목록</span>
-          <span class="nav-count" id="navWatchCount"></span>
-        </a>
+        <div class="nav-group-label">탐색</div>
+        <a class="nav-link" href="#/charts" data-route="charts"><span class="nav-ico" aria-hidden="true">↗</span><span class="nav-label">차트</span></a>
+        <a class="nav-link" href="#/gigs" data-route="gigs"><span class="nav-ico" aria-hidden="true">▤</span><span class="nav-label">공연 일정</span></a>
+        <a class="nav-link" href="#/scene" data-route="scene"><span class="nav-ico" aria-hidden="true">✣</span><span class="nav-label">씬 지도</span></a>
 
-        <div class="nav-advanced">
-          <button type="button" class="nav-adv-toggle" id="navAdvToggle" aria-expanded="false" aria-controls="navAdvList">
-            <span class="nav-adv-label">검증 (고급)<span class="nav-review-dot" id="navReviewDot" hidden></span></span>
-            <span class="nav-adv-right">
-              <span class="nav-count" id="navAdvBadge"></span>
-              <span class="nav-adv-caret" aria-hidden="true">▸</span>
-            </span>
-          </button>
-          <div class="nav-adv-list" id="navAdvList" hidden>
-            <a class="nav-link nav-link-sub" href="#/verify/backtest" data-route="verify">
-              <span>점수 신뢰도·검증</span>
-              <span class="nav-count" id="navWeightBadge"></span>
-            </a>
-            <a class="nav-link nav-link-sub" href="#/verify/quality" data-route="quality">
-              <span>데이터 수집·품질</span>
-              <span class="nav-count" id="navHealthBadge"></span>
-            </a>
-            <a class="nav-link nav-link-sub" href="#/verify/sql" data-route="sql"><span>SQL 직접 실행</span></a>
-          </div>
-        </div>
+        <div class="nav-group-label">도구</div>
+        <a class="nav-link" href="#/compare" data-route="compare"><span class="nav-ico" aria-hidden="true">⇄</span><span class="nav-label">비교</span></a>
+        <a class="nav-link" href="#/mine" data-route="mine"><span class="nav-ico" aria-hidden="true">☆</span><span class="nav-label">내 목록</span><span class="nav-count" id="navWatchCount"></span></a>
+        <a class="nav-link" href="#/alerts" data-route="alerts"><span class="nav-ico" aria-hidden="true">!</span><span class="nav-label">알림</span><span class="nav-count" id="navAlertCount"></span></a>
+
+        <div class="nav-group-label">관리</div>
+        <a class="nav-link" href="#/review" data-route="review"><span class="nav-ico" aria-hidden="true">✓</span><span class="nav-label">검수</span></a>
+        <a class="nav-link" href="#/verify/backtest" data-route="verify"><span class="nav-ico" aria-hidden="true">◇</span><span class="nav-label">검증</span><span class="nav-review-dot" id="navReviewDot" hidden></span><span class="nav-count" id="navWeightBadge"></span></a>
+        <a class="nav-link" href="#/verify/quality" data-route="quality"><span class="nav-ico" aria-hidden="true">⚙</span><span class="nav-label">데이터 품질</span><span class="nav-count" id="navHealthBadge"></span></a>
       </nav>
 
       <div class="nav-foot">
@@ -95,7 +80,6 @@
           <a href="#/help">사용 안내</a>
           <a href="./">진행판</a>
           <a href="https://github.com/leegmyung/gigle-research/blob/main/docs/glossary.md" target="_blank" rel="noopener noreferrer">용어 정리</a>
-          <a href="https://github.com/leegmyung/gigle-research/blob/main/docs/sql/README.md" target="_blank" rel="noopener noreferrer">SQL 문서</a>
         </div>
       </div>
     </aside>
@@ -186,7 +170,7 @@
   </div>
 
   <div id="appToast" class="app-toast" role="status" aria-live="polite" hidden></div>
-  <!-- 첫 화면 먼저: 미리 만든 홈·발굴(lab/data/first_paint.json)을 DB 엔진 전에 — app.js 와 따로 바로 실행 (2026-11-29) -->
+  <!-- 첫 화면 먼저: 미리 만든 홈·팀 목록(lab/data/first_paint.json)을 DB 엔진 전에 — app.js 와 따로 바로 실행 (2026-11-29) -->
   <script type="module" src="app/first_paint.js"></script>
   <script type="module" src="app/app.js"></script>
 </body>

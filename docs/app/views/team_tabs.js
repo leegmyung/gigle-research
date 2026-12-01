@@ -8,7 +8,7 @@ import { TEAM_TAB_LABELS } from '../tab_labels.js';
 export const TEAM_TAB_DEFS = {
   overview: {
     label: TEAM_TAB_LABELS.overview,
-    evidence: [['데이터 수집·품질', '#/verify/quality'], ['점수 신뢰도', '#/verify/backtest']],
+    evidence: [['데이터 품질', '#/verify/quality'], ['점수 신뢰도', '#/verify/backtest']],
     note: '상태 막대·변화는 기준일 전 신호만 씀',
   },
   score: {

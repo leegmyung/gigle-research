@@ -10,7 +10,7 @@ export const SAVED_MAX = 10;
 
 function validItem(it) {
   return it && typeof it === 'object' && typeof it.id === 'string' && typeof it.name === 'string'
-    && typeof it.hash === 'string' && (it.hash.startsWith('#/candidates') || it.hash.startsWith('#/discover'))
+    && typeof it.hash === 'string' && /^#\/(candidates|discover|teams)\b/.test(it.hash)   // 옛 주소로 저장한 조건도 (메뉴 A안 #/teams)
     && it.spec && typeof it.spec === 'object';
 }
 

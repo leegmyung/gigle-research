@@ -16,7 +16,7 @@ const SETTLE_MS = 1200;
 // 나머지(rest)를 받은 뒤 그리는 화면 — 전체 모드와 '날씬한+rest' 모드를 비교
 const FULL_SCREENS = [`team/${encodeURIComponent('포져군단')}`, `team/${encodeURIComponent('포져군단')}/events`, 'verify/scorecard',
   `search?q=${encodeURIComponent('포')}`, 'mine'];
-const SCREENS = ['home', 'discover', 'charts', 'charts/debut', 'venues', 'venues/list', 'cities',
+const SCREENS = ['home', 'teams', 'charts', 'charts/debut', 'venues', 'scene', 'cities',
   `venue/${encodeURIComponent('Club FF')}`, 'alerts'];
 
 // 페이지 안에서 앱 질의를 직접 불러 결과를 짧게 요약 (같으면 같은 글자)

@@ -189,10 +189,10 @@ let eventStarsCache;          // undefined = 아직, null = 파일 없음, Map =
 export async function renderTeamView(root, teamKey) {
   if (!teamKey) {
     root.innerHTML = renderEmptyState({
-      message: '선택된 팀이 없어요. 위 검색창에서 찾거나 발굴·차트에서 팀을 골라 주세요.',
+      message: '선택된 팀이 없어요. 위 검색창에서 찾거나 팀 목록·차트에서 팀을 골라 주세요.',
       showReset: false,
-      actionLabel: '발굴에서 고르기',
-      actionHref: '#/discover',
+      actionLabel: '팀 목록에서 고르기',
+      actionHref: '#/teams',
     });
     return;
   }
@@ -220,10 +220,10 @@ export async function renderTeamView(root, teamKey) {
 
   if (!profile && !scored && !timeline.length) {
     root.innerHTML = renderEmptyState({
-      message: `'${teamKey}' 팀의 기록을 찾지 못했어요. 위 검색창에서 다른 이름으로 찾거나 발굴·차트를 확인해 주세요.`,
+      message: `'${teamKey}' 팀의 기록을 찾지 못했어요. 위 검색창에서 다른 이름으로 찾거나 팀 목록·차트를 확인해 주세요.`,
       showReset: false,
-      actionLabel: '발굴에서 고르기',
-      actionHref: '#/discover',
+      actionLabel: '팀 목록에서 고르기',
+      actionHref: '#/teams',
     });
     return;
   }
@@ -336,10 +336,10 @@ export async function renderTeamView(root, teamKey) {
   });
 
   // 이전 화면 이름(메뉴 이름) — 모르면 홈
-  // 앱 안에서 왔으면 그 화면으로(브라우저 뒤로 — 필터·주소 그대로), 주소로 바로 열었으면 발굴로 (docs/ux_simplify_2026-11-28.md ⑨)
+  // 앱 안에서 왔으면 그 화면으로(브라우저 뒤로 — 필터·주소 그대로), 주소로 바로 열었으면 팀 목록으로 (docs/ux_simplify_2026-11-28.md ⑨)
   const back = backTarget({ prevRoute: appState.prevRoute, prevParam: appState.prevParam, selfRoute: 'team',
                             fallbackRoute: 'candidates', label: routeBackLabel });
-  const backLabel = back.label || '발굴';
+  const backLabel = back.label || '팀';
 
   const imgSrc = avatarSourceOf(teamKey);
   const spUrl = spotifyUrlOf(teamKey);

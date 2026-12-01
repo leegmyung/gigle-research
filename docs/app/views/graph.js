@@ -805,7 +805,7 @@ export function mountTeamGraphBlock(hostEl, { teamKey, displayName, primaryGenre
       const sid = Number(scene.dataset.rgScene);
       if (Number.isFinite(sid)) appState.focusSceneId = sid;
       closeModal();
-      window.location.hash = '#/venues/network';
+      window.location.hash = '#/scene';
       return;
     }
     // 패널 안 페이지 이동 링크: 모달이면 닫고, 주소 이동은 링크가 한다

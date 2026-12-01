@@ -14,16 +14,16 @@ import { TEAM_TAB_LABELS, VENUE_TAB_LABELS } from './tab_labels.js';
 export const FP_VERSION = 1;
 const FP_URL = 'lab/data/first_paint.json';
 const META_URL = 'lab/data/meta.json';
-const ROWS_CHECKED = 20;   // 발굴 첫 화면 줄 수 (candidates.js visibleCount)
+const ROWS_CHECKED = 20;   // 팀 목록 첫 화면 줄 수 (candidates.js visibleCount)
 const STYLE_ID = 'firstPaintStyle';
 
-/** 먼저 그릴 수 있는 주소: 조건 없는 홈·발굴만. 아니면 null */
+/** 먼저 그릴 수 있는 주소: 조건 없는 홈·팀 목록(#/teams, 옛 #/discover)만. 아니면 null. 'discover' 는 미리 만든 화면 칸 이름 */
 export function routeForHash(hash) {
   const h = String(hash || '');
   if (h.includes('?')) return null;
   const path = h.replace(/^#\/?/, '');
   if (path === '' || path === 'home') return 'home';
-  if (path === 'discover') return 'discover';
+  if (path === 'teams' || path === 'discover') return 'discover';
   return null;
 }
 
@@ -88,7 +88,7 @@ export function personalState(storage) {
 /** saved_filters.js validItem 과 같은 규칙 (그 모듈은 state.js 를 불러 여기서 못 씀) */
 function savedFilterOk(it) {
   return Boolean(it && typeof it === 'object' && typeof it.id === 'string' && typeof it.name === 'string'
-    && typeof it.hash === 'string' && (it.hash.startsWith('#/candidates') || it.hash.startsWith('#/discover'))
+    && typeof it.hash === 'string' && /^#\/(candidates|discover|teams)\b/.test(it.hash)
     && it.spec && typeof it.spec === 'object');
 }
 

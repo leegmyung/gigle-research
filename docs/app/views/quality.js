@@ -62,7 +62,7 @@ export async function renderQualityView(root) {
   const outDelta = formatDeltaText(rowsMeta.outcomes, prevMeta.outcomes);
 
   const bannerHtml = renderActionBanner({
-    title: '데이터 수집·품질',
+    title: '데이터 품질',
     lead: `마지막 수집 <strong>${escapeHtml(health.lastCollectedDate || meta.data_end || '-')}</strong> (${escapeHtml(health.summaryLabel)}) · 신호 ${fmtInt(rowsMeta.signals)}건 · 팀 ${fmtInt(rowsMeta.teams)}곳 · 점검 주의 ${fmtInt(warnCount)}건.`,
   });
 

@@ -891,12 +891,12 @@ export async function renderCandidatesView(root) {
   const sideOpen = typeof window === 'undefined' || window.innerWidth >= 900;
   root.innerHTML = `
     <div class="discover-head">
-      <h1 class="discover-title">발굴</h1>
+      <h1 class="discover-title">팀</h1>
       <p class="small muted disc-role">${escapeHtml(ROLE_LINES.discover)} · 정해진 순위표는 <a href="#/charts">차트</a> · 점수가 얼마나 맞았는지는 <a href="#/verify/backtest">검증</a></p>
       ${updated ? `<p class="small muted vl-updated">${escapeHtml(updated)} · 기준 ${escapeHtml(asOf)}</p>` : ''}
     </div>
     <div class="vl-layout" id="candFilterBarHost">
-    <details class="vl-side" id="candPanel" aria-label="발굴 필터"${sideOpen ? ' open' : ''}>
+    <details class="vl-side" id="candPanel" aria-label="팀 목록 필터"${sideOpen ? ' open' : ''}>
       <summary class="vl-side-sum">조건 고르기</summary>
       <div class="vl-filter disc-filter">
         <div class="vl-f"><span class="vl-f-lbl">빠른 조건</span><div id="candPresetHost"></div></div>
@@ -1106,7 +1106,7 @@ export async function renderCandidatesView(root) {
 
     // Register current filtered & sorted rows with unified Export menu
     setExportContext({
-      csvLabel: `발굴 결과 CSV 내려받기 (${fmtInt(list.length)}팀)`,
+      csvLabel: `팀 목록 CSV 내려받기 (${fmtInt(list.length)}팀)`,
       csvFilename: lastCandCsvSpec.filename,
       csvHeaders: lastCandCsvSpec.headers,
       csvRows: lastCandCsvSpec.rows,
@@ -1432,8 +1432,12 @@ export async function renderCandidatesView(root) {
       appState.candView = d.candView === 'heat' ? 'heat' : '';
       return refreshLocal();
     }
+    if (d.candSort) {                             // 점수순 ↔ 이름순 (메뉴 A안: 팀 목록을 '전체 목록'으로도)
+      appState.candSort = d.candSort === 'display_name' ? { col: 'display_name', dir: 'asc' } : { col: 'score', dir: 'desc' };
+      return refreshLocal();
+    }
     if (d.removeFilter) return removeFilter(d.removeFilter);
-    if (d.setHcity !== undefined) {               // '지방 씬' 도시 칩 — 발굴 패널의 활동 도시와 같은 칸
+    if (d.setHcity !== undefined) {               // '지방 씬' 도시 칩 — 팀 목록 패널의 활동 도시와 같은 칸
       appState.candCity = d.setHcity || '';
       return refreshLocal();
     }
@@ -1611,6 +1615,7 @@ export async function renderCandidatesView(root) {
         appState.candSort.dir = (col === 'display_name' || col === 'next_gig_sort' || col === 'genre_rank') ? 'asc' : 'desc';
       }
       syncHash(true);
+      renderFilterBar();   // 위 '점수순 · 이름순' 단추도 같이
       paintTable();
     };
     th.addEventListener('click', e => {

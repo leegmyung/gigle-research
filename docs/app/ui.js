@@ -578,24 +578,29 @@ export function renderNoRecordLine(detail = '', { lastChecked } = {}) {
 }
 
 /**
- * '← 이전 화면' 버튼 이름 — 정보 구조 v2 메뉴 이름으로(홈·발굴·차트·공연장·도시·페스티벌·알림·내 목록·검증·검색 결과).
+ * '← 이전 화면' 버튼 이름 — 메뉴 A안 이름으로(홈·팀·차트·공연장·도시·페스티벌·씬 지도·공연 일정·비교·알림·내 목록·검수·검증·검색 결과).
  * 모르는 화면이면 null (부르는 쪽이 기본값으로).
  */
 export function routeBackLabel(route) {
   switch (route) {
     case 'today': return '홈';
-    case 'candidates': return appState.candTab === 'debut' ? '차트' : '발굴';
+    case 'candidates': return appState.candTab === 'debut' ? '차트' : '팀';
     case 'charts': return '차트';
     case 'venues':
       if (appState.venuesTab === 'city') return '도시';
       if (appState.venuesTab === 'festival') return '페스티벌';
+      if (appState.venuesTab === 'network') return '씬 지도';
       return '공연장';
     case 'venue': return '공연장 페이지';
     case 'team': return '팀 페이지';
     case 'alerts': return '알림';
+    case 'gigs': return '공연 일정';
+    case 'compare': return '비교';
+    case 'review': return '검수';
     case 'watchlist': return '내 목록';
     case 'search': return '검색 결과';
-    case 'verify': case 'quality': case 'sql': return '검증';
+    case 'verify': return '검증';
+    case 'quality': case 'sql': return '데이터 품질';
     default: return null;
   }
 }

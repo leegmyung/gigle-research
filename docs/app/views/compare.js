@@ -3,7 +3,7 @@
  *  맨 위: 고른 팀 칩(색 열쇠·사진·이름 링크·기록 시작·×) + 팀 찾아 더하기(최대 10팀) + 내 목록에 담기·링크 복사
  *  그래프: views/compare_graphs.js — 탭(팀 비교 | 한 팀 깊게) · 조절 줄 · 꺾은선(사건 표식) · 산점도(네 구역)
  *  나란히 보기(아래 표): 단계 · 핵심 숫자 4개(팀 머리와 같은 정의) · 신호 갈래 · 점수 근거 · 최근 4주 움직임 · 큰 사건 · 첫 발매·장르·지역.
- *  숫자 줄은 가장 큰 값에 ■. 팀 고르기는 발굴·차트·미리보기·팀 페이지의 '＋ 비교'와 이 화면의 팀 찾기.
+ *  숫자 줄은 가장 큰 값에 ■. 팀 고르기는 팀 목록·차트·미리보기·팀 페이지의 '＋ 비교'와 이 화면의 팀 찾기.
  */
 import { appState, isWatched, toggleWatch } from '../state.js';
 import {
@@ -247,10 +247,10 @@ export async function renderCompareView(root) {
 
   if (!keys.length) {
     root.innerHTML = `${header}${renderEmptyState({
-      message: `비교할 팀이 아직 없어요. 발굴·차트·미리보기·팀 페이지의 '＋ 비교'로 2~${COMPARE_MAX}팀을 담거나, 아래에서 찾아 더하세요.`,
+      message: `비교할 팀이 아직 없어요. 팀 목록·차트·미리보기·팀 페이지의 '＋ 비교'로 2~${COMPARE_MAX}팀을 담거나, 아래에서 찾아 더하세요.`,
       showReset: false,
-      actionLabel: '발굴에서 고르기',
-      actionHref: '#/discover',
+      actionLabel: '팀 목록에서 고르기',
+      actionHref: '#/teams',
     })}${pickerHtml(keys)}`;
     wirePicker(root, keys);
     return;

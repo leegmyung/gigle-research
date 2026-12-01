@@ -23,13 +23,13 @@ test('모자라면 점수 순으로 채움, 중복 없음', () => {
   assert.deepEqual(pickWeeklyTeams([], [], '2026-11-28', 5), []);
 });
 
-test('블록: 사진·▶·한 줄 이유·발굴로 가는 링크, 팀이 없으면 빈 글자', () => {
+test('블록: 사진·▶·한 줄 이유·팀 목록으로 가는 링크 (메뉴 A안 #/teams), 팀이 없으면 빈 글자', () => {
   const html = weeklyPicksHtml([{ team_key: 'b', display_name: 'B', score: 8, venues: 3, pts_venues: 1 }]);
   assert.match(html, /이번 주 볼 신인/);
   assert.match(html, /class="avatar[ "]/);
   assert.match(html, /data-play-(team|slot)="b"/);
   assert.match(html, /최근 2년 공연장 3곳/);
-  assert.match(html, /href="#\/discover"/);
+  assert.match(html, /href="#\/teams"/);
   assert.equal(weeklyPicksHtml([]), '');
 });
 

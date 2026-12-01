@@ -160,8 +160,8 @@ test('시·도 표: 이 지역 기반 후보 수 칸 (도시 프로필 base_cand
   ] };
   const html = sidoTableHtml({ geo: geo2, bySido, metric: 'venues' });
   assert.match(html, /이 지역 기반 후보/);
-  assert.match(html, /href="#\/discover\?region=non_seoul&hcity=%EB%B6%80%EC%82%B0"[^>]*>18</);   // 부산(도시 하나) → 그 도시 칩
-  assert.match(html, /href="#\/discover\?region=non_seoul"[^>]*>1</);                              // 경남(거제·창원) → 지방 씬 전체
+  assert.match(html, /href="#\/teams\?region=non_seoul&hcity=%EB%B6%80%EC%82%B0"[^>]*>18</);   // 부산(도시 하나) → 그 도시 칩
+  assert.match(html, /href="#\/teams\?region=non_seoul"[^>]*>1</);                              // 경남(거제·창원) → 지방 씬 전체
 });
 
 test('작은 지도(팀 공연 탭): 단추 없음, 공연 있는 시·도만 숫자, 범례·말풍선은 팀 공연 수', () => {
