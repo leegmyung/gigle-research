@@ -16,7 +16,7 @@
 | [portfolio_summary_2026-11-29.md](portfolio_summary_2026-11-29.md) | 포트폴리오·자소서·면접용 한 장 요약과 스스로 찾은 문제·해결 5가지 |
 | [methods.md](methods.md) | 정의·시점 누수 방지·점수 공식 v2·백테스트·성능 숫자 읽는 법·한계 |
 | [glossary.md](glossary.md) | 앱 화면의 쉬운 말 ↔ 문서·코드 용어 대조표와 데이터 기본 용어 |
-| [source_roles.md](source_roles.md) | 신호 출처 31개의 역할(발굴·맥락·제외·검증 대기)과 정답 14개 등급(S·A·B) |
+| [source_roles.md](source_roles.md) | 신호 출처 31개의 역할(발굴·보조·제외·검증 대기)과 정답 14개 등급(최상위 상·주요 상·일반 상) |
 | [data_dictionary.md](data_dictionary.md) | 원본·공개 표의 칸 이름·단위·출처·갱신 주기(코드에서 자동 생성) |
 | [csv_spec.md](csv_spec.md) | 국내 수집 원본 CSV 형식 정의서 |
 | [sql/README.md](sql/README.md) | PostgreSQL 분석 9개·검증 8개 SQL 원문과 최신 실행 결과 |
@@ -45,7 +45,7 @@
 | [same_house.md](same_house.md) | 신호 출처와 정답이 같은 주최일 때 적중 부풀림 차단 규칙 |
 | [genre_bias.md](genre_bias.md) | 점수 v2의 장르별 편향·쏠림 지수·출처 성적표 |
 | [debut_cohort.md](debut_cohort.md) | 첫 발매 뒤 외부 언급 없는 '백지 신인' 코호트 성적표 |
-| [missed_analysis.md](missed_analysis.md) | 2025년 이후 S·A 정답 팀 중 상위 100 밖이던 팀 분석 |
+| [missed_analysis.md](missed_analysis.md) | 2025년 이후 최상위·주요 상 팀 중 상위 100 밖이던 팀 분석 |
 | [backtrace.md](backtrace.md) | 정답 팀을 거꾸로 따라가 첫 신호·선행 기간을 계산한 결과 |
 | [discovery_stage.md](discovery_stage.md) | 발굴 단계(백지→첫 신호→여러 갈래→선정→졸업)별 이후 정답률 |
 | [live_sessions.md](live_sessions.md) | 유튜브 라이브 세션 채널 6곳의 선행 신호 평가 |
@@ -82,7 +82,7 @@
 |---|---|
 | [source_expansion_2026-11-29.md](source_expansion_2026-11-29.md) | 벅스 과거 발매(39,065행)·헬로루키 응모(7,261건)·라이브 세션·R&B 인스타·인디고 되짚기 결과 |
 | [kopis_coverage.md](kopis_coverage.md) | KOPIS 대중음악 공연 수집 도입으로 늘어난 전국·지방 공연 규모 |
-| [kopis_venues.md](kopis_venues.md) | KOPIS 공연시설·홀 ↔ 공연장 마스터 짝짓기(410 → 1,142곳, 좌표 96%·체급 82%) |
+| [kopis_venues.md](kopis_venues.md) | KOPIS 공연시설·홀 ↔ 공연장 마스터 짝짓기(410 → 1,142곳, 좌표 96%·크기 82%) |
 | [source_coverage_2026-11-28.md](source_coverage_2026-11-28.md) | 원본 수집기 전수 점검과 2018~2020년 과거 되짚기 결과 |
 | [regional_coverage_2026-11-28.md](regional_coverage_2026-11-28.md) | 세종·부산·충청·강원·제주 등 지방 공연장·지역 페스티벌 보강 |
 | [festival_coverage_2026-11-28.md](festival_coverage_2026-11-28.md) | 국내 페스티벌 20곳·54회차 라인업 채우기 및 `festival` 역할 분리 |
