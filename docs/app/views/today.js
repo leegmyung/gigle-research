@@ -1,12 +1,13 @@
 /**
- * 정보 구조 v2 '홈' (#/home) — 판단할 것만 간결하게 (상세는 각 메뉴로 연결)
- * 1. 이번 주 한 줄 (알림 핵심 건수 + 기준일)
- * 2. [처음이면] 할 일 3장 (관심 팀 추가 · 필터 저장 · 공연장 구독 — 완료 시 자동 숨김)
- * 3. 알림 요약 (별 많은 순 5줄 + 모두 보기 → #/alerts)
- * 4. 내 저장 필터에 새로 들어온 팀 (#/mine?tab=filters) + 구독 공연장 소식 (#/mine?tab=venues)
- * 5. 차트 맛보기: 떠오르는 5 (#/charts/rising) | 갓 데뷔 5 (#/charts/debut)
- * 6. 이번 주 다가오는 공연 (관심 팀 · 구독 공연장 먼저)
- * 7. 근거 줄 (데이터 갱신 시각 · 수집 이상 배너(조용할 때 숨김) · 검증 성적 → #/verify)
+ * 홈 (#/home) — '지금 확인할 것' 브리핑 중심, 나머지는 맛보기 + '모두 보기 →' 하나 (2026-12-01 메뉴 A안 2단계, ia_audit.md)
+ * 1. 지금 확인할 것 (+ 아래 '이번 주 숫자' 한 줄 · 데이터 품질 대비 한 줄 — 예전 접힘에서 옮김)
+ * 2. 이번 주 볼 신인 5팀 → 팀 목록
+ * 3. [처음이면] 할 일 3장 (관심 팀 추가 · 필터 저장 · 공연장 구독 — 완료 시 자동 숨김)
+ * 4. 차트 맛보기: 떠오르는 5 (#/charts/rising) | 갓 데뷔 5 (#/charts/debut)
+ * 5. 이번 주 다가오는 공연 5줄 → 공연 일정(#/gigs?period=week&cand=1) (home_upcoming.js)
+ * 6. 내 목록 소식: 관심 팀·구독 공연장·저장한 조건 각 3줄 → 내 목록 탭 (mine_news.js)
+ * 7. 근거 줄 (데이터 갱신 시각 · 검증 성적 → #/verify)
+ * 예전 '알림 요약' 5줄은 알림 화면이 진짜라 홈에서 뺌(지금 확인할 것 줄마다 알림 근거 링크가 있음).
  */
 import { briefHtml, briefItems, releaseWeekSql, weekReleases } from '../home_brief.js';
 import { homeLayoutHtml } from '../home_layout.js';
@@ -20,22 +21,22 @@ import {
   loadAlertsJson, loadScoreTuningSummary, queryCandidates, queryDebutCandidates, queryRisingPreset,
   fetchJson, queryUpcomingGigs, queryWeeklyDigestExtras, runRawSql,
 } from '../db.js';
-import { loadEventStars } from '../db_team_extras.js';
 import { listVenueSubs } from '../venue_subs.js';
+import { querySavedNewMatches } from '../db_saved.js';
+import { applySavedFilter, listSavedFilters } from '../saved_filters.js';
 import {
-  avatarHtml, buildWeeklySummaryText, escapeHtml, fmtInt, fmtNum,
-  formatKoreanShortDate, formatNextGigText, spotifyButtonHtml,
-  watchButtonHtml, wireAvatarFallbacks, wireSpotifyButtons,
+  buildWeeklySummaryText, escapeHtml, fmtInt,
+  formatNextGigText, wireAvatarFallbacks, wireSpotifyButtons,
 } from '../ui.js';
-import { alertsCarryStars, renderHomeAlertsSummaryHtml } from './today_alerts.js';
-import { fillSavedCard, renderSavedCardShellHtml } from './today_saved.js';
-import { renderVenueSubsHtml } from './venue_subs_view.js';
+import { homeUpcomingHtml, upcomingWithinDays } from '../home_upcoming.js';
+import { mineNewsCardHtml, savedSlotText } from '../mine_news.js';
 import { renderOnboardingStripHtml } from '../components/onboarding_cards.js';
 import { renderEvidenceFooterHtml } from './mine.js';
 import { homeChartRowHtml } from '../home_chart_rows.js';
 import { pickWeeklyTeams, weeklyPicksHtml } from '../home_picks.js';
 import { rankWhyLines, whyFacts } from '../why_rank.js';
 import { updatedLine } from '../venue_filters.js';
+import { seeAllHtml } from '../see_all.js';
 
 const HEADLINE_ALERT_TYPES = [
   ['new_outcome', '새 수상·선정'],
@@ -121,18 +122,14 @@ function renderDebutPreviewHtml(debutData) {
   `;
 }
 
-// 사건 별점(event_stars.csv, 약 2.4MB)은 알림 요약의 별 표시에만 쓰므로 화면을 막지 않고 뒤에서 받는다 (속도 점검 2026-11-28)
-let homeEventStars;           // undefined = 아직, null = 없음, Map = 받음
-
 export async function renderTodayView(root) {
   const asOf = appState.cfg.as_of || appState.dataEnd || '2026-11-28';
-  const [candRows, upcomingRaw, risingRows, debutData, alertsData, eventStarsMap, tuningSummary] = await Promise.all([
+  const [candRows, upcomingRaw, risingRows, debutData, alertsData, tuningSummary] = await Promise.all([
     queryCandidates({ limit: 300 }),
     queryUpcomingGigs({ asOf, days: 14 }),
     queryRisingPreset({ as_of: asOf }).catch(() => []),
     queryDebutCandidates({ as_of: asOf }).catch(() => null),
     loadAlertsJson().catch(() => null),
-    Promise.resolve(homeEventStars === undefined ? null : homeEventStars),
     loadScoreTuningSummary().catch(() => null),   // 근거 줄 '점수 성적' 한 줄 (같은 기준 판 나란히)
   ]);
   // 홈 화면엔 영상이 안 보이므로 영상 표(videos.csv)를 받지 않는다. 브리핑 글의 '새 무대 영상 수'는 복사할 때 채움(app.js digest)
@@ -149,10 +146,6 @@ export async function renderTodayView(root) {
   });
   const nextGigByTeam = buildNextGigByTeam(upcomingRaw);
   const upcomingCandEvents = groupUpcomingEvents(upcomingRaw, candRankMap).filter(ev => ev.hasCandidate);
-  const upcomingCandTeamSet = new Set();
-  for (const ev of upcomingCandEvents) {
-    for (const t of ev.candidateTeams) upcomingCandTeamSet.add(t.team_key);
-  }
 
   const top5 = candRows.slice(0, 5);
   const diff = getSnapshotDiff(candRows);
@@ -192,8 +185,6 @@ export async function renderTodayView(root) {
     ]),
   });
 
-  let upcomingLimit = 5;
-
   const periodLabel = alertsData?.snapshots?.before && alertsData?.as_of
     ? `${alertsData.snapshots.before} ~ ${alertsData.as_of}`
     : (diff.prevDate && diff.latestDate ? `${diff.prevDate} → ${diff.latestDate}` : `기준 ${asOf}`);
@@ -224,11 +215,24 @@ export async function renderTodayView(root) {
   // '이번 주 볼 신인' 이유: 발굴과 같이 상위 100팀에서 드문 이유부터 (why_rank.js)
   // 홈에선 도시 표(660KB)를 따로 받지 않음 — 이미 받았을 때만 '지방 기반'
   const pickWhy = rankWhyLines(candRows.slice(0, 100).map(r => whyFacts(r, appState)), { asOf });
+  // 저장한 조건마다 '새로 맞은 팀' — 홈 '내 목록 소식' 칸에 3줄만 채움 (진짜는 내 목록 › 저장한 필터)
+  async function fillSavedSlots() {
+    const host = root.querySelector('[data-mine-news="saved"]');
+    if (!host) return;
+    const list = listSavedFilters().slice(0, 3);
+    const results = await Promise.all(list.map(it => querySavedNewMatches(it.spec, appState.dataEnd).catch(() => null)));
+    if (!host.isConnected) return;
+    list.forEach((it, i) => {
+      const slot = host.querySelector(`[data-saved-slot="${CSS.escape(it.id)}"]`);
+      if (slot) slot.textContent = savedSlotText(results[i]);
+    });
+  }
+
   function paint() {
     const watchKeys = new Set(getWatchlist().map(w => w.team_key));
     const subVenues = new Set(listVenueSubs());
 
-    // Prioritize upcoming events involving watched teams or subscribed venues
+    // 관심 팀·구독 공연장 무대 먼저 → 7일 안만 (공연 일정 '이번 주'와 같은 범위)
     const prioritizedUpcoming = upcomingCandEvents
       .map((ev, origIdx) => {
         const hasWatched = ev.candidateTeams.some(t => watchKeys.has(t.team_key))
@@ -238,45 +242,12 @@ export async function renderTodayView(root) {
         return { ev, origIdx, hasWatched, isSubVenue, priority };
       })
       .sort((a, b) => (b.priority > 0 ? 1 : 0) - (a.priority > 0 ? 1 : 0) || b.priority - a.priority || a.origIdx - b.origIdx);
+    const weekUpcoming = upcomingWithinDays(prioritizedUpcoming, asOf);
+    const weekTeamCount = new Set(weekUpcoming.flatMap(({ ev }) => ev.candidateTeams.map(t => t.team_key))).size;
 
-    const visUpcoming = prioritizedUpcoming.slice(0, upcomingLimit);
-    const remUpcoming = prioritizedUpcoming.length - visUpcoming.length;
-
-    const headlineHtml = `
-      <section class="home-headline is-secondary" aria-label="이번 주 숫자 요약">
-        <div class="home-headline-top">
-          <div class="home-headline-kicker">
-            <h2 class="home-headline-title">이번 주 숫자</h2>
-            <span class="home-date-tag mono">${escapeHtml(periodLabel)}</span>
-            ${customW ? '<span class="briefing-tag">사용자 가중치</span>' : ''}
-          </div>
-        </div>
-        <p class="home-one-line">${weeklyOneLineHtml}</p>
-        ${snapshotSublineHtml ? `<p class="home-sub-line small muted">${snapshotSublineHtml}</p>` : ''}
-        ${baselineLineHtml(qualityCard)}
-      </section>
-    `;
-
-    const alertsSummaryHtml = renderHomeAlertsSummaryHtml(alertsData, {
-      eventStarsMap,
-      watchKeys,
-      subVenues,
-      limit: 5,
-    });
-    // alerts.json 알림마다 stars 칸이 있으면 별점 파일을 받을 필요가 없다
-    if (homeEventStars === undefined && !alertsCarryStars(alertsData)) {
-      loadEventStars().then(m => {
-        homeEventStars = m || null;
-        const el = root.querySelector('#todayAlertsBlock');
-        if (!m || !el || !root.isConnected) return;
-        el.outerHTML = renderHomeAlertsSummaryHtml(alertsData, { eventStarsMap: m, watchKeys, subVenues, limit: 5 });
-      }).catch(() => { homeEventStars = null; });
-    }
-
-    const venueSubsRaw = renderVenueSubsHtml(alertsData, { title: '구독 공연장 소식' });
-    const venueSubsSectionHtml = venueSubsRaw
-      ? `<div class="home-venue-subs-wrap">${venueSubsRaw}<div class="home-venue-subs-foot"><a class="home-more-link" href="#/mine?tab=venues">구독 공연장 관리 →</a></div></div>`
-      : '';
+    // '이번 주 숫자' — 예전 접힘('위 칸의 자세한 판')에서 브리핑 아래 한 줄로 옮김
+    const numbersHtml = [weeklyOneLineHtml, snapshotSublineHtml].filter(Boolean).join('<span class="home-dot" aria-hidden="true">·</span>')
+      + (customW ? ' <span class="briefing-tag">사용자 가중치</span>' : '');
 
     const chartsPreviewHtml = `
       <section class="home-charts-section" aria-label="차트 맛보기">
@@ -287,9 +258,9 @@ export async function renderTodayView(root) {
                 <h2>떠오르는 5</h2>
                 <span class="block-meta">최근 30일 신호 증가 · 소형 무대 위주</span>
               </div>
-              <a class="home-more-link" href="#/charts/rising">전체 보기 →</a>
             </div>
             ${renderRisingPreviewHtml(risingRows)}
+            ${seeAllHtml('#/charts/rising', '떠오르는 차트에서 모두 보기')}
           </article>
 
           <article class="block home-chart-card">
@@ -298,80 +269,13 @@ export async function renderTodayView(root) {
                 <h2>갓 데뷔 5</h2>
                 <span class="block-meta">${debutTotal > 0 ? `최근 12개월 첫 발매 ${fmtInt(debutTotal)}팀 · 언급 ${fmtInt(debutMent)}팀` : '최근 12개월 첫 발매 신인'}</span>
               </div>
-              <a class="home-more-link" href="#/charts/debut">전체 보기 →</a>
             </div>
             ${renderDebutPreviewHtml(debutData)}
+            ${seeAllHtml('#/charts/debut', '갓 데뷔 차트에서 모두 보기')}
           </article>
         </div>
-
       </section>
     `;
-
-    const upcomingHtml = prioritizedUpcoming.length
-      ? `
-        <section class="block" id="todayUpcomingBlock" aria-label="이번 주 다가오는 공연">
-          <div class="block-head">
-            <div>
-              <h2>이번 주 다가오는 공연</h2>
-              <span class="block-meta">관심 팀·구독 공연장 먼저 · 2주 내 후보 ${fmtInt(upcomingCandTeamSet.size)}팀 · ${fmtInt(prioritizedUpcoming.length)}개 무대</span>
-            </div>
-            <a class="home-more-link" href="#/venues">공연장·달력 보기 →</a>
-          </div>
-          <ul class="upcoming-list">
-            ${visUpcoming.map(({ ev, hasWatched, isSubVenue }) => {
-              const dtLabel = formatKoreanShortDate(ev.signal_date);
-              const multiCand = ev.candidateTeams.length >= 2;
-              const otherNames = ev.otherTeams.slice(0, 3).map(t => t.display_name);
-              const otherMore = ev.otherTeams.length - otherNames.length;
-              const coBillHtml = ev.otherTeams.length > 0
-                ? `<div class="cobill-note"><span class="cobill-lbl">함께 서는 팀</span> ${escapeHtml(otherNames.join(', '))}${otherMore > 0 ? ` 외 ${fmtInt(otherMore)}팀` : ''}</div>`
-                : '';
-              const prioTags = [
-                hasWatched ? '<span class="home-prio-tag">관심 팀</span>' : '',
-                isSubVenue ? '<span class="home-prio-tag">구독 공연장</span>' : '',
-              ].filter(Boolean).join('');
-              return `
-                <li class="upcoming-row${hasWatched || isSubVenue ? ' is-priority' : ''}">
-                  <div class="upcoming-when">
-                    <span class="upcoming-date">${escapeHtml(dtLabel)}</span>
-                    <a class="upcoming-venue inline-venue-link" href="#/venue/${encodeURIComponent(ev.venue)}">${escapeHtml(ev.venue)}</a>
-                    ${prioTags}
-                    ${multiCand ? `<span class="cobill-badge">후보 ${ev.candidateTeams.length}팀 함께 서는 무대</span>` : ''}
-                  </div>
-                  <div class="upcoming-teams-wrap">
-                    <div class="upcoming-teams">
-                      ${ev.candidateTeams.map(t => `
-                        <div class="upcoming-team-chip">
-                          <a class="upcoming-team-link" href="#/team/${encodeURIComponent(t.team_key)}">
-                            ${avatarHtml(t.team_key, t.display_name, 28, { shape: 'circle', genre: t.primary_genre })}
-                            <strong>${escapeHtml(t.display_name)}</strong>
-                            <span class="rank-pill">#${t.rank}</span>
-                          </a>
-                          ${spotifyButtonHtml(t.team_key, true, { iconOnly: true, teamName: t.display_name, slotId: 'todayUpcomingPlayerSlot' })}
-                        </div>
-                      `).join('')}
-                    </div>
-                    ${coBillHtml}
-                  </div>
-                </li>
-              `;
-            }).join('')}
-          </ul>
-          <div class="player-slot" id="todayUpcomingPlayerSlot" data-player-slot></div>
-          ${remUpcoming > 0
-            ? `<div class="more-row" style="margin-top:10px;">
-                 <span>${fmtInt(visUpcoming.length)} / ${fmtInt(prioritizedUpcoming.length)}개 무대</span>
-                 <button type="button" class="btn btn-sm" id="btnMoreUpcoming">${fmtInt(Math.min(10, remUpcoming))}건 더 보기</button>
-               </div>`
-            : (upcomingLimit > 5 && prioritizedUpcoming.length > 5
-                ? `<div class="more-row" style="margin-top:10px;">
-                     <span>전체 ${fmtInt(prioritizedUpcoming.length)}개 무대 표시 중</span>
-                     <button type="button" class="btn btn-sm" id="btnLessUpcoming">접기</button>
-                   </div>`
-                : '')}
-        </section>
-      `
-      : '';
 
     // 수집 이상은 모든 화면 위 배너(app.js)와 '지금 확인할 것'에 이미 있어 홈 아래 띠는 두지 않는다 (2026-12-01 같은 안내 세 번)
 
@@ -379,15 +283,13 @@ export async function renderTodayView(root) {
       <div class="home-page" id="homePageRoot">
         ${homeLayoutHtml({
           brief: briefHtml(briefItems({ alerts: alertsData, health: appState.dataHealth, review: reviewSummary, releases: releaseList,
-            calendar: outcomeCalendar, predictions: predictionIndex, inbox: reviewInbox }), { asOf, updated: updatedLine(appState.meta) }),
+            calendar: outcomeCalendar, predictions: predictionIndex, inbox: reviewInbox }),
+          { asOf, updated: updatedLine(appState.meta), numbersHtml: `<span class="home-date-tag mono">${escapeHtml(periodLabel)}</span> ${numbersHtml}`, extraHtml: baselineLineHtml(qualityCard) }),
           picks: weeklyPicksHtml(pickWeeklyTeams(candRows, alertsData?.alerts || [], asOf), pickWhy),
           onboarding: renderOnboardingStripHtml(),
           charts: chartsPreviewHtml,
-          upcoming: upcomingHtml,
-          saved: renderSavedCardShellHtml(),
-          venueSubs: venueSubsSectionHtml,
-          numbers: headlineHtml,
-          alerts: `<div id="todayAlertsHost">${alertsSummaryHtml}</div>`,
+          upcoming: homeUpcomingHtml({ items: weekUpcoming, teamCount: weekTeamCount }),
+          mineNews: mineNewsCardHtml({ alertsData, watchKeys, subVenues: [...subVenues], saved: listSavedFilters() }),
           footer: renderEvidenceFooterHtml({ extraNote: [tuningSummary?.fairShort, tuningSummary?.festShort].filter(Boolean).join(' · ') }),
         })}
       </div>
@@ -395,10 +297,13 @@ export async function renderTodayView(root) {
 
     wireAvatarFallbacks(root);
     wireSpotifyButtons(root);
-    fillSavedCard(root);
-
-    root.querySelector('#btnMoreUpcoming')?.addEventListener('click', () => { upcomingLimit += 10; paint(); });
-    root.querySelector('#btnLessUpcoming')?.addEventListener('click', () => { upcomingLimit = 5; paint(); });
+    fillSavedSlots();
+    root.querySelector('#homeMineNews')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-saved-apply]');
+      if (!btn) return;
+      const it = listSavedFilters().find(x => x.id === btn.dataset.savedApply);
+      if (it) applySavedFilter(it);
+    });
   }
 
   paint();

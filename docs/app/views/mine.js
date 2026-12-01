@@ -1,7 +1,8 @@
 /**
  * 정보 구조 v2 '내 목록' (#/mine?tab=watch|venues|filters) 도우미:
  * - 상단 탭 바 (관심 팀 · 구독 공연장 · 저장한 필터)
- * - 저장한 필터 조건 요약 & 관리 패널 (이름 바꾸기 · 지우기 · 발굴에서 열기 · 지난 7일 새로 맞은 팀 계산)
+ * - 저장한 필터 조건 요약 & 관리 패널 (이름 바꾸기 · 지우기 · 팀 목록에서 열기 · 지난 7일 새로 맞은 팀 계산)
+ *   — 저장 조건의 진짜 자리(옛 알림 '알림 규칙' 탭의 새 팀 수 미리보기도 이것과 같은 계산이라 여기로 합침, 2026-12-01)
  * - 구독 공연장 빈 상태 / 탭 패널 래퍼 (venue_subs_view.js 재사용)
  */
 import { appState, MINE_TABS } from '../state.js';
@@ -92,7 +93,7 @@ export function renderMineVenuesPanelHtml(alertsData) {
     ${renderVenueSubsHtml(alertsData, { editable: true, title: '구독 중인 공연장' })}
     <div class="mine-sub-foot">
       <a class="btn btn-sm" href="#/venues">공연장 더 둘러보기 →</a>
-      <a class="home-more-link" href="#/alerts">전체 알림 센터 →</a>
+      <a class="home-more-link" href="#/alerts?mine=1">알림에서 내 관심·구독 소식만 보기 →</a>
     </div>
   `;
 }

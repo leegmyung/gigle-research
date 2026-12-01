@@ -87,6 +87,11 @@ const OLD_DATE_DAYS = 30;   // 발표일이 기록 추가일보다 이만큼 이
 const PAST_TYPES = new Set(['past_outcome', 'past_festival_first']);
 const NOT_IMPORTANT_TYPES = new Set(['new_gig', 'new_outcome', ...PAST_TYPES]);
 
+/** 옛 기록을 오늘 되짚어 넣은 알림인가 (이번 주 소식 맛보기에서 뺌 — 알림 '전체'에는 있음) */
+export function isPastAlert(a) {
+  return PAST_TYPES.has(a?.type);
+}
+
 /**
  * 알림 화면 기본 보기('중요한 것')에 넣을 알림인가 — 아직 안 뜬 팀의 발굴 신호.
  * @param {{ type?: string }} a
@@ -230,52 +235,3 @@ export function alertMatchesVenueSub(a, subVenueSet) {
   const ev = Array.isArray(a?.evidence) ? a.evidence : [];
   return ev.some(e => e?.venue && subVenueSet.has(String(e.venue).trim()));
 }
-
-/**
- * 정보 구조 v2 홈(#/home)용 간결 알림 요약 — 별점 → 중요도 순 상위 N줄 + '모두 보기 → #/alerts'.
- * @param {object|null} alertsData
- * @param {{ eventStarsMap: Map|null, watchKeys?: Set<string>, subVenues?: Set<string>, limit?: number }} opts
- */
-export function renderHomeAlertsSummaryHtml(alertsData, {
-  eventStarsMap = null,
-  watchKeys = new Set(),
-  subVenues = new Set(),
-  limit = 5,
-} = {}) {
-  // 옛 정답을 오늘 되짚어 넣은 '과거 기록 추가'는 이번 주 소식이 아니라 홈 요약에서 뺌(알림 센터 '전체'에는 있음)
-  const all = (Array.isArray(alertsData?.alerts) ? alertsData.alerts : []).filter(a => !PAST_TYPES.has(a?.type));
-  if (!alertsData) return '';
-  const foundTotal = Object.values(alertsData.counts_found || {}).reduce((s, n) => s + (Number(n) || 0), 0) || all.length;
-  const head = `
-    <div class="block-head">
-      <div>
-        <h2>알림 요약</h2>
-        <span class="block-meta">별 많은 순 상위 ${fmtInt(Math.min(limit, all.length))}건 · 전체 ${fmtInt(all.length)}건 (찾은 ${fmtInt(foundTotal)}건)</span>
-      </div>
-      <a class="home-more-link" href="#/alerts">모두 보기 →</a>
-    </div>`;
-  if (!all.length) {
-    return `<section class="block home-alerts-block" id="todayAlertsBlock" aria-label="알림 요약">${head}<p class="muted small" style="margin:0;">이번 주 새 알림이 없어요.</p></section>`;
-  }
-
-  const types = alertsData.types && typeof alertsData.types === 'object' ? alertsData.types : {};
-  const sorted = sortAlerts(all, eventStarsMap);
-  const top = sorted.slice(0, limit);
-  const watchCount = all.filter(a => watchKeys.has(a.team_key) || alertMatchesVenueSub(a, subVenues)).length;
-  const note = formatAlertBaselineNote(alertsData);
-
-  return `
-    <section class="block home-alerts-block" id="todayAlertsBlock" aria-label="알림 요약">
-      ${head}
-      ${watchCount > 0 ? `<p class="home-alerts-mine-note small">관심 팀·구독 공연장 관련 알림 <strong>${fmtInt(watchCount)}건</strong>이 포함되어 있어요 · <a href="#/alerts">알림 센터에서 모아 보기 →</a></p>` : ''}
-      <ul class="today-alerts-list">
-        ${top.map(item => alertRowHtml(item, {
-          isWatch: watchKeys.has(item.a.team_key),
-          isSubVenue: alertMatchesVenueSub(item.a, subVenues),
-          typeLabel: types[item.a.type] || item.a.type_label || item.a.type,
-        })).join('')}
-      </ul>
-      <p class="today-alerts-foot muted small">줄을 누르면 근거(날짜·출처)가 펼쳐져요 · 별 많은 순 → 중요도 순${note ? ` · ${escapeHtml(note)}` : ''}</p>
-    </section>`;
-}
-

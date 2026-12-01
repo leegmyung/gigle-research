@@ -7,8 +7,20 @@
 import { escapeHtml } from './util.js';
 
 /**
+ * '#' 칸 = 늘 점수 순위 (2026-12-01 사용자: 이름순일 때 # 이 줄 번호로 보여 헷갈림). 지금 걸러진 목록 안에서 점수 높은 순,
+ * 같은 점수는 먼저 온 팀이 앞, 점수 없는 팀은 맨 뒤.
+ * @param {{team_key:string, score?:number|null}[]} list
+ * @returns {Map<string, number>} team_key → 순위(1부터)
+ */
+export function scoreRanks(list) {
+  const val = r => (r.score === null || r.score === undefined || !Number.isFinite(Number(r.score)) ? -Infinity : Number(r.score));
+  const ordered = (list || []).map((r, i) => ({ r, i })).sort((a, b) => val(b.r) - val(a.r) || a.i - b.i);
+  return new Map(ordered.map(({ r }, i) => [r.team_key, i + 1]));
+}
+
+/**
  * @param {{team_key:string, display_name?:string}} r
- * @param {{idx:number, badgesHtml?:string, subRowHtml?:string, whyTxt?:string, rankDeltaHtml?:string, actHtml?:string, nextGigText?:string}} o
+ * @param {{idx:number, rank?:number, badgesHtml?:string, subRowHtml?:string, whyTxt?:string, rankDeltaHtml?:string, actHtml?:string, nextGigText?:string}} o
  */
 export function candTeamCellHtml(r, o = {}) {
   const name = r.display_name || r.team_key;
@@ -21,7 +33,7 @@ export function candTeamCellHtml(r, o = {}) {
             <div class="row-team-cell">
               <div class="row-team-text">
                 <div class="row-team-name">
-                  <span class="cand-mobile-rank">#${(Number(o.idx) || 0) + 1}</span>
+                  <span class="cand-mobile-rank">#${Number(o.rank) || (Number(o.idx) || 0) + 1}</span>
                   <strong class="cell-truncate" title="${escapeHtml(name)}"><a class="row-team-link" href="#/team/${encodeURIComponent(r.team_key)}">${escapeHtml(name)}</a></strong>
                   ${o.badgesHtml || ''}
                 </div>

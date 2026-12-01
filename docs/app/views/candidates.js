@@ -1,4 +1,4 @@
-import { candTeamCellHtml } from '../cand_row.js';
+import { candTeamCellHtml, scoreRanks } from '../cand_row.js';
 import { rankWhyLines } from '../why_rank.js';
 import { updatedLine } from '../venue_filters.js';
 import {
@@ -1080,6 +1080,7 @@ export async function renderCandidatesView(root) {
       );
     }
 
+    const rankOf = scoreRanks(list);   // '#' = 늘 점수 순위 (이름순·다음 공연순으로 바꿔도)
     list = sortRows(list, appState.candSort.col, appState.candSort.dir);
 
     lastCandCsvSpec = {
@@ -1091,7 +1092,7 @@ export async function renderCandidatesView(root) {
           ? `${r.primary_genre} ${r.genre_rank}/${r.genre_n}`
           : '장르 미정';
         return [
-          idx + 1,
+          rankOf.get(r.team_key) ?? idx + 1,
           r.display_name || r.team_key,
           r.primary_genre || '',
           grTxt,
@@ -1175,7 +1176,8 @@ export async function renderCandidatesView(root) {
         ? `<strong>${fmtNum(r.score, 2)}</strong>`
         : naCell('점수가 아직 계산되지 않았어요');
 
-      const rankDeltaHtml = formatRankDeltaHtml(r.rank_change, idx + 1);
+      const scoreRank = rankOf.get(r.team_key) ?? idx + 1;
+      const rankDeltaHtml = formatRankDeltaHtml(r.rank_change, scoreRank);
       const nameTxt = r.display_name || r.team_key;
 
       const subItems = [];
@@ -1193,9 +1195,9 @@ export async function renderCandidatesView(root) {
 
       return `
         <tr class="clickable" tabindex="0" data-nav-row="1" data-team-key="${escapeHtml(r.team_key)}">
-          <td class="num cand-rank-col"><span class="cand-rank-num">${idx + 1}</span>${rankDeltaHtml}</td>
+          <td class="num cand-rank-col"><span class="cand-rank-num" title="점수 순위">${scoreRank}</span>${rankDeltaHtml}</td>
           <td>${candTeamCellHtml(r, {
-            idx, badgesHtml: `${dormantPill}${unverifiedPill}`, subRowHtml, whyTxt,
+            idx, rank: scoreRank, badgesHtml: `${dormantPill}${unverifiedPill}`, subRowHtml, whyTxt,
             rankDeltaHtml, actHtml: hasAct ? act.html : '', nextGigText: r.next_gig_text,
           })}</td>
           <td class="nowrap cand-genre-rank-col">${genreRankCell}</td>

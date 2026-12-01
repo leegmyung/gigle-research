@@ -52,7 +52,7 @@ export function weeklyPicksHtml(picks, whyByKey = new Map()) {
     <section class="block ux-weekly-picks" aria-label="이번 주 볼 신인">
       <div class="block-head">
         <h2>이번 주 볼 신인 ${picks.length}팀</h2>
-        <a class="small" href="#/teams">팀 목록에서 더 보기 →</a>
+        <a class="small" href="#/teams">팀 목록에서 모두 보기 →</a>
       </div>
       <p class="small muted">후보 점수 순 · 최근 14일 안에 새 신호나 중요한 알림이 있는 팀 먼저</p>
       <ol class="home-chart-list">${rows}</ol>

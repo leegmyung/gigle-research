@@ -442,6 +442,12 @@ export function legacyToNew(pathPart, queryPart) {
     } else {
       next = mode === 'network' ? 'scene' : 'venues';
     }
+  } else if (head === 'alerts' && p.get('tab') === 'rules') {
+    // 메뉴 A안 2단계(2026-12-01): 알림 '알림 규칙' 탭 → 내 목록 › 저장한 필터 (알림 = 받은 알림만)
+    p.delete('tab');
+    p.delete('mine');
+    p.set('tab', 'filters');
+    next = 'mine';
   } else if (head === 'verify' && (!segs[1] || p.has('vtab'))) {
     const vt = p.get('vtab');
     p.delete('vtab');

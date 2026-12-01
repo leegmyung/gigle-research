@@ -2,7 +2,9 @@
  * 정보 구조 v2 '내 목록' (#/mine?tab=watch|venues|filters)
  * - 관심 팀 (표|보드, 상태 변경, 최근 7일 주간 요약, CSV)
  * - 구독 공연장 (venue_subs_view.js 재사용 + 빈 상태)
- * - 저장한 필터 (mine.js — 조건 요약, 이름 변경·삭제, 발굴에서 열기, 지난 7일 새로 맞은 팀)
+ * - 저장한 필터 (mine.js — 조건 요약, 이름 변경·삭제, 팀 목록에서 열기, 지난 7일 새로 맞은 팀)
+ * 2026-12-01 메뉴 A안 2단계: 저장 조건·관심 팀 소식·구독 공연장 소식의 진짜 자리 — 홈은 3줄 맛보기(mine_news.js),
+ * 알림의 옛 '알림 규칙' 탭(#/alerts?tab=rules → 여기 ?tab=filters)은 없앰.
  */
 import {
   appState, getWatchlist, getWatchlistViewMode, setExportContext,
@@ -17,7 +19,8 @@ import { watchSummary, watchSummaryLine } from '../watch_summary.js';
 import { loadEventStars } from '../db_team_extras.js';
 import { listSavedFilters } from '../saved_filters.js';
 import { listVenueSubs } from '../venue_subs.js';
-import { alertsCarryStars, renderWatchWeeklySummaryHtml } from './today_alerts.js';
+import { alertMatchesVenueSub, alertsCarryStars, renderWatchWeeklySummaryHtml } from './today_alerts.js';
+import { mineAlertNoteHtml } from '../mine_news.js';
 import {
   fillMineFiltersMatches, normalizeMineTab, renderEvidenceFooterHtml,
   renderMineFiltersPanelHtml, renderMineTabsHtml, renderMineVenuesPanelHtml,
@@ -317,9 +320,14 @@ export async function renderWatchlistView(root) {
         </div>
       `;
 
+    // 옛 알림 '알림 규칙' 탭의 관심 팀 안내를 여기로 (2026-12-01 메뉴 A안 2단계)
+    const watchSet = new Set(rows.map(r => r.team_key));
+    const subSet = new Set(listVenueSubs());
+    const mineAlertCount = (alertsData?.alerts || []).filter(a => watchSet.has(a.team_key) || alertMatchesVenueSub(a, subSet)).length;
     return `
       ${summary ? renderWatchAnalysisHtml(summary) : ''}
       ${weeklySummaryHtml}
+      ${mineAlertNoteHtml({ watchCount: rows.length, mineAlertCount })}
       ${contentHtml}
       ${hasAnyImg ? '<p class="photo-credit">아티스트 사진 출처: Spotify</p>' : ''}
     `;
@@ -342,7 +350,7 @@ export async function renderWatchlistView(root) {
             <button type="button" class="btn btn-sm ${viewMode === 'table' ? 'btn-active' : ''}" data-wmode="table">표</button>
             <button type="button" class="btn btn-sm ${viewMode === 'board' ? 'btn-active' : ''}" data-wmode="board">보드</button>
            </div>`
-        : '<a class="btn btn-sm" href="#/alerts">알림 센터 →</a>';
+        : '';
     } else if (activeTab === 'venues') {
       leadHtml = venueCount
         ? `구독 중인 공연장 <strong>${fmtInt(venueCount)}곳</strong>의 신인·새 공연 소식을 모아 봐요.`

@@ -13,10 +13,12 @@ test('새 공연(300건)·이미 뜬 팀의 새 정답은 기본 보기에서 �
 });
 
 // 옛 정답을 오늘 되짚어 넣은 것(past_outcome, scripts/build_alerts.py) — 새 소식처럼 보이지 않게
-import { renderHomeAlertsSummaryHtml } from '../../docs/app/views/today_alerts.js';
+import { mineNewsCardHtml } from '../../docs/app/mine_news.js';
+// 2026-12-01 메뉴 A안 2단계: 홈 '알림 요약'은 없애고(알림 화면이 진짜) 관심 팀 소식은 홈 '내 목록 소식' 칸으로 — 같은 규칙을 거기서 검사
+const homeNews = (data, keys) => mineNewsCardHtml({ alertsData: data, watchKeys: new Set(keys) });
 import { easyAlertTypeLabel } from '../../docs/app/easy_terms.js';
 
-test('과거 수상·선정 기록 추가: 기본 보기·홈 알림 요약에서 빠짐, 이름은 쉬운 말', () => {
+test('과거 수상·선정 기록 추가: 기본 보기·홈 내 목록 소식에서 빠짐, 이름은 쉬운 말', () => {
   assert.equal(isImportantAlert({ type: 'past_outcome' }), false);
   const data = {
     as_of: '2026-11-28', types: {},
@@ -25,14 +27,14 @@ test('과거 수상·선정 기록 추가: 기본 보기·홈 알림 요약에�
       { type: 'stage_up', team_key: 'a', name: '에이', date: '2026-11-27', found_on: '2026-11-28', text: '첫 신호 → 여러 곳에서 보임', stars: 3, importance: 50, evidence: [] },
     ],
   };
-  const html = renderHomeAlertsSummaryHtml(data, {});
-  assert.doesNotMatch(html, /cott/);
+  const html = homeNews(data, ['cott', 'a']);
+  assert.doesNotMatch(html, /CJ 튠업/);
   assert.match(html, /에이/);
   assert.equal(easyAlertTypeLabel('past_outcome', {}), '과거 수상·선정 기록 추가');
 });
 
 // 큰 페스티벌 첫 출연(festival_first) — 옛 날짜는 past_festival_first(과거 기록 추가)로 기본 보기·홈 요약에서 빠짐
-test('큰 페스티벌 첫 출연: 이름은 쉬운 말, 옛 기록 추가는 기본 보기·홈 요약에서 빠짐', () => {
+test('큰 페스티벌 첫 출연: 이름은 쉬운 말, 옛 기록 추가는 기본 보기·홈 내 목록 소식에서 빠짐', () => {
   assert.equal(easyAlertTypeLabel('festival_first', {}), '큰 페스티벌 첫 출연');
   assert.equal(easyAlertTypeLabel('past_festival_first', {}), '과거 큰 페스티벌 기록 추가');
   assert.equal(isImportantAlert({ type: 'festival_first' }), true);
@@ -44,7 +46,7 @@ test('큰 페스티벌 첫 출연: 이름은 쉬운 말, 옛 기록 추가는 �
       { type: 'festival_first', team_key: 'f', name: '에프', date: '2026-11-27', found_on: '2026-11-28', text: '큰 페스티벌 첫 출연 — 펜타포트 2026', stars: 4, importance: 55, evidence: [] },
     ],
   };
-  const html = renderHomeAlertsSummaryHtml(data, {});
+  const html = homeNews(data, ['old', 'f']);
   assert.doesNotMatch(html, /옛팀/);
   assert.match(html, /에프/);
 });

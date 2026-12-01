@@ -689,3 +689,56 @@
   outline: 1px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* ---------- 메뉴 A안 2단계 (2026-12-01): 브리핑 아래 '이번 주 숫자' 한 줄 · 내 목록 소식 한 칸 ---------- */
+.hb-numbers {
+  margin: var(--space-3) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  line-height: 1.6;
+}
+.home-brief .home-sub-line { margin: 4px 0 0; }
+
+.hmn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+.hmn-col { min-width: 0; }
+.hmn-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px var(--space-2);
+  margin-bottom: 4px;
+}
+.hmn-head h3 { margin: 0; font-size: var(--text-sm); font-weight: 700; }
+.hmn-all { margin-left: auto; font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.hmn-list { list-style: none; margin: 0; padding: 0; }
+.hmn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.hmn-row:first-child { border-top: 0; }
+.hmn-name { font-weight: 600; }
+.hmn-apply {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.hmn-apply:hover { text-decoration: underline; }
+.hmn-apply:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.hmn-text { color: var(--ink-muted); min-width: 0; overflow-wrap: anywhere; }
+.hmn-empty, .hmn-more { margin: 4px 0 0; }
+
+.mine-alert-note { margin: var(--space-2) 0 var(--space-3); }

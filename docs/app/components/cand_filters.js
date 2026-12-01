@@ -78,6 +78,8 @@ export function presetChartNoteHtml(presetId) {
  * 발굴 프리셋 줄 (docs/ux_simplify_2026-11-28.md ③) — 자주 쓰는 조합 5개 + 내가 담은 조건(저장 필터).
  * 누르면 조건이 걸리고, 다시 누르면 풀린다. 버튼 data- 는 예전 패널 프리셋과 같다(candidates.js 연결 그대로).
  */
+const SAVED_PREVIEW = 5;
+
 export function renderPresetRowHtml({ appState, counts, saved = [], currentHash = '' }) {
   const activeId = activePresetOf(appState);
   const cards = CAND_PRESETS.map((p) => {
@@ -86,14 +88,19 @@ export function renderPresetRowHtml({ appState, counts, saved = [], currentHash 
     const cntHtml = cnt !== null && cnt !== undefined ? `<span class="disc-preset-cnt">${fmtInt(cnt)}</span>` : '';
     return `<span class="disc-preset-item"><button type="button" class="disc-preset${on ? ' is-active' : ''}" data-cand-preset="${p.id}"${p.desc ? ` title="${escapeHtml(p.desc)}"` : ''} aria-pressed="${on ? 'true' : 'false'}"><span class="disc-preset-top"><span class="disc-preset-lbl">${escapeHtml(p.label)}</span>${cntHtml}</span><span class="disc-preset-desc">${escapeHtml(p.desc || '')}</span></button>${infoTip(p.tipTitle, p.tip, { compact: true })}</span>`;
   }).join('');
-  const mine = saved.map((it) => {
+  // 내 조건은 불러오기 단추 5개까지(+ 지금 걸린 조건) — 고치기·지우기·전체는 내 목록 › 저장한 필터 (2026-12-01 메뉴 A안 2단계 D2)
+  const shownSaved = saved.filter((it, i) => i < SAVED_PREVIEW || (currentHash && it.hash === currentHash));
+  const savedLink = saved.length > SAVED_PREVIEW
+    ? `<a class="small disc-saved-manage" href="#/mine?tab=filters">내 목록에서 모두 보기 →</a>`
+    : '<a class="small disc-saved-manage" href="#/mine?tab=filters">내 목록에서 관리 →</a>';
+  const mine = shownSaved.map((it) => {
     const on = currentHash && it.hash === currentHash;
     return `<button type="button" class="disc-saved${on ? ' is-active' : ''}" data-saved-apply="${escapeHtml(it.id)}" aria-pressed="${on ? 'true' : 'false'}" title="담은 조건 적용 — 이름 바꾸기·지우기는 내 목록 › 저장한 필터">★ ${escapeHtml(it.name)}</button>`;
   }).join('');
   return `
     <div class="disc-presets" role="group" aria-label="자주 쓰는 조건">
       <div class="disc-preset-list">${cards}</div>
-      <div class="disc-saved-list"><span class="disc-saved-lbl">내 조건</span>${mine || '<span class="small muted">아직 없음 — 조건을 고른 뒤 ☆ 이 조건 담기</span>'}${saved.length ? '<a class="small disc-saved-manage" href="#/mine?tab=filters">관리</a>' : ''}</div>
+      <div class="disc-saved-list"><span class="disc-saved-lbl">내 조건</span>${mine || '<span class="small muted">아직 없음 — 조건을 고른 뒤 ☆ 이 조건 담기</span>'}${saved.length ? savedLink : ''}</div>
     </div>`;
 }
 

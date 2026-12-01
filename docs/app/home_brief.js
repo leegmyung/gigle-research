@@ -189,18 +189,22 @@ function linkTeamNames(text, teams) {
 
 /**
  * @param {object[]} items briefItems 결과
- * @param {{asOf?:string, updated?:string}} [o] updated = venue_filters.updatedLine (발굴·공연장 탭과 같은 '최근 업데이트' 줄)
+ * @param {{asOf?:string, updated?:string, numbersHtml?:string, extraHtml?:string}} [o] updated = venue_filters.updatedLine (팀 목록·공연장과 같은 '최근 업데이트' 줄)
+ *   numbersHtml = '이번 주 숫자' 한 줄(이미 escape 된 조각, 예전 홈 접힘에서 옮김) · extraHtml = 그 아래 덧붙일 줄(데이터 품질 대비 등)
  */
-export function briefHtml(items, { asOf = '', updated = '' } = {}) {
+export function briefHtml(items, { asOf = '', updated = '', numbersHtml = '', extraHtml = '' } = {}) {
   const rows = (items || []).map(it => {
     // 팀 이름이 이미 링크면 그 팀으로 가는 '팀 보기' 단추는 두지 않는다 (사용자 지시 '이름 누르면 바로, 옆에 뭐 더 두지 말고')
     const goTeam = it.teams?.length && String(it.go?.href || '').startsWith('#/team/');
     const go = goTeam ? '' : `<a class="btn btn-sm hb-go" href="${escapeHtml(it.go.href)}">${escapeHtml(it.go.label)} →</a>`;
+    // 근거와 바로 가기가 같은 곳이면 단추 하나만 (2026-12-01 메뉴 A안 2단계 — 같은 곳으로 가는 링크 두 개 B3)
+    const sameDest = go && it.evidence?.href === it.go?.href;
+    const ev = sameDest ? '' : `<a class="hb-ev" href="${escapeHtml(it.evidence.href)}">${escapeHtml(it.evidence.label)}</a>`;
     return `
       <li class="hb-row is-${escapeHtml(it.tone || 'ok')}" data-brief="${escapeHtml(it.kind)}">
         <span class="hb-dot" aria-hidden="true"></span>
         <span class="hb-text">${linkTeamNames(it.text, it.teams)}</span>
-        <span class="hb-links"><a class="hb-ev" href="${escapeHtml(it.evidence.href)}">${escapeHtml(it.evidence.label)}</a>${go}</span>
+        <span class="hb-links">${ev}${go}</span>
       </li>`;
   }).join('');
   return `
@@ -210,5 +214,7 @@ export function briefHtml(items, { asOf = '', updated = '' } = {}) {
         <span class="block-meta">${escapeHtml([updated, asOf ? `기준 ${asOf}` : ''].filter(Boolean).join(' · '))}</span>
       </div>
       ${rows ? `<ul class="hb-list">${rows}</ul>` : '<p class="small muted hb-empty">지금 확인할 일이 없어요.</p>'}
+      ${numbersHtml ? `<p class="hb-numbers small muted">이번 주 숫자 ${numbersHtml}</p>` : ''}
+      ${extraHtml || ''}
     </section>`;
 }
