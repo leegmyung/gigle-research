@@ -37,6 +37,35 @@ export function easyText(text) {
   return s;
 }
 
+// 검수 웹 확인 글(config/review_web_checks.json note)에 섞인 안쪽 파일·칸 이름 → 쉬운 말 (2026-12-01, 자료는 그대로)
+const WEB_NOTE_TERMS = [
+  [/(?:config\/)?debut_overrides(?:\.json)?\s*에/g, '데뷔 보정표에'],
+  [/(?:config\/)?debut_overrides(?:\.json)?/g, '데뷔 보정표'],
+  [/(?:config\/)?genre_overrides(?:\.json)?\s*에/g, '장르 보정표에'],
+  [/(?:config\/)?genre_overrides(?:\.json)?/g, '장르 보정표'],
+  [/(?:config\/)?artist_aliases(?:\.json)?\s+distinct/g, '같은 팀 이름표에 "다른 팀"으로'],
+  [/(?:config\/)?artist_aliases(?:\.json)?\s*에/g, '같은 팀 이름표에'],
+  [/(?:config\/)?artist_aliases(?:\.json)?/g, '같은 팀 이름표'],
+  [/(?:config\/)?venue_aliases(?:\.json)?/g, '공연장 이름표'],
+  [/(?:config\/)?link_blocklist(?:\.json)?/g, '잘못 붙은 링크 목록'],
+  [/(?:config\/)?record_splits(?:\.json)?/g, '기록 나눔표'],
+  [/\bplatform_ids\b/g, '플랫폼 번호'],
+  [/\bvenue_capacity\b/g, '수용 인원'],
+  [/\bvenue_type\b/g, '공연장 종류'],
+  [/\bconfig\/[a-z_]+\.json\s*에/g, '보정표에'],
+  [/\bconfig\/[a-z_]+\.json/g, '보정표'],
+];
+// '장르 hiphop' 처럼 장르 칸 코드가 글에 그대로 나온 것만 (계정 이름 속 영어는 건드리지 않음)
+const GENRE_CODE_WORDS = { hiphop: '힙합', rock: '록', metal: '메탈', electronic: '일렉트로닉', folk: '포크', rnb: 'R&B', jazz: '재즈', ballad: '발라드' };
+
+/** @param {unknown} text @returns {string} */
+export function easyWebNote(text) {
+  if (text === null || text === undefined) return '';
+  let s = String(text);
+  for (const [re, to] of WEB_NOTE_TERMS) s = s.replace(re, to);
+  return s.replace(/(장르(?: 보정표)?)\s+(hiphop|rock|metal|electronic|folk|rnb|jazz|ballad)\b/g, (_, head, code) => `${head} ${GENRE_CODE_WORDS[code]}`);
+}
+
 /** 알림 종류 코드 → 쉬운 이름 (앱 이름이 자료 파일 이름보다 먼저) */
 export const EASY_ALERT_TYPE_LABELS = Object.freeze({
   new_outcome: '새 수상·선정',

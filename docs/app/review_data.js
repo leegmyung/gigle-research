@@ -4,7 +4,7 @@
  * 순수 부분은 tests/js/review_brief.test.mjs.
  */
 import { escapeHtml, SOURCE_LABELS } from './ui.js';
-import { easyEventText } from './easy_terms.js';
+import { easyEventText, easyWebNote } from './easy_terms.js';
 
 export const REVIEW_CSV = 'lab/data/review_queue.csv';
 export const TODAY_CSV = 'lab/data/review_today.csv';       // 오늘 먼저 볼 20개 (scripts/review_queue.py · review_assist.py)
@@ -116,7 +116,7 @@ export function webCheckHtml(row) {
     if (Array.isArray(parsed)) urls = parsed.filter(u => /^https?:\/\//i.test(String(u || '')));
   } catch (_) { /* 깨진 칸 → 링크 없이 */ }
   const links = urls.map((u, i) => ` <a class="rv-link" href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">본 곳 ${i + 1} ↗</a>`).join('');
-  const note = row.web_note ? ` — ${escapeHtml(row.web_note)}` : '';
+  const note = row.web_note ? ` — ${escapeHtml(easyWebNote(row.web_note))}` : '';   // 안쪽 파일 이름은 쉬운 말로(자료는 그대로)
   return `<div class="small rv-web"><span class="rv-web-tag">웹 검색으로 먼저 확인 (${escapeHtml(row.web_checked)})</span>${note}${links}</div>`;
 }
 
@@ -221,7 +221,7 @@ export function todayRowHtml(r, v) {
     <tr data-rv-row="${escapeHtml(verdictKey(r))}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="num col-fit" data-label="순서">${escapeHtml(r.today_order || '')}</td>
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a><div class="small muted">${escapeHtml(sub)}</div></td>
-      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(easyEventText(r.detail || '', SOURCE_LABELS))}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}</td>
+      <td class="rv-detail" data-label="확인할 것"><strong>${escapeHtml(r.reason_label || '')}</strong> — ${escapeHtml(easyWebNote(easyEventText(r.detail || '', SOURCE_LABELS)))}${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${help ? `<div class="small rv-help">${escapeHtml(help)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}

@@ -50,3 +50,12 @@ test('출처 아이콘: 아는 플랫폼만, 정해진 순서, https 주소만',
   assert.ok(out.every(p => p.abbr));
   assert.deepEqual(platformLinks(null), []);
 });
+
+test("이미 수상·선정을 받은 팀은 순위표(상위 300 스냅샷)에서 빠지므로 '300위 밖' 대신 그 이유를 (2026-12-01 포져군단 7.20점)", () => {
+  const t = keyStatTiles({ scored: { score: 7.2, had_outcome: true }, rank: null })[0];
+  assert.equal(t.value, '7.20');
+  assert.equal(t.sub, '수상·선정 팀 — 순위 제외');
+  // 순위가 있으면 그대로, 수상 기록 없으면 예전 문구
+  assert.equal(keyStatTiles({ scored: { score: 7.2, had_outcome: true }, rank: 5 })[0].sub, '#5');
+  assert.equal(keyStatTiles({ scored: { score: 1, had_outcome: false }, rank: null })[0].sub, '300위 밖');
+});

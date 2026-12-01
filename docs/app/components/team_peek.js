@@ -94,7 +94,7 @@ function headHtml(key, d) {
           <strong class="peek-name">${escapeHtml(name)}</strong>
           <div class="peek-facts">
             ${d.stage !== null && d.stage !== undefined ? stageBadgeHtml(d.stage, { short: true }) : ''}
-            ${d.rank ? `<span class="peek-fact">#${fmtInt(d.rank)}${delta}</span>` : '<span class="peek-fact muted">300위 밖</span>'}
+            ${d.rank ? `<span class="peek-fact">#${fmtInt(d.rank)}${delta}</span>` : `<span class="peek-fact muted">${d.scored?.had_outcome ? '수상·선정 팀 — 순위 제외' : '300위 밖'}</span>`}
             ${genre && genre !== '미분류' ? `<span class="peek-fact">${escapeHtml(genre)}${genreConfidenceBadgeHtml(key)}</span>` : ''}
             ${d.city ? `<span class="peek-fact">${escapeHtml(d.city)}</span>` : ''}
           </div>

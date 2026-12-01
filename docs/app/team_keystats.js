@@ -17,9 +17,12 @@ const PLATFORMS = [
   { key: 'genie', label: '지니', abbr: 'G' },
 ];
 
-function rankSub(rank, weekChange) {
+// 순위표(상위 300 스냅샷, scripts/lab_snapshot.py)는 이미 수상·선정을 받은 팀을 뺀다(candidates.sql only_no_outcome)
+const OUTCOME_EXCLUDED = '수상·선정 팀 — 순위 제외';
+
+function rankSub(rank, weekChange, hadOutcome = false) {
   const r = num(rank);
-  if (r === null) return '300위 밖';
+  if (r === null) return hadOutcome ? OUTCOME_EXCLUDED : '300위 밖';
   const ch = num(weekChange) || 0;
   const delta = ch > 0 ? ` · 지난주보다 ▲${ch}` : ch < 0 ? ` · 지난주보다 ▼${-ch}` : '';
   return `#${r}${delta}`;
@@ -45,7 +48,7 @@ export function keyStatTiles({ scored = null, rank = null, weekChange = 0, video
   return [
     {
       key: 'score', label: '발굴 점수', value: score === null ? null : score.toFixed(2),
-      sub: rankSub(rank, weekChange), src: 'Gigle',
+      sub: rankSub(rank, weekChange, Boolean(scored?.had_outcome)), src: 'Gigle',
       tip: '공연·선정·매거진 신호를 합친 점수와 후보 순위 (검증 › 점수 신뢰도에서 정의)',
     },
     {

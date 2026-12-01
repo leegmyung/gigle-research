@@ -5,7 +5,7 @@
  */
 import { appState } from '../state.js';
 import { escapeHtml, fmtInt, SOURCE_LABELS } from '../ui.js';
-import { easyEventText, easyText } from '../easy_terms.js';
+import { easyEventText, easyText, easyWebNote } from '../easy_terms.js';
 import {
   freshVerdicts, groupByReason, linksHtml, machineBadgeHtml, webCheckHtml, visibleGroupRows, loadReviewQueue, loadReviewSample, loadReviewToday, readVerdicts, saveVerdict, todayEta, todayRowHtml,
   subjectHref, verdictControlsHtml, verdictEntries, verdictHelp, verdictKey, verdictsCsv, withSampleRows,
@@ -21,12 +21,12 @@ function toast(msg) {
 function rowHtml(r, v, uploaded = {}) {
   const sub = [r.rank ? `후보 ${fmtInt(Number(r.rank))}위` : '', r.is_outcome === '1' ? '수상·선정 팀' : ''].filter(Boolean).join(' · ');
   const k = verdictKey(r);
-  const tip = [r.detail, r.summary, verdictHelp(r.reason)].filter(Boolean).join('\n');
+  const tip = [easyWebNote(r.detail), r.summary, verdictHelp(r.reason)].filter(Boolean).join('\n');
   const up = v?.verdict || v?.memo ? uploaded[k] === verdictSig(v) : false;
   return `
     <tr data-rv-row="${escapeHtml(k)}" class="${v?.verdict ? 'is-done' : ''}">
       <td class="col-name" data-label="팀"><a href="${subjectHref(r)}"><strong>${escapeHtml(r.display_name || r.team_key)}</strong></a>${sub ? `<div class="small muted">${escapeHtml(sub)}</div>` : ''}</td>
-      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyEventText(r.detail, SOURCE_LABELS))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}${r.auto_rule ? `<div class="small rv-auto">${escapeHtml(r.auto_rule)}</div>` : ''}</td>
+      <td class="rv-detail" data-label="확인할 것" title="${escapeHtml(tip)}"><span class="why-clamp">${escapeHtml(easyWebNote(easyEventText(r.detail, SOURCE_LABELS)))}</span>${r.summary ? `<div class="small muted rv-summary">${escapeHtml(r.summary)}</div>` : ''}${machineBadgeHtml(r)}${webCheckHtml(r)}${r.auto_rule ? `<div class="small rv-auto">${escapeHtml(r.auto_rule)}</div>` : ''}</td>
       <td class="rv-links" data-label="근거">${linksHtml(r)}</td>
       <td class="rv-act" data-label="검수">
         ${verdictControlsHtml(r, v)}${up ? '<span class="rv-up-tag" title="검수 결과 이슈로 올렸어요">올림</span>' : ''}

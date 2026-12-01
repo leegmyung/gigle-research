@@ -68,3 +68,18 @@
 CSS: `docs/app/css/ux.css`
 테스트: `tests/js/ux_terms.test.mjs` · `team_story.test.mjs` · `venue_flow.test.mjs` · `help_content.test.mjs`
 문서: `README.md`('앱 화면' 표에 팀 비교 줄 + 이 메모 링크)
+
+## 데이터 목록 처리 (2026-12-01 오후)
+
+| 항목 | 알아낸 것 | 한 것 |
+|---|---|---|
+| 포져군단 '점수 7.20인데 300위 밖' | **버그 아님.** 순위표(매일 상위 300 스냅샷, `scripts/lab_snapshot.py` → `candidates.sql` 의 `only_no_outcome`)는 이미 수상·선정을 받은 팀을 뺀다. 포져군단은 펜타포트 슈퍼루키 본선(2026-05-18, 센 정답 B)이 있어 빠짐 | 화면 글만 바꿈: 순위가 없고 수상·선정 기록이 있으면 '300위 밖' 대신 **'수상·선정 팀 — 순위 제외'** (`team_keystats.js` — 팀 머리·비교 표, `components/team_peek.js` — 미리보기) + 테스트 |
+| RAPBEAT / 랩비트 페스티벌 | **같은 페스티벌.** 2024 10주년 뒤 2025 쉬고 2026 서울랜드 → 문화비축기지로 옮겨 다시 열림. 'RAPBEAT'·'RAPBEAT 랩비트'(둘 다 2026-06-20~21 문화비축기지)·'랩비트 페스티벌'(2021~2023 서울랜드)이 3줄로 갈라져 있었음 | 수집기 묶음 규칙에 별칭(`collect_festivallife.py` `KEY_ALIASES`) + 테스트, 카탈로그를 저장된 글 목록으로 다시 만듦(인터넷 안 씀) → 한 줄·회차 2021·2022·2023·2026 (103 → 101곳). 근거: [나무위키 RAPBEAT](https://namu.moe/w/RAPBEAT), [NOL 티켓 RAPBEAT 2026](https://nol.yanolja.com/ticket/products/26002280), [블로그(서울랜드→문화비축기지)](https://dategom.com/?p=27000) |
+| 히어로 락 페스티벌 / 인천 | **다른 행사(같은 브랜드).** 서울(서울히어로락페스티벌, 4/25~26 문화비축기지)과 인천(12/18~20 송도컨벤시아)이 같은 해 따로 열림 | 묶지 않음(같은 해 회차라 묶으면 한 칸에 겹침) + 묶지 않는다는 테스트. 근거: [twig24 서울 1차 라인업](https://www.twig24.com/news/2026/02/13/20260213500219), [스포츠경향 인천 일자별 라인업](https://sports.khan.co.kr/en/article/202610281155007). 서울 회차 날짜가 비어 있는 건 페스티벌라이프 글 본문에 날짜가 없어서(카탈로그는 글에서 다시 만들어 손으로 넣으면 지워짐) — 남김 |
+| 검수 웹 확인 글의 파일 이름 | 'config/debut_overrides.json 에 넣음', 'artist_aliases 반영', '장르 hiphop', 'platform_ids' 등이 화면에 그대로 | 표시만 쉬운 말로(`easy_terms.js` `easyWebNote` — 데뷔 보정표·장르 보정표·같은 팀 이름표·공연장 이름표·플랫폼 번호·장르 힙합 …, 계정 이름 속 영어는 그대로) → 검수 화면 '확인할 것'·웹 확인 줄·말풍선 (`review_data.js`·`views/review.js`) + 테스트. 자료 파일은 그대로 |
+| 포져군단 프로필 첫 발매 빈칸 | 멜론 프로필이 없어(profile_status unknown) 팀 표 첫 발매가 비어 있음. **첫 발매 힌트(`docs/lab/data/debut_hints.csv`)엔 이미 2024-05-30**(벅스 앨범·포크라노스 발매, press). 웹도 2024년 5월 EP 'POSER! kick! punk!' 데뷔([TMRW](https://tmrwmagazine.com/storage/articles/2631/index.html?v=2)) | 넣지 않음 — 첫 발매 힌트는 벅스 수집에서 자동으로 만들어져 손으로 넣는 곳이 없고, 팀 표 첫 발매로 들어가는 길은 debut_overrides(사람이 확인한 데뷔일, 신인 판정 바로잡기용)뿐. 첫 포착일도 2024-05-30이라 신인 판정은 그대로. 화면은 오전에 신호 기준으로 채움(같은 날짜) |
+| 페스티벌 표에 2020 칸 없음 | 라인업 표는 2021년부터 모았고(2018·2019는 DMZ 신호 기록만), 2020은 코로나로 대부분 취소(예: KB 랩비트 2020 취소 공지) | 남김 — 화면 버그 아님 |
+| 공연장 '누에 nué' 지역이 '서울'만 | 공연장 목록에 주소·구가 비어 있었음(예전 이름 검색 좌표는 다른 곳이라 지운 상태) | `config/venues_kr.json` 에 구 '용산구'·주소 '서울 용산구 이태원로27가길 45 2·3층' + 근거 2곳([RA 행사 페이지](https://ra.co/events/2515524), [EDM 디렉터리](https://edmdancedirectory.com/venues/nue-seoul-seoul)). 좌표는 다음 주소 지오코딩 때 |
+| 공연장 '크기 모름' 485곳 | 수용 인원 공개 근거가 없는 곳 | 남김 — 틀린 값보다 빈칸 |
+
+화면용 페스티벌 자료(`docs/lab/data/festival_profiles.json`)는 다음 적재 때 묶인 카탈로그로 다시 만들어져요(적재는 코디네이터 몫이라 돌리지 않음).

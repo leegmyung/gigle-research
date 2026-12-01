@@ -115,6 +115,11 @@ def parse_post(page: str) -> dict:
     return {"dates": dates, "venue": venue, "poster_images": posters}
 
 
+# 이름이 아예 다른 같은 페스티벌 (키 → 대표 키). 근거는 웹 확인 2곳 이상.
+#   RAPBEAT = 랩비트 페스티벌: 2024 10주년 뒤 2025 쉬고 2026 서울랜드 → 문화비축기지로 옮겨 다시 열림 (2026-12-01 확인)
+KEY_ALIASES = {"rapbeat": "랩비트페스티벌", "랩비트": "랩비트페스티벌"}
+
+
 def festival_key(name: str) -> str:
     """같은 페스티벌의 띄어쓰기·대소문자·기호 차이를 하나로 (예: '인천 펜타포트 락 페스티벌' = '인천펜타포트락페스티벌')."""
     if re.search(r"[가-힣]", name) and re.search(r"[A-Za-z]{3,}", name):
@@ -122,7 +127,8 @@ def festival_key(name: str) -> str:
         if len(hangul) >= 3:
             name = hangul
     k = re.sub(r"[\s\-·_&'\"!?,.:()\[\]]", "", name).lower()
-    return k.replace("록", "락").replace("페스타", "페스티벌").replace("festival", "페스티벌")
+    k = k.replace("록", "락").replace("페스타", "페스티벌").replace("festival", "페스티벌")
+    return KEY_ALIASES.get(k, k)
 
 
 def build_catalog(posts: Iterable[dict], years: Sequence[int] = YEARS) -> Dict[str, dict]:

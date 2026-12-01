@@ -42,6 +42,14 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(cf.festival_key("인천 펜타포트 락 페스티벌"), cf.festival_key("인천펜타포트락페스티벌"))
         self.assertEqual(cf.festival_key("그랜드민트페스티벌"), cf.festival_key("그랜드 민트 페스티벌"))
 
+    def test_festival_key_aliases_same_festival_names(self):
+        """RAPBEAT = 랩비트 페스티벌 (2026 문화비축기지로 옮긴 같은 행사, 2026-12-01 웹 확인 2곳) — 한 줄로."""
+        k = lambda t: cf.festival_key(cf.parse_title(t)[0])
+        self.assertEqual(k("RAPBEAT 2026 - 최종 라인업"), k("랩비트 페스티벌 2023 - 1차 라인업"))
+        self.assertEqual(k("RAPBEAT 랩비트 2026 - 2차 라인업"), k("랩비트 페스티벌 2022 - 2차 라인업"))
+        # 서울(4월 문화비축기지)·인천(12월 송도컨벤시아)은 같은 해 따로 열리는 다른 행사 → 묶지 않음
+        self.assertNotEqual(k("히어로 락 페스티벌 2026 - 최종 라인업"), k("히어로 락 페스티벌 2026 인천 - 2차 라인업 및 티켓오픈"))
+
 
 class CatalogTest(unittest.TestCase):
     def test_group_by_festival_and_year(self):

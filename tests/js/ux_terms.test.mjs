@@ -67,3 +67,16 @@ test('점수 기여 글: 맥락 매거진·발굴 매거진 → 큰 매거진·�
   assert.equal(easyText('수상 팀과 같은 무대 2.0 · 맥락 매거진 1.0'), '수상 팀과 같은 무대 2.0 · 큰 매거진 1.0');
   assert.equal(easyText('발굴 매거진 1.0'), '신인 소개 매체 1.0');
 });
+
+test('검수 웹 확인 글: 안쪽 파일·칸 이름 → 쉬운 말, 계정 이름(lur_band)은 그대로 (2026-12-01, 표시만)', async () => {
+  const { easyWebNote } = await import('../../docs/app/easy_terms.js');
+  assert.equal(easyWebNote('2024-09-26(멜론·벅스)을 config/debut_overrides.json 에 넣음'), '2024-09-26(멜론·벅스)을 데뷔 보정표에 넣음');
+  assert.equal(easyWebNote('데뷔 2018년, 근거 2곳 → debut_overrides 반영'), '데뷔 2018년, 근거 2곳 → 데뷔 보정표 반영');
+  assert.equal(easyWebNote('장르 hiphop → config/genre_overrides.json (힙합 그룹)'), '장르 힙합 → 장르 보정표 (힙합 그룹)');
+  assert.equal(easyWebNote('계정 @lur_band 하나를 씀 → artist_aliases 에 별칭으로 반영'), '계정 @lur_band 하나를 씀 → 같은 팀 이름표에 별칭으로 반영');
+  assert.equal(easyWebNote('확인 후 platform_ids not'), '확인 후 플랫폼 번호 not');
+  assert.equal(easyWebNote('venue_aliases · venue_capacity · link_blocklist · record_splits'), '공연장 이름표 · 수용 인원 · 잘못 붙은 링크 목록 · 기록 나눔표');
+  assert.equal(easyWebNote('config/other_table.json 고침'), '보정표 고침');
+  assert.equal(easyWebNote('개인 공연과 밴드는 따로 → artist_aliases distinct 반영'), '개인 공연과 밴드는 따로 → 같은 팀 이름표에 "다른 팀"으로 반영');
+  assert.equal(easyWebNote(null), '');
+});
