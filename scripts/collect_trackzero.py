@@ -29,6 +29,7 @@ from typing import Dict, List, Sequence, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect_webzines as cw  # noqa: E402
 from csv_schema import TABLES  # noqa: E402
+import run_log  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -196,6 +197,7 @@ def main() -> int:
         done.append(p["seq"])
     path = write_rows(rows, RAW_DIR, today) if rows else None
     save_state(STATE_PATH, mark_seen(state, done, ids, today))
+    run_log.record_run(SOURCE, "raw_press", len(rows), today)   # 새 글 0건인 조용한 날도 '잘 돈 날' (목록 읽기 실패는 위에서 return 1)
     kinds: Dict[str, int] = {}
     for r in rows:
         kinds[r["pick_label"]] = kinds.get(r["pick_label"], 0) + 1

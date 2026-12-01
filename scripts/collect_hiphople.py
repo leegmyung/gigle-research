@@ -29,6 +29,7 @@ from typing import List, Optional, Sequence, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect_webzines as cw  # noqa: E402
 from collect_gigs import parse_repl_output  # noqa: E402
+import run_log  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -286,9 +287,13 @@ def read_pages(pages: Sequence[int]) -> Optional[List[dict]]:
 
 # ---------- 실행 ----------
 
-def collect(start_page: int, max_pages: int, since: str, state: dict, read=read_pages) -> Tuple[List[dict], int]:
-    """start_page 부터 최대 max_pages 쪽 읽기. (새 글, 다음에 읽을 쪽)."""
+def collect(start_page: int, max_pages: int, since: str, state: dict, read=read_pages,
+            stats: Optional[dict] = None) -> Tuple[List[dict], int]:
+    """start_page 부터 최대 max_pages 쪽 읽기. (새 글, 다음에 읽을 쪽).
+    stats 를 주면 stats['pages_read'] = 글 목록을 실제로 읽은 쪽 수 (0 이면 읽기 실패 — 조용한 날과 구분)."""
     fresh_all: List[dict] = []
+    if stats is not None:
+        stats["pages_read"] = 0
     page, end = start_page, start_page + max_pages
     while page < end:
         got = read(list(range(page, min(page + PAGES_PER_CALL, end))))
@@ -300,6 +305,8 @@ def collect(start_page: int, max_pages: int, since: str, state: dict, read=read_
             if not items:                       # 빈 쪽·오류 = 목록 끝이거나 실패 → 멈춤 (다음 실행이 이 쪽부터)
                 stop = True
                 break
+            if stats is not None:
+                stats["pages_read"] += 1
             fresh, too_old = select_new(items, state, since)
             fresh_all += fresh
             page = res["page"] + (0 if too_old else 1)   # 기준일 경계 쪽은 다음에도 이 쪽부터 (계속 돌려도 쪽 번호가 밀리지 않게)
@@ -371,7 +378,12 @@ def main(argv: Sequence[str]) -> int:
                    else (now.date() - timedelta(days=FIRST_RUN_DAYS))).isoformat()
         since, start = args.since or default, 1
     print(f"힙합엘이 국내 뉴스: {start}쪽부터 최대 {args.max_pages}쪽, {since} 이후", file=sys.stderr)
-    fresh, next_page = collect(start, args.max_pages, since, state)
+    stats: dict = {}
+    fresh, next_page = collect(start, args.max_pages, since, state, stats=stats)
+    if not stats.get("pages_read"):
+        # 목록을 한 쪽도 못 읽음 = 실패. 예전엔 '✅ 새 글 0건'으로 적고 마지막 실행일을 옮겨 성공처럼 보였다 (2026-12-01)
+        print(f"⚠️ 힙합엘이 목록을 한 쪽도 못 읽었어요 ({start}쪽부터) → 상태는 그대로, 다음 실행에 다시")
+        return 1
     append_items(ITEMS_LOG, fresh)
     rows, unparsed = items_to_rows(fresh, now.replace(microsecond=0).isoformat())
     path = write_rows(rows, RAW_DIR, today) if rows else None
@@ -380,6 +392,8 @@ def main(argv: Sequence[str]) -> int:
     state = mark_seen(state, [it["id"] for it in fresh],
                       backfill_next_page=next_page if args.backfill else None, today=today)
     save_state(STATE_PATH, state)
+    if not args.backfill:
+        run_log.record_run(SOURCE, "raw_press", len(rows), today)   # 새 글 0건인 조용한 날도 '잘 돈 날'
     print(f"✅ 새 글 {len(fresh)}건 → {len(rows)}행" + (f" → {path.relative_to(ROOT)}" if path else "")
           + f" · 발매 형식 아님 {len(unparsed)}건" + (f" · 다음 과거 쪽 {next_page}" if args.backfill else ""))
     return 0

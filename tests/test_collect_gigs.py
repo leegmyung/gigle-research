@@ -347,3 +347,41 @@ class SitemapHistoryTest(unittest.TestCase):
         self.assertNotIn("https://www.indiego.co.kr/events/1500", fetched)          # 이미 받은 공연은 안 연다
         self.assertEqual([r["artist_text"] for r in rows], ["가상밴드"])             # 예정 공연(1700)은 매일 수집이 맡음
         self.assertEqual((st["ids"], st["skipped_seen"], st["fetched"], st["future"]), (3, 1, 2, 1))
+
+
+class EmptyListIsFailureTest(unittest.TestCase):
+    """2026-11-28: 인터넷이 끊겨 목록이 0건인데 '✅ indiego: 목록 0건 … → 0행'으로 성공처럼 적혔다.
+    인디고·인디스트릿 다가오는 공연 목록은 늘 수십 건이라, 0건이거나 상세를 하나도 못 읽으면 실패로 본다."""
+
+    def _with(self, listed, details):
+        old = (cg.list_gig_urls, cg._details_with_retry)
+        cg.list_gig_urls = lambda site, a, b: listed
+        cg._details_with_retry = lambda site, batch: details
+        return old
+
+    def _restore(self, old):
+        cg.list_gig_urls, cg._details_with_retry = old
+
+    def test_empty_list_raises(self):
+        old = self._with([], None)
+        try:
+            with tempfile.TemporaryDirectory() as d, self.assertRaises(RuntimeError):
+                cg.collect_site("indiego", 7, Path(d))
+        finally:
+            self._restore(old)
+
+    def test_all_detail_batches_failed_raises(self):
+        old = self._with(["https://www.indiego.co.kr/events/1"], None)
+        try:
+            with tempfile.TemporaryDirectory() as d, self.assertRaises(RuntimeError):
+                cg.collect_site("indiego", 7, Path(d))
+        finally:
+            self._restore(old)
+
+    def test_main_exit_code_on_empty_list(self):
+        old = self._with([], None)
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(cg.main(["--site", "indiego", "--out", d]), 1)
+        finally:
+            self._restore(old)

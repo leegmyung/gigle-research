@@ -27,6 +27,7 @@ from pathlib import Path
 from collect_gigs import run_repl
 from csv_schema import TABLES
 import insta_lineup
+import run_log
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "insta_accounts.json"
@@ -309,6 +310,7 @@ def collect(check_all=False, history=False, limit=None, offset=0):
                                                           limit=MAX_ACCOUNTS_PER_RUN, zero_streak=state["zero_streak"])
     pending, review, report = [], [], []
     walls = {"total": 0, "streak": 0}
+    read_ok = 0                                  # 실제로 읽힌 계정 수 (하나라도 있으면 '잘 돈 날')
     written = {"path": None, "rows": 0}
     written_keys: set = set()
 
@@ -352,6 +354,7 @@ def collect(check_all=False, history=False, limit=None, offset=0):
                 report.append(f"❌ @{handle}: 계정이 없거나 볼 수 없음 → config 확인 필요")
                 continue
             got, unparsed, ids = result
+            read_ok += 1
             pending.extend(got)
             review.extend(unparsed)
             state["seen"][handle] = (seen + [i for i in ids if i not in seen])[-SEEN_KEEP:]
@@ -364,6 +367,8 @@ def collect(check_all=False, history=False, limit=None, offset=0):
             time.sleep(ACCOUNT_PAUSE_SEC)
     finally:
         flush()                                  # 끝났든 도중에 멈췄든 받은 만큼은 남긴다
+    if read_ok and not history:
+        run_log.record_run("instagram", "raw_press", written["rows"], today)   # 새 글 0개여도 읽힌 날은 남김 (전부 막힌 날은 안 남김)
     if walls["total"]:
         report.append(f"⚠️ 인스타 로그인 벽 {walls['total']}계정 — 이번엔 확인 못 함(0개로 안 셈), 다음 실행에 다시 봄")
     return written["path"], written["rows"], len(review), report

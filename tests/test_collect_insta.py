@@ -346,3 +346,33 @@ class LoginWallTest(unittest.TestCase):
         text = "\n".join(report)
         self.assertIn("로그인 벽", text)
         self.assertIn("멈춤", text)
+
+    def test_run_log_only_when_some_account_was_read(self):
+        """잘 읽힌 계정이 하나라도 있으면 run_log 에 남기고(새 글 0개여도), 전부 막힌 날은 안 남긴다."""
+        import json as _json
+        import tempfile as _tf
+        import run_log
+        accounts = [{"handle": f"b{i}", "role": "magazine", "every_days": 1} for i in range(3)]
+
+        def run(fake):
+            with _tf.TemporaryDirectory() as d:
+                d = Path(d)
+                cfg, log = d / "cfg.json", d / "collect_runs.json"
+                cfg.write_text(_json.dumps({"accounts": accounts}), encoding="utf-8")
+                old = (ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account, run_log.RUN_LOG)
+                ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account, run_log.RUN_LOG = cfg, d / "s.json", d, fake, log
+                try:
+                    ci.collect()
+                finally:
+                    ci.CONFIG, ci.STATE, ci.RAW_DIR, ci._collect_account, run_log.RUN_LOG = old
+                return _json.loads(log.read_text(encoding="utf-8")) if log.exists() else {}
+
+        def quiet(handle, *a, **kw):
+            return [], [], []
+
+        def walled(handle, *a, **kw):
+            raise ci.LoginWall(handle)
+
+        self.assertEqual(run(quiet)["instagram(raw_press)"]["last_rows"], 0)
+        self.assertEqual(run(walled), {})
+

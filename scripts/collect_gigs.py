@@ -271,6 +271,8 @@ def collect_site(site, days, out_dir):
     now = datetime.now(KST).replace(microsecond=0)
     first_day, last_day = f"{now:%Y-%m-%d}", f"{now + timedelta(days=days):%Y-%m-%d}"
     urls = list_gig_urls(site, first_day, last_day)
+    if not urls:   # 다가오는 공연 목록은 늘 수십 건 — 0건은 사이트·aside·인터넷 문제 (2026-11-28 '✅ 목록 0건' 오판)
+        raise RuntimeError("공연 목록이 0건 — 페이지를 못 읽었어요 (aside·인터넷·사이트 확인)")
     rows, stats = [], {"listed": len(urls), "in_window": 0, "no_performer": 0, "failed": 0}
     for i in range(0, len(urls), BATCH_SIZE):
         batch = urls[i:i + BATCH_SIZE]
@@ -289,6 +291,8 @@ def collect_site(site, days, out_dir):
             stats["no_performer"] += 0 if new_rows else 1
             rows.extend(new_rows)
         print(f"  {site}: {min(i + BATCH_SIZE, len(urls))}/{len(urls)} 확인", file=sys.stderr)
+    if stats["failed"] >= len(urls):
+        raise RuntimeError(f"상세 {len(urls)}건을 하나도 못 읽었어요 (aside·인터넷 확인)")
     path = write_csv(rows, out_dir, site, first_day) if rows else None
     return path, len(rows), stats
 

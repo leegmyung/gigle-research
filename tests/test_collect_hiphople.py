@@ -261,6 +261,16 @@ class CollectLoopTest(unittest.TestCase):
         fresh, nxt = ch.collect(7, 2, "2026-01-01", {"seen": []}, read=lambda batch: None)
         self.assertEqual((fresh, nxt), ([], 7))
 
+    def test_stats_tell_failed_read_from_quiet_day(self):
+        """읽기 실패로 0건인지, 읽었는데 새 글이 0건인지 구분 — 실패를 '✅ 새 글 0건'으로 적지 않게 (2026-12-01)."""
+        failed = {}
+        ch.collect(7, 2, "2026-01-01", {"seen": []}, read=lambda batch: None, stats=failed)
+        self.assertEqual(failed["pages_read"], 0)
+        quiet = {}
+        fake = lambda batch: [{"page": p, "status": 200, "html": LIST_HTML} for p in batch]   # noqa: E731
+        fresh, _ = ch.collect(5, 10, "2030-01-01", {"seen": []}, read=fake, stats=quiet)   # 전부 기준일보다 오래됨
+        self.assertEqual((fresh, quiet["pages_read"]), ([], 1))
+
 
 class GuardTest(unittest.TestCase):
     def test_evening_window_blocked(self):

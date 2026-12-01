@@ -382,3 +382,39 @@ class GenreTest(unittest.TestCase):
             self.assertEqual(saved["v1"]["checked_at"], "2026-11-28")   # 장르 없음도 '봤음'으로 남김(다시 안 받게)
             self.assertEqual(cw.load_genre_reference(ref)["m1"], "포크")
             self.assertEqual(cw.load_genre_reference(Path(d) / "없음.csv"), {})
+
+
+class RunLogTest(unittest.TestCase):
+    """조용한 날(새 글 0개)도 잘 돈 매체는 run_log 에 남겨 '출처별 마지막 수집'이 이틀 뒤 경고하지 않게.
+    실패한 매체(weiv 403 등)는 안 남겨 그대로 오래된 것으로 보이게 (2026-12-01)."""
+
+    def test_quiet_outlet_recorded_failed_outlet_not(self):
+        import json as _json
+        import urllib.error
+        import run_log
+
+        def quiet(cfg, since):
+            return iter([])
+
+        def forbidden(cfg, since):
+            raise urllib.error.URLError("HTTP Error 403: Forbidden")
+
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            cfg = d / "webzines.json"
+            cfg.write_text(_json.dumps({"outlets": {"izm": {"name": "IZM", "enabled": True},
+                                                    "weiv": {"name": "weiv", "enabled": True}}}), encoding="utf-8")
+            old = (cw.CONFIG, cw.STATE, cw.RAW_DIR, dict(cw.FETCHERS), run_log.RUN_LOG)
+            cw.CONFIG, cw.STATE, cw.RAW_DIR, run_log.RUN_LOG = cfg, d / "seen.json", d, d / "collect_runs.json"
+            cw.FETCHERS.update({"izm": quiet, "weiv": forbidden})
+            try:
+                report = cw.collect()
+            finally:
+                cw.CONFIG, cw.STATE, cw.RAW_DIR, fetchers, run_log.RUN_LOG = old
+                cw.FETCHERS.clear()
+                cw.FETCHERS.update(fetchers)
+            runs = _json.loads((d / "collect_runs.json").read_text(encoding="utf-8"))
+        self.assertIn("izm(raw_press)", runs)
+        self.assertEqual(runs["izm(raw_press)"]["last_rows"], 0)
+        self.assertNotIn("weiv(raw_press)", runs)
+        self.assertTrue(any("weiv" in line and "실패" in line for line in report))

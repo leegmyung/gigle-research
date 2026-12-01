@@ -32,6 +32,7 @@ from pathlib import Path
 import genre as genre_mod
 from csv_schema import TABLES
 from normalize import split_artist_cell
+import run_log
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "webzines.json"
@@ -752,6 +753,7 @@ def collect(only=None, since_override=None, sitemap_file=None):
                       + (f" → {out.path.name}" if out.path else "") + (f", 검수 대기 {len(review)}" if review else ""))
         ostate["last_run"] = today
         _save_state(state)
+        run_log.record_run(code, "raw_press", n_rows, today)   # 새 글 0개인 조용한 날도 '잘 돈 날' (data_checks 마지막 수집)
     return report
 
 
