@@ -76,15 +76,24 @@ def _csv(path) -> List[dict]:
         return list(csv.DictReader(fh))
 
 
+def melon_profile_rows(records: Iterable[dict], key_of) -> List[Tuple[str, str, str, str]]:
+    """멜론 프로필 원본 줄들 → 데뷔일·첫 발매 행. 첫 발매는 본인 음반 첫 발매(first_release_own, 2026-11-30 수집부터)가
+    한 번이라도 잡힌 팀이면 그것만 쓴다 — 앨범 목록에 섞인 소속 밴드 앨범(예: Quri 의 모스크바서핑클럽 2021)이
+    지금 활동 이름의 연차를 앞당기지 않게. 그 칸이 없는 옛 원본만 있는 팀은 first_release_date 그대로."""
+    recs = [(key_of(r.get("artist_text") or ""), r) for r in records]
+    has_own = {k for k, r in recs if (r.get("first_release_own") or "").strip()}
+    rows: List[Tuple[str, str, str, str]] = []
+    for k, r in recs:
+        first = r.get("first_release_own") or "" if k in has_own else r.get("first_release_date") or ""
+        rows += [(k, r.get("debut_date") or "", "melon_debut", r.get("debut_title") or ""), (k, first, "melon_first", "")]
+    return rows
+
+
 def gather_rows(key_of) -> List[Tuple[str, str, str, str]]:
     rows: List[Tuple[str, str, str, str]] = []
     for t in _csv(LAB / "teams.csv"):
         rows.append((t["team_key"], t.get("first_release") or "", "profile", ""))
-    for f in sorted(glob.glob(str(RAW / "raw_artist_profile_*_melon*.csv"))):
-        for r in _csv(f):
-            k = key_of(r.get("artist_text") or "")
-            rows += [(k, r.get("debut_date") or "", "melon_debut", r.get("debut_title") or ""),
-                     (k, r.get("first_release_date") or "", "melon_first", "")]
+    rows += melon_profile_rows([r for f in sorted(glob.glob(str(RAW / "raw_artist_profile_*_melon*.csv"))) for r in _csv(f)], key_of)
     for f in sorted(glob.glob(str(RAW / "raw_artist_profile_*_spotify*.csv"))):
         rows += [(key_of(r.get("artist_text") or ""), r.get("first_release_date") or "", "spotify", r.get("url") or "")
                  for r in _csv(f)]

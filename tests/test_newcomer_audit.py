@@ -53,5 +53,25 @@ class MusicBrainzRowsTest(unittest.TestCase):
         self.assertEqual(sorted(rows), [("a", "2012", "mb_begin", "m1"), ("a", "2013-04-01", "mb_first", "m1")])
 
 
+class MelonProfileRowsTest(unittest.TestCase):
+    """멜론 첫 발매는 본인 음반(first_release_own)이 있으면 그것만 — 소속 밴드 앨범이 솔로 연차를 앞당기지 않게 (2026-12-01 Quri)."""
+
+    def key_of(self, name):
+        return name.lower()
+
+    def test_own_first_release_beats_older_band_album(self):
+        recs = [{"artist_text": "Quri", "debut_date": "", "debut_title": "", "first_release_date": "2021-02-19"},   # 옛 원본(칸 없음)
+                {"artist_text": "Quri", "debut_date": "", "debut_title": "", "first_release_date": "2021-02-19",
+                 "first_release_own": "2024-06-25"}]
+        rows = na.melon_profile_rows(recs, self.key_of)
+        self.assertIn(("quri", "2024-06-25", "melon_first", ""), rows)
+        self.assertNotIn(("quri", "2021-02-19", "melon_first", ""), rows)
+
+    def test_without_own_column_keeps_first_release(self):
+        rows = na.melon_profile_rows([{"artist_text": "A", "debut_date": "2019-05-01", "debut_title": "x",
+                                       "first_release_date": "2019-05-01"}], self.key_of)
+        self.assertEqual(sorted(rows), [("a", "2019-05-01", "melon_debut", "x"), ("a", "2019-05-01", "melon_first", "")])
+
+
 if __name__ == "__main__":
     unittest.main()
