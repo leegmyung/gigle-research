@@ -43,6 +43,7 @@ from melon_names import MATCHES as MATCH_STATE
 from melon_names import MISSES as MISSES_STATE     # {이름: {kind empty|mismatch, date, candidates}} — 못 찾은 이유
 from melon_names import due_for_search             # 검색할 이름 고르기: 처음 보는 이름 + 못 찾고 RETRY_DAYS 지난 이름
 from csv_schema import TABLES
+from melon_fill import album_facts, card_facts, fill_from_card, rematch_misses as _rematch  # noqa: F401 — 상세가 '없음'일 때 빈칸 채우기
 from genre_seen import merge_genre_seen               # 장르 처음 본 날 상태 갱신 (docs/methods.md '확인된 장르 = 사후 수집 편향')
 from normalize import artist_key
 
@@ -55,6 +56,7 @@ REFRESH_DAYS = 7
 REFRESH_LIMIT = 300         # 한 번 실행에 다시 받을 최대 팀 수 (7일 규칙이라 매일 돌리면 보통 하루 수십 팀)
 LAB_DIR = ROOT / "docs" / "lab" / "data"
 TRACKZERO_STATE = RAW_DIR / "state" / "trackzero_seen.json"   # 트랙제로 글의 '연관 아티스트' 멜론 번호 {이름: 번호}
+EN_NAMES = RAW_DIR / "state" / "en_names.json"                # 한글 팀의 영문 활동명 (검색 전용, scripts/en_names.py)
 ALIASES_CONFIG = ROOT / "config" / "artist_aliases.json"      # platform_ids not = 다른 아티스트로 확인된 번호
 MELON_ID_IN_URL = re.compile(r"artistId=(\d+)")
 KST = timezone(timedelta(hours=9))
@@ -64,6 +66,7 @@ ARTIST_URL = "https://www.melon.com/artist/detail.htm?artistId={id}"
 # (채널에는 이름·팬 수·활동유형·데뷔가 있고 소속사·장르·국적은 없음 → 그 칸은 빈칸)
 ARTIST_FALLBACK_URL = "https://www.melon.com/artist/timeline.htm?artistId={id}"
 ALBUM_URL = "https://www.melon.com/artist/album.htm?artistId={id}"
+ALBUM_DETAIL_URL = "https://www.melon.com/album/detail.htm?albumId={id}"   # 상세가 '없음'일 때 소속사·장르 (2026-11-29)
 BATCH = 10
 DEFAULT_LIMIT = 200
 SEARCH_SAVE_EVERY = 50     # 이름 검색 이만큼마다 검색 상태 저장 (하루 500팀 검색은 30분 넘게 걸림)
@@ -107,7 +110,7 @@ def parse_melon_artist(page):
     debut = re.search(r'class="songname12">(.*?)</span>', pairs.get("데뷔", ""), re.S)
     genre = _after("장르", dl, DL_LABELS)
     albums = re.search(r"앨범\s*\(\s*(\d+)\s*\)", page.get("albums", "") or "")
-    return {
+    out = {
         "artist_text": clean(name.group(1)) if name else "",
         "debut_date": _date(clean(pairs.get("데뷔", ""))),
         "debut_title": clean(debut.group(1)) if debut else "",
@@ -122,6 +125,8 @@ def parse_melon_artist(page):
         "first_release_own": min((d for d in map(_date, page.get("own_dates") or []) if d), default=""),
         "youtube_url": next((m.group(0) for t in dl if (m := YOUTUBE.search(t))), ""),
     }
+    meta = album_facts(page.get("album_meta"))           # 상세가 '없음'이면 본인 최신 앨범의 장르·기획사로 빈칸만 채움
+    return {**out, "genre": out["genre"] or meta["genre"], "agency_text": out["agency_text"] or meta["agency"]}
 
 
 def name_keys(name):
@@ -170,11 +175,13 @@ def to_row(artist_id, profile, collected_at):
                 url=ARTIST_URL.format(id=artist_id), artist_key=artist_key(profile["artist_text"]))
 
 
-def write_csv(rows, out_dir, day):
+def write_csv(rows, out_dir, day, path=None):
+    """path 를 주면 이번 실행이 만든 그 파일을 (지금까지 모은 행 전부로) 다시 쓴다 — 묶음마다 저장해도 파일은 하나."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"raw_artist_profile_{day}_melon.csv"
-    if path.exists():  # 원본은 고치지 않는다
-        path = out_dir / f"raw_artist_profile_{day}_melon_{datetime.now(KST):%H%M%S}.csv"
+    if path is None:
+        path = out_dir / f"raw_artist_profile_{day}_melon.csv"
+        if path.exists():  # 다른 실행이 만든 원본은 고치지 않는다
+            path = out_dir / f"raw_artist_profile_{day}_melon_{datetime.now(KST):%H%M%S}.csv"
     with open(path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=COLUMNS)
         writer.writeheader()
@@ -201,19 +208,28 @@ def _js(ids):
         await closeTab(t);
         if (!p.info) detailDown = true;
       }}
-      if (!p.info) {{ t = await openTab({json.dumps(ARTIST_FALLBACK_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS}); p = await readInfo(t); await closeTab(t); }}
+      if (!p.info) {{ t = await openTab({json.dumps(ARTIST_FALLBACK_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS}); p = await readInfo(t); await closeTab(t); p.from_channel = true; }}
       t = await openTab({json.dumps(ALBUM_URL)}.replace('{{id}}', id)); await sleep({PAGE_WAIT_MS});
       p.albums = (await t.evaluate(() => (document.body.innerText.match(/앨범\\s*\\(\\s*\\d+\\s*\\)/) || [''])[0]));
       // 앨범마다 [발매일, 이 팀 번호가 앨범 아티스트에 있나] — goArtistDetail('번호') 링크로 판단 (동명이 아니라 번호로)
       const items = () => t.evaluate((aid) => [...document.querySelectorAll('.cnt_view')].map(e => {{
         const li = e.closest('li'); const ids = li ? [...li.querySelectorAll('a[href*="goArtistDetail"]')].map(a => ((a.getAttribute('href') || '').match(/goArtistDetail\\(['"]?(\\d+)/) || [])[1]) : [];
-        return [e.innerText.trim(), ids.includes(aid)]; }}), id);
+        const al = li ? ((li.innerHTML.match(/goAlbumDetail\(['"]?(\d+)/) || [])[1] || '') : '';
+        return [e.innerText.trim(), ids.includes(aid), al]; }}), id);
       let its = await items();
       const more = await t.evaluate(() => {{ const b = document.querySelector('.paginate a.btn_last'); if (b && !b.classList.contains('disabled')) {{ b.click(); return true; }} return false; }});
       if (more) {{ await sleep({PAGE_WAIT_MS}); its = its.concat(await items()); }}
       p.album_dates = its.map(x => x[0]);
       p.own_dates = its.filter(x => x[1]).map(x => x[0]);
       await closeTab(t);
+      if (p.from_channel) {{   // 상세가 '없음' → 본인 최신 앨범(없으면 맨 위 앨범) 상세의 장르·기획사 칸 (목록은 최신순)
+        const aid = ((its.find(x => x[1] && x[2]) || its.find(x => x[2])) || [])[2];
+        if (aid) {{
+          const ta = await openTab({json.dumps(ALBUM_DETAIL_URL)}.replace('{{id}}', aid)); await sleep({PAGE_WAIT_MS});
+          p.album_meta = await ta.evaluate(() => (document.querySelector('.section_info dl, .meta dl, dl.list') || {{}}).outerHTML || '');
+          await closeTab(ta);
+        }}
+      }}
       out[id] = p;
     }} catch (e) {{ out[id] = {{}}; }}
   }};
@@ -314,7 +330,16 @@ SEARCH_LOG = RAW_DIR / "state" / "melon_search_log.jsonl"   # 검색 묶음·막
 LOCK_PATH = RAW_DIR / "state" / "melon.lock"                # 멜론 상태 파일을 쓰는 수집기는 한 번에 하나만
 EXIT_BLOCKED = 3                                            # 검색이 막혀 멈췄을 때 종료 코드 (회차 스크립트가 봄)
 PROBE_NAME = "장호일"                                        # 막힘 확인용 검색어 (멜론에 확실히 있는 이름)
-_search_status = {"blocked": False, "closed": set()}   # closed = 이번 실행에서 막힌 검색 페이지 종류
+# 덜 막히게 순서 바꾸기 (2026-12-01, docs/melon_block_2026-12-01.md — 일부러 쉬는 시간은 두지 않는다):
+#  막힘은 '직전 10분 검색 150~190회'에서 오고 30분쯤 간다. 검색 한 묶음 ↔ 그 묶음 프로필을 번갈아 해 속도를 낮추고,
+#  일부 오류·막힘 선 근처면 그 실행의 검색을 멈추고 프로필로, total 이 막혀도 실행 중엔 artist 로 갈아타지 않는다.
+CANARY_BATCH = 3            # 막힘·확인 직후 실행의 첫 묶음 크기 (덜 풀렸으면 미뤄지는 이름이 적게)
+PACE_WINDOW_MIN = 10
+PACE_SOFT_LIMIT = 120       # 직전 10분 검색 수가 이만큼이면 아는 번호 프로필부터 (막힘 150~190 · 막히지 않은 최대 201)
+PROFILE_FILL_PER_STEP = 5   # 검색 한 묶음마다 같이 받을 '번호만 있음'·이미 아는 번호 프로필 수
+LOG_TAIL = 400              # 시작 계획·속도 확인에 읽는 검색 기록 끝 줄 수
+_search_status = {"stop": "", "closed": set(), "endpoints": list(SEARCH_ENDPOINTS)}
+# stop = 이 실행에서 검색을 멈춘 까닭(blocked·partial, 빈칸=계속), closed = 막힌 종류, endpoints = 이 실행에서 쓸 종류
 
 
 class MelonBusy(RuntimeError):
@@ -347,15 +372,66 @@ def log_search_event(event: str, **fields) -> None:
         print(f"  ⚠️ 검색 기록 실패: {e}", file=sys.stderr)
 
 
-def reset_search_status() -> None:
-    """새 수집 실행의 시작 — 막힌 종류 기억을 지운다 (막힘은 몇 시간 뒤 풀리므로 실행마다 다시 첫 종류부터)."""
-    _search_status["blocked"] = False
+def reset_search_status(endpoints=None) -> None:
+    """새 수집 실행의 시작 — 멈춤·막힌 종류 기억을 지운다. endpoints = 이 실행에서 쓸 검색 종류(기본 total → artist)."""
+    _search_status["stop"] = ""
     _search_status["closed"] = set()
+    _search_status["endpoints"] = [e for e in (endpoints or SEARCH_ENDPOINTS) if e in SEARCH_ENDPOINTS] or list(SEARCH_ENDPOINTS)
 
 
 def search_blocked() -> bool:
-    """마지막 search_artists 에서 검색 페이지 두 종류가 다 막혔나."""
-    return _search_status["blocked"]
+    """이 실행에서 검색을 멈췄나 (막힘·일부 오류). 멈췄으면 회차 스크립트에 종료 코드 3."""
+    return bool(_search_status["stop"])
+
+
+def search_stop_reason() -> str:
+    return _search_status["stop"]
+
+
+def _stop_search(reason: str) -> None:
+    if not _search_status["stop"]:
+        _search_status["stop"] = reason
+
+
+def recent_events(limit: int = LOG_TAIL) -> list:
+    """검색 기록 끝 limit 줄 (읽기 실패·깨진 줄은 건너뜀)."""
+    try:
+        lines = SEARCH_LOG.read_text(encoding="utf-8").splitlines()[-limit:]
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        try:
+            out.append(json.loads(line))
+        except ValueError:
+            continue
+    return out
+
+
+def search_start_plan(events) -> tuple:
+    """→ (이 실행에서 쓸 검색 종류, 첫 묶음 크기). 마지막 검색 기록이 막힘·확인이면 첫 묶음을 작게,
+    확인(probe)에서 열린 종류만 쓴다(total 이 안 열렸을 때만 artist)."""
+    last = next((e for e in reversed(list(events or [])) if e.get("event") in ("batch", "blocked", "probe")), None)
+    if not last or last["event"] == "batch":
+        return list(SEARCH_ENDPOINTS), BATCH
+    open_eps = [e for e in SEARCH_ENDPOINTS if e in (last.get("open") or [])] if last["event"] == "probe" else []
+    return (open_eps or list(SEARCH_ENDPOINTS)), min(CANARY_BATCH, BATCH)
+
+
+def recent_search_count(events, now, minutes: int = PACE_WINDOW_MIN) -> int:
+    """직전 minutes 분 동안 검색한 이름 수 (검색 종류 합 — 멜론이 합쳐 세는 것으로 보임)."""
+    lo = now - timedelta(minutes=minutes)
+    total = 0
+    for e in events or []:
+        if e.get("event") != "batch":
+            continue
+        try:
+            t = datetime.fromisoformat(e["t"])
+        except (KeyError, ValueError):
+            continue
+        if lo < t <= now:
+            total += int(e.get("n") or 0)
+    return total
 
 
 def _search_js(names, endpoint=None):
@@ -390,50 +466,50 @@ def _run_batch(js):
     return parse_repl_output(proc.stdout)
 
 
-def _search_batch(batch, endpoints):
-    """묶음 하나를 열린 종류로 검색. 묶음 전체가 오류 페이지면 그 종류를 막힘으로 빼고 다음 종류로 다시.
-    → (결과 또는 None(모두 막힘), 남은 열린 종류)."""
-    while endpoints:
-        ep = endpoints[0]
-        got = _run_batch(_search_js(batch, ep))
-        errors = sum(1 for n in batch if n in got and got[n] is None)
-        log_search_event("batch", endpoint=ep, n=len(batch), errors=errors)
-        if batch and errors == len(batch):
-            log_search_event("blocked", endpoint=ep)
-            _search_status["closed"].add(ep)
-            print(f"  ⚠️ 멜론 검색 막힘: {ep} 검색 페이지가 '페이지를 찾을 수 없습니다'", file=sys.stderr)
-            endpoints = endpoints[1:]
-            continue
-        return got, endpoints
-    return None, endpoints
+def _search_batch(batch, ep):
+    """묶음 하나를 한 종류로 검색. 묶음 전체가 오류 페이지면 그 종류를 막힘으로 적고 None
+    (예전엔 다음 종류로 바로 다시 했지만, 합쳐 세는 것으로 보여 갈아타면 30초 안에 같이 막혔다 — 2026-12-01)."""
+    got = _run_batch(_search_js(batch, ep))
+    errors = sum(1 for n in batch if n in got and got[n] is None)
+    log_search_event("batch", endpoint=ep, n=len(batch), errors=errors)
+    if batch and errors == len(batch):
+        log_search_event("blocked", endpoint=ep)
+        _search_status["closed"].add(ep)
+        print(f"  ⚠️ 멜론 검색 막힘: {ep} 검색 페이지가 '페이지를 찾을 수 없습니다' → 이번 실행은 검색 멈추고 프로필로", file=sys.stderr)
+        return None
+    return got
 
 
 def search_artists(names):
     """→ (검색 결과, 실패한 이름). 묶음 하나가 실패해도(aside가 바쁠 때 등) 나머지는 계속한다.
-    검색 페이지 두 종류가 다 막히면 남은 이름은 실패로 두고 멈춘다(search_blocked() 가 True)."""
+    막힘(묶음 전체 오류)이나 일부 오류가 나오면 그 실행의 검색을 멈추고 남은 이름은 실패(시도로 안 침, 다음에 다시)."""
     out, failed = {}, []
-    endpoints = [e for e in SEARCH_ENDPOINTS if e not in _search_status["closed"]]   # 이번 실행에서 막힌 종류는 건너뜀
-    _search_status["blocked"] = not endpoints
-    if not endpoints:
+    endpoints = [e for e in _search_status["endpoints"] if e not in _search_status["closed"]]
+    if _search_status["stop"] or not endpoints:
+        _stop_search("blocked")
         return {}, list(names)
+    ep = endpoints[0]
     for i in range(0, len(names), BATCH):
         batch = names[i:i + BATCH]
         try:
-            got, endpoints = _search_batch(batch, endpoints)
+            got = _search_batch(batch, ep)
         except (RuntimeError, subprocess.TimeoutExpired) as e:
             failed.extend(batch)
             print(f"  ⚠️ 검색 묶음 실패 ({len(batch)}팀, 다음 실행 때 다시): {str(e)[:80]}", file=sys.stderr)
             continue
         if got is None:
-            _search_status["blocked"] = True
+            _stop_search("blocked")
             failed.extend(names[i:])
-            print(f"  ⚠️ 검색 페이지가 모두 막혀 검색을 멈춤 (남은 {len(names) - i}팀은 다음에)", file=sys.stderr)
+            print(f"  ⚠️ 검색 페이지가 막혀 검색을 멈춤 (남은 {len(names) - i}팀은 다음에)", file=sys.stderr)
             break
         error_pages = [n for n in batch if n in got and got[n] is None]   # 멜론 오류 페이지 → 결과 0건이 아니라 실패
-        if error_pages:
-            failed.extend(error_pages)
-            print(f"  ⚠️ 멜론 '페이지를 찾을 수 없습니다' {len(error_pages)}팀 (다음 실행 때 다시)", file=sys.stderr)
         out.update({n: v for n, v in got.items() if v is not None})
+        if error_pages:   # 일부 오류 = 곧 막힘의 신호(18번 중 13번) → 이 실행의 검색은 여기까지
+            failed.extend(error_pages + names[i + len(batch):])
+            _stop_search("partial")
+            print(f"  ⚠️ 멜론 '페이지를 찾을 수 없습니다' {len(error_pages)}팀 → 곧 막힐 신호라 이번 실행은 검색 멈추고 프로필로"
+                  f" (남은 {len(names) - i - len(batch)}팀은 다음에)", file=sys.stderr)
+            break
     return out, failed
 
 
@@ -508,7 +584,17 @@ def _save_search_state(matches: dict, attempts: dict, misses: dict) -> None:
     MISSES_STATE.write_text(json.dumps(misses, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
 
 
-def _search_and_match(todo, matches: dict, attempts: dict, misses: dict, today: str) -> None:
+def _en_names() -> dict:
+    """{한글 이름: [영문 활동명, ...]} — 멜론이 영문 이름으로만 올린 팀('쎄이' → 'SAAY')을 느슨하게 맞출 별칭."""
+    return {n: [e["name"] for e in v if e.get("name")] for n, v in _load_json(EN_NAMES, {}).items()}
+
+
+def rematch_misses(matches: dict, misses: dict, en: dict):
+    """이름 불일치로 남은 이름을 저장된 후보 + 영문 활동명으로 다시 맞춤 (멜론 요청 없음, melon_fill.rematch_misses)."""
+    return _rematch(matches, misses, en, loose_match)
+
+
+def _search_and_match(todo, matches: dict, attempts: dict, misses: dict, today: str, en=None) -> None:
     """이름 묶음을 멜론에서 찾아 matches·attempts·misses 를 채운다 (그 자리에서 고침 — 큰 상태 사전이라 복사 안 함).
     1차: 괄호 앞 이름으로, 2차: 못 찾은 팀은 괄호 속 별칭으로 검색 ('피치트럭 하이재커스(Peach Truck Hijackers)')."""
     first = {n: re.sub(r"\s*[\(\[][^\)\]]*[\)\]]\s*$", "", n) or n for n in todo}
@@ -518,7 +604,8 @@ def _search_and_match(todo, matches: dict, attempts: dict, misses: dict, today: 
         if first[n] not in failed:               # 검색이 실패한 이름은 '못 찾음'으로 남기지 않음 → 다음에 다시
             cands = found.get(first[n], [])
             alias_m = re.search(r"[\(\[]([^\)\]]+)[\)\]]\s*$", n)
-            matches[n] = match_candidate(n, cands) or loose_match(n, cands, [alias_m.group(1)] if alias_m else [])
+            aliases = ([alias_m.group(1)] if alias_m else []) + list((en or {}).get(n, []))
+            matches[n] = match_candidate(n, cands) or loose_match(n, cands, aliases)
             attempts[n] = today
             if matches[n] is None:
                 misses[n] = {"kind": miss_kind(cands), "date": today, "candidates": cands[:8]}
@@ -556,7 +643,6 @@ def collect_from_outcomes(limit, names=None, today=None):
             with open(f, encoding="utf-8") as fh:
                 names.extend(r["artist_text"] for r in csv.DictReader(fh))
     today = today or f"{datetime.now(KST):%Y-%m-%d}"
-    reset_search_status()
     matches = _load_json(MATCH_STATE, {})
     attempts = _load_json(ATTEMPTS_STATE, {})
     misses = _load_json(MISSES_STATE, {})
@@ -567,35 +653,68 @@ def collect_from_outcomes(limit, names=None, today=None):
         if m is None and n not in attempts:
             attempts[n] = today
     todo = [n for n in dict.fromkeys(names) if n and due_for_search(n, matches, attempts, today, misses)][:limit]
+    en = _en_names() if todo else {}
     _save_search_state(matches, attempts, misses)          # 이미 가진 번호 매칭·날짜 보정부터 남김
-    for k in range(0, len(todo), SEARCH_SAVE_EVERY):        # 묶음마다 저장 → 긴 검색이 끊겨도 앞 묶음 결과는 남음
-        _search_and_match(todo[k:k + SEARCH_SAVE_EVERY], matches, attempts, misses, today)
-        _save_search_state(matches, attempts, misses)
-        print(f"  검색 {min(k + SEARCH_SAVE_EVERY, len(todo))}/{len(todo)} ({datetime.now(KST):%H:%M:%S})", flush=True)
-        if search_blocked():                                  # 검색 페이지가 다 막힘 → 검색은 멈추고 아는 번호 프로필만 받음
-            break
     try:
         seen = set(json.loads(STATE.read_text(encoding="utf-8")))
     except (OSError, json.JSONDecodeError):
         seen = set()
+    out = {"path": None, "rows": [], "fetched": set(), "seen": seen}
+
+    def want(ms):
+        """아직 안 받은 유효한 번호 (이번 실행에서 이미 시도한 번호도 빼서 두 번 안 받음)."""
+        return list(dict.fromkeys(m["id"] for m in ms if m and valid_melon_id(m["id"])
+                                  and m["id"] not in out["seen"] and m["id"] not in out["fetched"]))
+
     listed = [matches.get(n) for n in dict.fromkeys(names)]     # 명단 순서가 먼저 (0순위 = 후보 점검 b 팀)
-    ids = [m["id"] for m in [*listed, *matches.values()] if m and m["id"] not in seen and valid_melon_id(m["id"])]
-    ids = list(dict.fromkeys(ids))[:MAX_PROFILES_PER_RUN]   # 한 번 실행이 너무 길어지지 않게 (남은 팀은 다음 실행에)
+    filler = want([*listed, *matches.values()])                 # 검색 없이 받을 번호 — 검색 묶음 사이사이에 끼워 받음
+    endpoints, first = search_start_plan(recent_events())
+    reset_search_status(endpoints)
+    if first < BATCH or endpoints != list(SEARCH_ENDPOINTS):
+        print(f"  막힘·확인 직후 실행 → 첫 묶음 {first}개 · 검색 종류 {', '.join(endpoints)}", flush=True)
+    steps = [todo[:first]] + [todo[k:k + BATCH] for k in range(first, len(todo), BATCH)] if todo else []
+    done = 0
+    for step in steps:   # 검색 한 묶음 → 그 묶음에서 찾은 번호 프로필 (+ 아는 번호 몇 개) — 쉬는 시간 없이 검색 속도가 내려감
+        while filler and recent_search_count(recent_events(), datetime.now(KST)) >= PACE_SOFT_LIMIT:
+            # 막힘 선(150~190) 근처 → 검색 대신 아는 번호 프로필부터 (쉬지 않음. 아는 번호가 없으면 검색은 그대로)
+            fill, filler = filler[:SAVE_EVERY], filler[SAVE_EVERY:]
+            print(f"  직전 {PACE_WINDOW_MIN}분 검색 {PACE_SOFT_LIMIT}회 넘음 → 아는 번호 프로필 {len(fill)}개 먼저", flush=True)
+            _fetch_and_save(fill, matches, out)
+        _search_and_match(step, matches, attempts, misses, today, en)
+        done += len(step)
+        if done % SEARCH_SAVE_EVERY < len(step) or search_blocked() or done == len(todo):
+            _save_search_state(matches, attempts, misses)
+            print(f"  검색 {done}/{len(todo)} ({datetime.now(KST):%H:%M:%S})", flush=True)
+        fill, filler = filler[:PROFILE_FILL_PER_STEP], filler[PROFILE_FILL_PER_STEP:]
+        _fetch_and_save(want([matches.get(n) for n in step]) + [i for i in fill if i not in out["fetched"]], matches, out)
+        if search_blocked():
+            break
+    _save_search_state(matches, attempts, misses)
+    rest = want([*listed, *matches.values()])                   # 남은 번호 (막혀서 멈췄으면 아는 번호만)
+    room = max(0, MAX_PROFILES_PER_RUN - len(out["fetched"]))   # 한 번 실행이 너무 길어지지 않게 (남은 팀은 다음 실행에)
+    for k in range(0, min(len(rest), room), SAVE_EVERY):
+        _fetch_and_save(rest[k:min(k + SAVE_EVERY, room)], matches, out)
+    return out["path"], len(todo), len(out["rows"])
+
+
+def _fetch_and_save(ids, matches, out):
+    """번호 묶음 프로필 받기 → 이번 실행 파일 하나에 모아 저장, 받은 번호 상태 갱신 (그 자리에서 out 을 고침)."""
+    ids = [i for i in dict.fromkeys(ids) if i not in out["fetched"]]
     if not ids:
-        return None, len(todo), 0
-    path, total = None, 0
-    for k in range(0, len(ids), SAVE_EVERY):
-        chunk = ids[k:k + SAVE_EVERY]
-        now = datetime.now(KST).replace(microsecond=0)
-        pages = fetch_profiles(chunk)
-        rows = [r for r in (to_row(i, parse_melon_artist(pages.get(i, {})), now.isoformat()) for i in chunk) if r]
-        if rows:
-            path = write_csv(rows, RAW_DIR, f"{now:%Y-%m-%d}")
-            record_genre_seen(rows)
-            seen |= {r["artist_source_id"] for r in rows}
-            STATE.write_text(json.dumps(sorted(seen)), encoding="utf-8")
-            total += len(rows)
-    return path, len(todo), total
+        return
+    out["fetched"].update(ids)
+    now = datetime.now(KST).replace(microsecond=0)
+    pages = fetch_profiles(ids)
+    cards = {str(m["id"]): m.get("desc", "") for m in matches.values() if isinstance(m, dict) and m.get("id")}
+    rows = [fill_from_card(r, cards.get(r["artist_source_id"]))   # 빈 국적·장르는 검색 결과 카드 글로
+            for r in (to_row(i, parse_melon_artist(pages.get(i, {})), now.isoformat()) for i in ids) if r]
+    if not rows:
+        return
+    out["rows"].extend(rows)
+    out["path"] = write_csv(out["rows"], RAW_DIR, f"{now:%Y-%m-%d}", path=out["path"])
+    record_genre_seen(rows)
+    out["seen"] |= {r["artist_source_id"] for r in rows}
+    STATE.write_text(json.dumps(sorted(out["seen"])), encoding="utf-8")
 
 
 # ---------- --refresh: 관찰 목록 팬 수 다시 받기 ----------
@@ -696,6 +815,7 @@ def main(argv):
     ap.add_argument("--from-outcomes", action="store_true", help="정답 명단 팀을 멜론에서 찾아 프로필 받기 (백테스트용)")
     ap.add_argument("--names-file", help="한 줄에 팀 이름 하나 — 멜론에서 찾아 프로필 받기 (후보 팀 유명도 판별용)")
     ap.add_argument("--ids-file", help="한 줄에 멜론 아티스트 번호 하나 — 그 프로필을 다시 받기 (예: 본인 음반 첫 발매일 재수집)")
+    ap.add_argument("--rematch-misses", action="store_true", help="이름 불일치로 남은 이름을 저장된 후보 + 영문 활동명으로 다시 맞추기 (멜론 요청 없음)")
     ap.add_argument("--probe", action="store_true", help="검색 페이지가 막혔나 확인만 (열림 0 · 막힘 3 · aside 실패 1)")
     args = ap.parse_args(argv)
     if args.probe:
@@ -716,6 +836,11 @@ def main(argv):
 
 
 def _run(args):
+    if args.rematch_misses:
+        matches, misses, fixed = rematch_misses(_load_json(MATCH_STATE, {}), _load_json(MISSES_STATE, {}), _en_names())
+        _save_search_state(matches, _load_json(ATTEMPTS_STATE, {}), misses)
+        print(f"✅ 영문 활동명으로 다시 맞춤: {len(fixed)}개 ({', '.join(fixed[:10])}{' …' if len(fixed) > 10 else ''})")
+        return 0
     if args.ids_file:
         ids = [x.strip() for x in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if x.strip().isdigit()]
         try:

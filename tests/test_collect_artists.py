@@ -190,6 +190,83 @@ class ProfileFallbackTest(unittest.TestCase):
         self.assertEqual((row["artist_text"], row["first_release_date"], row["fan_count"]), ("오예본", "2024-06-12", "47"))
 
 
+class DetailDownFillTest(unittest.TestCase):
+    """2026-11-29: 상세(detail.htm)가 '없음'이라 채널로 읽으면 소속사·장르·국적이 빈칸 →
+    소속사·장르는 본인 최신 앨범 상세(album/detail.htm)의 '장르·기획사' 칸, 국적(과 장르 예비)은 검색 결과 카드 글에서."""
+
+    ALBUM_DL = ('<dl class="list"><dt>발매일</dt><dd>2025.03.18</dd><dt>장르</dt><dd>인디음악, 록/메탈</dd>'
+                '<dt>발매사</dt><dd>MO records</dd><dt>기획사</dt><dd>물장구클럽</dd></dl>')
+
+    def test_album_meta_is_parsed_with_collect_platforms_parser(self):
+        # 앨범 상세는 collect_platforms.parse_melon_detail 이 이미 읽음 → 같은 함수를 씀 (기획사 = 소속사로)
+        got = ca.album_facts(self.ALBUM_DL)
+        self.assertEqual(got, {"genre": "인디음악|록/메탈", "agency": "물장구클럽"})
+        self.assertEqual(ca.album_facts(""), {"genre": "", "agency": ""})
+
+    def test_card_facts_total_search(self):
+        got = ca.card_facts("아티스트명 태유 대한민국/남성/솔로 음악장르 발라드, 인디음악, R&B/Soul 곡재생 우리는 사랑하고 있어 팬 62")
+        self.assertEqual(got, {"nationality": "대한민국", "genre": "발라드|인디음악|R&B/Soul"})
+        self.assertEqual(ca.card_facts("아티스트명 물장구클럽 혼성/그룹 음악장르 록/메탈, 인디음악 팬맺기 59"),
+                         {"nationality": "", "genre": "록/메탈|인디음악"})
+        self.assertEqual(ca.card_facts("아티스트명 효도앤베이스 대한민국/혼성/그룹 음악장르 팬 217"),
+                         {"nationality": "대한민국", "genre": ""})
+
+    def test_card_facts_artist_search_and_empty(self):
+        got = ca.card_facts("TREASURE (트레저) 팬맺기 34,078 국적 대한민국 활동유형 남성, 그룹 활동년대 2020 활동장르 댄스, 랩/힙합, 발라드 데뷔(곡)")
+        self.assertEqual(got, {"nationality": "대한민국", "genre": "댄스|랩/힙합|발라드"})
+        self.assertEqual(ca.card_facts("Evo 팬맺기 1,406"), {"nationality": "", "genre": ""})
+        self.assertEqual(ca.card_facts(None), {"nationality": "", "genre": ""})
+
+    def test_profile_js_reads_album_detail_only_when_detail_down(self):
+        js = ca._js(["3495099"])
+        self.assertIn("album/detail.htm?albumId=", js)
+        self.assertIn("goAlbumDetail", js)
+        self.assertIn("if (p.from_channel", js)
+
+    def test_parse_uses_album_meta_when_detail_fields_empty(self):
+        page = {"info": """<div class="wrap_atist_info"><p class="title_atist"><strong class="none">아티스트명</strong>물장구클럽</p>
+<dl class="atist_info clfix"><dt>활동유형</dt><dd>그룹</dd></dl></div>""", "fan": "59", "dl": ["데뷔 2023.08.25 활동유형 그룹"],
+                "albums": "앨범(3)", "album_dates": ["2025.03.18"], "from_channel": True,
+                "album_meta": self.ALBUM_DL}
+        got = ca.parse_melon_artist(page)
+        self.assertEqual((got["genre"], got["agency_text"]), ("인디음악|록/메탈", "물장구클럽"))
+
+    def test_detail_values_win_over_album_meta(self):
+        page = dict(PAGE, album_meta=self.ALBUM_DL.replace("물장구클럽", "다른회사"))
+        got = ca.parse_melon_artist(page)
+        self.assertEqual(got["agency_text"], "(주)인터파크")
+        self.assertIn("인디음악", got["genre"])
+
+    def test_collect_fills_nationality_from_saved_search_card(self):
+        import csv
+        import json
+        from unittest import mock
+        page = {"info": """<div class="wrap_atist_info"><p class="title_atist"><strong class="none">아티스트명</strong>태유</p>
+<dl class="atist_info clfix"><dt>활동유형</dt><dd>솔로</dd></dl></div>""", "fan": "62", "dl": [], "albums": "앨범(1)",
+                "album_dates": ["2024.05.01"], "from_channel": True}
+        desc = "아티스트명 태유 대한민국/남성/솔로 음악장르 발라드, 인디음악 곡재생 x 팬 62"
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "m.json").write_text(json.dumps({"태유": {"id": "3000123", "name": "태유", "desc": desc}}, ensure_ascii=False),
+                                      encoding="utf-8")
+            with mock.patch.object(ca, "MATCH_STATE", d / "m.json"), mock.patch.object(ca, "ATTEMPTS_STATE", d / "a.json"), \
+                    mock.patch.object(ca, "STATE", d / "seen.json"), mock.patch.object(ca, "RAW_DIR", d), \
+                    mock.patch.object(ca, "fetch_profiles", return_value={"3000123": page}):
+                path, _, n = ca.collect_from_outcomes(10, ["태유"], today="2026-11-29")
+            with open(path, encoding="utf-8") as fh:
+                row = next(csv.DictReader(fh))
+        self.assertEqual(n, 1)
+        self.assertEqual((row["nationality"], row["genre"]), ("대한민국", "발라드|인디음악"))
+
+    def test_fill_from_card_only_fills_blanks(self):
+        row = {"artist_source_id": "1", "nationality": "", "genre": ""}
+        desc = "아티스트명 태유 대한민국/남성/솔로 음악장르 발라드, 인디음악 곡재생 x 팬 62"
+        self.assertEqual(ca.fill_from_card(row, desc), dict(row, nationality="대한민국", genre="발라드|인디음악"))
+        kept = {"artist_source_id": "1", "nationality": "일본", "genre": "록/메탈"}
+        self.assertEqual(ca.fill_from_card(kept, desc), kept)
+        self.assertIsNot(ca.fill_from_card(row, desc), row)          # 새 dict (원본 안 바꿈)
+
+
 class OwnReleaseTest(unittest.TestCase):
     """앨범 목록의 가장 오래된 날짜가 남의 음반(참여·피처링·소속 밴드 음반)이면 첫 발매일이 실제보다 훨씬 이르게 잡힌다
     (예: 인디 성현 — 본인 EP 2025-10-22, 소속 밴드 검은잎들 음반 2016~). 앨범의 아티스트 링크에 그 팀 번호가 있는 음반만
@@ -235,6 +312,7 @@ class IdsFileTest(unittest.TestCase):
 class ResilienceTest(unittest.TestCase):
     def test_failed_batch_is_skipped_and_reported(self):
         from unittest import mock
+        ca.reset_search_status()   # 앞 테스트의 '검색 멈춤'이 남지 않게 (멈춤은 한 실행 동안 유지되는 게 정상)
         calls = []
         def fake(js):
             calls.append(js)
@@ -292,6 +370,53 @@ class KnownIdSeedTest(unittest.TestCase):
         self.assertNotIn("동명", known)                               # 같은 키에 번호가 둘 → 동명 위험, 안 씀
         self.assertNotIn("성현", known)                               # 다른 아티스트로 확인된 번호(platform_ids not)
         self.assertEqual(known["하즈"], {"id": "3333333", "name": "하즈", "source": "links"})
+
+
+class EnglishNameMatchTest(unittest.TestCase):
+    """2026-11-29: 멜론이 한글 팀을 영문 이름으로만 올린 경우('쎄이' → 'SAAY') 이름 불일치로 남음 →
+    en_names.json(검색 전용 영문 활동명)을 느슨한 맞추기 별칭으로 쓴다. 저장된 후보로 검색 없이 다시 맞출 수도 있다."""
+    EN = {"쎄이": ["SAAY"], "따마": ["THAMA"]}
+
+    def test_rematch_misses_uses_saved_candidates_without_search(self):
+        matches = {"쎄이": None, "알파": None, "찾은팀": {"id": "3000001", "name": "찾은팀"}}
+        misses = {"쎄이": {"kind": "mismatch", "date": "2026-11-29", "candidates": [["1865556", "SAAY", "설명"]]},
+                  "알파": {"kind": "mismatch", "date": "2026-11-29", "candidates": [["3000002", "Alpha", ""]]}}
+        new_m, new_mi, fixed = ca.rematch_misses(matches, misses, self.EN)
+        self.assertEqual(fixed, ["쎄이"])
+        self.assertEqual((new_m["쎄이"]["id"], new_m["쎄이"]["loose"], new_m["쎄이"]["source"]), ("1865556", True, "en_names"))
+        self.assertNotIn("쎄이", new_mi)
+        self.assertIsNone(new_m["알파"])                     # 영문 이름을 모르면 그대로
+        self.assertIsNone(matches["쎄이"])                    # 원본은 안 바꿈
+        self.assertIn("쎄이", misses)
+
+    def test_rematch_cli_saves_state(self):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "m.json").write_text(json.dumps({"쎄이": None}, ensure_ascii=False), encoding="utf-8")
+            (d / "miss.json").write_text(json.dumps({"쎄이": {"kind": "mismatch", "date": "2026-11-29",
+                                                              "candidates": [["1865556", "SAAY", ""]]}}, ensure_ascii=False),
+                                         encoding="utf-8")
+            with mock.patch.object(ca, "MATCH_STATE", d / "m.json"), mock.patch.object(ca, "MISSES_STATE", d / "miss.json"), \
+                    mock.patch.object(ca, "ATTEMPTS_STATE", d / "a.json"), mock.patch.object(ca, "_en_names", return_value=self.EN):
+                self.assertEqual(ca.main(["--rematch-misses"]), 0)
+            self.assertEqual(json.loads((d / "m.json").read_text(encoding="utf-8"))["쎄이"]["id"], "1865556")
+            self.assertEqual(json.loads((d / "miss.json").read_text(encoding="utf-8")), {})
+
+    def test_search_uses_english_names_as_aliases(self):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "m.json").write_text("{}", encoding="utf-8")
+            with mock.patch.object(ca, "MATCH_STATE", d / "m.json"), mock.patch.object(ca, "ATTEMPTS_STATE", d / "a.json"), \
+                    mock.patch.object(ca, "STATE", d / "seen.json"), mock.patch.object(ca, "_en_names", return_value=self.EN), \
+                    mock.patch.object(ca, "search_artists", return_value=({"쎄이": [["1865556", "SAAY", ""]]}, [])), \
+                    mock.patch.object(ca, "fetch_profiles", return_value={}):
+                ca.collect_from_outcomes(10, ["쎄이"], today="2026-11-29")
+            got = json.loads((d / "m.json").read_text(encoding="utf-8"))
+        self.assertEqual(got["쎄이"]["id"], "1865556")
 
 
 class MissKindTest(unittest.TestCase):
@@ -402,6 +527,7 @@ class RetryTest(unittest.TestCase):
             m.write_text("{}", encoding="utf-8")
             with mock.patch.object(ca, "MATCH_STATE", m), mock.patch.object(ca, "ATTEMPTS_STATE", a), \
                     mock.patch.object(ca, "STATE", st), mock.patch.object(ca, "SEARCH_SAVE_EVERY", 2), \
+                    mock.patch.object(ca, "BATCH", 2), \
                     mock.patch.object(ca, "search_artists", side_effect=fake_search), \
                     mock.patch.object(ca, "fetch_profiles", return_value={}):
                 with self.assertRaises(KeyboardInterrupt):
