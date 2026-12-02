@@ -1,33 +1,27 @@
 {
- "as_of": "2026-12-01",
+ "as_of": "2026-12-03",
  "counts": {
-  "before": 342,
-  "after": 161,
-  "instagram_confirmed": 90,
-  "confirmed_by_human": 95,
-  "folded_profileless": 16,
+  "before": 334,
+  "after": 170,
+  "instagram_confirmed": 82,
+  "confirmed_by_human": 93,
+  "folded_profileless": 10,
   "newcomer_hints": 24,
-  "established": 19,
+  "established": 23,
   "established_sure": 0,
   "today": 20,
-  "web_checked": 110,
-  "web_unchecked": 51,
-  "auto_by_rule": 3,
+  "web_checked": 107,
+  "web_unchecked": 63,
+  "auto_by_rule": 2,
   "auto_rule_audit": 2,
-  "venue_type_need": 540,
+  "venue_type_need": 541,
   "venue_type_missing": 294,
-  "venue_size_missing": 483,
+  "venue_size_missing": 484,
   "venue_type_low": 5
  },
  "debut_candidates": [],
  "rule_auto": {
   "resolved": [
-   {
-    "key": "404|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
-   },
    {
     "key": "루즌도어즈|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
@@ -43,16 +37,16 @@
   ],
   "audit": [
    {
+    "key": "404|genre",
+    "rule": "genre:confidence=inferred",
+    "verdict": "right",
+    "n": 36
+   },
+   {
     "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
-   },
-   {
-    "key": "워나|genre",
-    "rule": "genre:confidence=inferred",
-    "verdict": "right",
-    "n": 36
    }
   ]
  },

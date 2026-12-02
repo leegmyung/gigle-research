@@ -1,19 +1,5 @@
 {
   "prev_rows": {
-    "signals": 118291,
-    "teams": 31092,
-    "outcomes": 1380,
-    "programs": 24,
-    "links": 27325,
-    "videos": 9449,
-    "images": 528,
-    "players": 2886,
-    "collabs": 0
-  },
-  "generated_at": "2026-12-01T22:55:02+09:00",
-  "data_end": "2026-12-01",
-  "uses_artist_xref": true,
-  "rows": {
     "signals": 118805,
     "teams": 31217,
     "outcomes": 1380,
@@ -24,11 +10,24 @@
     "players": 3010,
     "collabs": 0
   },
+  "generated_at": "2026-12-03T01:22:12+09:00",
+  "data_end": "2026-12-03",
+  "uses_artist_xref": true,
+  "rows": {
+    "signals": 119141,
+    "teams": 31282,
+    "outcomes": 1380,
+    "programs": 24,
+    "links": 28367,
+    "videos": 10351,
+    "images": 543,
+    "players": 3120,
+    "collabs": 0
+  },
   "extras": [
     "city_profiles",
     "event_stars",
     "festival_profiles",
-    "first_paint",
     "genre_seen",
     "lineup_roles",
     "players",
@@ -43,21 +42,20 @@
   ],
   "extras_rows": {
     "city_profiles.json": true,
-    "event_stars.csv": 26403,
+    "event_stars.csv": 26467,
     "festival_profiles.json": true,
-    "first_paint.json": true,
-    "genre_seen.csv": 8679,
-    "lineup_roles.csv": 9717,
-    "players.csv": 3010,
+    "genre_seen.csv": 8818,
+    "lineup_roles.csv": 9735,
+    "players.csv": 3120,
     "quality_sample.csv": 150,
-    "quality_tags.csv": 5783,
-    "review_queue.csv": 161,
-    "team_cities.csv": 10400,
+    "quality_tags.csv": 5856,
+    "review_queue.csv": 170,
+    "team_cities.csv": 10453,
     "venue_index.json": true,
     "venue_ladder.json": true,
     "venue_profiles.json": true,
     "venue_tiers.csv": 707
   },
-  "extras_updated_at": "2026-12-01T22:56:21+09:00",
+  "extras_updated_at": "2026-12-03T01:52:05+09:00",
   "scene_communities": 246
 }
