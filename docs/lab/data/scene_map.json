@@ -48,7 +48,7 @@
      "team_key": "로프리스",
      "name": "로프리스",
      "rank": 8,
-     "score": 8.11
+     "score": 8.1
     },
     {
      "team_key": "회기본능",
@@ -4224,7 +4224,7 @@
      "team_key": "오렌지섬",
      "name": "오렌지섬",
      "rank": 9,
-     "score": 8.11
+     "score": 8.1
     },
     {
      "team_key": "hungersdance",
@@ -6926,8 +6926,8 @@
      "links": 3
     },
     {
-     "team_key": "댄딜라이언",
-     "name": "댄딜라이언",
+     "team_key": "단델리온",
+     "name": "단델리온",
      "links": 2
     }
    ]
@@ -9134,6 +9134,11 @@
    "top_candidates": [],
    "hubs": [
     {
+     "team_key": "cantbeblue",
+     "name": "can't be blue",
+     "links": 2
+    },
+    {
      "team_key": "d82",
      "name": "D82",
      "links": 2
@@ -9141,11 +9146,6 @@
     {
      "team_key": "sleepingwalkers",
      "name": "sleeping walkers",
-     "links": 2
-    },
-    {
-     "team_key": "캔트비블루",
-     "name": "캔트비블루",
      "links": 2
     }
    ]
@@ -11770,6 +11770,13 @@
    "rank": null
   },
   {
+   "team_key": "cantbeblue",
+   "name": "can't be blue",
+   "community": 185,
+   "degree": 3,
+   "rank": null
+  },
+  {
    "team_key": "caretaker",
    "name": "Caretaker",
    "community": 12,
@@ -14224,13 +14231,6 @@
    "name": "Pearl Haze",
    "community": 27,
    "degree": 7,
-   "rank": null
-  },
-  {
-   "team_key": "peeppeep",
-   "name": "PEEPPEEP",
-   "community": 1,
-   "degree": 15,
    "rank": null
   },
   {
@@ -17510,6 +17510,13 @@
    "rank": null
   },
   {
+   "team_key": "단델리온",
+   "name": "단델리온",
+   "community": 130,
+   "degree": 5,
+   "rank": null
+  },
+  {
    "team_key": "단발머리",
    "name": "단발머리",
    "community": 227,
@@ -17606,13 +17613,6 @@
    "community": 92,
    "degree": 8,
    "rank": 84
-  },
-  {
-   "team_key": "댄딜라이언",
-   "name": "댄딜라이언",
-   "community": 130,
-   "degree": 5,
-   "rank": null
   },
   {
    "team_key": "더리프",
@@ -26078,13 +26078,6 @@
    "rank": null
   },
   {
-   "team_key": "캔트비블루",
-   "name": "캔트비블루",
-   "community": 185,
-   "degree": 3,
-   "rank": null
-  },
-  {
    "team_key": "캣더레인",
    "name": "캣더레인",
    "community": 19,
@@ -27069,6 +27062,13 @@
    "name": "핀치노트",
    "community": 5,
    "degree": 4,
+   "rank": null
+  },
+  {
+   "team_key": "핍핍",
+   "name": "핍핍",
+   "community": 1,
+   "degree": 15,
    "rank": null
   },
   {
@@ -28157,11 +28157,6 @@
   {
    "source": "pcr",
    "target": "더바스타즈",
-   "weight": 2
-  },
-  {
-   "source": "peeppeep",
-   "target": "최춘목밴드",
    "weight": 2
   },
   {
@@ -29982,6 +29977,11 @@
   {
    "source": "최성",
    "target": "피샤인",
+   "weight": 2
+  },
+  {
+   "source": "최춘목밴드",
+   "target": "핍핍",
    "weight": 2
   },
   {
