@@ -1,6 +1,6 @@
 # 정답 발표 일정표
 
-> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-12-03. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
+> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-12-06. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
 
 ## 일정 (다음 예상 순)
 
