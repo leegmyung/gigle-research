@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T08:44:25+09:00",
+ "generated": "2026-12-06T22:51:27+09:00",
  "runs": [
   {
    "date": "2026-12-06",
@@ -58,7 +58,7 @@
    "date": "2026-12-06",
    "source": "rhythmer",
    "table": "raw_press",
-   "rows": 2,
+   "rows": 3,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -76,7 +76,7 @@
    "date": "2026-12-06",
    "source": "poclanos",
    "table": "raw_kr_release",
-   "rows": 6,
+   "rows": 8,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -94,7 +94,7 @@
    "date": "2026-12-06",
    "source": "muzeplatform",
    "table": "raw_kr_release",
-   "rows": 17,
+   "rows": 22,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -112,7 +112,7 @@
    "date": "2026-12-06",
    "source": "melon",
    "table": "raw_kr_release",
-   "rows": 42,
+   "rows": 56,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -121,7 +121,7 @@
    "date": "2026-12-06",
    "source": "melon",
    "table": "raw_artist_profile",
-   "rows": 326,
+   "rows": 654,
    "file_ok": true,
    "prev_rows": null
   },
@@ -129,7 +129,7 @@
    "date": "2026-12-06",
    "source": "kopis",
    "table": "raw_kr_gig",
-   "rows": 14,
+   "rows": 19,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -147,7 +147,15 @@
    "date": "2026-12-06",
    "source": "instagram",
    "table": "raw_artist_profile",
-   "rows": 96,
+   "rows": 189,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-06",
+   "source": "instagram",
+   "table": "raw_press",
+   "rows": 646,
    "file_ok": true,
    "prev_rows": null
   },
@@ -155,7 +163,7 @@
    "date": "2026-12-06",
    "source": "indistreet",
    "table": "raw_kr_gig",
-   "rows": 306,
+   "rows": 621,
    "file_ok": true,
    "prev_rows": 312
   },
@@ -163,7 +171,7 @@
    "date": "2026-12-06",
    "source": "indiego",
    "table": "raw_kr_gig",
-   "rows": 278,
+   "rows": 567,
    "file_ok": true,
    "prev_rows": 243
   },
@@ -180,7 +188,7 @@
    "date": "2026-12-06",
    "source": "genie",
    "table": "raw_kr_release",
-   "rows": 40,
+   "rows": 59,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -198,7 +206,7 @@
    "date": "2026-12-06",
    "source": "flo",
    "table": "raw_kr_release",
-   "rows": 23,
+   "rows": 33,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -216,7 +224,7 @@
    "date": "2026-12-06",
    "source": "bugs",
    "table": "raw_kr_release",
-   "rows": 56,
+   "rows": 72,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -1338,483 +1346,483 @@
  "recent_releases": [
   {
    "released_at": "2026-12-06",
+   "artist": "ochi blru",
+   "title": "holo",
+   "type": "LP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860959"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "노르웨이 숲",
+   "title": "Merry Christmas",
+   "type": "LP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159295"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "백유경",
+   "title": "Storage",
+   "type": "EP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860431"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "태위",
+   "title": "I'M LOVE",
+   "type": "EP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159309"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "홍서준",
+   "title": "내 달님",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20861420"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "Inf",
+   "title": "아마추어 (Feat. 안재우)",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860916"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "AOBO",
+   "title": "DAZE",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860914"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "BassWeb",
+   "title": "社会人賛歌",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860565"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "원리 (1LEEY)",
+   "title": "메리 크리스마스",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860452"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "MOST (모스트)",
+   "title": "Look out the window",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860444"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "임세모(Im Semo)",
+   "title": "1년이 갔네",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20859531"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "kaenavi",
+   "title": "눈이 내리는 거리에",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20858577"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "하야만",
+   "title": "어른의 노래",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159322"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "조춘복씨",
+   "title": "토씨 하나 틀리지 않은 마음",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159308"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "한올",
+   "title": "Wish you all to be happy",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159255"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "음성사서함",
+   "title": "어떻게 널 지워야 할까",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159241"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "음성사서함",
+   "title": "어떻게 널 지워야 할까",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468500657/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "조춘복씨",
+   "title": "토씨 하나 틀리지 않은 마음",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468438554/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "노르웨이 숲",
+   "title": "Merry Christmas",
+   "type": "LP",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468426617/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "한올",
+   "title": "Wish you all to be happy",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468445293/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "하야만",
+   "title": "어른의 노래",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468431112/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "임세모",
+   "title": "1년이 갔네",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468124024/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "kaenavi",
+   "title": "눈이 내리는 거리에",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/467974105/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "태위",
+   "title": "I'M LOVE",
+   "type": "EP",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468501502/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "Inf",
+   "title": "아마추어 (Feat. 안재우)",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468430206/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "백유경",
+   "title": "Storage",
+   "type": "EP",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468352275/albumtrack"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "Irene (아이린)",
+   "title": "나를 이루는 순간들",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549254"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "정원's",
+   "title": "원더랜드",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549129"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "LuckyDaydreams",
+   "title": "Neon Universe",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549125"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "아람비",
+   "title": "비 내리는 겨울밤",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549094"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "하야만",
+   "title": "어른의 노래",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88548320"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "한양 거렁뱅이",
+   "title": "괜찮은 척",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545587"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "댕쨍",
+   "title": "오늘은 여기까지만",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545567"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "가을",
+   "title": "나는 나로서",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545535"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "단짠단짠",
+   "title": "간지러운 사랑",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545522"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "홍서준",
+   "title": "내 달님",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545508"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "홍미미",
+   "title": "아빠 잊지 않았죠",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544793"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "홍미미",
+   "title": "사랑은 계단을 내려와",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544791"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "enosentra",
+   "title": "Tell Me If You Can Understand Me",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544776"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "라오",
+   "title": "Christmas, Just Like This",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544366"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "태위",
+   "title": "I'M LOVE",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544340"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "음성사서함",
+   "title": "어떻게 널 지워야 할까",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544296"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "ochi blru",
+   "title": "holo",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88540060"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "한올",
+   "title": "Wish you all to be happy",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88539671"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "kaenavi",
+   "title": "눈이 내리는 거리에",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88507487"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "음성사서함",
+   "title": "어떻게 널 지워야 할까",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15236070"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "조춘복씨",
+   "title": "토씨 하나 틀리지 않은 마음",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15235811"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "노르웨이 숲",
+   "title": "Merry Christmas",
+   "type": "LP",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15233722"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "임세모",
+   "title": "1년이 갔네",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241394"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "HORURAGI",
+   "title": "둥지",
+   "type": "compilation",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241662"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "Inf",
+   "title": "아마추어 (Feat. 안재우)",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241447"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "하야만",
+   "title": "어른의 노래",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241358"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "백유경",
+   "title": "Storage",
+   "type": "EP",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241321"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "kaenavi",
+   "title": "눈이 내리는 거리에",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15233580"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "배우리",
+   "title": "겨울의 끝에서",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241439"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "MJ (써니사이드)",
+   "title": "별빛고백 with 김채현 (Kep1er)",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241751"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "래원 (Layone)",
+   "title": "아무개",
+   "type": "LP",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241156"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "나플라 (nafla)",
+   "title": "빈자리",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241273"
+  },
+  {
+   "released_at": "2026-12-06",
+   "artist": "KOREANGROOVE",
+   "title": "BE SOMEBODY (Feat. The Quiett)",
+   "type": "single",
+   "source": "melon",
+   "url": "https://www.melon.com/album/detail.htm?albumId=15233717"
+  },
+  {
+   "released_at": "2026-12-06",
    "artist": "아람비",
    "title": "비 내리는 겨울밤",
    "type": "",
    "source": "muzeplatform",
    "url": "https://www.muzeplatform.com/links/8800432810947"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Amel Music",
-   "title": "너라는 온기 (The Warmth of You)",
-   "type": "LP",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860988"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "라네스터(Lanester)",
-   "title": "SPINNIN'",
-   "type": "LP",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860552"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "수은",
-   "title": "이름 없는 마음",
-   "type": "EP",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20858713"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "류진",
-   "title": "솔로 크리스마스",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20861203"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "JUCHAN",
-   "title": "아프도록 사랑해보자",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20861174"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "bendersea",
-   "title": "Human!",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20861122"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "HWAN",
-   "title": "Broken iPhone",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860967"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "박시현",
-   "title": "동네",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860320"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "추스타",
-   "title": "바닥",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860301"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "현유환",
-   "title": "아",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20859485"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "OORO (우로)",
-   "title": "기억의 저주",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20859219"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "ruletheworldboi",
-   "title": "예쁜꿈",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20858018"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "훈훈하다",
-   "title": "널 위한 멜로디",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159367"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "S2AM",
-   "title": "Late Night on Christmas",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159328"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Wooks",
-   "title": "I Love Watching You Sleep",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159305"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "이택기",
-   "title": "해져버린",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159292"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "김길영",
-   "title": "그대와의 밤을 접어두고",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159228"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "리제(이지혜)",
-   "title": "뜨거운 안녕 OST Part 7",
-   "type": "OST",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159306"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Wooks",
-   "title": "I Love Watching You Sleep",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468420901/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "S2AM",
-   "title": "Late Night on Christmas",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468492087/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "김길영",
-   "title": "그대와의 밤을 접어두고",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468499079/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "이택기",
-   "title": "해져버린",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468357320/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "bendersea",
-   "title": "Human!",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468498438/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "수은",
-   "title": "이름 없는 마음",
-   "type": "EP",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/467985300/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "ruletheworldboi",
-   "title": "예쁜꿈",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/467840916/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "HWAN",
-   "title": "Broken iPhone",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468434078/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "OORO (우로)",
-   "title": "기억의 저주",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468059384/albumtrack"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "훈훈하다",
-   "title": "널 위한 멜로디",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549779"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "정가을",
-   "title": "Acoustic Indie Pop",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544513"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "MELLOA",
-   "title": "우주 정거장",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544491"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Steve J",
-   "title": "'Where I begin and end' episode 1",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544468"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "MusicPoison",
-   "title": "간절기",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544411"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "소풍한그릇",
-   "title": "Neon Rain",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544408"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "JUCHAN",
-   "title": "아프도록 사랑해보자",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544405"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "김길영",
-   "title": "그대와의 밤을 접어두고",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544194"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "bendersea",
-   "title": "Human!",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88543953"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "원철희",
-   "title": "그때의 난 날 안아줄까요",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88542329"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Amel Music",
-   "title": "너라는 온기 (The Warmth of You)",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88540456"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "이택기",
-   "title": "해져버린",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88533965"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "모조리",
-   "title": "무회",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88528922"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "현유환",
-   "title": "아",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88517009"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "ruletheworldboi",
-   "title": "예쁜꿈",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88498444"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "S2AM",
-   "title": "Late Night on Christmas",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15235863"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "훈훈하다",
-   "title": "널 위한 멜로디",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15242530"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "ruletheworldboi",
-   "title": "예쁜꿈",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241171"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "Wooks",
-   "title": "I Love Watching You Sleep",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15232888"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "김길영",
-   "title": "그대와의 밤을 접어두고",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15235996"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "이택기",
-   "title": "해져버린",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15232889"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "HWAN",
-   "title": "Broken iPhone",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241828"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "수은",
-   "title": "이름 없는 마음",
-   "type": "EP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15238129"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "OORO (우로)",
-   "title": "기억의 저주",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241212"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "bendersea",
-   "title": "Human!",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241485"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "원준",
-   "title": "Crazy",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15238124"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "B Yung",
-   "title": "Cookin (ft. Mellow)",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15237497"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "거미 (GUMMY)",
-   "title": "'95 MBC 서울가요제 예선",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241719"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "곽범",
-   "title": "'95 MBC 서울가요제 예선",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241719"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "로이킴",
-   "title": "'95 MBC 서울가요제 예선",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241719"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "미나미 (MINAMI)",
-   "title": "'95 MBC 서울가요제 예선",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241719"
-  },
-  {
-   "released_at": "2026-12-05",
-   "artist": "유영우",
-   "title": "'95 MBC 서울가요제 예선",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241719"
   }
  ],
  "upcoming_gigs": [
@@ -3453,6 +3461,21 @@
   {
    "date": "2026-12-11",
    "time": "18:30",
+   "venue": "Club FF",
+   "title": "Friday I'm in Love",
+   "artists": [
+    "시저",
+    "뚜루스",
+    "고히",
+    "핍핍",
+    "프리윌"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-11-friday-im-in-love-cbj4vdu2tr4h03cbanie97g9"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "18:30",
    "venue": "거암아트홀",
    "title": "송우영 JAZZ PARADISO",
    "artists": [
@@ -3471,6 +3494,21 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2026-12-11-%EC%86%A1%EC%9A%B0%EC%98%81-jazz-paradiso-hxjd1yg1hl5tkajx8n2euejy"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "18:30",
+   "venue": "클럽FF",
+   "title": "Friday I'm in Love @FF",
+   "artists": [
+    "프리윌",
+    "핍핍",
+    "고히",
+    "뚜루스",
+    "시저"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2187-friday-i-m-in-love-ff"
   },
   {
    "date": "2026-12-11",
@@ -4947,6 +4985,18 @@
   {
    "date": "2026-12-12",
    "time": "18:30",
+   "venue": "공상온도",
+   "title": "우리가 타들어가는 불꽃이라면",
+   "artists": [
+    "이글루베이",
+    "오오오"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2183-%EC%9A%B0%EB%A6%AC%EA%B0%80-%ED%83%80%EB%93%A4%EC%96%B4%EA%B0%80%EB%8A%94-%EB%B6%88%EA%BD%83%EC%9D%B4%EB%9D%BC%EB%A9%B4"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "18:30",
    "venue": "클럽 프리버드",
    "title": "별이 쏟아지는 순간에",
    "artists": [
@@ -5371,67 +5421,31 @@
   },
   {
    "date": "2026-12-12",
-   "time": "21:00",
-   "venue": "커먼 뮤직 펍",
-   "title": "Daisy Gun, Elecphant, Suicide Pigeon",
+   "time": "20:15",
+   "venue": "Club FF",
+   "title": "Thunderstruck",
    "artists": [
-    "데이지 건",
-    "일렉펀트",
-    "수어사이드 피존"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2042-daisy-gun-elecphant-suicide-pigeon"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "21:50",
-   "venue": "채널1969",
-   "title": "night show: lady action",
-   "artists": [
-    "우주멍게",
-    "재키",
-    "매디엑스피",
-    "이지향",
-    "허챠밍"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2135-night-show-lady-action"
-  },
-  {
-   "date": "2026-12-12",
-   "time": "22:00",
-   "venue": "CLUB PLUS82(+82)",
-   "title": "JOVYNN: BACK IN SEOUL",
-   "artists": [
-    "JOVYNN"
+    "울",
+    "뱀파이어 호텔",
+    "크랙베리",
+    "데킬라올드패션드"
    ],
    "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-12-jovynn-back-in-seoul-f3d2z06glbgs8q1dkzqnhqm6"
+   "url": "https://indistreet.com/gigs/2026-12-12-thunderstruck-evwv9lxdwjbpbvlahkc71qj9"
   },
   {
-   "date": "2026-12-13",
-   "time": "",
-   "venue": "연세대학교 대강당",
-   "title": "B1A4 FAN CONCERT​: 잘가요, 굿바이",
+   "date": "2026-12-12",
+   "time": "20:15",
+   "venue": "클럽FF",
+   "title": "Thunderstruck",
    "artists": [
-    "이정환",
-    "신동우",
-    "B1A4 FAN"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305899"
-  },
-  {
-   "date": "2026-12-13",
-   "time": "15:00",
-   "venue": "고요의 방",
-   "title": "실언",
-   "artists": [
-    "동화",
-    "김새녘"
+    "데킬라올드패션드",
+    "크랙베리",
+    "뱀파이어호텔",
+    "울"
    ],
    "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2017-%EC%8B%A4%EC%96%B8"
+   "url": "https://www.indiego.co.kr/events/2184-thunderstruck"
   }
  ],
  "selections": [
