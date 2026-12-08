@@ -1,8 +1,24 @@
 {
- "generated": "2026-12-06T22:51:27+09:00",
+ "generated": "2026-12-08T10:09:05+09:00",
  "runs": [
   {
-   "date": "2026-12-06",
+   "date": "2026-12-08",
+   "source": "spotify",
+   "table": "raw_artist_profile",
+   "rows": 48,
+   "file_ok": true,
+   "prev_rows": 49
+  },
+  {
+   "date": "2026-12-08",
+   "source": "instagram",
+   "table": "raw_artist_profile",
+   "rows": 90,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
    "source": "yjh",
    "table": "raw_kr_selection",
    "rows": 0,
@@ -11,7 +27,7 @@
    "prev_rows": null
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "source": "visla",
    "table": "raw_press",
    "rows": 0,
@@ -20,10 +36,203 @@
    "prev_rows": null
   },
   {
-   "date": "2026-12-06",
+   "date": "2026-12-07",
    "source": "trackzero",
    "table": "raw_press",
    "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "sejong",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "sangsangmadang",
+   "table": "raw_kr_gig",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "rhythmer",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "regional",
+   "table": "raw_kr_gig",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "poclanos",
+   "table": "raw_kr_release",
+   "rows": 2,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "overtone",
+   "table": "raw_press",
+   "rows": 1,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "muzeplatform",
+   "table": "raw_kr_release",
+   "rows": 8,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "musicy",
+   "table": "raw_press",
+   "rows": 5,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "melon",
+   "table": "raw_kr_release",
+   "rows": 16,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "melon",
+   "table": "raw_artist_profile",
+   "rows": 161,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "kopis",
+   "table": "raw_kr_gig",
+   "rows": 12,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "izm",
+   "table": "raw_press",
+   "rows": 1,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "instagram",
+   "table": "raw_artist_profile",
+   "rows": 182,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "instagram",
+   "table": "raw_press",
+   "rows": 101,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "indistreet",
+   "table": "raw_kr_gig",
+   "rows": 258,
+   "file_ok": true,
+   "prev_rows": 312
+  },
+  {
+   "date": "2026-12-07",
+   "source": "indiego",
+   "table": "raw_kr_gig",
+   "rows": 248,
+   "file_ok": true,
+   "prev_rows": 243
+  },
+  {
+   "date": "2026-12-07",
+   "source": "hiphople",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "genie",
+   "table": "raw_kr_release",
+   "rows": 18,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "gb",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": 1
+  },
+  {
+   "date": "2026-12-07",
+   "source": "flo",
+   "table": "raw_kr_release",
+   "rows": 13,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "busan",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-07",
+   "source": "bugs",
+   "table": "raw_kr_release",
+   "rows": 28,
    "file_ok": true,
    "ran": true,
    "prev_rows": null
@@ -38,38 +247,10 @@
   },
   {
    "date": "2026-12-06",
-   "source": "sejong",
-   "table": "raw_kr_selection",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "sangsangmadang",
-   "table": "raw_kr_gig",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
    "source": "rhythmer",
    "table": "raw_press",
    "rows": 3,
    "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "regional",
-   "table": "raw_kr_gig",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -78,7 +259,6 @@
    "table": "raw_kr_release",
    "rows": 8,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -87,7 +267,6 @@
    "table": "raw_press",
    "rows": 1,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -96,25 +275,6 @@
    "table": "raw_kr_release",
    "rows": 22,
    "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "musicy",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "melon",
-   "table": "raw_kr_release",
-   "rows": 56,
-   "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -127,11 +287,18 @@
   },
   {
    "date": "2026-12-06",
+   "source": "melon",
+   "table": "raw_kr_release",
+   "rows": 56,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-06",
    "source": "kopis",
    "table": "raw_kr_gig",
    "rows": 19,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -140,7 +307,6 @@
    "table": "raw_press",
    "rows": 4,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -181,7 +347,6 @@
    "table": "raw_press",
    "rows": 7,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -190,17 +355,7 @@
    "table": "raw_kr_release",
    "rows": 59,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "gb",
-   "table": "raw_kr_selection",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": 1
   },
   {
    "date": "2026-12-06",
@@ -208,16 +363,6 @@
    "table": "raw_kr_release",
    "rows": 33,
    "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-06",
-   "source": "busan",
-   "table": "raw_kr_selection",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -226,7 +371,6 @@
    "table": "raw_kr_release",
    "rows": 72,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -1345,1482 +1489,487 @@
  ],
  "recent_releases": [
   {
-   "released_at": "2026-12-06",
-   "artist": "ochi blru",
-   "title": "holo",
+   "released_at": "2026-12-07",
+   "artist": "pandagetdummy",
+   "title": "n9!n",
    "type": "LP",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860959"
+   "url": "https://music.bugs.co.kr/album/20861762"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "노르웨이 숲",
-   "title": "Merry Christmas",
+   "released_at": "2026-12-07",
+   "artist": "SNZ Collision",
+   "title": "Reflections from a Distance II",
    "type": "LP",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159295"
+   "url": "https://music.bugs.co.kr/album/20861385"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "백유경",
-   "title": "Storage",
+   "released_at": "2026-12-07",
+   "artist": "C_RANG",
+   "title": "Faceless",
    "type": "EP",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860431"
+   "url": "https://music.bugs.co.kr/album/20861295"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "태위",
-   "title": "I'M LOVE",
+   "released_at": "2026-12-07",
+   "artist": "D'SAILO 디싸일로",
+   "title": "LAST MELODY",
    "type": "EP",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159309"
+   "url": "https://music.bugs.co.kr/album/20861014"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "홍서준",
-   "title": "내 달님",
+   "released_at": "2026-12-07",
+   "artist": "Lacuna(라쿠나)",
+   "title": "anemoia",
+   "type": "EP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860874"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "사운드웨이브(SOUNDWAVE)",
+   "title": "PYXIS",
+   "type": "EP",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860781"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "지희",
+   "title": "어떤 사람이 되고 싶어",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20861420"
+   "url": "https://music.bugs.co.kr/album/20861753"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "Inf",
-   "title": "아마추어 (Feat. 안재우)",
+   "released_at": "2026-12-07",
+   "artist": "유현숙",
+   "title": "그대는 꽃이에요",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860916"
+   "url": "https://music.bugs.co.kr/album/20861701"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "AOBO",
-   "title": "DAZE",
+   "released_at": "2026-12-07",
+   "artist": "소아린",
+   "title": "가을인가봐",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860914"
+   "url": "https://music.bugs.co.kr/album/20861681"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "BassWeb",
-   "title": "社会人賛歌",
+   "released_at": "2026-12-07",
+   "artist": "Hy0tk(조형탁)",
+   "title": "바람.",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860565"
+   "url": "https://music.bugs.co.kr/album/20861443"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "원리 (1LEEY)",
-   "title": "메리 크리스마스",
+   "released_at": "2026-12-07",
+   "artist": "일요일 같은 월요일",
+   "title": "마들렌",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860452"
+   "url": "https://music.bugs.co.kr/album/20861317"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "MOST (모스트)",
-   "title": "Look out the window",
+   "released_at": "2026-12-07",
+   "artist": "Richard Tears",
+   "title": "CWG",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20860444"
+   "url": "https://music.bugs.co.kr/album/20861304"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "임세모(Im Semo)",
-   "title": "1년이 갔네",
+   "released_at": "2026-12-07",
+   "artist": "소피 (sophy)",
+   "title": "작은 새",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20859531"
+   "url": "https://music.bugs.co.kr/album/20861128"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "kaenavi",
-   "title": "눈이 내리는 거리에",
+   "released_at": "2026-12-07",
+   "artist": "마해담",
+   "title": "가을",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20858577"
+   "url": "https://music.bugs.co.kr/album/20861005"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "하야만",
-   "title": "어른의 노래",
+   "released_at": "2026-12-07",
+   "artist": "EVER",
+   "title": "Satellite (Piano Ver.)",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159322"
+   "url": "https://music.bugs.co.kr/album/20860984"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "조춘복씨",
-   "title": "토씨 하나 틀리지 않은 마음",
+   "released_at": "2026-12-07",
+   "artist": "Tova Oh",
+   "title": "Biarritz to Paris",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159308"
+   "url": "https://music.bugs.co.kr/album/20860950"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "한올",
-   "title": "Wish you all to be happy",
+   "released_at": "2026-12-07",
+   "artist": "Youth Era",
+   "title": "유성우",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159255"
+   "url": "https://music.bugs.co.kr/album/20860947"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "음성사서함",
-   "title": "어떻게 널 지워야 할까",
+   "released_at": "2026-12-07",
+   "artist": "정민서",
+   "title": "위로",
    "type": "single",
    "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/4159241"
+   "url": "https://music.bugs.co.kr/album/20860889"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "음성사서함",
-   "title": "어떻게 널 지워야 할까",
+   "released_at": "2026-12-07",
+   "artist": "에스더",
+   "title": "청춘 양구",
    "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468500657/albumtrack"
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860883"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "조춘복씨",
-   "title": "토씨 하나 틀리지 않은 마음",
+   "released_at": "2026-12-07",
+   "artist": "정수록 (SOOROK)",
+   "title": "SMEAR",
    "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468438554/albumtrack"
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860878"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "노르웨이 숲",
-   "title": "Merry Christmas",
+   "released_at": "2026-12-07",
+   "artist": "DORI",
+   "title": "12",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860798"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "More Books",
+   "title": "서로에게",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860769"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "라온필",
+   "title": "오늘도 잘 가고 있어",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860562"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "밴드연화",
+   "title": "별과 별 사이",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20860505"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "IRO(아이로)",
+   "title": "연기와 비눗방울",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/20859167"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "손에 닿을듯",
+   "title": "압구정의 밤",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159360"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "시즈더데이",
+   "title": "티격태격",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159321"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "Angella kim (안젤라 김)",
+   "title": "Christmas in Gaza",
+   "type": "single",
+   "source": "bugs",
+   "url": "https://music.bugs.co.kr/album/4159296"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "조은재",
+   "title": "Prologos",
    "type": "LP",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468426617/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468583132/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "한올",
-   "title": "Wish you all to be happy",
+   "released_at": "2026-12-07",
+   "artist": "박민호",
+   "title": "내일 만날까",
    "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468445293/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468518469/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "하야만",
-   "title": "어른의 노래",
+   "released_at": "2026-12-07",
+   "artist": "DORI",
+   "title": "12",
    "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468431112/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468424824/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "임세모",
-   "title": "1년이 갔네",
+   "released_at": "2026-12-07",
+   "artist": "시즈더데이",
+   "title": "티격태격",
    "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468124024/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468430967/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "kaenavi",
-   "title": "눈이 내리는 거리에",
+   "released_at": "2026-12-07",
+   "artist": "Hollow Young",
+   "title": "티격태격",
    "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/467974105/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468430967/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "태위",
-   "title": "I'M LOVE",
-   "type": "EP",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468501502/albumtrack"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "Inf",
-   "title": "아마추어 (Feat. 안재우)",
+   "released_at": "2026-12-07",
+   "artist": "IRO(아이로)",
+   "title": "연기와 비눗방울",
    "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468430206/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468057362/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "백유경",
-   "title": "Storage",
-   "type": "EP",
+   "released_at": "2026-12-07",
+   "artist": "소피 (sophy)",
+   "title": "작은 새",
+   "type": "single",
    "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468352275/albumtrack"
+   "url": "https://www.music-flo.com/detail/album/468501163/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "Irene (아이린)",
-   "title": "나를 이루는 순간들",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549254"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "정원's",
-   "title": "원더랜드",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549129"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "LuckyDaydreams",
-   "title": "Neon Universe",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549125"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "아람비",
-   "title": "비 내리는 겨울밤",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549094"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "하야만",
-   "title": "어른의 노래",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88548320"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "한양 거렁뱅이",
-   "title": "괜찮은 척",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545587"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "댕쨍",
-   "title": "오늘은 여기까지만",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545567"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "가을",
-   "title": "나는 나로서",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545535"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "단짠단짠",
-   "title": "간지러운 사랑",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545522"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "홍서준",
-   "title": "내 달님",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545508"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "홍미미",
-   "title": "아빠 잊지 않았죠",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544793"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "홍미미",
-   "title": "사랑은 계단을 내려와",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544791"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "enosentra",
-   "title": "Tell Me If You Can Understand Me",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544776"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "라오",
-   "title": "Christmas, Just Like This",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544366"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "태위",
-   "title": "I'M LOVE",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544340"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "음성사서함",
-   "title": "어떻게 널 지워야 할까",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544296"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "ochi blru",
-   "title": "holo",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88540060"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "한올",
-   "title": "Wish you all to be happy",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88539671"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "kaenavi",
-   "title": "눈이 내리는 거리에",
-   "type": "",
-   "source": "genie",
-   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88507487"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "음성사서함",
-   "title": "어떻게 널 지워야 할까",
+   "released_at": "2026-12-07",
+   "artist": "라온필",
+   "title": "오늘도 잘 가고 있어",
    "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15236070"
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468282023/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "조춘복씨",
-   "title": "토씨 하나 틀리지 않은 마음",
+   "released_at": "2026-12-07",
+   "artist": "정민서",
+   "title": "위로",
    "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15235811"
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468423793/albumtrack"
   },
   {
-   "released_at": "2026-12-06",
-   "artist": "노르웨이 숲",
-   "title": "Merry Christmas",
+   "released_at": "2026-12-07",
+   "artist": "Angella kim (안젤라 김)",
+   "title": "Christmas in Gaza",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468427885/albumtrack"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "마해담",
+   "title": "가을",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468441558/albumtrack"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "소아린",
+   "title": "가을인가봐",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468583264/albumtrack"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "유현숙",
+   "title": "그대는 꽃이에요",
+   "type": "single",
+   "source": "flo",
+   "url": "https://www.music-flo.com/detail/album/468583572/albumtrack"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "상상거울",
+   "title": "겨울밤, 서울밤",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88550102"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "Eshuka",
+   "title": "하얀 겨울의 위로",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88550058"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "dorieogg",
+   "title": "AICCA Vol.3 - Weekday Sessions",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88550032"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "스윗데이",
+   "title": "겨울이라서",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88549954"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "유현숙",
+   "title": "그대는 꽃이에요",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88548403"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "소아린",
+   "title": "가을인가봐",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88548323"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "시즈더데이 & Hollow Young",
+   "title": "티격태격",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88548254"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "손에 닿을듯",
+   "title": "압구정의 밤",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88547781"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "조은재",
+   "title": "Prologos",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88547770"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "Hy0tk (조형탁)",
+   "title": "바람.",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545927"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "박민호",
+   "title": "내일 만날까",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88545384"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "일요일 같은 월요일",
+   "title": "마들렌",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88544962"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "Tova Oh",
+   "title": "Biarritz to Paris",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88540218"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "정민서",
+   "title": "위로",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88539812"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "Angella kim (안젤라 김)",
+   "title": "Christmas in Gaza",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88539736"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "밴드연화",
+   "title": "별과 별 사이",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88533979"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "밴드 미지",
+   "title": "더욱 높이",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88528084"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "IRO(아이로)",
+   "title": "연기와 비눗방울",
+   "type": "",
+   "source": "genie",
+   "url": "https://www.genie.co.kr/detail/albumInfo?axnm=88513664"
+  },
+  {
+   "released_at": "2026-12-07",
+   "artist": "조은재",
+   "title": "Prologos",
    "type": "LP",
    "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15233722"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "임세모",
-   "title": "1년이 갔네",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241394"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "HORURAGI",
-   "title": "둥지",
-   "type": "compilation",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241662"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "Inf",
-   "title": "아마추어 (Feat. 안재우)",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241447"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "하야만",
-   "title": "어른의 노래",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241358"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "백유경",
-   "title": "Storage",
-   "type": "EP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241321"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "kaenavi",
-   "title": "눈이 내리는 거리에",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15233580"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "배우리",
-   "title": "겨울의 끝에서",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241439"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "MJ (써니사이드)",
-   "title": "별빛고백 with 김채현 (Kep1er)",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241751"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "래원 (Layone)",
-   "title": "아무개",
-   "type": "LP",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241156"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "나플라 (nafla)",
-   "title": "빈자리",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15241273"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "KOREANGROOVE",
-   "title": "BE SOMEBODY (Feat. The Quiett)",
-   "type": "single",
-   "source": "melon",
-   "url": "https://www.melon.com/album/detail.htm?albumId=15233717"
-  },
-  {
-   "released_at": "2026-12-06",
-   "artist": "아람비",
-   "title": "비 내리는 겨울밤",
-   "type": "",
-   "source": "muzeplatform",
-   "url": "https://www.muzeplatform.com/links/8800432810947"
+   "url": "https://www.melon.com/album/detail.htm?albumId=15241334"
   }
  ],
  "upcoming_gigs": [
-  {
-   "date": "2026-12-06",
-   "time": "",
-   "venue": "GB성암아트홀",
-   "title": "KNK 10th ANNIVERSARY CONCERT: 10VE DAY [서울]",
-   "artists": [
-    "KNK 10th ANNIVERSARY"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304271"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "",
-   "venue": "구름아래소극장",
-   "title": "펀치 소극장 단독 콘서트: 펀치의 아지트",
-   "artists": [
-    "배진영",
-    "펀치 소극장",
-    "펀치"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305416"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "12:10",
-   "venue": "웨스트브릿지 라이브홀",
-   "title": "ぱぱら☆ PRE-DEBUT LIVE",
-   "artists": [
-    "니지슈",
-    "9n9n!!",
-    "HIKOMALEG",
-    "MA!MATSU",
-    "ARIS",
-    "AWIBA",
-    "ぱぱら☆"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%E3%81%B1%E3%81%B1%E3%82%89-pre-debut-live-m0yngspqp4ockoe7fxq302gs"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "13:00",
-   "venue": "GB성암아트홀",
-   "title": "KNK 10th ANNIVERSARY CONCERT: 10VE DAY [서울] (12/6)",
-   "artists": [
-    "KNK"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-knk-10th-anniversary-concert-10ve-day-%EC%84%9C%EC%9A%B8-126-cc0qcwmutmt1o97996afqaz5"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "대구보건대 인당아트홀",
-   "title": "데뷔 60주년 기념공연, 남진 전국투어 콘서트 [대구 북구]",
-   "artists": [
-    "남진"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303345"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "벨르",
-   "title": "2026 박시환 연말 콘서트 <연말은 情말 : NEXT PAGE>",
-   "artists": [
-    "박시환"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2095-2026-%EB%B0%95%EC%8B%9C%ED%99%98-%EC%97%B0%EB%A7%90-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%97%B0%EB%A7%90%EC%9D%80-%E6%83%85%EB%A7%90-next-page"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "벨르",
-   "title": "2026 박시환 연말 콘서트 &lt;연말은 情말 : NEXT PAGE&gt; (12/6)",
-   "artists": [
-    "박시환"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-2026-%EB%B0%95%EC%8B%9C%ED%99%98-%EC%97%B0%EB%A7%90-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%97%B0%EB%A7%90%EC%9D%80-%E6%83%85%EB%A7%90-next-page-126-osw0xh5sh2amgjxza2tu0ig8"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "스페이스 한강",
-   "title": "안유랑 단독 공연 &lt;돌잔치&gt;",
-   "artists": [
-    "안유랑"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%95%88%EC%9C%A0%EB%9E%91-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EB%8F%8C%EC%9E%94%EC%B9%98-o5h8l3muq6e756z3psu2fa3p"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "언플러그드 라운지",
-   "title": "겨울집",
-   "artists": [
-    "원더",
-    "한동규",
-    "채윤"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2116-%EA%B2%A8%EC%9A%B8%EC%A7%91"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "14:00",
-   "venue": "언플러그드 라운지",
-   "title": "겨울집",
-   "artists": [
-    "한동규",
-    "채윤",
-    "원더"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EA%B2%A8%EC%9A%B8%EC%A7%91-kvbltj0p5ndugynikqpkt73d"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "고요의 방",
-   "title": "아직 초록인 별",
-   "artists": [
-    "류화정",
-    "아오리"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1989-%EC%95%84%EC%A7%81-%EC%B4%88%EB%A1%9D%EC%9D%B8-%EB%B3%84"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "공상온도",
-   "title": "《탯줄없는 지붕》- 장여름 1st 정규앨범 발매 기념 쇼케이스",
-   "artists": [
-    "장여름"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1960-%ED%83%AF%EC%A4%84%EC%97%86%EB%8A%94-%EC%A7%80%EB%B6%95-%EC%9E%A5%EC%97%AC%EB%A6%84-1st-%EC%A0%95%EA%B7%9C%EC%95%A8%EB%B2%94-%EB%B0%9C%EB%A7%A4-%EA%B8%B0%EB%85%90-%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "공상온도",
-   "title": "《탯줄없는 지붕》- 장여름 1st 정규앨범 발매 기념 쇼케이스",
-   "artists": [
-    "장여름"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%ED%83%AF%EC%A4%84%EC%97%86%EB%8A%94-%EC%A7%80%EB%B6%95-%EC%9E%A5%EC%97%AC%EB%A6%84-1st-%EC%A0%95%EA%B7%9C%EC%95%A8%EB%B2%94-%EB%B0%9C%EB%A7%A4-%EA%B8%B0%EB%85%90-%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4-b5oegy771ra1vhpc4klpoe7d"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "구름아래소극장",
-   "title": "펀치 소극장 단독 콘서트: 펀치의 아지트 (12/6)",
-   "artists": [
-    "펀치"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%ED%8E%80%EC%B9%98-%EC%86%8C%EA%B7%B9%EC%9E%A5-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%ED%8E%80%EC%B9%98%EC%9D%98-%EC%95%84%EC%A7%80%ED%8A%B8-126-x9hr6yuy35vpm4tv5z1hcit1"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "언플러그드",
-   "title": "Even though. 그 모든 일이 있었음에도 여전히 당신이다",
-   "artists": [
-    "디지먼지",
-    "비제로"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1961-even-though-%EA%B7%B8-%EB%AA%A8%EB%93%A0-%EC%9D%BC%EC%9D%B4-%EC%9E%88%EC%97%88%EC%9D%8C%EC%97%90%EB%8F%84-%EC%97%AC%EC%A0%84%ED%9E%88-%EB%8B%B9%EC%8B%A0%EC%9D%B4%EB%8B%A4"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "15:00",
-   "venue": "톤스튜디오 서울",
-   "title": "윈터 체크인: 기다려온 겨울, 설렘부터 체크인",
-   "artists": [
-    "이정환"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%9C%88%ED%84%B0-%EC%B2%B4%ED%81%AC%EC%9D%B8-%EA%B8%B0%EB%8B%A4%EB%A0%A4%EC%98%A8-%EA%B2%A8%EC%9A%B8-%EC%84%A4%EB%A0%98%EB%B6%80%ED%84%B0-%EC%B2%B4%ED%81%AC%EC%9D%B8-viwl9hl8aw7xw605vi0uz2gm"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:00",
-   "venue": "수원SK아트리움 대공연장",
-   "title": "더보컬 전국투어 콘서트 [수원]",
-   "artists": [
-    "더보컬"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301831"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:00",
-   "venue": "연세대학교 백주년기념관",
-   "title": "신지훈 단독 콘서트: J의 작업실 (12/6)",
-   "artists": [
-    "신지훈"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%8B%A0%EC%A7%80%ED%9B%88-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-j%EC%9D%98-%EC%9E%91%EC%97%85%EC%8B%A4-126-ylqv8cseprt3vsyjwehb8gav"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:00",
-   "venue": "윤아트홀",
-   "title": "언더독 라이브: 나의 이름은 [수원]",
-   "artists": [
-    "노찬영"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307454"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "16:30",
-   "venue": "레드포인트",
-   "title": "LEEHANGYUL Birtday party, Present BOX: XXX",
-   "artists": [
-    "이한결"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307395"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "AOR",
-   "title": "A.O.R CRAZY SUNDAY",
-   "artists": [
-    "최춘목밴드",
-    "모노폴리",
-    "머지",
-    "하즈",
-    "피스피자피스"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1935-a-o-r-crazy-sunday"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "CJ아지트 광흥창",
-   "title": "원진 단독공연: 망상록 (12/6)",
-   "artists": [
-    "원진"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%9B%90%EC%A7%84-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EB%A7%9D%EC%83%81%EB%A1%9D-126-t0gv64j3yg792m6v5cv4aibp"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "GB가빈아트홀",
-   "title": "UmYull 3rd Concert: Dear Cheska [서울]",
-   "artists": [
-    "UmYull"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-umyull-3rd-concert-dear-cheska-%EC%84%9C%EC%9A%B8-oi1cbaexhfrpk3iwa7zv84v2"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "GB가빈아트홀",
-   "title": "UmYull 3rd Concert: Dear Cheska [서울]",
-   "artists": [
-    "UmYull"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306442"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "KT&G 상상마당 홍대 라이브홀",
-   "title": "민트페스타 vol.89",
-   "artists": [
-    "김승주",
-    "김정훈",
-    "이상민",
-    "박세웅"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303093"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "KT&G상상마당 홍대",
-   "title": "MINT FESTA VOL.89",
-   "artists": [
-    "리도어",
-    "리브아워티어스",
-    "김승주"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1366-mint-festa-vol-89"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "구리아트홀 유채꽃소극장",
-   "title": "김정민 전국투어, 정민이형 콘서트: 구리에만 피는 꽃 [구리]",
-   "artists": [
-    "정민이형"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301724"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "구미시문화예술회관 대공연장",
-   "title": "탈출: 리듬으로 리셋 [구미]",
-   "artists": [
-    "고영배"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306874"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "롤링홀",
-   "title": "ChRocktikal The 1st World Tour [CRTK : The End of Beginning] in Seoul",
-   "artists": [
-    "크록티칼"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1682-chrocktikal-the-1st-world-tour-crtk-the"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "롤링홀",
-   "title": "ChRocktikal The 1st World Tour [CRTK : The End of Beginning] in Seoul",
-   "artists": [
-    "크록티칼"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-chrocktikal-the-1st-world-tour-crtk-the-end-of-beginning-in-seoul-mzuqmlfpbvxqv8o7p5nkvvmr"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "마포아트센터",
-   "title": "AxMxP CONCERT <Home Sweet Home> : 2026 MAPO Winter Edition",
-   "artists": [
-    "에이엠피"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1774-axmxp-concert-home-sweet-home-2026-mapo"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "마포아트센터 아트홀맥",
-   "title": "AxMxP CONCERT: Home Sweet Home (Mapo Winter Edition)",
-   "artists": [
-    "AxMxP"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-axmxp-concert-home-sweet-home-mapo-winter-edition-iu91xc0p6qbj0242az42b4iv"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "마포아트센터 아트홀맥",
-   "title": "AxMxP CONCERT: Home Sweet Home (Mapo Winter Edition)",
-   "artists": [
-    "AxMxP"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305611"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "생기스튜디오",
-   "title": "지지부진3: 산보 X 맘브림즈",
-   "artists": [
-    "산보",
-    "MOMBRIMZ"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%A7%80%EC%A7%80%EB%B6%80%EC%A7%843-%EC%82%B0%EB%B3%B4-x-%EB%A7%98%EB%B8%8C%EB%A6%BC%EC%A6%88-cbe8tpjopzpj6vzs7msjbve4"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "생기스튜디오",
-   "title": "지지부진3: 산보 X 맘브림즈",
-   "artists": [
-    "산보",
-    "맘브림즈"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306834"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "생기스튜디오",
-   "title": "지지부진3 : 산보와 맘브림즈",
-   "artists": [
-    "산보",
-    "맘브림즈"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2111-%EC%A7%80%EC%A7%80%EB%B6%80%EC%A7%843-%EC%82%B0%EB%B3%B4%EC%99%80-%EB%A7%98%EB%B8%8C%EB%A6%BC%EC%A6%88"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "성남아트센터 오페라하우스",
-   "title": "변진섭 전국투어 콘서트: 변천사 시즌 2.7: 타임머신 [성남]",
-   "artists": [
-    "변진섭"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304718"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "연남스페이스",
-   "title": "루아멜 연말 단독 공연, Journey: Oasis (12/6)",
-   "artists": [
-    "루아멜"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EB%A3%A8%EC%95%84%EB%A9%9C-%EC%97%B0%EB%A7%90-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-journey-oasis-126-qw2tvlmz8c7rf0drz6h4ma9c"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "연남장",
-   "title": "디에이드 전국 카페 투어: 모해? 나와! #2 [서울] (12/6)",
-   "artists": [
-    "디에이드"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EB%94%94%EC%97%90%EC%9D%B4%EB%93%9C-%EC%A0%84%EA%B5%AD-%EC%B9%B4%ED%8E%98-%ED%88%AC%EC%96%B4-%EB%AA%A8%ED%95%B4-%EB%82%98%EC%99%80-2-%EC%84%9C%EC%9A%B8-126-giws8j12z8og7uxi6yqzig9a"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "우무지",
-   "title": "프라이빗컬렉션 : 시인을 위하여 단독 콘서트 '노래가 피는 곳'",
-   "artists": [
-    "시인을 위하여"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1603-%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97%EC%BB%AC%EB%A0%89%EC%85%98-%EC%8B%9C%EC%9D%B8%EC%9D%84-%EC%9C%84%ED%95%98%EC%97%AC-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%85%B8%EB%9E%98%EA%B0%80-%ED%94%BC%EB%8A%94-%EA%B3%B3"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "우무지",
-   "title": "시인을 위하여 단독 콘서트 &apos;노래가 피는 곳&apos;",
-   "artists": [
-    "시인을 위하여"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%8B%9C%EC%9D%B8%EC%9D%84-%EC%9C%84%ED%95%98%EC%97%AC-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%85%B8%EB%9E%98%EA%B0%80-%ED%94%BC%EB%8A%94-%EA%B3%B3-sqsr3ebj2t5p9szitz2kzol6"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "우무지",
-   "title": "프라이빗컬렉션: 시인을 위하여 단독 콘서트",
-   "artists": [
-    "신승헌",
-    "신경우",
-    "이범희",
-    "시인을 위하여"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304712"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "이화여자대학교 삼성홀",
-   "title": "박정현 소극장 콘서트: 이음 (12/6)",
-   "artists": [
-    "박정현"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EB%B0%95%EC%A0%95%ED%98%84-%EC%86%8C%EA%B7%B9%EC%9E%A5-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%9D%B4%EC%9D%8C-126-ddtnyqjzbkfdwbkiwkupw1hm"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "17:00",
-   "venue": "한국콘텐츠진흥원 CKL스테이지",
-   "title": "이상웅 정규 1집 발매기념 쇼케이스: 녹록한 자화상",
-   "artists": [
-    "이상웅"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306454"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "(재) 영화의전당 하늘연극장",
-   "title": "안치환 데뷔 40주년 15집 발매 기념 콘서트: 더 깊이, 더 멀리, 함께 다시, 노래로 [부산]",
-   "artists": [
-    "안치환"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300553"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "Club FF",
-   "title": "Get Away",
-   "artists": [
-    "아벨 ABEL",
-    "일루반",
-    "오아",
-    "백결"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-get-away-ys9q66n0fewctr9oenrn906b"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "SPACE SODA2002",
-   "title": "손을모아 단독 콘서트: OFF WE GO!",
-   "artists": [
-    "손을모아"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%86%90%EC%9D%84%EB%AA%A8%EC%95%84-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-off-we-go-rl5nang047abkzjerjzbrztb"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "SPACE SODA2002",
-   "title": "손을모아 단독 콘서트: OFF WE GO!",
-   "artists": [
-    "손을모아"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306148"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "록집",
-   "title": "소란한 고요",
-   "artists": [
-    "폴리아모리",
-    "신코"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1928-%EC%86%8C%EB%9E%80%ED%95%9C-%EA%B3%A0%EC%9A%94"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "리얼라이즈",
-   "title": "Raw Noise, Real Stage",
-   "artists": [
-    "더 바스타즈"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-raw-noise-real-stage-vpp20pf0nsjven43bk70y5jl"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "모래내 극락",
-   "title": "Marshall Live from 월하정인",
-   "artists": [
-    "김일두",
-    "우륵과 풍각쟁이들",
-    "윈디시티"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1949-marshall-live-from-%EC%9B%94%ED%95%98%EC%A0%95%EC%9D%B8"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "베이비돌",
-   "title": "BCC 1주년 (12/6)",
-   "artists": [
-    "원형",
-    "GAWTHROP",
-    "Peach Truck Hijackers",
-    "Stego",
-    "Pitch The Peach",
-    "흑염소",
-    "Uncivilized Girls Memory"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-bcc-1%EC%A3%BC%EB%85%84-126-o7b1i5r7ulayp4rkhyxmizk8"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "벨르",
-   "title": "2026 박시환 연말 콘서트 &lt;연말은 情말 : NEXT PAGE&gt; (12/6)",
-   "artists": [
-    "박시환"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-2026-%EB%B0%95%EC%8B%9C%ED%99%98-%EC%97%B0%EB%A7%90-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%97%B0%EB%A7%90%EC%9D%80-%E6%83%85%EB%A7%90-next-page-126-qy2olpk0bikvkhmkl7i964uc"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "살롱문보우",
-   "title": "지수연 단독 콘서트 [종이더미 : Pile Of Paper]",
-   "artists": [
-    "지수연"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%A7%80%EC%88%98%EC%97%B0-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%A2%85%EC%9D%B4%EB%8D%94%EB%AF%B8-pile-of-paper-itiz11u86cslh8rhrhanpy4s"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "살롱문보우",
-   "title": "지수연 단독 콘서트, 종이더미: Pile Of Paper",
-   "artists": [
-    "지수연"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306888"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "오방가르드",
-   "title": "Yajasu EP Release Show (12/6)",
-   "artists": [
-    "야자수"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-yajasu-ep-release-show-126-kkw4ynsy7nd7tk0qt02xsrt9"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "오방가르드",
-   "title": "Yajasu EP RELEASE SHOW 'Warm Season Will Come In The End' - BUSAN",
-   "artists": [
-    "야자수"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2104-yajasu-ep-release-show-warm-season-will"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "채널1969",
-   "title": "강산이 변했나요?",
-   "artists": [
-    "신승은"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1837-%EA%B0%95%EC%82%B0%EC%9D%B4-%EB%B3%80%ED%96%88%EB%82%98%EC%9A%94"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "채널1969",
-   "title": "신승은 1집 발매 10주년 기념 공연",
-   "artists": [
-    "신승은"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%8B%A0%EC%8A%B9%EC%9D%80-1%EC%A7%91-%EB%B0%9C%EB%A7%A4-10%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90-%EA%B3%B5%EC%97%B0-mmk7fsxroxi19we61y3t3qi4"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:00",
-   "venue": "클럽FF",
-   "title": "Get Away",
-   "artists": [
-    "오아!",
-    "일루반",
-    "백결",
-    "아벨"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2090-get-away"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:30",
-   "venue": "Club Victim",
-   "title": "NIGHT OF VICTIM vol.113",
-   "artists": [
-    "시아나",
-    "ISSAC",
-    "QUINEL",
-    "NAWOO"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-night-of-victim-vol.113-x5pidgk4zbvdianca5rwpwmg"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:30",
-   "venue": "GB성암아트홀",
-   "title": "KNK 10th ANNIVERSARY CONCERT: 10VE DAY [서울] (12/6)",
-   "artists": [
-    "KNK"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-knk-10th-anniversary-concert-10ve-day-%EC%84%9C%EC%9A%B8-126-dutur24wn273btyhkalotsku"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:30",
-   "venue": "VICTIM",
-   "title": "NIGHT OF VICTIM vol.113",
-   "artists": [
-    "시아나",
-    "나우",
-    "퀸젤"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1891-night-of-victim-vol-113"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:30",
-   "venue": "대구 제임스레코드",
-   "title": "오하이오블루팁 대구 공연",
-   "artists": [
-    "더 보울스",
-    "오하이오블루팁"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%EC%98%A4%ED%95%98%EC%9D%B4%EC%98%A4%EB%B8%94%EB%A3%A8%ED%8C%81-%EB%8C%80%EA%B5%AC-%EA%B3%B5%EC%97%B0-xkzmjj7makpmfsgkwswbbqrq"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "18:30",
-   "venue": "클럽 빵",
-   "title": "클럽 빵 LIVE",
-   "artists": [
-    "덕",
-    "이지구",
-    "우에하라타츠로",
-    "성현",
-    "최초록"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2096-%ED%81%B4%EB%9F%BD-%EB%B9%B5-live"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "공상온도",
-   "title": "GSOD LIVE",
-   "artists": [
-    "사운드웨이브",
-    "푸른유랑",
-    "공룡들"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2114-gsod-live"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "공상온도",
-   "title": "GSOD LIVE",
-   "artists": [
-    "공룡들",
-    "사운드웨이브",
-    "푸른유랑"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-gsod-live-s9hkclep4vnwsp2nnbhhebnr"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "구름아래소극장",
-   "title": "펀치 소극장 단독 콘서트: 펀치의 아지트 (12/6)",
-   "artists": [
-    "펀치"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%ED%8E%80%EC%B9%98-%EC%86%8C%EA%B7%B9%EC%9E%A5-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%ED%8E%80%EC%B9%98%EC%9D%98-%EC%95%84%EC%A7%80%ED%8A%B8-126-l8qaixgv29elsocb945z2w05"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "대구보건대 인당아트홀",
-   "title": "심수봉 전국투어 콘서트: 심수봉 [칠곡]",
-   "artists": [
-    "심수봉"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303481"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "스페이스 한강",
-   "title": "homest@y, EPILEPSY, DAN, 최평화",
-   "artists": [
-    "homest@y",
-    "EPILEPSY",
-    "DAN",
-    "최평화"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-homesty-epilepsy-dan-%EC%B5%9C%ED%8F%89%ED%99%94-g4pweze9rls0hce2aku9ggk2"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "카페 언플러그드 홍대점",
-   "title": "휘파람 부는 사람",
-   "artists": [
-    "이종서",
-    "김소연"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-06-%ED%9C%98%ED%8C%8C%EB%9E%8C-%EB%B6%80%EB%8A%94-%EC%82%AC%EB%9E%8C-pvgkiq49x1zt1h512bg2eg9l"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:00",
-   "venue": "킨텍스",
-   "title": "FKJ 내한공연 [고양]",
-   "artists": [
-    "FKJ"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295528"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "19:20",
-   "venue": "언플러그드 라운지",
-   "title": "결 : 미완의 사랑",
-   "artists": [
-    "오예린밴드",
-    "지베뉴"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2011-%EA%B2%B0-%EB%AF%B8%EC%99%84%EC%9D%98-%EC%82%AC%EB%9E%91"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "20:00",
-   "venue": "고요의 방",
-   "title": "두더지 방",
-   "artists": [
-    "정수진",
-    "구수아",
-    "청우",
-    "변현우"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2089-%EB%91%90%EB%8D%94%EC%A7%80-%EB%B0%A9"
-  },
-  {
-   "date": "2026-12-06",
-   "time": "20:00",
-   "venue": "제비다방",
-   "title": "제비다방",
-   "artists": [
-    "치기"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2128-%EC%A0%9C%EB%B9%84%EB%8B%A4%EB%B0%A9"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "19:30",
-   "venue": "언플러그드 라운지",
-   "title": "Snow glow",
-   "artists": [
-    "솔맆",
-    "윤소라",
-    "본하"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2002-snow-glow"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "19:30",
-   "venue": "언플러그드 라운지",
-   "title": "Snow glow",
-   "artists": [
-    "솔맆",
-    "윤소라",
-    "본하"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-07-snow-glow-p995rakf9mfz7dp3b3md5q1x"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "RMaC컨벤션센터(알맥컨벤션센터)",
-   "title": "Lacuna (라쿠나) EP anemoia 발매 기념 쇼케이스",
-   "artists": [
-    "Lacuna (라쿠나) EP anemoia"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308127"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "공상온도",
-   "title": "먼데이프로젝트 IN 라이브클럽, 전지선 단독 콘서트",
-   "artists": [
-    "전지선"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307007"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "공상온도",
-   "title": "먼데이프로젝트 IN 라이브클럽 : WE ARE ALIVE",
-   "artists": [
-    "전지선"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1857-%EB%A8%BC%EB%8D%B0%EC%9D%B4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-in-%EB%9D%BC%EC%9D%B4%EB%B8%8C%ED%81%B4%EB%9F%BD-we-are-alive"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "공상온도",
-   "title": "전지선 단독콘서트 [먼데이프로젝트 IN 라이브클럽 :WE ARE ALIVE]",
-   "artists": [
-    "전지선",
-    "WE ARE ALIVE"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-07-%EC%A0%84%EC%A7%80%EC%84%A0-%EB%8B%A8%EB%8F%85%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%A8%BC%EB%8D%B0%EC%9D%B4%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-in-%EB%9D%BC%EC%9D%B4%EB%B8%8C%ED%81%B4%EB%9F%BD-we-are-alive-dvna1rhal0xfoa5rm3yeg71j"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "벨르",
-   "title": "먼데이프로젝트 시즌9, 민지운 단독 콘서트: COME & CHILL",
-   "artists": [
-    "민지운"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306272"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "벨르",
-   "title": "COME & CHILL",
-   "artists": [
-    "민지운"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/1766-come-chill"
-  },
-  {
-   "date": "2026-12-07",
-   "time": "20:00",
-   "venue": "벨르",
-   "title": "먼디프로젝트 시즌9 민지운 단독 콘서트 'COME & CHILL'",
-   "artists": [
-    "민지운"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2026-12-07-%EB%A8%BC%EB%94%94%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%8B%9C%EC%A6%8C9-%EB%AF%BC%EC%A7%80%EC%9A%B4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-come-chill-izlvp8l76tsd3qcjqc93dqtn"
-  },
   {
    "date": "2026-12-08",
    "time": "11:00",
@@ -2879,6 +2028,17 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2026-12-08-chanpan-autogratis-world-tour-in-seoul-zv77qc165ef35a1n6hvyrvmf"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "19:00",
+   "venue": "던전(窟)",
+   "title": "《 던전⎯씨네마 》 vol.4 with @glassgirl___",
+   "artists": [
+    "유조소"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2193-%EB%8D%98%EC%A0%84-%EC%94%A8%EB%84%A4%EB%A7%88-vol-4-with-glassgirl"
   },
   {
    "date": "2026-12-09",
@@ -3799,6 +2959,17 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2026-12-11-%EA%BD%83%EB%8B%A4%EC%A7%80-%EC%BD%98%EC%84%9C%ED%8A%B8-vol.-01-%EC%A0%95%ED%98%9C%EC%9C%A4-syjz0k6kughnducqa5l480sv"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "19:30",
+   "venue": "재미공작소",
+   "title": "윤도경 4집 만학도 발매 쇼케이스 [서울]",
+   "artists": [
+    "윤도경"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308362"
   },
   {
    "date": "2026-12-11",
@@ -5078,7 +4249,8 @@
     "킴쿨",
     "우린이치",
     "동방재활용",
-    "단감자"
+    "단감자",
+    "KEEMCOOL"
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2026-12-12-zero-vol.0-kfgtiuzz9di121ut9r1fx9gh"
@@ -5446,6 +4618,1017 @@
    ],
    "source": "indiego",
    "url": "https://www.indiego.co.kr/events/2184-thunderstruck"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "21:00",
+   "venue": "커먼 뮤직 펍",
+   "title": "Daisy Gun, Elecphant, Suicide Pigeon",
+   "artists": [
+    "데이지 건",
+    "일렉펀트",
+    "수어사이드 피존"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2042-daisy-gun-elecphant-suicide-pigeon"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "21:50",
+   "venue": "채널1969",
+   "title": "night show: lady action",
+   "artists": [
+    "우주멍게",
+    "재키",
+    "매디엑스피",
+    "이지향",
+    "허챠밍"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2135-night-show-lady-action"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "22:00",
+   "venue": "CLUB PLUS82(+82)",
+   "title": "JOVYNN: BACK IN SEOUL",
+   "artists": [
+    "JOVYNN"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-12-jovynn-back-in-seoul-f3d2z06glbgs8q1dkzqnhqm6"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "",
+   "venue": "연세대학교 대강당",
+   "title": "B1A4 FAN CONCERT​: 잘가요, 굿바이",
+   "artists": [
+    "이정환",
+    "신동우",
+    "B1A4 FAN"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305899"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:00",
+   "venue": "고요의 방",
+   "title": "실언",
+   "artists": [
+    "동화",
+    "김새녘"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2017-%EC%8B%A4%EC%96%B8"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:00",
+   "venue": "스페이스 한강",
+   "title": "영롱 연말공연",
+   "artists": [
+    "영롱",
+    "살포시"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%98%81%EB%A1%B1-%EC%97%B0%EB%A7%90%EA%B3%B5%EC%97%B0-z4pbvmg751g7xnn1w7qnowdb"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:00",
+   "venue": "언플러그드 라운지",
+   "title": "hello WORLD",
+   "artists": [
+    "앤어하임"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2014-hello-world"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "15:00",
+   "venue": "언플러그드 라운지",
+   "title": "앤어하임 hello world",
+   "artists": [
+    "앤어하임"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%95%A4%EC%96%B4%ED%95%98%EC%9E%84-hello-world-swjc4fogvv3uwjrzbbz6cjq4"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "venue": "GB가빈아트홀",
+   "title": "플라워 단독 콘서트 [서울]",
+   "artists": [
+    "플라워"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305271"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "venue": "GB가빈아트홀",
+   "title": "플라워 단독 콘서트 [서울]",
+   "artists": [
+    "플라워"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%ED%94%8C%EB%9D%BC%EC%9B%8C-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%84%9C%EC%9A%B8-bry32zp45m344qs18spo27wh"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "venue": "NOL 씨어터 합정",
+   "title": "안예은 단독공연: 제10회 오타쿠리스마스 (12/13)",
+   "artists": [
+    "안예은"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%95%88%EC%98%88%EC%9D%80-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EC%A0%9C10%ED%9A%8C-%EC%98%A4%ED%83%80%EC%BF%A0%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4-1213-cwh8y931ploe1o7mwxmmmaxj"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "venue": "모래내 극락",
+   "title": "Marshall Live from 월하정인",
+   "artists": [
+    "사공",
+    "까데호",
+    "마이바이"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1952-marshall-live-from-%EC%9B%94%ED%95%98%EC%A0%95%EC%9D%B8"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "venue": "연세대학교 백주년기념관",
+   "title": "KASSY CONCERT CHAPTER.01 안녕 FAREWELL (12/13)",
+   "artists": [
+    "김소연"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-kassy-concert-chapter.01-%EC%95%88%EB%85%95-farewell-1213-nfe7v2v0wibtl0nwoikcfqgi"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "CJ아지트 광흥창",
+   "title": "숨비 데뷔 6주년 단독공연: 베짱이가 나가신다 길을 비켜라",
+   "artists": [
+    "숨비 데뷔",
+    "숨비"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306060"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "CJ아지트 광흥창",
+   "title": "숨비 데뷔 6주년 단독공연: 베짱이가 나가신다 길을 비켜라",
+   "artists": [
+    "숨비",
+    "박소은"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%88%A8%EB%B9%84-%EB%8D%B0%EB%B7%94-6%EC%A3%BC%EB%85%84-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EB%B2%A0%EC%A7%B1%EC%9D%B4%EA%B0%80-%EB%82%98%EA%B0%80%EC%8B%A0%EB%8B%A4-%EA%B8%B8%EC%9D%84-%EB%B9%84%EC%BC%9C%EB%9D%BC-kcht2l5ovm91socmt662v7b2"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "KT&G 상상마당 홍대 라이브홀",
+   "title": "찬민 EP 발매기념 단독공연: 呼吸法 호흡법 (12/13)",
+   "artists": [
+    "찬민"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%B0%AC%EB%AF%BC-ep-%EB%B0%9C%EB%A7%A4%EA%B8%B0%EB%85%90-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%E5%91%BC%E5%90%B8%E6%B3%95-%ED%98%B8%ED%9D%A1%EB%B2%95-1213-h0jll2jt48rsdf6jgwhply8d"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "고양어울림누리 어울림극장",
+   "title": "김장훈 전국투어 콘서트: 원맨쇼 [고양]",
+   "artists": [
+    "김장훈"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302474"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "구름아래소극장",
+   "title": "YOU ME DREAM CONCERT",
+   "artists": [
+    "YOU ME DREAM",
+    "오유미"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305094"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "구름아래소극장",
+   "title": "YOU ME DREAM CONCERT",
+   "artists": [
+    "오유미"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-you-me-dream-concert-eftzd6rkqo4rmqufogxqhh8c"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "금사락",
+   "title": "2026 김뜻돌 클럽 투어 [하나에게] (12/13)",
+   "artists": [
+    "김뜻돌"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-2026-%EA%B9%80%EB%9C%BB%EB%8F%8C-%ED%81%B4%EB%9F%BD-%ED%88%AC%EC%96%B4-%ED%95%98%EB%82%98%EC%97%90%EA%B2%8C-1213-i8hlpk1j2fzg9vdtcp5g89cp"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "딩깅프렌즈",
+   "title": "DINGGING LIVE ROOM : UMAKA",
+   "artists": [
+    "UMAKA"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-dingging-live-room-umaka-jw3fevxb3kl3kk5umhf7jn38"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "무신사개러지",
+   "title": "홈커밍스 내한 공연: You are you, even if no one fill in about you.",
+   "artists": [
+    "홈커밍스"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF299848"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "무신사개러지",
+   "title": "📌’You are you, even if no one fill in about you.’ in SEOUL",
+   "artists": [
+    "Homecomings"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-you-are-you-even-if-no-one-fill-in-about-you.-in-seoul-xmwpfc95gn0jx93t647t8fzi"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "숲세권 라이브 카인드스퀘어점",
+   "title": "숲세권 라이브, 블낫블 단독 공연: 세계수",
+   "artists": [
+    "블낫블"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306981"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "숲세권 라이브 카인드스퀘어점",
+   "title": "숲세권 라이브, 블낫블 단독 공연: 세계수",
+   "artists": [
+    "블낫블"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%88%B2%EC%84%B8%EA%B6%8C-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%B8%94%EB%82%AB%EB%B8%94-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EC%84%B8%EA%B3%84%EC%88%98-wjqfzn8svb5z4q0zjc1wytdx"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "음악이주는선물",
+   "title": "LIVE AT GFM: Yuki Futami Trio",
+   "artists": [
+    "유키 후타미",
+    "박진교",
+    "이성구"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307441"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "카야스테이지",
+   "title": "ON.NOTE 1st 단독 콘서트: FIRST PAGE",
+   "artists": [
+    "ON.NOTE 1st",
+    "ON.NOTE"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307146"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:00",
+   "venue": "칼디커피",
+   "title": "이지형 연말콘서트: 스몰토크 앤 더 라이브크리스마스",
+   "artists": [
+    "이지형"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307732"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "Hukez",
+   "title": "HIDDEN TRACKS",
+   "artists": [
+    "일렁",
+    "시소단",
+    "서브마린블루",
+    "하이디스트"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-hidden-tracks-v1plbmbir9ayf1f0feh434fr"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "긱 라이브하우스",
+   "title": "WAVE STATION Vol.3",
+   "artists": [
+    "스테리웨이브",
+    "코마",
+    "4Q"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1695-wave-station-vol-3"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "베이비돌",
+   "title": "moreru Live in Seoul 2026",
+   "artists": [
+    "CHASM",
+    "페일시스터스",
+    "나이테",
+    "낙타야도망가",
+    "moreru"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2141-moreru-live-in-seoul-2026"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "베이비돌",
+   "title": "Another Strive Presents. moreru Live in Seoul 2026",
+   "artists": [
+    "moreru",
+    "낙타야도망가",
+    "Chasm",
+    "Naiite",
+    "palecistus"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-another-strive-presents.-moreru-live-in-seoul-2026-a4g6ovv28v79ijrmcaj412er"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "스튜디오 엔텐바흐(Studio ENTENBACH)",
+   "title": "이지함 단독 콘서트: YEAR-END PARTY 2026",
+   "artists": [
+    "이지함"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306840"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "인피니티클럽",
+   "title": "The ascent of cupid - 큐피드의 비상",
+   "artists": [
+    "더티스",
+    "무통",
+    "메케라"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2109-the-ascent-of-cupid-%ED%81%90%ED%94%BC%EB%93%9C%EC%9D%98-%EB%B9%84%EC%83%81"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "17:30",
+   "venue": "후케즈",
+   "title": "HIDDEN TRACKS - Dear You, Press Play",
+   "artists": [
+    "일렁",
+    "시소단",
+    "서브마린블루",
+    "하이디스트"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2136-hidden-tracks-dear-you-press-play"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "강원대학교 백령아트센터",
+   "title": "소향 X 김기태 THE GREATEST: 전율 [춘천]",
+   "artists": [
+    "김소향",
+    "김기태",
+    "소향",
+    "김기태 THE GREATEST"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302225"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "공상온도",
+   "title": "January — live",
+   "artists": [
+    "윤석훈"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2106-january-live"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "공상온도",
+   "title": "윤석훈 단독공연 〈January — live〉",
+   "artists": [
+    "윤석훈"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%9C%A4%EC%84%9D%ED%9B%88-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-january-live-i2bcxdqzmu474z4qdacdpnkt"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "공주문예회관 대공연장",
+   "title": "데뷔 60주년 기념공연, 남진 전국투어 콘서트 [공주]",
+   "artists": [
+    "남진"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302073"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "롤링홀",
+   "title": "2026 KIM JONGHYEON FAN CONCERT [HAPPY CEREMONY] : 2026 Mapo Winter Edition",
+   "artists": [
+    "KIM JONGHYEON"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-2026-kim-jonghyeon-fan-concert-happy-ceremony-2026-mapo-winter-edition-vpdg4b03acyaaj0ohfpxmbyn"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "마포아트센터 아트홀맥",
+   "title": "KIM JONGHYEON FAN CONCERT: HAPPY CEREMONY (Mapo Winter Edition)",
+   "artists": [
+    "KIM JONGHYEON FAN",
+    "김종현"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305950"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "마포아트센터 아트홀맥",
+   "title": "KIM JONGHYEON FAN CONCERT: HAPPY CEREMONY (Mapo Winter Edition)",
+   "artists": [
+    "KIM JONGHYEON"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-kim-jonghyeon-fan-concert-happy-ceremony-mapo-winter-edition-r47gtad1rovh5h9ub5ybxqau"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "벨르",
+   "title": "김반월키 단독 콘서트: 다른 겨울에 접어들 무렵",
+   "artists": [
+    "김반월키"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306386"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "벨르",
+   "title": "김반월키 단독 콘서트 “다른 겨울에 접어들 무렵”",
+   "artists": [
+    "김반월키"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1825-%EA%B9%80%EB%B0%98%EC%9B%94%ED%82%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%8B%A4%EB%A5%B8-%EA%B2%A8%EC%9A%B8%EC%97%90-%EC%A0%91%EC%96%B4%EB%93%A4-%EB%AC%B4%EB%A0%B5"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "벨르",
+   "title": "김반월키 단독 콘서트 '다른 겨울에 접어들 무렵'",
+   "artists": [
+    "김반월키"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EA%B9%80%EB%B0%98%EC%9B%94%ED%82%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%8B%A4%EB%A5%B8-%EA%B2%A8%EC%9A%B8%EC%97%90-%EC%A0%91%EC%96%B4%EB%93%A4-%EB%AC%B4%EB%A0%B5-d2lb1unxpsoautxol16k4e3p"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "살롱문보우",
+   "title": "시와 겨울",
+   "artists": [
+    "러브이즈사이클"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%8B%9C%EC%99%80-%EA%B2%A8%EC%9A%B8-n6r30wq1gfjpuvldv3wt327o"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "전북대학교 삼성문화회관 대공연장",
+   "title": "V.O.S 전국투어 콘서트: 제2회 동창회 [전주]",
+   "artists": [
+    "최현준",
+    "V.O.S"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302775"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "채널1969",
+   "title": "사단법인 턴스타일 코리아 2026 종무식",
+   "artists": [
+    "사턴코"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2051-%EC%82%AC%EB%8B%A8%EB%B2%95%EC%9D%B8-%ED%84%B4%EC%8A%A4%ED%83%80%EC%9D%BC-%EC%BD%94%EB%A6%AC%EC%95%84-2026-%EC%A2%85%EB%AC%B4%EC%8B%9D"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:00",
+   "venue": "톤스튜디오 서울",
+   "title": "TONE STUDIO LIVE, Kangziwon",
+   "artists": [
+    "강지원"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307392"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:10",
+   "venue": "프리즘홀",
+   "title": "망상유희, ACT 8: DRAMATIS PERSONAE",
+   "artists": [
+    "Faithous",
+    "Mewro",
+    "MEMORIA",
+    "망상유희",
+    "Merchandise"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EB%A7%9D%EC%83%81%EC%9C%A0%ED%9D%AC-act-8-dramatis-personae-qimlctrdz4zn3q84hp1aq1ch"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "Club Victim",
+   "title": "NIGHT OF VICTIM vol.114",
+   "artists": [
+    "13CHILDREN",
+    "오피아",
+    "RAINFA LL THEORY",
+    "사생악단"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-night-of-victim-vol.114-jwn4lu5wbubmrll1j5rj9xtl"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "K-POP STAGE",
+   "title": "베이비스 콘서트 (Babys Concert) : Miracles in December",
+   "artists": [
+    "베이비스"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308123"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "VICTIM",
+   "title": "NIGHT OF VICTIM vol.114",
+   "artists": [
+    "서틴칠드런",
+    "오피아",
+    "RAINFALLTHEORY",
+    "사생악단"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1893-night-of-victim-vol-114"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "무대륙",
+   "title": "제 5원소 Five Elements",
+   "artists": [
+    "윰피",
+    "나비춤",
+    "안다르크",
+    "토마토맛",
+    "유"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2129-%EC%A0%9C-5%EC%9B%90%EC%86%8C-five-elements"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "클럽 프리버드",
+   "title": "LOVE SUNDAY",
+   "artists": [
+    "웬즈데이",
+    "세로",
+    "나이테",
+    "오아",
+    "나타샤"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-love-sunday-dkyhp70ejlb7wx6zmwo5kthu"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "18:30",
+   "venue": "프리버드",
+   "title": "LOVE SUNDAY",
+   "artists": [
+    "웬즈데이",
+    "나이테",
+    "오아!",
+    "나타샤",
+    "세로"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1991-love-sunday"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "JS 아트홀",
+   "title": "Korea Metal Force Vol.05",
+   "artists": [
+    "다운헬",
+    "SPIT ON MY TOMB",
+    "캐주얼리 커넥티드"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2152-korea-metal-force-vol-05"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "생기스튜디오",
+   "title": "(((ᴀғᴛᴇʀɪᴍᴀɢᴇ)))",
+   "artists": [
+    "이상온실",
+    "전다인밴드",
+    "폴리아모리"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2110"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "스페이스 한강",
+   "title": "차잔밴드 윈터라이브",
+   "artists": [
+    "차잔밴드",
+    "CHAZAN BAND"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%B0%A8%EC%9E%94%EB%B0%B4%EB%93%9C-%EC%9C%88%ED%84%B0%EB%9D%BC%EC%9D%B4%EB%B8%8C-d5oss93n5mogrdwu5e6jlvo0"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "스페이스한강",
+   "title": "CHAZAN BAND / WINTER LIVE",
+   "artists": [
+    "차잔밴드"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2085-chazan-band-winter-live"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "예스24 원더로크홀",
+   "title": "Rothy 2nd Concert: This Is My Home",
+   "artists": [
+    "Rothy"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305078"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "예스24 원더로크홀",
+   "title": "Rothy 2nd Concert: This Is My Home",
+   "artists": [
+    "로시"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-rothy-2nd-concert-this-is-my-home-q1xryfoerj2d6jqhu86j6w14"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "WINTER TOGETHER",
+   "artists": [
+    "줄라이원츠모어",
+    "우드",
+    "오렌지섬",
+    "미스치퍼스"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1988-winter-together"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "WINTER TOGETHER",
+   "artists": [
+    "JULYWANTSMORE",
+    "WOOD",
+    "ORANGESEOM",
+    "mischiefers"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-winter-together-byhu6x7b3ykq76ol0dolsz1c"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "우주정거장",
+   "title": "우주라이브",
+   "artists": [
+    "에필랩시"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2087-%EC%9A%B0%EC%A3%BC%EB%9D%BC%EC%9D%B4%EB%B8%8C"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "19:00",
+   "venue": "카페 언플러그드 홍대점",
+   "title": "주목",
+   "artists": [
+    "치기",
+    "INCENSE",
+    "이토록 평범한 존재"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-%EC%A3%BC%EB%AA%A9-z7mtcwm453rqp2l70pwe7zx2"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:00",
+   "venue": "록집",
+   "title": "SIDE B : Another Side of Music",
+   "artists": [
+    "나우",
+    "페이퍼라이프"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2182-side-b-another-side-of-music"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:30",
+   "venue": "",
+   "title": "HATE MODERN: CYBERHEX",
+   "artists": [
+    "Lucy Valentine",
+    "콘트라젤리",
+    "호소",
+    "헤도니악"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-13-hate-modern-cyberhex-h1cx2pl7iyvip4z799j8rchk"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:30",
+   "venue": "춘희",
+   "title": "HATE MODERN: CYBERHEX",
+   "artists": [
+    "루시 발렌타인",
+    "호소",
+    "콘트라젤리",
+    "헤도니악",
+    "BARON",
+    "바스커빌",
+    "이영익"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2043-hate-modern-cyberhex"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "19:00",
+   "venue": "아지토",
+   "title": "SPECTRUM FESTIVAL Vol.11",
+   "artists": [
+    "유희",
+    "본하",
+    "제이",
+    "코브",
+    "리너",
+    "무드"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2094-spectrum-festival-vol-11"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "Color It! Ep. Christmas",
+   "artists": [
+    "체츠베리",
+    "페이퍼라이프",
+    "일갓"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1938-color-it-ep-christmas"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "Color It! Ep. Christmas",
+   "artists": [
+    "체츠베리",
+    "페이퍼라이프",
+    "일갓"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2026-12-14-color-it-ep.-christmas-fpltn7w18bj3g6qu9w1b34ay"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "14:00",
+   "venue": "인천문화예술회관 소공연장",
+   "title": "커피콘서트 Ⅹ. 정태춘, 박은옥: 사랑하는 이에게",
+   "artists": [
+    "정태춘",
+    "박은옥"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305192"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "20:00",
+   "venue": "Baby Doll",
+   "title": "먼데이프로젝트 시즌9, 스키틀즈 단독 공연: 소음대피소",
+   "artists": [
+    "스키틀즈"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306979"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "20:00",
+   "venue": "공상온도",
+   "title": "먼데이프로젝트 IN 라이브클럽, Siho (시호) 단독 콘서트",
+   "artists": [
+    "Siho (시호)"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307549"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:00",
+   "venue": "스페이스 한강",
+   "title": "먼데이프로젝트 IN 라이브클럽, 오드 (ode) 단독콘서트",
+   "artists": [
+    "오드 (ode)"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307634"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "(재) 영화의전당 하늘연극장",
+   "title": "김장훈 전국투어 콘서트, 원맨쇼: 김장훈, 다시 날다 [부산]",
+   "artists": [
+    "김장훈"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301399"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "고려대학교 화정체육관",
+   "title": "웨이브투어스 서울 단독 콘서트",
+   "artists": [
+    "김다니엘",
+    "웨이브투어스 서울"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300312"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "송도컨벤시아",
+   "title": "2026 히어로 락 페스티벌 인천 (12/18)",
+   "artists": [
+    "부활",
+    "쏜애플",
+    "노브레인",
+    "카디",
+    "솔루션스",
+    "너드커넥션",
+    "송소희",
+    "캔트비블루",
+    "크랙샷",
+    "롤링쿼츠",
+    "더 픽스",
+    "심아일랜드"
+   ],
+   "source": "festival",
+   "url": "https://www.festivallife.kr/festival/?bmode=view&idx=175290766#2026-12-18"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "연남스페이스",
+   "title": "안치환 Concert: 아듀 2026",
+   "artists": [
+    "안치환"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306549"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "올림픽공원 올림픽홀",
+   "title": "자우림 단독 콘서트: MIDNIGHT EXPRESS [서울]",
+   "artists": [
+    "김윤아",
+    "자우림"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304645"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "venue": "일지아트홀",
+   "title": "LEE MIN WOO CONCERT, MERRY M: Home in love",
+   "artists": [
+    "LEE MIN WOO"
+   ],
+   "source": "kopis",
+   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306175"
   }
  ],
  "selections": [
