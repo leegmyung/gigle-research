@@ -1,6 +1,6 @@
 # SQL 분석·검증 결과 (PostgreSQL)
 
-_자동 생성: `python3 scripts/run_pg_queries.py` · 2026-12-09 22:41 기준 데이터_
+_자동 생성: `python3 scripts/run_pg_queries.py` · 2026-12-10 23:09 기준 데이터_
 
 모든 쿼리는 `sql/kr/`에 원문이 있어요. 같은 팀 잇기는 대표 팀 키(`team_key` — 연결표 `ref.artist_xref` 우선, 없으면 괄호 별칭), 날짜는 후보 신호 = 기간 끝, 정답 = 기간 첫날로 비교해요 (`sql/kr/00_core_views.sql`).
 
@@ -371,13 +371,13 @@ LIMIT 50;
 | 키타 | 키타 | 4 | 공연, 발매, 선정·지원, 큐레이션 | 9 | 2026-11-30 |  |
 | 우수현 | 우수현 | 4 | 공연, 발매, 선정·지원, 큐레이션 | 7 | 2026-11-29 | Y |
 | 아이엠에프 (I.M.F.) | imf | 4 | 공연, 발매, 선정·지원, 큐레이션 | 10 | 2026-11-19 |  |
-| 키티문 | kittymoon | 4 | 공연, 발매, 선정·지원, 큐레이션 | 7 | 2026-11-19 |  |
 | 에디앤더브릭스 | 에디앤더브릭스 | 4 | 공연, 발매, 선정·지원, 큐레이션 | 21 | 2026-11-16 | Y |
 | 델리움 | 델리움 | 4 | 공연, 발매, 선정·지원, 큐레이션 | 16 | 2026-11-14 |  |
 | 오웬오 | owenoh | 4 | 공연, 발매, 선정·지원, 큐레이션 | 4 | 2026-09-04 |  |
-| 천둥오리 | 천둥오리 | 3 | 공연, 발매, 선정·지원 | 24 | 2026-12-09 |  |
-| PIG RIDER | pigrider | 3 | 공연, 발매, 큐레이션 | 7 | 2026-12-09 |  |
-| 김늑 | 김늑 | 3 | 공연, 발매, 큐레이션 | 6 | 2026-12-08 | Y |
+| 맘브림즈 | mombrimz | 3 | 공연, 발매, 큐레이션 | 28 | 2026-12-10 | Y |
+| 블루화 | 블루화 | 3 | 공연, 발매, 선정·지원 | 26 | 2026-12-10 |  |
+| 기쿠하시 | 기쿠하시 | 3 | 공연, 발매, 큐레이션 | 20 | 2026-12-10 |  |
+| 핍핍 | 핍핍 | 3 | 공연, 발매, 큐레이션 | 19 | 2026-12-10 | Y |
 
 _50행 중 15행만 표시_
 
@@ -636,11 +636,11 @@ ORDER BY 구분, sort_key;
 
 | 구분 | 항목 | 발매_수 | 비율_pct |
 |---|---|---|---|
-| 1) 플랫폼 수 분포 | 1개 플랫폼 | 43243 | 94.6 |
+| 1) 플랫폼 수 분포 | 1개 플랫폼 | 43250 | 94.6 |
 | 1) 플랫폼 수 분포 | 2개 플랫폼 | 2327 | 5.1 |
 | 1) 플랫폼 수 분포 | 3개 플랫폼 | 93 | 0.2 |
 | 1) 플랫폼 수 분포 | 4개 플랫폼 | 42 | 0.1 |
-| 2) 유통사 상위10 | 뮤즈플랫폼 | 1736 | 3.7 |
+| 2) 유통사 상위10 | 뮤즈플랫폼 | 1743 | 3.7 |
 | 2) 유통사 상위10 | 주식회사 뮤즈플랫폼 | 97 | 42.3 |
 | 2) 유통사 상위10 | 미러볼뮤직 | 59 | 23.7 |
 | 2) 유통사 상위10 | 캔디드뮤직 | 33 | 78.8 |
@@ -971,7 +971,7 @@ ORDER BY is_drop DESC, tbl, source, collected_date DESC;
 
 </details>
 
-결과 191행
+결과 197행
 
 | tbl | source | collected_date | rows_n | prev_date | prev_rows | change_pct | is_drop |
 |---|---|---|---|---|---|---|---|
@@ -988,10 +988,10 @@ ORDER BY is_drop DESC, tbl, source, collected_date DESC;
 | raw_kr_gig | indistreet | 2026-11-30 | 289 | 2026-11-29 | 680 | -57.5 | t |
 | raw_kr_gig | indistreet | 2026-11-29 | 680 | 2026-11-28 | 16936 | -96.0 | t |
 | raw_kr_gig | indistreet | 2026-11-27 | 317 | 2026-11-26 | 14192 | -97.8 | t |
+| raw_kr_gig | kopis | 2026-12-10 | 11 | 2026-12-09 | 24 | -54.2 | t |
 | raw_kr_gig | kopis | 2026-11-30 | 25 | 2026-11-29 | 8877 | -99.7 | t |
-| raw_kr_release | bugs | 2026-12-07 | 28 | 2026-12-06 | 72 | -61.1 | t |
 
-_191행 중 15행만 표시_
+_197행 중 15행만 표시_
 
 ### c04_missing_fields
 
@@ -1051,13 +1051,13 @@ ORDER BY tbl, check_name, problem_pct DESC, source;
 | raw_kr_gig | festival | gig_time 없음 | 1667 | 1667 | 100.0 |
 | raw_kr_gig | regional | gig_time 없음 | 710 | 708 | 99.7 |
 | raw_kr_gig | sangsangmadang | gig_time 없음 | 849 | 204 | 24.0 |
-| raw_kr_gig | kopis | gig_time 없음 | 9021 | 1726 | 19.1 |
+| raw_kr_gig | kopis | gig_time 없음 | 9032 | 1731 | 19.2 |
 | raw_kr_gig | indistreet | gig_time 없음 | 34731 | 848 | 2.4 |
 | raw_kr_gig | indiego | gig_time 없음 | 8301 | 79 | 1.0 |
 | raw_kr_gig | indistreet | venue_text 없음 | 34731 | 892 | 2.6 |
 | raw_kr_gig | festival | venue_text 없음 | 1667 | 0 | 0.0 |
 | raw_kr_gig | indiego | venue_text 없음 | 8301 | 0 | 0.0 |
-| raw_kr_gig | kopis | venue_text 없음 | 9021 | 0 | 0.0 |
+| raw_kr_gig | kopis | venue_text 없음 | 9032 | 0 | 0.0 |
 | raw_kr_gig | regional | venue_text 없음 | 710 | 0 | 0.0 |
 | raw_kr_gig | sangsangmadang | venue_text 없음 | 849 | 0 | 0.0 |
 | raw_kr_release | poclanos | distributor_text 없음 | 6711 | 6711 | 100.0 |
@@ -1127,7 +1127,7 @@ ORDER BY risk_type, strength DESC, artist_key;
 
 </details>
 
-결과 93행
+결과 96행
 
 | risk_type | artist_key | strength | evidence |
 |---|---|---|---|
@@ -1147,7 +1147,7 @@ ORDER BY risk_type, strength DESC, artist_key;
 | B: 2010년 전 선정 + 2024년 후 공연 | 김정아 | 3 | yoojaeha_finalist 2002-01-01 선정 / 최근 공연 3회 (마지막 2026-07-11) |
 | B: 2010년 전 선정 + 2024년 후 공연 | 김혁 | 3 | yoojaeha_finalist 1995-01-01 선정 / 최근 공연 3회 (마지막 2026-08-19) |
 
-_93행 중 15행만 표시_
+_96행 중 15행만 표시_
 
 ### c06_multi_person_cells
 
@@ -1301,10 +1301,10 @@ ORDER BY extra_rows DESC;
 
 | tbl | total_rows | dup_keys | extra_rows | extra_pct | keys_in_2plus_files | examples |
 |---|---|---|---|---|---|---|
-| raw_kr_gig | 55279 | 1485 | 5701 | 10.3 | 1485 | https://indistreet.com/gigs/2026-12-03-%EB%A0%88%EC%9D%B4%EB%B8%90%EC%A6%88ravens-uncharted-ep-%EB%B0%9C%EB%A7%A4%EA%B8%B0%EB%85%90-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-oz6uzmn3pjn3wicr4tfh5ywx \| 레이븐즈 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] https://indistreet.com/gigs/2026-12-03-%EB%A0%88%ED%86%A0leto-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-jn2ghzaqdjzc8tu1mpljgnkg \| 레토 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] https://indistreet.com/gigs/2026-12-03-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-105-zpn9bjcgcefwjnljoipzrjww \| 민타 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] |
-| raw_artist_profile | 11315 | 918 | 1015 | 9.0 | 918 | instagram:Contraworms x10 [raw_artist_profile_2026-11-28_instagram_230501.csv, raw_artist_profile_2026-11-29_instagram.csv, raw_artist_profile_2026-12-01_instagram.csv, raw_artist_profile_2026-12-02_instagram.csv, raw_artist_profile_2026-12-03_instagram.csv, raw_artist_profile_2026-12-06_instagram_223221.csv, raw_artist_profile_2026-12-06_instagram.csv, raw_artist_profile_2026-12-08_instagram.csv, raw_artist_profile_2026-12-09_instagram_221633.csv, raw_artist_profile_2026-12-09_instagram.csv] instagram:Soundspace x10 [raw_artist_profile_2026-11-28_instagram_230501.csv, raw_artist_profile_2026-11-29_instagram.csv, raw_artist_profile_2026-12-01_instagram.csv, raw_artist_profile_2026-12-02_instagram.csv, raw_artist_profile_2026-12-03_instagram.csv, raw_artist_profile_2026-12-06_instagram_223221.csv, raw_artist_profile_2026-12-06_instagram.csv, raw_artist_profile_2026-12-08_instagram.csv, raw_artist_profile_2026-12-09_instagram_221633.csv, raw_artist_profile_2026-12-09_instagram.csv] melon:2203214 x4 [raw_artist_profile_2026-11-27_melon_184805.csv, raw_artist_profile_2026-11-28_melon_015611.csv, raw_artist_profile_2026-11-28_melon_020907.csv, raw_artist_profile_2026-12-06_melon_082422.csv] |
-| raw_press | 23303 | 310 | 335 | 1.4 | 310 | https://www.instagram.com/gedative/p/DgMLtCfOmd9/ \| jung__uk_ x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] https://www.instagram.com/gedative/p/DgMLtCfOmd9/ \| midnightmunchies_official x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] https://www.instagram.com/gedative/p/DgMwCHrJcn3/ \| ____malgo____ x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] |
-| raw_kr_release | 48798 | 309 | 309 | 0.6 | 309 | bugs:20487967 \| Wabi King x2 [raw_kr_release_2026-11-29_bugs_history.csv, raw_kr_release_2026-12-01_bugs_genre.csv] bugs:20498927 \| 젬베콜라 x2 [raw_kr_release_2026-11-29_bugs_genre.csv, raw_kr_release_2026-11-29_bugs_history.csv] bugs:20533594 \| 조동희 x2 [raw_kr_release_2026-11-29_bugs_history.csv, raw_kr_release_2026-12-01_bugs_genre.csv] |
+| raw_kr_gig | 55290 | 1485 | 5701 | 10.3 | 1485 | https://indistreet.com/gigs/2026-12-03-%EB%A0%88%EC%9D%B4%EB%B8%90%EC%A6%88ravens-uncharted-ep-%EB%B0%9C%EB%A7%A4%EA%B8%B0%EB%85%90-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-oz6uzmn3pjn3wicr4tfh5ywx \| 레이븐즈 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] https://indistreet.com/gigs/2026-12-03-%EB%A0%88%ED%86%A0leto-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-jn2ghzaqdjzc8tu1mpljgnkg \| 레토 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] https://indistreet.com/gigs/2026-12-03-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-105-zpn9bjcgcefwjnljoipzrjww \| 민타 x9 [raw_kr_gig_2026-11-26_indistreet_212810.csv, raw_kr_gig_2026-11-26_indistreet.csv, raw_kr_gig_2026-11-27_indistreet.csv, raw_kr_gig_2026-11-29_indistreet_211825.csv, raw_kr_gig_2026-11-29_indistreet.csv, raw_kr_gig_2026-11-30_indistreet.csv, raw_kr_gig_2026-12-01_indistreet.csv, raw_kr_gig_2026-12-02_indistreet.csv, raw_kr_gig_2026-12-03_indistreet.csv] |
+| raw_artist_profile | 11348 | 918 | 1015 | 8.9 | 918 | instagram:Contraworms x10 [raw_artist_profile_2026-11-28_instagram_230501.csv, raw_artist_profile_2026-11-29_instagram.csv, raw_artist_profile_2026-12-01_instagram.csv, raw_artist_profile_2026-12-02_instagram.csv, raw_artist_profile_2026-12-03_instagram.csv, raw_artist_profile_2026-12-06_instagram_223221.csv, raw_artist_profile_2026-12-06_instagram.csv, raw_artist_profile_2026-12-08_instagram.csv, raw_artist_profile_2026-12-09_instagram_221633.csv, raw_artist_profile_2026-12-09_instagram.csv] instagram:Soundspace x10 [raw_artist_profile_2026-11-28_instagram_230501.csv, raw_artist_profile_2026-11-29_instagram.csv, raw_artist_profile_2026-12-01_instagram.csv, raw_artist_profile_2026-12-02_instagram.csv, raw_artist_profile_2026-12-03_instagram.csv, raw_artist_profile_2026-12-06_instagram_223221.csv, raw_artist_profile_2026-12-06_instagram.csv, raw_artist_profile_2026-12-08_instagram.csv, raw_artist_profile_2026-12-09_instagram_221633.csv, raw_artist_profile_2026-12-09_instagram.csv] melon:2203214 x4 [raw_artist_profile_2026-11-27_melon_184805.csv, raw_artist_profile_2026-11-28_melon_015611.csv, raw_artist_profile_2026-11-28_melon_020907.csv, raw_artist_profile_2026-12-06_melon_082422.csv] |
+| raw_press | 23328 | 310 | 335 | 1.4 | 310 | https://www.instagram.com/gedative/p/DgMLtCfOmd9/ \| jung__uk_ x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] https://www.instagram.com/gedative/p/DgMLtCfOmd9/ \| midnightmunchies_official x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] https://www.instagram.com/gedative/p/DgMwCHrJcn3/ \| ____malgo____ x3 [raw_press_2026-11-26_instagram.csv, raw_press_2026-11-27_instagram_230728_dedup.csv, raw_press_2026-11-28_instagram_230140.csv] |
+| raw_kr_release | 48805 | 309 | 309 | 0.6 | 309 | bugs:20487967 \| Wabi King x2 [raw_kr_release_2026-11-29_bugs_history.csv, raw_kr_release_2026-12-01_bugs_genre.csv] bugs:20498927 \| 젬베콜라 x2 [raw_kr_release_2026-11-29_bugs_genre.csv, raw_kr_release_2026-11-29_bugs_history.csv] bugs:20533594 \| 조동희 x2 [raw_kr_release_2026-11-29_bugs_history.csv, raw_kr_release_2026-12-01_bugs_genre.csv] |
 | raw_kr_selection | 6127 | 46 | 49 | 0.8 | 46 | burock_rookies \| 2026 \| final \| 데이네버체인지 x3 [raw_kr_selection_2026-11-26_busan_201156.csv, raw_kr_selection_2026-11-27_busan_manual.csv, raw_kr_selection_2026-11-28_busan.csv] burock_rookies \| 2026 \| final \| 아사달 x3 [raw_kr_selection_2026-11-26_busan_201156.csv, raw_kr_selection_2026-11-27_busan_manual.csv, raw_kr_selection_2026-11-28_busan.csv] burock_rookies \| 2026 \| final \| Eddie and the Bricks x3 [raw_kr_selection_2026-11-26_busan_201156.csv, raw_kr_selection_2026-11-27_busan_manual.csv, raw_kr_selection_2026-11-28_busan.csv] |
 | raw_outcome | 1470 | 0 | 0 | 0.0 | 0 |  |
 
