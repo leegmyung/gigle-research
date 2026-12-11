@@ -1,52 +1,54 @@
 # 데이터 검사 (매일 자동)
 
-_자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-10 · 랩 데이터 2026-12-10 23:16 기준 (데이터 끝 2026-12-10)_
+_자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-11 · 랩 데이터 2026-12-11 22:55 기준 (데이터 끝 2026-12-11)_
 
-**결과: 통과 25 · 경고 3 · 실패 1**
+**결과: 통과 24 · 경고 4 · 실패 1**
 
 ## 먼저 볼 것
 
-- ❌ **출처별 마지막 수집** — 출처 37개 중 오래된 것 11개: superrookie(raw_kr_selection) 13일, weiv(raw_press) 12일, yearend(raw_outcome) 11일, the(raw_press) 11일, pages(raw_outcome) 11일, manual(raw_outcome) 11일, hello(raw_kr_selection) 11일, festival(raw_kr_gig) 11일 외 3 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))  
+- ❌ **출처별 마지막 수집** — 출처 37개 중 오래된 것 11개: superrookie(raw_kr_selection) 14일, weiv(raw_press) 13일, yearend(raw_outcome) 12일, the(raw_press) 12일, pages(raw_outcome) 12일, manual(raw_outcome) 12일, hello(raw_kr_selection) 12일, festival(raw_kr_gig) 12일 외 3 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))  
   → 고치는 법: records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다
-- ⚠️ **출처별 가장 최근 신호** — 출처 21개 중 오래된 것 2개: 큐레이션:weiv 24일, 공연:sangsangmadang 15일  
+- ⚠️ **출처별 가장 최근 신호** — 출처 21개 중 오래된 것 1개: 큐레이션:weiv 25일  
   → 고치는 법: 그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다
-- ⚠️ **같은 팀 중복 의심** — 411쌍 (띄어쓰기·대소문자·the 17, 표기 흔들림 7, 같은 링크 주소 68, 같은 날·같은 공연장 한영 표기 6, 로마자 표기 28, 한 글자 차이 250, 짧은 이름 표기 흔들림 35) · 벅스·KOPIS 목록에만 있는 팀이 낀 쌍 379개 뺌: abyss = theabyss, colors = thecolors, coos = thecoos, hans = thehans, harry = theharry, hills = thehills, lee = thelee, loft = theloft 외 118  
+- ⚠️ **같은 팀 중복 의심** — 423쌍 (띄어쓰기·대소문자·the 17, 표기 흔들림 7, 같은 링크 주소 80, 같은 날·같은 공연장 한영 표기 6, 로마자 표기 27, 한 글자 차이 251, 짧은 이름 표기 흔들림 35) · 벅스·KOPIS 목록에만 있는 팀이 낀 쌍 379개 뺌: abyss = theabyss, colors = thecolors, coos = thecoos, hans = thehans, harry = theharry, hills = thehills, lee = thelee, loft = theloft 외 129  
   → 고치는 법: 같은 팀이면 config/artist_aliases.json aliases에 근거와 함께 묶고, 다른 팀이면 distinct에 적는다 (목록은 아래 '자세히')
-- ⚠️ **팀 표 신인 확인·장르 확신도 분포** — newcomer_check: first_seen 21,803 · verified 8,062 · kopis_only 1,469 · unverified 506 / genre_confidence: (빈칸) 17,927 · profile 9,262 · inferred 2,780 · inferred_low 1,118 · review 658 · press 95 — 모르는 값: review  
+- ⚠️ **팀 표 신인 확인·장르 확신도 분포** — newcomer_check: first_seen 21,735 · verified 8,202 · kopis_only 1,466 · unverified 517 / genre_confidence: (빈칸) 17,862 · profile 9,407 · inferred 2,779 · inferred_low 1,121 · review 658 · press 93 — 모르는 값: review  
   → 고치는 법: export_lab_data.py의 newcomer_check·genre_confidence 값 목록과 data_checks.py NEWCOMER_CHECKS·GENRE_CONFIDENCES를 맞춘다
+- ⚠️ **알림 날짜·중복** — 알림 144건 · 이상한 미래 날짜 0건 · 중복 1건 — 중복: new_gig 매기스가든 2026-12-18  
+  → 고치는 법: 미래 날짜는 build_alerts.py의 날짜 고르기, 중복은 공연장 표기 차이('대구 제임스레코드'/'제임스레코드' 등)를 config/venue_aliases.json에 묶는다
 
 ## 전체 검사
 
 | 상태 | 검사 | 기준 | 오늘 값 | 고치는 법 |
 |---|---|---|---|---|
-| ✅ 통과 | 랩 데이터 갱신 시각 | 1일 넘게 안 바뀌면 실패 | 2026-12-10 23:16 (0일 전) | daily_run.sh의 export_lab_data.py 줄이 실패했는지 records/daily_run.log 확인 |
+| ✅ 통과 | 랩 데이터 갱신 시각 | 1일 넘게 안 바뀌면 실패 | 2026-12-11 22:55 (0일 전) | daily_run.sh의 export_lab_data.py 줄이 실패했는지 records/daily_run.log 확인 |
 | ✅ 통과 | meta.json 행 수 = 실제 CSV 행 수 | 다르면 실패 (내보내기가 중간에 끊긴 것) | 표 8개 모두 일치 | .venv/bin/python scripts/export_lab_data.py 를 다시 돌린다 |
-| ✅ 통과 | 전날 대비 행 수 | 어제 20행 이상인 표가 30% 넘게 줄면 실패, 50% 넘게 늘면 경고 | 변화: signals 121,631→121,674, teams 31,834→31,840, links 29,913→29,944, videos 11,140→11,317, images 639→807, players 3,348→3,413 | 줄었으면 그날 수집·적재 로그 확인(수집 실패·연결표 오류), 늘었으면 같은 행이 두 번 들어갔는지 확인 |
-| ❌ 실패 | 출처별 마지막 수집 | 성공 수집이 2일 넘으면 경고, 7일 넘으면 실패 | 출처 37개 중 오래된 것 11개: superrookie(raw_kr_selection) 13일, weiv(raw_press) 12일, yearend(raw_outcome) 11일, the(raw_press) 11일, pages(raw_outcome) 11일, manual(raw_outcome) 11일, hello(raw_kr_selection) 11일, festival(raw_kr_gig) 11일 외 3 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection)) | records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다 |
-| ⚠️ 경고 | 출처별 가장 최근 신호 | 공연·발매·큐레이션 출처의 오늘 이전 마지막 신호가 14일 넘으면 경고, 45일 넘거나 없으면 실패 (선정·지원은 제외) | 출처 21개 중 오래된 것 2개: 큐레이션:weiv 24일, 공연:sangsangmadang 15일 | 그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다 |
+| ✅ 통과 | 전날 대비 행 수 | 어제 20행 이상인 표가 30% 넘게 줄면 실패, 50% 넘게 늘면 경고 | 변화: signals 121,674→122,090, teams 31,840→31,920, links 29,944→30,332, videos 11,317→11,376, players 3,413→3,513 | 줄었으면 그날 수집·적재 로그 확인(수집 실패·연결표 오류), 늘었으면 같은 행이 두 번 들어갔는지 확인 |
+| ❌ 실패 | 출처별 마지막 수집 | 성공 수집이 2일 넘으면 경고, 7일 넘으면 실패 | 출처 37개 중 오래된 것 11개: superrookie(raw_kr_selection) 14일, weiv(raw_press) 13일, yearend(raw_outcome) 12일, the(raw_press) 12일, pages(raw_outcome) 12일, manual(raw_outcome) 12일, hello(raw_kr_selection) 12일, festival(raw_kr_gig) 12일 외 3 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection)) | records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다 |
+| ⚠️ 경고 | 출처별 가장 최근 신호 | 공연·발매·큐레이션 출처의 오늘 이전 마지막 신호가 14일 넘으면 경고, 45일 넘거나 없으면 실패 (선정·지원은 제외) | 출처 21개 중 오래된 것 1개: 큐레이션:weiv 25일 | 그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다 |
 | ✅ 통과 | 미래 날짜 신호 | 공연이 아닌 신호가 미래 날짜면 경고, 공연도 365일 넘게 뒤면 경고 | 0건 | 그 출처 수집기의 날짜 읽기(연도 추정·발표일 대신 행사일)를 확인한다 |
-| ✅ 통과 | 신호의 팀이 팀 표에 있나 | 제외 목록 팀 말고 팀 표에 없는 신호가 있으면 실패 | 없는 팀 신호 0건 / 121,674건 (제외 목록 팀 신호 594건은 정상) | export_lab_data.py의 signals·teams 쿼리가 같은 sig 조건을 쓰는지 확인 (한쪽만 거르면 생김) |
-| ✅ 통과 | 링크·사진·영상의 팀이 팀 표에 있나 | 표마다 팀 표에 없는 팀 비율이 15% 넘으면 경고 | links 399/29,944 (1.3%) · images 34/807 (4.2%) · videos 517/11,317 (4.6%) | 신호 없이 프로필만 받은 팀(멜론 보강 명단)인지, 팀 키 표기가 달라 못 이은 것인지 몇 개 열어 본다 |
-| ⚠️ 경고 | 같은 팀 중복 의심 | 띄어쓰기·대소문자·the, 표기 흔들림(쓰/스·애/에·챠/차·즈/스·앞의 더), 같은 링크 주소(높음), 한글 로마자 표기(중간)가 있으면 경고 — 한 글자 차이(낮음)는 목록만. 벅스·KOPIS 목록에만 있는 팀끼리의 쌍, 그런 팀이 낀 한 글자 차이는 뺌 | 411쌍 (띄어쓰기·대소문자·the 17, 표기 흔들림 7, 같은 링크 주소 68, 같은 날·같은 공연장 한영 표기 6, 로마자 표기 28, 한 글자 차이 250, 짧은 이름 표기 흔들림 35) · 벅스·KOPIS 목록에만 있는 팀이 낀 쌍 379개 뺌: abyss = theabyss, colors = thecolors, coos = thecoos, hans = thehans, harry = theharry, hills = thehills, lee = thelee, loft = theloft 외 118 | 같은 팀이면 config/artist_aliases.json aliases에 근거와 함께 묶고, 다른 팀이면 distinct에 적는다 (목록은 아래 '자세히') |
+| ✅ 통과 | 신호의 팀이 팀 표에 있나 | 제외 목록 팀 말고 팀 표에 없는 신호가 있으면 실패 | 없는 팀 신호 0건 / 122,090건 (제외 목록 팀 신호 594건은 정상) | export_lab_data.py의 signals·teams 쿼리가 같은 sig 조건을 쓰는지 확인 (한쪽만 거르면 생김) |
+| ✅ 통과 | 링크·사진·영상의 팀이 팀 표에 있나 | 표마다 팀 표에 없는 팀 비율이 15% 넘으면 경고 | links 417/30,332 (1.4%) · images 35/807 (4.3%) · videos 520/11,376 (4.6%) | 신호 없이 프로필만 받은 팀(멜론 보강 명단)인지, 팀 키 표기가 달라 못 이은 것인지 몇 개 열어 본다 |
+| ⚠️ 경고 | 같은 팀 중복 의심 | 띄어쓰기·대소문자·the, 표기 흔들림(쓰/스·애/에·챠/차·즈/스·앞의 더), 같은 링크 주소(높음), 한글 로마자 표기(중간)가 있으면 경고 — 한 글자 차이(낮음)는 목록만. 벅스·KOPIS 목록에만 있는 팀끼리의 쌍, 그런 팀이 낀 한 글자 차이는 뺌 | 423쌍 (띄어쓰기·대소문자·the 17, 표기 흔들림 7, 같은 링크 주소 80, 같은 날·같은 공연장 한영 표기 6, 로마자 표기 27, 한 글자 차이 251, 짧은 이름 표기 흔들림 35) · 벅스·KOPIS 목록에만 있는 팀이 낀 쌍 379개 뺌: abyss = theabyss, colors = thecolors, coos = thecoos, hans = thehans, harry = theharry, hills = thehills, lee = thelee, loft = theloft 외 129 | 같은 팀이면 config/artist_aliases.json aliases에 근거와 함께 묶고, 다른 팀이면 distinct에 적는다 (목록은 아래 '자세히') |
 | ✅ 통과 | 정답 '셈' 판정 일관성 | 기성 팀이 섞인 정답(burock_main, hello_rookie, kma_genre, mucon)은 첫 발매 5년 이내만 셈, 나머지는 모두 셈 — 다르면 실패 | 불일치 0건 · 확인 못 함 58건(팀 표에서 뺀 팀 7 · 신호 없는 정답 팀 51 — 둘 다 첫 발매일로 다시 셀 수 없어 정상) / 정답 1381행 | 흔한 원인: config/debut_overrides.json 을 고친 뒤 load_pg 를 다시 안 돌림(DB ref.debut_overrides 가 옛 판) → load_pg → export. 아니면 sql/kr/00_core_views.sql의 v_outcome·v_team_profile과 export_lab_data.py의 팀 표 첫 발매 규칙이 같은지 확인 |
 | ✅ 통과 | B등급 정답의 5년 규칙 | source_roles.json에서 B등급('첫 발매 5년 이내 팀만 셈')인 정답이 실제 5년 규칙 목록에 없으면 경고 | B등급 4개 중 규칙 밖 0개 | 그 정답을 csv_schema.CAREER_FILTERED·ref.outcome_tier에 넣거나, 설명에서 5년 규칙 예외라고 적는다 |
 | ✅ 통과 | '같은 집안' 표시 | 점수 출처 표시(same_house_scored)는 집안 출처가 있을 때만 — 어긋나면 실패, 규칙이 켜졌는데 표시 0건이면 경고 | 표시 64건 (점수 출처 포함 22건) · 켜진 짝 3개 | export_lab_data.same_house_flags와 config same_house(apply=true) 짝을 확인 |
-| ✅ 통과 | 장르 미분류 | 프로필 있는 팀 중 장르 빈칸이 20% 넘으면 경고, 60% 넘으면 실패 | 프로필 팀 421/8,098 (5.2%) · 전체 팀 56.3% | build_dashboard_data._infer_genres의 장르 이름표에 새 표기(멜론·스포티파이 장르)를 추가한다 |
-| ✅ 통과 | 첫 발매일 보유율 | 프로필 있는 팀 중 첫 발매일이 있는 비율이 90% 밑이면 경고, 70% 밑이면 실패 | 프로필 팀 7993/8,098 (98.7%) · 전체 팀 25.3% | 멜론·스포티파이 프로필 수집기가 발매일을 못 읽는지(페이지 구조 변경) 확인한다 |
-| ✅ 통과 | 링크·사진 주소 모양 | https가 아니거나 플랫폼 주소가 아니면 이상 — 하나라도 있으면 경고, 2% 넘으면 실패 (주소를 실제로 열어 보지는 않음) | 이상 0건 / 30,751건 (0.0%) | export_lab_data._link_url·image_rows의 주소 규칙(URL_TEMPLATES·IMAGE_CACHE_HOSTS)을 확인 |
-| ✅ 통과 | 점수 상위 100팀 중 프로필 없음 | 프로필(멜론·스포티파이)이 없는 팀 비율이 30% 넘으면 경고, 80% 넘으면 실패 — 프로필이 없으면 신인인지 기성인지 모름 | 8/100팀 (8.0%) — 상위부터: 최춘목밴드, 언더플로우, 쿠라니, 천둥오리, 제인과산호초 외 3 | scripts/melon_names.py 보강 명단에 점수 상위 팀을 먼저 넣는다 (멜론 상세 페이지 차단이면 스포티파이로) |
-| ✅ 통과 | 점수 스냅샷 | 오늘 스냅샷이 있어야 하고, 제외 목록 팀이나 팀 표에 없는 팀이 들어 있으면 경고 | 2026-12-10 · 300팀 | export_lab_data.py → lab_snapshot.py 순서로 다시 돌린다 (스냅샷이 옛 팀 표로 계산된 것) |
-| ✅ 통과 | 앱 보조 데이터 8개 | meta.json extras 목록에 다 있고, 파일이 있고 비어 있지 않아야 함 — 하나라도 빠지면 실패 | 모두 있음 (갱신 2026-12-10 23:17) | daily_run.sh의 앱 보조 데이터 묶음(build_app_extras.sh)이 실패했는지 records/daily_run.log 확인 후 다시 돌린다 |
-| ⚠️ 경고 | 팀 표 신인 확인·장르 확신도 분포 | newcomer_check·genre_confidence 칸에 정해진 값만 — 모르는 값이 있으면 경고 (분포는 참고) | newcomer_check: first_seen 21,803 · verified 8,062 · kopis_only 1,469 · unverified 506 / genre_confidence: (빈칸) 17,927 · profile 9,262 · inferred 2,780 · inferred_low 1,118 · review 658 · press 95 — 모르는 값: review | export_lab_data.py의 newcomer_check·genre_confidence 값 목록과 data_checks.py NEWCOMER_CHECKS·GENRE_CONFIDENCES를 맞춘다 |
-| ✅ 통과 | 알림 날짜·중복 | 공연·선정 기반 알림 말고는 미래 날짜면 경고, 어떤 알림도 365일 넘게 뒤면 경고, 같은 종류·팀·날짜가 두 번이면 경고 | 알림 9건 · 이상한 미래 날짜 0건 · 중복 0건 | 미래 날짜는 build_alerts.py의 날짜 고르기, 중복은 공연장 표기 차이('대구 제임스레코드'/'제임스레코드' 등)를 config/venue_aliases.json에 묶는다 |
-| ✅ 통과 | 공연장 좌표·크기 보유율 (공연 밤 기준) | 좌표 85% 밑 경고·60% 밑 실패, 크기 70% 밑 경고·40% 밑 실패 ('공연장 미정' 제외) | 좌표 17,010/17,598 (96.7%) · 크기 14,549/17,598 (82.7%) — 크기 빠진 곳(밤 많은 순): 펫사운즈 339, 카페 아이다호 189, 고인물 125, 달빛산책 72, 벡스코 63, 제이에스아트홀&뮤직바 51, 킨텍스 42, 인피니티클럽 38 외 647 | 공연 많은 공연장부터 config/venue_capacity.json(크기)·좌표 캐시를 채운다 — 아래 값의 '빠진 곳'부터 |
-| ✅ 통과 | 공연장 목록(venues_kr) 짝 못 찾은 곳 | 짝 없는 공연장의 공연 밤이 10% 넘으면 경고 ('공연장 미정'·기획/레이블/행사 인스타 계정·not_venue 이름 제외) | 97곳 · 공연 밤 259/17,388 (1.5%) · 공연장 아님 210밤 뺌 — 스케치홀 23, @djpy0 15, @shelterseoul_ 12, K-POP STAGE 11, @wav_kr 10, 광주시문화예술의전당 10, @dirtyplayrecords 9, @planet_turbo_seoul 9 외 89 | config/venues_kr.json에 공연장(aliases 포함)을 추가하거나, 인스타 계정명(@…)이면 공연장 연결표에 대표 이름으로 묶는다 |
+| ✅ 통과 | 장르 미분류 | 프로필 있는 팀 중 장르 빈칸이 20% 넘으면 경고, 60% 넘으면 실패 | 프로필 팀 435/8,255 (5.3%) · 전체 팀 56.0% | build_dashboard_data._infer_genres의 장르 이름표에 새 표기(멜론·스포티파이 장르)를 추가한다 |
+| ✅ 통과 | 첫 발매일 보유율 | 프로필 있는 팀 중 첫 발매일이 있는 비율이 90% 밑이면 경고, 70% 밑이면 실패 | 프로필 팀 8134/8,255 (98.5%) · 전체 팀 25.7% | 멜론·스포티파이 프로필 수집기가 발매일을 못 읽는지(페이지 구조 변경) 확인한다 |
+| ✅ 통과 | 링크·사진 주소 모양 | https가 아니거나 플랫폼 주소가 아니면 이상 — 하나라도 있으면 경고, 2% 넘으면 실패 (주소를 실제로 열어 보지는 않음) | 이상 0건 / 31,139건 (0.0%) | export_lab_data._link_url·image_rows의 주소 규칙(URL_TEMPLATES·IMAGE_CACHE_HOSTS)을 확인 |
+| ✅ 통과 | 점수 상위 100팀 중 프로필 없음 | 프로필(멜론·스포티파이)이 없는 팀 비율이 30% 넘으면 경고, 80% 넘으면 실패 — 프로필이 없으면 신인인지 기성인지 모름 | 7/100팀 (7.0%) — 상위부터: 최춘목밴드, 언더플로우, 쿠라니, 천둥오리, 제인과산호초 외 2 | scripts/melon_names.py 보강 명단에 점수 상위 팀을 먼저 넣는다 (멜론 상세 페이지 차단이면 스포티파이로) |
+| ✅ 통과 | 점수 스냅샷 | 오늘 스냅샷이 있어야 하고, 제외 목록 팀이나 팀 표에 없는 팀이 들어 있으면 경고 | 2026-12-11 · 300팀 | export_lab_data.py → lab_snapshot.py 순서로 다시 돌린다 (스냅샷이 옛 팀 표로 계산된 것) |
+| ✅ 통과 | 앱 보조 데이터 8개 | meta.json extras 목록에 다 있고, 파일이 있고 비어 있지 않아야 함 — 하나라도 빠지면 실패 | 모두 있음 (갱신 2026-12-11 22:56) | daily_run.sh의 앱 보조 데이터 묶음(build_app_extras.sh)이 실패했는지 records/daily_run.log 확인 후 다시 돌린다 |
+| ⚠️ 경고 | 팀 표 신인 확인·장르 확신도 분포 | newcomer_check·genre_confidence 칸에 정해진 값만 — 모르는 값이 있으면 경고 (분포는 참고) | newcomer_check: first_seen 21,735 · verified 8,202 · kopis_only 1,466 · unverified 517 / genre_confidence: (빈칸) 17,862 · profile 9,407 · inferred 2,779 · inferred_low 1,121 · review 658 · press 93 — 모르는 값: review | export_lab_data.py의 newcomer_check·genre_confidence 값 목록과 data_checks.py NEWCOMER_CHECKS·GENRE_CONFIDENCES를 맞춘다 |
+| ⚠️ 경고 | 알림 날짜·중복 | 공연·선정 기반 알림 말고는 미래 날짜면 경고, 어떤 알림도 365일 넘게 뒤면 경고, 같은 종류·팀·날짜가 두 번이면 경고 | 알림 144건 · 이상한 미래 날짜 0건 · 중복 1건 — 중복: new_gig 매기스가든 2026-12-18 | 미래 날짜는 build_alerts.py의 날짜 고르기, 중복은 공연장 표기 차이('대구 제임스레코드'/'제임스레코드' 등)를 config/venue_aliases.json에 묶는다 |
+| ✅ 통과 | 공연장 좌표·크기 보유율 (공연 밤 기준) | 좌표 85% 밑 경고·60% 밑 실패, 크기 70% 밑 경고·40% 밑 실패 ('공연장 미정' 제외) | 좌표 17,066/17,664 (96.6%) · 크기 14,575/17,664 (82.5%) — 크기 빠진 곳(밤 많은 순): 펫사운즈 339, 카페 아이다호 189, 고인물 125, 달빛산책 72, 벡스코 63, 제이에스아트홀&뮤직바 51, 킨텍스 42, 인피니티클럽 38 외 657 | 공연 많은 공연장부터 config/venue_capacity.json(크기)·좌표 캐시를 채운다 — 아래 값의 '빠진 곳'부터 |
+| ✅ 통과 | 공연장 목록(venues_kr) 짝 못 찾은 곳 | 짝 없는 공연장의 공연 밤이 10% 넘으면 경고 ('공연장 미정'·기획/레이블/행사 인스타 계정·not_venue 이름 제외) | 101곳 · 공연 밤 264/17,449 (1.5%) · 공연장 아님 215밤 뺌 — 스케치홀 23, @djpy0 15, @shelterseoul_ 12, K-POP STAGE 11, @wav_kr 10, 광주시문화예술의전당 10, @dirtyplayrecords 9, @planet_turbo_seoul 9 외 93 | config/venues_kr.json에 공연장(aliases 포함)을 추가하거나, 인스타 계정명(@…)이면 공연장 연결표에 대표 이름으로 묶는다 |
 | ✅ 통과 | 정답 발표 일정 | 예상 발표 달이 끝나고 30일 안에 새 정답(페스티벌은 그해 라인업)이 들어옴 | 늦음 0곳 / 일정 16곳 | docs/outcome_calendar.md 절차대로 발표를 확인해 data/raw/raw_outcome_*_manual_*.csv 로 넣기(발표가 미뤄졌으면 config/outcome_calendar.json months 수정) |
-| ✅ 통과 | DB 신호 수 = 랩 신호 수 | 차이가 1% 넘으면 경고 | DB 121,674행 · 랩 121,674행 | 적재(load_pg.py) 뒤 export_lab_data.py가 안 돌았거나 실패한 것 — 다시 돌린다 |
+| ✅ 통과 | DB 신호 수 = 랩 신호 수 | 차이가 1% 넘으면 경고 | DB 122,090행 · 랩 122,090행 | 적재(load_pg.py) 뒤 export_lab_data.py가 안 돌았거나 실패한 것 — 다시 돌린다 |
 | ✅ 통과 | 등록 안 된 정답 프로그램 | ref.outcome_tier에 없는 정답 프로그램이 있으면 실패 (조용히 빠짐) | 0개 | csv_schema.OUTCOME_TIER에 등급(mid·final)을 추가하고 다시 적재 |
-| ✅ 통과 | 팀 이름·날짜 없는 신호 | 합쳐서 1% 넘으면 경고 (랩에서 빠짐) | 팀 없음 23건 · 날짜 없음 0건 / 122,094건 (0.0%) | 그 출처 수집기의 이름·날짜 읽기를 확인 |
+| ✅ 통과 | 팀 이름·날짜 없는 신호 | 합쳐서 1% 넘으면 경고 (랩에서 빠짐) | 팀 없음 23건 · 날짜 없음 0건 / 122,511건 (0.0%) | 그 출처 수집기의 이름·날짜 읽기를 확인 |
 | ✅ 통과 | 5년 규칙 목록 DB = 코드 | ref.outcome_tier.career_filtered와 csv_schema.CAREER_FILTERED가 다르면 실패 | 같음 (burock_main, hello_rookie, kma_genre, mucon) | load_pg.py를 다시 돌려 ref 표를 코드 값으로 맞춘다 |
-| ✅ 통과 | 멜론 본인 음반 첫 발매(first_release_own) | 최신 멜론 프로필 중 보유율 50% 밑이면 경고, 본인 음반이 전체보다 이르면(계산 오류) 경고 | 본인 음반 첫 발매 7352/8452 (87.0%) · 전체 첫 발매 8182 · 본인 음반이 3년 넘게 늦은 프로필 573개 · 본인이 더 이른 오류 0개 | collect_artists.py --refresh가 7일마다 다시 받아 채움 — '늦은 프로필'은 참여·소속 음반 때문에 첫 발매가 앞당겨졌던 팀(뷰가 본인 음반 기준으로 바로잡음) |
+| ✅ 통과 | 멜론 본인 음반 첫 발매(first_release_own) | 최신 멜론 프로필 중 보유율 50% 밑이면 경고, 본인 음반이 전체보다 이르면(계산 오류) 경고 | 본인 음반 첫 발매 7492/8592 (87.2%) · 전체 첫 발매 8320 · 본인 음반이 3년 넘게 늦은 프로필 576개 · 본인이 더 이른 오류 0개 | collect_artists.py --refresh가 7일마다 다시 받아 채움 — '늦은 프로필'은 참여·소속 음반 때문에 첫 발매가 앞당겨졌던 팀(뷰가 본인 음반 기준으로 바로잡음) |
 | ✅ 통과 | 데뷔일 덮어쓰기 DB 반영 | config/debut_overrides.json 의 데뷔일이 모두 DB ref.debut_overrides 에 같은 날짜로 있음 | config 107팀 · DB 107팀 · 아직 안 들어간 0팀 | load_pg.py 를 다시 돌린 뒤 export_lab_data.py (새 데뷔일이 팀 표·정답 셈에 함께 들어감) |
 
 ## 자세히: 같은 팀 중복 의심
@@ -81,10 +83,13 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · __non_artist__ ↔ bojvck (www.instagram.com)
 - 높음 · 같은 링크 주소 · __non_artist__ ↔ 디어데몬 (www.instagram.com)
 - 높음 · 같은 링크 주소 · __non_artist__ ↔ 브론 (www.instagram.com)
+- 높음 · 같은 링크 주소 · __non_artist__ ↔ 승택 (www.instagram.com)
 - 높음 · 같은 링크 주소 · aiiyh ↔ 아이노이즈 (www.instagram.com)
+- 높음 · 같은 링크 주소 · bleakre ↔ 양승준 (www.instagram.com)
 - 높음 · 같은 링크 주소 · chapter22 ↔ 챕터22 (www.instagram.com)
 - 높음 · 같은 링크 주소 · cockrasher ↔ 카크래셔 (www.instagram.com)
 - 높음 · 같은 링크 주소 · cosmonott ↔ 박범진 (www.instagram.com)
+- 높음 · 같은 링크 주소 · culthates ↔ 허준호 (www.instagram.com)
 - 높음 · 같은 링크 주소 · daisygun ↔ 데이지건 (www.instagram.com)
 - 높음 · 같은 링크 주소 · def ↔ jayb (www.melon.com)
 - 높음 · 같은 링크 주소 · desonide ↔ 데소나이드 (www.instagram.com)
@@ -98,6 +103,7 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · future ↔ futureplutohendrix (www.instagram.com)
 - 높음 · 같은 링크 주소 · gimagine ↔ 김하진 (www.instagram.com)
 - 높음 · 같은 링크 주소 · grandcinemathemepark ↔ 그랜드시네마파크 (www.instagram.com)
+- 높음 · 같은 링크 주소 · groupsoundjannabi ↔ 잔나비 (www.instagram.com)
 - 높음 · 같은 링크 주소 · gummy ↔ 거미gummy (www.melon.com)
 - 높음 · 같은 링크 주소 · hedgehog ↔ 헤지호그 (www.instagram.com)
 - 높음 · 같은 링크 주소 · heejungoh ↔ 오희정 (www.instagram.com)
@@ -106,16 +112,20 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · konradbecker ↔ 콘라드 (www.instagram.com)
 - 높음 · 같은 링크 주소 · leaveourtears ↔ 리브아워티어스 (www.instagram.com)
 - 높음 · 같은 링크 주소 · meldy ↔ meldy멜디 (www.melon.com)
+- 높음 · 같은 링크 주소 · mewn ↔ muin (www.instagram.com)
 - 높음 · 같은 링크 주소 · mhd ↔ 메리헤이데이 (www.instagram.com)
 - 높음 · 같은 링크 주소 · miki ↔ 金美希kimmiki (www.instagram.com)
 - 높음 · 같은 링크 주소 · mitsooya ↔ mitsu (www.instagram.com)
 - 높음 · 같은 링크 주소 · mj ↔ mj써니사이드 (www.melon.com)
+- 높음 · 같은 링크 주소 · naun ↔ 나언 (www.instagram.com)
 - 높음 · 같은 링크 주소 · pigrider ↔ 피그라이더 (www.instagram.com)
 - 높음 · 같은 링크 주소 · pluggboi ↔ 플럭보이 (www.instagram.com)
 - 높음 · 같은 링크 주소 · plzy ↔ plzy플리지 (www.melon.com)
 - 높음 · 같은 링크 주소 · qfrompeace ↔ qthetrumpet (www.instagram.com)
+- 높음 · 같은 링크 주소 · remjithunder ↔ 렘지썬더 (www.instagram.com)
 - 높음 · 같은 링크 주소 · roxy ↔ seohyuna (www.instagram.com)
 - 높음 · 같은 링크 주소 · sonicstones소닉스톤즈official ↔ 소닉스톤즈 (www.instagram.com)
+- 높음 · 같은 링크 주소 · sun ↔ sunshinehwang (www.instagram.com)
 - 높음 · 같은 링크 주소 · telematicvisions ↔ テレマビ (www.instagram.com)
 - 높음 · 같은 링크 주소 · tsu1nosora ↔ 유령빛 (www.instagram.com)
 - 높음 · 같은 링크 주소 · tsuku ↔ tsukumd (www.instagram.com)
@@ -125,6 +135,7 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · wiki ↔ 위키 (www.instagram.com)
 - 높음 · 같은 링크 주소 · youthlim流水林 ↔ 유수림 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 長谷川陽平 ↔ 하세가와요헤이 (www.instagram.com)
+- 높음 · 같은 링크 주소 · 고릴라 ↔ 허유민 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 공원 ↔ 김지원 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 구수아 ↔ 구수해요구수아 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 김모레 ↔ 김모레김 (www.instagram.com)
@@ -133,7 +144,9 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · 김한울 ↔ 싱어송라이터김한울 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 나비춤 ↔ 나비춤navitumナビツム (www.instagram.com)
 - 높음 · 같은 링크 주소 · 녹 ↔ 밴드 (www.instagram.com)
+- 높음 · 같은 링크 주소 · 다빈밴드ydbb ↔ 유다빈밴드 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 동화 ↔ 동화입니다 (www.instagram.com)
+- 높음 · 같은 링크 주소 · 딘딘 ↔ 딘딘dindin (www.melon.com)
 - 높음 · 같은 링크 주소 · 리도어 ↔ 어redoor (www.instagram.com)
 - 높음 · 같은 링크 주소 · 미닝리스 ↔ 밴드미닝리스 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 밴드bandklaff ↔ 클라프 (www.instagram.com)
@@ -141,6 +154,7 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 높음 · 같은 링크 주소 · 밴드트리케라톱스 ↔ 트리케라톱스 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 밴드한가 ↔ 한가 (www.instagram.com)
 - 높음 · 같은 링크 주소 · 비제로 ↔ 비제로ビゼロ (www.instagram.com)
+- 높음 · 같은 링크 주소 · 식케이 ↔ 식케이sikk (www.melon.com)
 - 높음 · 같은 링크 주소 · 아넌딜라이트 ↔ 아넌딜라이트anandelight (www.melon.com)
 - 높음 · 같은 링크 주소 · 제이유나 ↔ 준에이 (www.instagram.com)
 - 높음 · 같은 날·같은 공연장 한영 표기 · bbalegunjohde ↔ 빨래건조대 (2026-12-05 축제 (을지로) 등 1번 같은 무대 · 발음 같음 · 같은 공연을 출처마다 한 이름씩만 적음(같은 팀 정황) · 인스타·멜론으로 확인 못 함)
@@ -161,7 +175,6 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 중간 · 로마자 표기 · 원준 ↔ wonjun
 - 중간 · 로마자 표기 · 유연 ↔ yuyeon
 - 중간 · 로마자 표기 · 유찬 ↔ yuchan
-- 중간 · 로마자 표기 · 윤서 ↔ yunseo
 - 중간 · 로마자 표기 · 자연 ↔ jayeon
 - 중간 · 로마자 표기 · 재연 ↔ jaeyeon
 - 중간 · 로마자 표기 · 지선 ↔ jiseon
@@ -179,7 +192,6 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 중간 · 로마자 표기 · 화랑 ↔ hwarang
 - 낮음 · 한 글자 차이 · 100kgold ↔ 100kgoldx
 - 낮음 · 한 글자 차이 · aaprocky ↔ asaprocky
-- 낮음 · 한 글자 차이 · ableakre ↔ bleakre
 - 낮음 · 한 글자 차이 · advance ↔ advanced
 - 낮음 · 한 글자 차이 · altruisiticdrum ↔ altruisticdrum
 - 낮음 · 한 글자 차이 · asterisk ↔ asterism
@@ -201,11 +213,11 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 낮음 · 한 글자 차이 · freaks ↔ treaks
 - 낮음 · 한 글자 차이 · garznrobie ↔ garzonrobie
 - 낮음 · 한 글자 차이 · goodmood ↔ goodwood
-- 낮음 · 한 글자 차이 · gori2lla ↔ gori2llaa
 - 낮음 · 한 글자 차이 · hayoung ↔ hoyoung
 - 낮음 · 한 글자 차이 · heiden ↔ heyden
 - 낮음 · 한 글자 차이 · humpback ↔ thehumpbacks
 - 낮음 · 한 글자 차이 · island ↔ 섬island
+- 낮음 · 한 글자 차이 · jaemin ↔ jaeminp
 - 낮음 · 한 글자 차이 · jaezae ↔ jaezze
 - 낮음 · 한 글자 차이 · jaezze ↔ zaezze
 - 낮음 · 한 글자 차이 · jasminekelly ↔ jasminkelly
@@ -235,21 +247,11 @@ _자동 생성: `.venv/bin/python scripts/data_checks.py` · 검사일 2026-12-1
 - 낮음 · 한 글자 차이 · percent ↔ thepercnt
 - 낮음 · 한 글자 차이 · perila ↔ perilla
 - 낮음 · 한 글자 차이 · rainbowstage ↔ rainbwstage
+- 낮음 · 한 글자 차이 · reverie ↔ reverse
 - 낮음 · 한 글자 차이 · royal44 ↔ royal44k
 - 낮음 · 한 글자 차이 · santiagonicolas ↔ santiagonicols
 - 낮음 · 한 글자 차이 · seanpaik ↔ seanpark
 - 낮음 · 한 글자 차이 · seishin ↔ seshin
 - 낮음 · 한 글자 차이 · shanghaiqiutian ↔ shanhaiqiutian
-- 낮음 · 한 글자 차이 · solpark ↔ soulpark
-- 낮음 · 한 글자 차이 · stevej ↔ steven
-- 낮음 · 한 글자 차이 · suhmoon ↔ suhomoon
-- 낮음 · 한 글자 차이 · thevoyager ↔ thevoyagers
-- 낮음 · 한 글자 차이 · thewilliams ↔ twilliams
-- 낮음 · 한 글자 차이 · wonjun ↔ wonjune
-- 낮음 · 한 글자 차이 · ydbband ↔ yhbband
-- 낮음 · 한 글자 차이 · yln포린 ↔ yln포린등
-- 낮음 · 한 글자 차이 · yunili ↔ yunini
-- 낮음 · 한 글자 차이 · 가이스트 ↔ 뉴이스트
-- 낮음 · 한 글자 차이 · 가이스트 ↔ 뮤이스트
 
 기준값은 `scripts/data_checks.py` 맨 위 상수에 있어요. 주소는 모양만 보고 실제로 열어 보지는 않아요.
