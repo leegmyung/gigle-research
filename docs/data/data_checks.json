@@ -1,13 +1,13 @@
 {
  "today": "2026-12-13",
- "generated": "2026-12-13T15:34+09:00",
+ "generated": "2026-12-13T23:54+09:00",
  "summary": "통과 25 · 경고 3 · 실패 1",
  "checks": [
   {
    "key": "meta_fresh",
    "name": "랩 데이터 갱신 시각",
    "rule": "1일 넘게 안 바뀌면 실패",
-   "value": "2026-12-13 15:33 (0일 전)",
+   "value": "2026-12-13 23:52 (0일 전)",
    "status": "pass",
    "fix": "daily_run.sh의 export_lab_data.py 줄이 실패했는지 records/daily_run.log 확인",
    "details": []
@@ -25,7 +25,7 @@
    "key": "row_change",
    "name": "전날 대비 행 수",
    "rule": "어제 20행 이상인 표가 30% 넘게 줄면 실패, 50% 넘게 늘면 경고",
-   "value": "변화: signals 122,090→122,254, teams 31,920→31,958, links 30,332→30,484, videos 11,376→11,496, images 807→812, players 3,513→3,668",
+   "value": "변화: signals 122,090→122,255, teams 31,920→31,958, links 30,332→30,484, videos 11,376→11,536, images 807→816, players 3,513→3,675",
    "status": "pass",
    "fix": "줄었으면 그날 수집·적재 로그 확인(수집 실패·연결표 오류), 늘었으면 같은 행이 두 번 들어갔는지 확인",
    "details": []
@@ -34,7 +34,7 @@
    "key": "collect_fresh",
    "name": "출처별 마지막 수집",
    "rule": "성공 수집이 2일 넘으면 경고, 7일 넘으면 실패",
-   "value": "출처 37개 중 오래된 것 11개: superrookie(raw_kr_selection) 16일, weiv(raw_press) 15일, yearend(raw_outcome) 14일, the(raw_press) 14일, pages(raw_outcome) 14일, manual(raw_outcome) 14일, hello(raw_kr_selection) 14일, festival(raw_kr_gig) 14일 외 3 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
+   "value": "출처 37개 중 오래된 것 10개: superrookie(raw_kr_selection) 16일, weiv(raw_press) 15일, yearend(raw_outcome) 14일, the(raw_press) 14일, pages(raw_outcome) 14일, manual(raw_outcome) 14일, hello(raw_kr_selection) 14일, festival(raw_kr_gig) 14일 외 2 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
    "status": "fail",
    "fix": "records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다",
    "details": []
@@ -61,7 +61,7 @@
    "key": "orphan_signals",
    "name": "신호의 팀이 팀 표에 있나",
    "rule": "제외 목록 팀 말고 팀 표에 없는 신호가 있으면 실패",
-   "value": "없는 팀 신호 0건 / 122,254건 (제외 목록 팀 신호 595건은 정상)",
+   "value": "없는 팀 신호 0건 / 122,255건 (제외 목록 팀 신호 595건은 정상)",
    "status": "pass",
    "fix": "export_lab_data.py의 signals·teams 쿼리가 같은 sig 조건을 쓰는지 확인 (한쪽만 거르면 생김)",
    "details": []
@@ -70,7 +70,7 @@
    "key": "orphan_side",
    "name": "링크·사진·영상의 팀이 팀 표에 있나",
    "rule": "표마다 팀 표에 없는 팀 비율이 15% 넘으면 경고",
-   "value": "links 425/30,484 (1.4%) · images 35/812 (4.3%) · videos 526/11,496 (4.6%)",
+   "value": "links 425/30,484 (1.4%) · images 35/816 (4.3%) · videos 529/11,536 (4.6%)",
    "status": "pass",
    "fix": "신호 없이 프로필만 받은 팀(멜론 보강 명단)인지, 팀 키 표기가 달라 못 이은 것인지 몇 개 열어 본다",
    "details": []
@@ -334,7 +334,7 @@
    "key": "url_shapes",
    "name": "링크·사진 주소 모양",
    "rule": "https가 아니거나 플랫폼 주소가 아니면 이상 — 하나라도 있으면 경고, 2% 넘으면 실패 (주소를 실제로 열어 보지는 않음)",
-   "value": "이상 0건 / 31,296건 (0.0%)",
+   "value": "이상 0건 / 31,300건 (0.0%)",
    "status": "pass",
    "fix": "export_lab_data._link_url·image_rows의 주소 규칙(URL_TEMPLATES·IMAGE_CACHE_HOSTS)을 확인",
    "details": []
@@ -361,7 +361,7 @@
    "key": "extras",
    "name": "앱 보조 데이터 8개",
    "rule": "meta.json extras 목록에 다 있고, 파일이 있고 비어 있지 않아야 함 — 하나라도 빠지면 실패",
-   "value": "모두 있음 (갱신 2026-12-13 15:34)",
+   "value": "모두 있음 (갱신 2026-12-13 23:54)",
    "status": "pass",
    "fix": "daily_run.sh의 앱 보조 데이터 묶음(build_app_extras.sh)이 실패했는지 records/daily_run.log 확인 후 다시 돌린다",
    "details": []
@@ -415,7 +415,7 @@
    "key": "pg_sync",
    "name": "DB 신호 수 = 랩 신호 수",
    "rule": "차이가 1% 넘으면 경고",
-   "value": "DB 122,254행 · 랩 122,254행",
+   "value": "DB 122,255행 · 랩 122,255행",
    "status": "pass",
    "fix": "적재(load_pg.py) 뒤 export_lab_data.py가 안 돌았거나 실패한 것 — 다시 돌린다",
    "details": []
@@ -433,7 +433,7 @@
    "key": "pg_no_artist",
    "name": "팀 이름·날짜 없는 신호",
    "rule": "합쳐서 1% 넘으면 경고 (랩에서 빠짐)",
-   "value": "팀 없음 23건 · 날짜 없음 0건 / 122,675건 (0.0%)",
+   "value": "팀 없음 23건 · 날짜 없음 0건 / 122,676건 (0.0%)",
    "status": "pass",
    "fix": "그 출처 수집기의 이름·날짜 읽기를 확인",
    "details": []

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T15:08:10+09:00",
+ "generated": "2026-12-13T23:46:26+09:00",
  "runs": [
   {
    "date": "2026-12-13",
@@ -8,6 +8,15 @@
    "rows": 83,
    "file_ok": true,
    "prev_rows": 57
+  },
+  {
+   "date": "2026-12-13",
+   "source": "poclanos",
+   "table": "raw_kr_release",
+   "rows": 1,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
   },
   {
    "date": "2026-12-13",
@@ -49,6 +58,14 @@
    "rows": 10,
    "file_ok": true,
    "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-13",
+   "source": "bugs",
+   "table": "raw_artist_profile",
+   "rows": 166,
+   "file_ok": true,
    "prev_rows": null
   },
   {
@@ -102,7 +119,6 @@
    "table": "raw_kr_release",
    "rows": 1,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -1889,6 +1905,14 @@
  ],
  "recent_releases": [
   {
+   "released_at": "2026-12-13",
+   "artist": "산보",
+   "title": "빛",
+   "type": "single",
+   "source": "poclanos",
+   "url": "https://poclanos.com/album/%eb%b9%9b-2/"
+  },
+  {
    "released_at": "2026-12-12",
    "artist": "에로틱웜즈익스히비션",
    "title": "Rock Music",
@@ -2359,14 +2383,6 @@
    "type": "",
    "source": "flo",
    "url": "https://www.music-flo.com/detail/album/468824865/albumtrack"
-  },
-  {
-   "released_at": "2026-12-11",
-   "artist": "잔상 (JANSANG)",
-   "title": "잔상-1st Single Album",
-   "type": "single",
-   "source": "flo",
-   "url": "https://www.music-flo.com/detail/album/468915226/albumtrack"
   }
  ],
  "upcoming_gigs": [

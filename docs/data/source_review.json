@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T15:33:11+09:00",
+ "generated_at": "2026-12-13T23:52:56+09:00",
  "data_end": "2026-12-13",
  "cutoffs": [
   "2025-01-01",
@@ -194,7 +194,7 @@
    "src": "발매:poclanos",
    "role": "pending",
    "since_date": "2006-12-31",
-   "signal_rows": 6685,
+   "signal_rows": 6686,
    "teams": 1534,
    "hits": 39,
    "rate": 2.54,
@@ -386,11 +386,11 @@
    "only_source": 0
   },
   {
-   "src": "선정·지원:dmz_lineup",
-   "role": "excluded",
-   "since_date": "2018-06-30",
-   "signal_rows": 152,
-   "teams": 46,
+   "src": "큐레이션:the_edit",
+   "role": "pending",
+   "since_date": "2024-03-25",
+   "signal_rows": 25,
+   "teams": 16,
    "hits": 0,
    "rate": 0.0,
    "lift": 0.0,
@@ -399,11 +399,11 @@
    "only_source": 0
   },
   {
-   "src": "큐레이션:the_edit",
-   "role": "pending",
-   "since_date": "2024-03-25",
-   "signal_rows": 25,
-   "teams": 16,
+   "src": "선정·지원:dmz_lineup",
+   "role": "excluded",
+   "since_date": "2018-06-30",
+   "signal_rows": 152,
+   "teams": 46,
    "hits": 0,
    "rate": 0.0,
    "lift": 0.0,
@@ -451,50 +451,11 @@
    "only_source": 0
   },
   {
-   "src": "선정·지원:indie_contest_fkmp",
-   "role": "pending",
-   "since_date": "2025-08-29",
-   "signal_rows": 9,
-   "teams": 7,
-   "hits": 0,
-   "rate": 0.0,
-   "lift": 0.0,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
    "src": "선정·지원:univ_song_festival",
    "role": "pending",
    "since_date": "2025-10-26",
    "signal_rows": 5,
    "teams": 4,
-   "hits": 0,
-   "rate": 0.0,
-   "lift": 0.0,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
-   "src": "큐레이션:weiv",
-   "role": "context",
-   "since_date": "2020-01-25",
-   "signal_rows": 22,
-   "teams": 17,
-   "hits": 0,
-   "rate": 0.0,
-   "lift": 0.0,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
-   "src": "선정·지원:cn_musician",
-   "role": "pending",
-   "since_date": "2025-05-22",
-   "signal_rows": 5,
-   "teams": 10,
    "hits": 0,
    "rate": 0.0,
    "lift": 0.0,
@@ -516,6 +477,45 @@
    "only_source": 0
   },
   {
+   "src": "선정·지원:cn_musician",
+   "role": "pending",
+   "since_date": "2025-05-22",
+   "signal_rows": 5,
+   "teams": 10,
+   "hits": 0,
+   "rate": 0.0,
+   "lift": 0.0,
+   "winners_seen": 0,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
+   "src": "선정·지원:indie_contest_fkmp",
+   "role": "pending",
+   "since_date": "2025-08-29",
+   "signal_rows": 9,
+   "teams": 7,
+   "hits": 0,
+   "rate": 0.0,
+   "lift": 0.0,
+   "winners_seen": 0,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
+   "src": "큐레이션:weiv",
+   "role": "context",
+   "since_date": "2020-01-25",
+   "signal_rows": 22,
+   "teams": 17,
+   "hits": 0,
+   "rate": 0.0,
+   "lift": 0.0,
+   "winners_seen": 0,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
    "src": "선정·지원:gb_creation",
    "role": "excluded",
    "since_date": "2022-12-23",
@@ -529,10 +529,10 @@
    "only_source": 0
   },
   {
-   "src": "발매:flo",
+   "src": "발매:genie",
    "role": "pending",
    "since_date": "2026-11-24",
-   "signal_rows": 198,
+   "signal_rows": 318,
    "teams": 0,
    "hits": 0,
    "rate": null,
@@ -542,10 +542,10 @@
    "only_source": 0
   },
   {
-   "src": "발매:genie",
+   "src": "발매:flo",
    "role": "pending",
    "since_date": "2026-11-24",
-   "signal_rows": 318,
+   "signal_rows": 198,
    "teams": 0,
    "hits": 0,
    "rate": null,
