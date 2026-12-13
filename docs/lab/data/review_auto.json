@@ -1,41 +1,40 @@
 {
- "as_of": "2026-12-11",
+ "as_of": "2026-12-13",
  "counts": {
-  "before": 375,
-  "after": 229,
-  "instagram_confirmed": 74,
-  "confirmed_by_human": 80,
-  "folded_profileless": 11,
-  "newcomer_hints": 20,
+  "before": 382,
+  "after": 238,
+  "instagram_confirmed": 72,
+  "confirmed_by_human": 79,
+  "folded_profileless": 14,
+  "newcomer_hints": 22,
   "established": 21,
-  "established_sure": 0,
+  "established_sure": 1,
   "today": 20,
   "web_checked": 100,
-  "web_unchecked": 129,
-  "auto_by_rule": 4,
+  "web_unchecked": 138,
+  "auto_by_rule": 2,
   "auto_rule_audit": 2,
-  "venue_type_need": 555,
-  "venue_type_missing": 301,
-  "venue_size_missing": 499,
+  "venue_type_need": 564,
+  "venue_type_missing": 308,
+  "venue_size_missing": 507,
   "venue_type_low": 5
  },
- "debut_candidates": [],
+ "debut_candidates": [
+  {
+   "team_key": "이영",
+   "display_name": "이영",
+   "rank": 115,
+   "debut": "2021-01-01",
+   "sources": [
+    "iTunes",
+    "우리 신호(공연·발매)"
+   ]
+  }
+ ],
  "rule_auto": {
   "resolved": [
    {
-    "key": "knob|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
     "key": "루즌도어즈|genre",
-    "rule": "genre:confidence=inferred&genre=록·밴드",
-    "verdict": "right",
-    "n": 27
-   },
-   {
-    "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
@@ -55,12 +54,41 @@
     "n": 36
    },
    {
-    "key": "폭음만취|genre",
+    "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
     "n": 27
    }
   ]
  },
- "debut_hint_candidates": []
+ "debut_hint_candidates": [
+  {
+   "team_key": "toothlessgarden",
+   "display_name": "Toothless Garden",
+   "rank": 237,
+   "debut": "2025-10-22",
+   "sources": "itunes_titles 2025 · bugs_profile 2025 · release:bugs 2025 · bugs_album 2025"
+  },
+  {
+   "team_key": "노머노이즈",
+   "display_name": "노머노이즈",
+   "rank": 244,
+   "debut": "2026-05-08",
+   "sources": "itunes_titles 2026 · bugs_profile 2026 · release:bugs 2026 · bugs_album 2026"
+  },
+  {
+   "team_key": "dallant",
+   "display_name": "D'allant",
+   "rank": null,
+   "debut": "2019-09-21",
+   "sources": "itunes_titles 2019 · bugs_album 2019 · release:poclanos 2021 · release:bugs 2022"
+  },
+  {
+   "team_key": "oait",
+   "display_name": "oait",
+   "rank": null,
+   "debut": "2021-02-09",
+   "sources": "itunes_titles 2021 · release:poclanos 2021 · bugs_album 2021 · release:bugs 2022"
+  }
+ ]
 }
