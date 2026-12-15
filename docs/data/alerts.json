@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-13T23:54:10+09:00",
- "as_of": "2026-12-13",
+ "generated_at": "2026-12-15T09:59:02+09:00",
+ "as_of": "2026-12-15",
  "baseline": {
   "kind": "state",
-  "since": "2026-12-11",
+  "since": "2026-12-13",
   "note": "지난 실행 상태와 비교"
  },
  "snapshots": {
-  "now": "2026-12-13",
-  "before": "2026-12-06"
+  "now": "2026-12-15",
+  "before": "2026-12-08"
  },
  "types": {
   "new_outcome": "새 정답",
@@ -39,161 +39,38 @@
   "past_festival_first": 20
  },
  "counts_found": {
-  "blank_first_mention": 4,
-  "stage_up": 3,
-  "peer_winner": 2,
-  "spike": 1,
-  "new_gig": 9
+  "past_outcome": 1,
+  "stage_up": 2,
+  "peer_winner": 4,
+  "new_gig": 17
  },
  "counts_shown": {
-  "blank_first_mention": 4,
-  "stage_up": 3,
-  "peer_winner": 2,
-  "spike": 1,
-  "new_gig": 9
+  "stage_up": 2,
+  "peer_winner": 4,
+  "new_gig": 17,
+  "past_outcome": 1
  },
  "alerts": [
   {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "yeonu",
-   "name": "Yeonu",
-   "date": "2026-12-12",
-   "text": "백지 신인 첫 언급 — 큐레이션: 인스타그램",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@nugsmag",
-     "date": "2026-12-12"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [],
-   "stars": 3,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "chris",
-   "name": "chris",
-   "date": "2026-12-03",
-   "text": "백지 신인 첫 언급 — 큐레이션: 인스타그램",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@debasermagazine",
-     "date": "2026-12-03"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "mnrn",
-   "name": "mnrn",
-   "date": "2026-12-03",
-   "text": "백지 신인 첫 언급 — 큐레이션: 인스타그램",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@debasermagazine",
-     "date": "2026-12-03"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [],
-   "stars": 3,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "리안",
-   "name": "리안",
-   "date": "2026-11-27",
-   "text": "백지 신인 첫 언급 — 큐레이션: 인스타그램",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@nugsmag",
-     "date": "2026-11-27"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [],
-   "stars": 3,
-   "found_on": "2026-12-13"
-  },
-  {
    "type": "stage_up",
    "type_label": "단계 상승",
-   "team_key": "daulbydaul",
-   "name": "daulbydaul",
-   "date": "2026-12-13",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@nugsmag",
-     "date": "2026-12-12"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "iammoney",
-   "name": "Iammoney",
-   "date": "2026-12-13",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@nugsmag",
-     "date": "2026-12-12"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "soul",
-   "name": "SOUL",
-   "date": "2026-12-13",
+   "team_key": "광견일기",
+   "name": "광견일기",
+   "date": "2026-12-15",
    "text": "새로 나타난 팀 — 바로 여러 갈래",
    "evidence": [
     {
      "branch": "큐레이션",
      "source": "instagram",
-     "program": "@bdbd.wav",
-     "date": "2026-12-11"
+     "program": "@artist_in_jeju",
+     "date": "2026-11-19"
+    },
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@indie_jeju_zero",
+     "date": "2026-11-21",
+     "venue": "클럽 인디 제주"
     }
    ],
    "importance": 60,
@@ -201,119 +78,323 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
-   "type": "spike",
-   "type_label": "언급 급증",
-   "team_key": "혁오",
-   "name": "혁오",
-   "date": "2026-12-13",
-   "text": "최근 1주 언급 3건 — 지난 12주 6건(평소 주 1건 이하)",
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "후민",
+   "name": "후민",
+   "date": "2026-12-15",
+   "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
      "branch": "큐레이션",
-     "source": "overtone",
-     "program": "overtone",
-     "date": "2026-12-10"
-    },
-    {
-     "branch": "큐레이션",
      "source": "instagram",
-     "program": "@bdbd.wav",
-     "date": "2026-12-07"
-    },
-    {
-     "branch": "큐레이션",
-     "source": "musicy",
-     "program": "음악취향Y",
-     "date": "2026-12-07"
+     "program": "@artist_in_jeju",
+     "date": "2026-11-27"
     }
    ],
-   "importance": 56,
-   "ratio": null,
-   "recent": 3,
-   "past_weeks_total": 6,
-   "past_weekly_avg": 0.5,
+   "importance": 60,
+   "stage": 2,
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "peer_winner",
    "type_label": "같은 무대 수상 팀",
-   "team_key": "ff",
-   "name": "FF",
-   "date": "2026-12-25",
-   "text": "같은 무대에 선 수상 팀: 퓨처피어클럽, 나타샤",
+   "team_key": "뷰렛",
+   "name": "뷰렛",
+   "date": "2026-12-20",
+   "text": "같은 무대에 선 수상 팀: 애리",
    "evidence": [
     {
      "branch": "공연",
-     "date": "2026-12-25",
-     "venue": "Club FF"
-    },
-    {
-     "branch": "공연",
-     "date": "2026-12-25",
-     "venue": "Club FF"
+     "date": "2026-12-20",
+     "venue": "우무지"
     }
    ],
-   "importance": 50,
+   "importance": 45,
    "winners": [
-    "퓨처피어클럽",
-    "나타샤"
+    "애리"
    ],
    "rank": null,
    "also": [
     "new_gig"
    ],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "peer_winner",
    "type_label": "같은 무대 수상 팀",
-   "team_key": "드림투비",
-   "name": "Dream to be",
-   "date": "2026-11-27",
-   "text": "같은 무대에 선 수상 팀: 다다다, MOMBRIMZ",
+   "team_key": "아토",
+   "name": "아토",
+   "date": "2026-12-28",
+   "text": "같은 무대에 선 수상 팀: 화노",
    "evidence": [
     {
      "branch": "공연",
-     "date": "2026-11-27",
-     "venue": "생기스튜디오"
-    },
-    {
-     "branch": "공연",
-     "date": "2026-11-27",
-     "venue": "생기스튜디오"
+     "date": "2026-12-28",
+     "venue": "우무지"
     }
    ],
-   "importance": 50,
+   "importance": 45,
    "winners": [
-    "다다다",
-    "mombrimz"
+    "화노"
    ],
    "rank": null,
-   "also": [],
+   "also": [
+    "new_gig"
+   ],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "취향상점",
+   "name": "취향상점",
+   "date": "2026-12-20",
+   "text": "같은 무대에 선 수상 팀: 애리",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-20",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 45,
+   "winners": [
+    "애리"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "피싱걸스",
+   "name": "피싱걸스",
+   "date": "2026-12-28",
+   "text": "같은 무대에 선 수상 팀: 화노",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-28",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 45,
+   "winners": [
+    "화노"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "ff",
-   "name": "FF",
-   "date": "2026-12-25",
-   "text": "예정 공연 2026-12-25 Club FF",
+   "team_key": "firr",
+   "name": "FIRR",
+   "date": "2027-02-20",
+   "text": "예정 공연 2027-02-20 코스모스루비",
    "evidence": [
     {
      "branch": "공연",
      "source": "instagram",
-     "program": "@hongdaeff",
+     "program": "@cosmosruby_",
+     "date": "2027-02-20",
+     "venue": "코스모스루비"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 130,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "kihyunfanparty",
+   "name": "KIHYUN FAN PARTY",
+   "date": "2026-12-24",
+   "text": "예정 공연 2026-12-24 연세대학교 대강당",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-24",
+     "venue": "연세대학교 대강당"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "monsta",
+   "name": "MONSTA",
+   "date": "2026-12-24",
+   "text": "예정 공연 2026-12-24 연세대학교 대강당",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-24",
+     "venue": "연세대학교 대강당"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "강성희",
+   "name": "강성희",
+   "date": "2027-01-23",
+   "text": "예정 공연 2027-01-23 아양아트센터",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2027-01-23",
+     "venue": "아양아트센터"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "도미닉밀러",
+   "name": "도미닉 밀러",
+   "date": "2027-02-12",
+   "text": "예정 공연 2027-02-12 베리어스 재즈클럽",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2027-02-12",
+     "venue": "베리어스 재즈클럽"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "로맨틱펀치",
+   "name": "로맨틱펀치",
+   "date": "2026-12-25",
+   "text": "예정 공연 2026-12-25 사운드시티",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
      "date": "2026-12-25",
-     "venue": "Club FF"
+     "venue": "사운드시티"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "박시환",
+   "name": "박시환",
+   "date": "2027-01-23",
+   "text": "예정 공연 2027-01-23 아양아트센터",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2027-01-23",
+     "venue": "아양아트센터"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "변진섭",
+   "name": "변진섭",
+   "date": "2026-12-23",
+   "text": "예정 공연 2026-12-23 의성문화회관",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "date": "2026-12-23",
+     "venue": "의성문화회관"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "뷰렛",
+   "name": "뷰렛",
+   "date": "2026-12-20",
+   "text": "예정 공연 2026-12-20 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-12-20",
+     "venue": "우무지"
     }
    ],
    "importance": 15,
@@ -323,22 +404,22 @@
     "peer_winner"
    ],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "ff",
-   "name": "FF",
-   "date": "2027-01-08",
-   "text": "예정 공연 2027-01-08 Club FF",
+   "team_key": "아토",
+   "name": "아토",
+   "date": "2026-12-28",
+   "text": "예정 공연 2026-12-28 우무지",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2027-01-08",
-     "venue": "Club FF"
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-12-28",
+     "venue": "우무지"
     }
    ],
    "importance": 15,
@@ -348,68 +429,22 @@
     "peer_winner"
    ],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "감귤서리단",
-   "name": "감귤서리단",
-   "date": "2026-12-19",
-   "text": "예정 공연 2026-12-19 Club FF",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2026-12-19",
-     "venue": "Club FF"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "나타샤",
-   "name": "나타샤",
-   "date": "2026-12-25",
-   "text": "예정 공연 2026-12-25 Club FF",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2026-12-25",
-     "venue": "Club FF"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "롤링32주년",
-   "name": "롤링32주년",
-   "date": "2027-01-10",
-   "text": "예정 공연 2027-01-10 롤링홀",
+   "team_key": "애리",
+   "name": "애리",
+   "date": "2026-12-20",
+   "text": "예정 공연 2026-12-20 우무지",
    "evidence": [
     {
      "branch": "공연",
      "source": "kopis",
      "program": "small",
-     "date": "2027-01-10",
-     "venue": "롤링홀"
+     "date": "2026-12-20",
+     "venue": "우무지"
     }
    ],
    "importance": 15,
@@ -417,45 +452,22 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "세로",
-   "name": "세로",
-   "date": "2026-12-19",
-   "text": "예정 공연 2026-12-19 Club FF",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2026-12-19",
-     "venue": "Club FF"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-13"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이민우",
-   "name": "이민우",
-   "date": "2026-12-18",
-   "text": "예정 공연 2026-12-18 일지아트홀",
+   "team_key": "이지은",
+   "name": "이지은",
+   "date": "2027-01-15",
+   "text": "예정 공연 2027-01-15 재즈클럽 그루브",
    "evidence": [
     {
      "branch": "공연",
      "source": "kopis",
      "program": "small",
-     "date": "2026-12-18",
-     "venue": "일지아트홀"
+     "date": "2027-01-15",
+     "venue": "재즈클럽 그루브"
     }
    ],
    "importance": 15,
@@ -463,22 +475,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "퓨처피어클럽",
-   "name": "퓨처피어클럽",
-   "date": "2026-12-25",
-   "text": "예정 공연 2026-12-25 Club FF",
+   "team_key": "이한철",
+   "name": "이한철",
+   "date": "2027-01-23",
+   "text": "예정 공연 2027-01-23 아양아트센터",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2026-12-25",
-     "venue": "Club FF"
+     "source": "kopis",
+     "date": "2027-01-23",
+     "venue": "아양아트센터"
     }
    ],
    "importance": 15,
@@ -486,22 +497,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "행로난",
-   "name": "행로난",
-   "date": "2027-01-08",
-   "text": "예정 공연 2027-01-08 Club FF",
+   "team_key": "정홍일",
+   "name": "정홍일",
+   "date": "2027-01-23",
+   "text": "예정 공연 2027-01-23 아양아트센터",
    "evidence": [
     {
      "branch": "공연",
-     "source": "instagram",
-     "program": "@hongdaeff",
-     "date": "2027-01-08",
-     "venue": "Club FF"
+     "source": "kopis",
+     "date": "2027-01-23",
+     "venue": "아양아트센터"
     }
    ],
    "importance": 15,
@@ -509,7 +519,99 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-13"
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "취향상점",
+   "name": "취향상점",
+   "date": "2026-12-20",
+   "text": "예정 공연 2026-12-20 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-12-20",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "피싱걸스",
+   "name": "피싱걸스",
+   "date": "2026-12-28",
+   "text": "예정 공연 2026-12-28 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-12-28",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "화노",
+   "name": "화노",
+   "date": "2026-12-28",
+   "text": "예정 공연 2026-12-28 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "kopis",
+     "program": "small",
+     "date": "2026-12-28",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "sinnoi",
+   "name": "SINNOI",
+   "date": "2023-02-09",
+   "text": "한대음 장르 부문 (일반 상)",
+   "evidence": [
+    {
+     "program": "kma_genre",
+     "date": "2023-02-09"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-15"
   }
  ]
 }

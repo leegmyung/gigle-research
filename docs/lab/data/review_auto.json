@@ -1,19 +1,19 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-15",
  "counts": {
-  "before": 382,
-  "after": 240,
-  "instagram_confirmed": 70,
+  "before": 380,
+  "after": 238,
+  "instagram_confirmed": 69,
   "confirmed_by_human": 79,
-  "folded_profileless": 14,
-  "newcomer_hints": 22,
-  "established": 21,
+  "folded_profileless": 15,
+  "newcomer_hints": 21,
+  "established": 20,
   "established_sure": 1,
   "today": 20,
-  "web_checked": 100,
-  "web_unchecked": 140,
+  "web_checked": 96,
+  "web_unchecked": 142,
   "auto_by_rule": 2,
-  "auto_rule_audit": 2,
+  "auto_rule_audit": 3,
   "venue_type_need": 564,
   "venue_type_missing": 308,
   "venue_size_missing": 507,
@@ -23,7 +23,7 @@
   {
    "team_key": "이영",
    "display_name": "이영",
-   "rank": 115,
+   "rank": 113,
    "debut": "2021-01-01",
    "sources": [
     "iTunes",
@@ -54,6 +54,12 @@
     "n": 36
    },
    {
+    "key": "baan|genre",
+    "rule": "genre:genre=록·밴드",
+    "verdict": "right",
+    "n": 30
+   },
+   {
     "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
@@ -75,13 +81,6 @@
    "rank": 244,
    "debut": "2026-05-08",
    "sources": "itunes_titles 2026 · bugs_profile 2026 · release:bugs 2026 · bugs_album 2026"
-  },
-  {
-   "team_key": "dallant",
-   "display_name": "D'allant",
-   "rank": null,
-   "debut": "2019-09-21",
-   "sources": "itunes_titles 2019 · bugs_album 2019 · release:poclanos 2021 · release:bugs 2022"
   },
   {
    "team_key": "oait",
