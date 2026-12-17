@@ -1,29 +1,29 @@
 {
- "as_of": "2026-12-16",
+ "as_of": "2026-12-17",
  "counts": {
-  "before": 377,
-  "after": 237,
-  "instagram_confirmed": 69,
-  "confirmed_by_human": 79,
+  "before": 379,
+  "after": 240,
+  "instagram_confirmed": 70,
+  "confirmed_by_human": 77,
   "folded_profileless": 13,
-  "newcomer_hints": 17,
+  "newcomer_hints": 16,
   "established": 20,
   "established_sure": 1,
   "today": 20,
-  "web_checked": 96,
-  "web_unchecked": 141,
+  "web_checked": 94,
+  "web_unchecked": 146,
   "auto_by_rule": 2,
-  "auto_rule_audit": 3,
-  "venue_type_need": 565,
+  "auto_rule_audit": 2,
+  "venue_type_need": 566,
   "venue_type_missing": 308,
-  "venue_size_missing": 508,
+  "venue_size_missing": 509,
   "venue_type_low": 5
  },
  "debut_candidates": [
   {
    "team_key": "이영",
    "display_name": "이영",
-   "rank": 114,
+   "rank": 113,
    "debut": "2021-01-01",
    "sources": [
     "iTunes",
@@ -54,12 +54,6 @@
     "n": 36
    },
    {
-    "key": "baan|genre",
-    "rule": "genre:genre=록·밴드",
-    "verdict": "right",
-    "n": 30
-   },
-   {
     "key": "메스그램|genre",
     "rule": "genre:confidence=inferred&genre=록·밴드",
     "verdict": "right",
@@ -76,11 +70,11 @@
    "sources": "itunes_titles 2026 · bugs_profile 2026 · release:bugs 2026 · bugs_album 2026"
   },
   {
-   "team_key": "oait",
-   "display_name": "oait",
+   "team_key": "모스펠",
+   "display_name": "모스펠",
    "rank": null,
-   "debut": "2021-02-09",
-   "sources": "itunes_titles 2021 · release:poclanos 2021 · bugs_album 2021 · release:bugs 2022"
+   "debut": "2023-11-08",
+   "sources": "itunes_titles 2023 · release:bugs 2023 · bugs_album 2023"
   }
  ]
 }
