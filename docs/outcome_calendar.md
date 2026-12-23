@@ -1,6 +1,6 @@
 # 정답 발표 일정표
 
-> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-12-22. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
+> 자동 생성: `scripts/outcome_calendar.py` (설정 `config/outcome_calendar.json`) · 기준일 2026-12-23. 예측 명단([docs/predictions](predictions/README.md))을 제때 채점하려면 새 정답이 발표 뒤 며칠 안에 들어와야 한다.
 
 ## 일정 (다음 예상 순)
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | 올해의 헬로루키 (`hello_rookie_year`) | 정답 | 11~12월 | 2026-11~2026-12 | 2026-11-20 | 수동 | https://www.ebs.co.kr/space/rookie | 연말 결선(2026: 11-20). 본선 진출 발표가 8~10월에 먼저 나옴 |
 | 음악취향Y 올해의 신인 (`musicy_rookie`) | 정답 | 12~1월 | 2026-12~2027-01 | 2025-12-29 | 자동 — `scripts/collect_year_end_rookies.py --site musicy` | http://musicy.kr/?c=choice&cidx=5 | 연말 결산 5선(2023: 12-29, 2024: 2025-01-30, 2025: 12-29). Y-Choice '올해의 신인' 목록에 순위와 함께 올라온다 |
-| IZM 올해의 신인 (`izm_rookie`) | 정답 | 12월 | 2026-12~2026-12 | 2025-12-21 | 자동 — `scripts/collect_year_end_rookies.py --site izm` | https://www.izm.co.kr/posts?id=33756 | 2025년 처음 시작(12-21 '올해의 아티스트 & 신인', 1팀). IZM API 제목 검색 |
+| IZM 올해의 신인 (`izm_rookie`) | 정답 | 12월 | 2026-12~2026-12 | 2026-12-23 | 자동 — `scripts/collect_year_end_rookies.py --site izm` | https://www.izm.co.kr/posts?id=33756 | 2025년 처음 시작(12-21 '올해의 아티스트 & 신인', 1팀). IZM API 제목 검색 |
 | 한대음 장르 부문 후보·수상 (`kma_genre`) | 정답 | 1~3월 | 2027-01~2027-03 | 2026-02-26 | 수동 | https://www.koreanmusicawards.com | 후보 1월 말~2월 초, 시상 2월 말~3월 |
 | 한국힙합어워즈 올해의 신인 (`khha_rookie`) | 정답 | 1~3월 | 2027-01~2027-03 | 2026-02-11 | 자동 — `scripts/collect_outcome_pages.py --site khha` | https://koreanhiphopawards.com/nominees.html | 후보 1월 중순(2025: 01-15, 2026: 01-14), 수상 2월(2026: 02-11). 그해 후보·수상은 /nominees.html·/winners.html |
 | 한대음 올해의 신인 (`kma_rookie`) | 정답 | 2~3월 | 2027-02~2027-03 | 2026-02-26 | 수동 | https://www.koreanmusicawards.com | 후보 2월 초, 시상 2월 말~3월 |
@@ -26,7 +26,6 @@
 ## 지금 볼 것
 
 - 발표 시기: 음악취향Y 올해의 신인 (예상 12~1월)
-- 발표 시기: IZM 올해의 신인 (예상 12월)
 - 곧 발표: 한대음 장르 부문 후보·수상 (예상 1~3월)
 - 곧 발표: 한국힙합어워즈 올해의 신인 (예상 1~3월)
 - 곧 발표: 한대음 올해의 신인 (예상 2~3월)

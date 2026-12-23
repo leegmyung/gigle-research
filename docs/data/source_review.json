@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T23:09:31+09:00",
- "data_end": "2026-12-22",
+ "generated_at": "2026-12-23T22:45:45+09:00",
+ "data_end": "2026-12-23",
  "cutoffs": [
   "2025-01-01",
   "2025-07-01",
@@ -23,42 +23,42 @@
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 2396일·후보 26787팀·적중 104·배수 1·유일 기여 3팀"
+   "reason": "기록 2397일·후보 26787팀·적중 104·배수 1·유일 기여 3팀"
   },
   {
    "src": "큐레이션:trackzero",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 1713일·후보 1248팀·적중 42·배수 8.9·유일 기여 0팀"
+   "reason": "기록 1714일·후보 1248팀·적중 42·배수 8.9·유일 기여 0팀"
   },
   {
    "src": "공연:kopis",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 775일·후보 971팀·적중 21·배수 5.7·유일 기여 0팀"
+   "reason": "기록 776일·후보 971팀·적중 21·배수 5.7·유일 기여 0팀"
   },
   {
    "src": "발매:poclanos",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 7296일·후보 1537팀·적중 39·배수 6.7·유일 기여 0팀"
+   "reason": "기록 7297일·후보 1537팀·적중 39·배수 6.7·유일 기여 0팀"
   },
   {
    "src": "선정·지원:hello_rookie_applicant",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 5715일·후보 554팀·적중 4·배수 1.9·유일 기여 0팀"
+   "reason": "기록 5716일·후보 554팀·적중 4·배수 1.9·유일 기여 0팀"
   },
   {
    "src": "공연:indiego",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 2094일·후보 106팀·적중 7·배수 17.5·유일 기여 0팀"
+   "reason": "기록 2095일·후보 106팀·적중 7·배수 17.5·유일 기여 0팀"
   },
   {
    "src": "큐레이션:overtone",
@@ -79,7 +79,7 @@
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 3013일·후보 309팀·적중 14·배수 12·유일 기여 0팀"
+   "reason": "기록 3014일·후보 309팀·적중 14·배수 12·유일 기여 0팀"
   },
   {
    "src": "큐레이션:visla",
@@ -100,7 +100,7 @@
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 2180일·후보 1331팀·적중 6·배수 1.2·유일 기여 1팀"
+   "reason": "기록 2181일·후보 1328팀·적중 6·배수 1.2·유일 기여 1팀"
   },
   {
    "src": "선정·지원:band_discovery",
@@ -114,14 +114,14 @@
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 11313일·후보 233팀·적중 0·배수 0·유일 기여 0팀"
+   "reason": "기록 11314일·후보 233팀·적중 0·배수 0·유일 기여 0팀"
   },
   {
    "src": "선정·지원:superrookie",
    "role": "pending",
    "kind": "ready",
    "suggestion": "평가 가능 — 성적표로 판정",
-   "reason": "기록 831일·후보 107팀·적중 0·배수 0·유일 기여 0팀"
+   "reason": "기록 832일·후보 107팀·적중 0·배수 0·유일 기여 0팀"
   }
  ],
  "sources": [
@@ -129,7 +129,7 @@
    "src": "발매:bugs",
    "role": "pending",
    "since_date": "2020-05-31",
-   "signal_rows": 39326,
+   "signal_rows": 39357,
    "teams": 26787,
    "hits": 104,
    "rate": 0.39,
@@ -142,7 +142,7 @@
    "src": "공연:indistreet",
    "role": "discovery",
    "since_date": "2018-03-01",
-   "signal_rows": 31891,
+   "signal_rows": 31964,
    "teams": 6101,
    "hits": 62,
    "rate": 1.02,
@@ -179,9 +179,9 @@
   },
   {
    "src": "공연:kopis",
-   "role": "excluded",
+   "role": "pending",
    "since_date": "2024-11-07",
-   "signal_rows": 9071,
+   "signal_rows": 9085,
    "teams": 971,
    "hits": 21,
    "rate": 2.16,
@@ -194,7 +194,7 @@
    "src": "발매:poclanos",
    "role": "pending",
    "since_date": "2006-12-31",
-   "signal_rows": 6716,
+   "signal_rows": 6720,
    "teams": 1537,
    "hits": 39,
    "rate": 2.54,
@@ -220,7 +220,7 @@
    "src": "공연:indiego",
    "role": "pending",
    "since_date": "2021-03-29",
-   "signal_rows": 6303,
+   "signal_rows": 6368,
    "teams": 106,
    "hits": 7,
    "rate": 6.6,
@@ -298,7 +298,7 @@
    "src": "큐레이션:instagram",
    "role": "pending",
    "since_date": "2025-12-07",
-   "signal_rows": 2027,
+   "signal_rows": 2070,
    "teams": 3,
    "hits": 1,
    "rate": 33.33,
@@ -324,7 +324,7 @@
    "src": "큐레이션:rhythmer",
    "role": "context",
    "since_date": "2020-01-06",
-   "signal_rows": 250,
+   "signal_rows": 251,
    "teams": 64,
    "hits": 3,
    "rate": 4.69,
@@ -337,7 +337,7 @@
    "src": "공연:instagram",
    "role": "pending",
    "since_date": "2025-12-09",
-   "signal_rows": 5052,
+   "signal_rows": 5329,
    "teams": 9,
    "hits": 0,
    "rate": 0.0,
@@ -364,7 +364,7 @@
    "role": "pending",
    "since_date": "2021-01-02",
    "signal_rows": 3587,
-   "teams": 1331,
+   "teams": 1328,
    "hits": 6,
    "rate": 0.45,
    "lift": 1.2,
@@ -432,8 +432,21 @@
    "teams": 28,
    "hits": 1,
    "rate": 3.57,
-   "lift": 9.5,
+   "lift": 9.4,
    "winners_seen": 1,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
+   "src": "선정·지원:indie_contest_fkmp",
+   "role": "pending",
+   "since_date": "2025-08-29",
+   "signal_rows": 9,
+   "teams": 7,
+   "hits": 0,
+   "rate": 0.0,
+   "lift": 0.0,
+   "winners_seen": 0,
    "first_to_see": 0,
    "only_source": 0
   },
@@ -441,7 +454,7 @@
    "src": "발매:muzeplatform",
    "role": "pending",
    "since_date": "1996-01-01",
-   "signal_rows": 1779,
+   "signal_rows": 1789,
    "teams": 233,
    "hits": 0,
    "rate": 0.0,
@@ -456,6 +469,19 @@
    "since_date": "2022-12-23",
    "signal_rows": 35,
    "teams": 48,
+   "hits": 0,
+   "rate": 0.0,
+   "lift": 0.0,
+   "winners_seen": 0,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
+   "src": "선정·지원:cn_musician",
+   "role": "pending",
+   "since_date": "2025-05-22",
+   "signal_rows": 5,
+   "teams": 10,
    "hits": 0,
    "rate": 0.0,
    "lift": 0.0,
@@ -503,49 +529,10 @@
    "only_source": 0
   },
   {
-   "src": "선정·지원:cn_musician",
-   "role": "pending",
-   "since_date": "2025-05-22",
-   "signal_rows": 5,
-   "teams": 10,
-   "hits": 0,
-   "rate": 0.0,
-   "lift": 0.0,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
-   "src": "선정·지원:indie_contest_fkmp",
-   "role": "pending",
-   "since_date": "2025-08-29",
-   "signal_rows": 9,
-   "teams": 7,
-   "hits": 0,
-   "rate": 0.0,
-   "lift": 0.0,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
-   "src": "발매:melon",
-   "role": "pending",
-   "since_date": "2026-11-24",
-   "signal_rows": 435,
-   "teams": 0,
-   "hits": 0,
-   "rate": null,
-   "lift": null,
-   "winners_seen": 0,
-   "first_to_see": 0,
-   "only_source": 0
-  },
-  {
    "src": "발매:flo",
    "role": "pending",
    "since_date": "2026-11-24",
-   "signal_rows": 270,
+   "signal_rows": 279,
    "teams": 0,
    "hits": 0,
    "rate": null,
@@ -558,7 +545,20 @@
    "src": "발매:genie",
    "role": "pending",
    "since_date": "2026-11-24",
-   "signal_rows": 442,
+   "signal_rows": 463,
+   "teams": 0,
+   "hits": 0,
+   "rate": null,
+   "lift": null,
+   "winners_seen": 0,
+   "first_to_see": 0,
+   "only_source": 0
+  },
+  {
+   "src": "발매:melon",
+   "role": "pending",
+   "since_date": "2026-11-24",
+   "signal_rows": 458,
    "teams": 0,
    "hits": 0,
    "rate": null,
