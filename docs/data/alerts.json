@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-25T22:42:17+09:00",
- "as_of": "2026-12-25",
+ "generated_at": "2026-12-26T22:40:21+09:00",
+ "as_of": "2026-12-26",
  "baseline": {
   "kind": "state",
-  "since": "2026-12-24",
+  "since": "2026-12-25",
   "note": "지난 실행 상태와 비교"
  },
  "snapshots": {
-  "now": "2026-12-25",
-  "before": "2026-12-18"
+  "now": "2026-12-26",
+  "before": "2026-12-19"
  },
  "types": {
   "new_outcome": "새 정답",
@@ -39,603 +39,1416 @@
   "past_festival_first": 20
  },
  "counts_found": {
-  "blank_first_mention": 4,
-  "stage_up": 6,
-  "peer_winner": 4,
-  "new_gig": 102
+  "past_outcome": 1,
+  "blank_first_mention": 1,
+  "stage_up": 14,
+  "peer_winner": 52,
+  "new_gig": 196
  },
  "counts_shown": {
-  "blank_first_mention": 4,
-  "stage_up": 6,
-  "peer_winner": 4,
-  "new_gig": 102
+  "blank_first_mention": 1,
+  "stage_up": 14,
+  "peer_winner": 20,
+  "new_gig": 196,
+  "past_outcome": 1
  },
  "alerts": [
   {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "arkins",
-   "name": "Arkins",
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "벤더씨",
+   "name": "벤더씨",
+   "date": "2026-12-25",
+   "text": "같은 무대에 선 수상 팀: 유인원, 블낫블, MOMBRIMZ 외 1팀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-25",
+     "venue": "광주 양림동 우일선선교사사택"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-25",
+     "venue": "광주 양림동 우일선선교사사택"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-25",
+     "venue": "광주 양림동 우일선선교사사택"
+    }
+   ],
+   "importance": 85,
+   "winners": [
+    "유인원",
+    "블낫블",
+    "mombrimz",
+    "핍핍"
+   ],
+   "rank": 17,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "brighthouse",
+   "name": "Bright House",
    "date": "2026-12-26",
-   "text": "백지 신인 첫 언급 — 공연: 인디스트릿",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "클럽 벨포스"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "wiv",
-   "name": "WiV",
-   "date": "2026-12-26",
-   "text": "백지 신인 첫 언급 — 공연: 인디스트릿",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "클럽 벨포스"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "도토",
-   "name": "도토",
-   "date": "2026-12-28",
-   "text": "백지 신인 첫 언급 — 공연: 인디스트릿",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "blank_first_mention",
-   "type_label": "백지 신인 첫 언급",
-   "team_key": "혜울",
-   "name": "혜울",
-   "date": "2026-12-28",
-   "text": "백지 신인 첫 언급 — 공연: 인디스트릿",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
-    }
-   ],
-   "importance": 65,
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "afmlaboratory",
-   "name": "afmlaboratory",
-   "date": "2026-12-25",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@blessfor.official",
-     "date": "2026-12-20",
-     "venue": "@blessfor.official"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "leeeegeorge",
-   "name": "leeeegeorge",
-   "date": "2026-12-25",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@blessfor.official",
-     "date": "2026-12-20",
-     "venue": "@blessfor.official"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "moresojuplease",
-   "name": "🙏 @moresojuplease",
-   "date": "2026-12-25",
    "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
      "branch": "큐레이션",
      "source": "instagram",
-     "program": "@hiphopkr",
-     "date": "2026-12-07"
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
     },
     {
      "branch": "큐레이션",
      "source": "instagram",
-     "program": "@hiphopkr",
-     "date": "2026-12-09"
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-14"
     }
    ],
-   "importance": 60,
+   "importance": 75,
    "stage": 2,
-   "rank": null,
+   "rank": 56,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "stage_up",
    "type_label": "단계 상승",
-   "team_key": "naflagoinup",
-   "name": "naflagoinup",
-   "date": "2026-12-25",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@hiphopkr",
-     "date": "2026-12-07"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "thisloop",
-   "name": "thisloop",
-   "date": "2026-12-25",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@hiphopkr",
-     "date": "2026-12-08"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "stage_up",
-   "type_label": "단계 상승",
-   "team_key": "트윈",
-   "name": "트윈",
-   "date": "2026-12-25",
-   "text": "첫 신호 → 여러 갈래",
-   "evidence": [
-    {
-     "branch": "큐레이션",
-     "source": "instagram",
-     "program": "@underadio_",
-     "date": "2026-12-11"
-    }
-   ],
-   "importance": 60,
-   "stage": 2,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "peer_winner",
-   "type_label": "같은 무대 수상 팀",
-   "team_key": "lort",
-   "name": "Lort",
+   "team_key": "에조와난쟁이들",
+   "name": "에조와 난쟁이들",
    "date": "2026-12-26",
-   "text": "같은 무대에 선 수상 팀: 리프",
+   "text": "첫 신호 → 여러 갈래",
    "evidence": [
     {
-     "branch": "공연",
-     "date": "2026-12-26",
-     "venue": "오방가르드"
-    }
-   ],
-   "importance": 45,
-   "winners": [
-    "리프"
-   ],
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "peer_winner",
-   "type_label": "같은 무대 수상 팀",
-   "team_key": "박장미",
-   "name": "박장미",
-   "date": "2026-12-28",
-   "text": "같은 무대에 선 수상 팀: 단편선 순간들",
-   "evidence": [
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
     {
-     "branch": "공연",
-     "date": "2026-12-28",
-     "venue": "공상온도"
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
     }
    ],
-   "importance": 45,
-   "winners": [
-    "단편선순간들"
-   ],
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "peer_winner",
-   "type_label": "같은 무대 수상 팀",
-   "team_key": "보람재준",
-   "name": "보람&재준",
-   "date": "2026-12-28",
-   "text": "같은 무대에 선 수상 팀: 단편선 순간들",
-   "evidence": [
-    {
-     "branch": "공연",
-     "date": "2026-12-28",
-     "venue": "공상온도"
-    }
-   ],
-   "importance": 45,
-   "winners": [
-    "단편선순간들"
-   ],
-   "rank": null,
-   "also": [
-    "new_gig"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "peer_winner",
-   "type_label": "같은 무대 수상 팀",
-   "team_key": "soominkim",
-   "name": "SOOMIN KIM",
-   "date": "2026-12-04",
-   "text": "같은 무대에 선 수상 팀: Mogwaa",
-   "evidence": [
-    {
-     "branch": "공연",
-     "date": "2026-12-04",
-     "venue": "Paper Seoul"
-    }
-   ],
-   "importance": 45,
-   "winners": [
-    "mogwaa"
-   ],
-   "rank": null,
+   "importance": 75,
+   "stage": 2,
+   "rank": 298,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "오렌지섬",
-   "name": "오렌지섬",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 클럽 프리버드",
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "언더플로우",
+   "name": "언더플로우",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 75,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": 18,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "폴리아모리",
+   "name": "폴리아모리",
+   "date": "2027-01-02",
+   "text": "같은 무대에 선 수상 팀: 퓨처피어클럽, 코토바",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 75,
+   "winners": [
+    "퓨처피어클럽",
+    "코토바"
+   ],
+   "rank": 19,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "blank_first_mention",
+   "type_label": "백지 신인 첫 언급",
+   "team_key": "saku",
+   "name": "Saku",
+   "date": "2026-12-31",
+   "text": "백지 신인 첫 언급 — 공연: 인디스트릿",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-30",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 65,
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "루즌도어즈",
+   "name": "루즌도어즈",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": 233,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "신서울",
+   "name": "신서울",
+   "date": "2027-01-02",
+   "text": "같은 무대에 선 수상 팀: 퓨처피어클럽, 코토바",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "퓨처피어클럽",
+    "코토바"
+   ],
+   "rank": 234,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "exhibita",
+   "name": "exhibit a",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 230,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "hirikari",
+   "name": "Hirikari",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 210,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "palecistus",
+   "name": "palecistus",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 228,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "pitchthepeach",
+   "name": "Pitch The Peach",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 295,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "rifffool",
+   "name": "Riff Fool",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 211,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "스모킹리",
+   "name": "스모킹리",
+   "date": "2026-12-04",
+   "text": "같은 무대에 선 수상 팀: 피치트럭하이재커스, 기나이직",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-04",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 65,
+   "winners": [
+    "피치트럭하이재커스",
+    "기나이직"
+   ],
+   "rank": 214,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "cicadaandmayfly",
+   "name": "CICADA AND MAYFLY",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "dddd35u",
+   "name": "dddd35u",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@vizita_q",
+     "date": "2026-11-30"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "eijinnn",
+   "name": "eijinnn",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@vizita_q",
+     "date": "2026-11-30"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "fathamsterandkangnew",
+   "name": "fathamsterandkangnew",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "j0d0nghyun",
+   "name": "j0d0nghyun",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-24"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "jamesblaqkeys",
+   "name": "jamesblaqkeys",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "kitty",
+   "name": "Kitty",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@vizita_q",
+     "date": "2026-11-30"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "lowdown30kr",
+   "name": "lowdown30kr",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "sselemanisnameless",
+   "name": "sselemanisnameless",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-11-29"
+    },
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-21"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "wavewewave",
+   "name": "wavewewave",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@sangsangmadang__busan",
+     "date": "2026-12-23",
+     "venue": "@sangsangmadang__busan"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "wholes",
+   "name": "wholes",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@vizita_q",
+     "date": "2026-11-30"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "stage_up",
+   "type_label": "단계 상승",
+   "team_key": "차동훈",
+   "name": "차동훈",
+   "date": "2026-12-26",
+   "text": "첫 신호 → 여러 갈래",
+   "evidence": [
+    {
+     "branch": "큐레이션",
+     "source": "instagram",
+     "program": "@wowchristmasexpress",
+     "date": "2026-12-24"
+    }
+   ],
+   "importance": 60,
+   "stage": 2,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "우린이치",
+   "name": "우린이치",
+   "date": "2026-12-31",
+   "text": "같은 무대에 선 수상 팀: 단감자",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 60,
+   "winners": [
+    "단감자"
+   ],
+   "rank": 101,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "9b2",
+   "name": "9B2",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "ratioff",
+   "name": "RATIOFF",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "김미키",
+   "name": "김미키",
+   "date": "2026-12-31",
+   "text": "같은 무대에 선 수상 팀: 녹이녹, Mogwaa",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "녹이녹",
+    "mogwaa"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "모즈다이브",
+   "name": "모즈다이브",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "아스라이",
+   "name": "아스라이",
+   "date": "2027-01-10",
+   "text": "같은 무대에 선 수상 팀: 컨파인드화이트, 비공정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "컨파인드화이트",
+    "비공정"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "영몬드",
+   "name": "영몬드",
+   "date": "2026-12-31",
+   "text": "같은 무대에 선 수상 팀: 녹이녹, Mogwaa",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "녹이녹",
+    "mogwaa"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "올드잉글리쉬쉽독",
+   "name": "올드잉글리쉬쉽독",
+   "date": "2027-01-02",
+   "text": "같은 무대에 선 수상 팀: 퓨처피어클럽, 코토바",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    },
+    {
+     "branch": "공연",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "퓨처피어클럽",
+    "코토바"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "peer_winner",
+   "type_label": "같은 무대 수상 팀",
+   "team_key": "월월",
+   "name": "월월",
+   "date": "2026-12-31",
+   "text": "같은 무대에 선 수상 팀: 녹이녹, Mogwaa",
+   "evidence": [
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    },
+    {
+     "branch": "공연",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 50,
+   "winners": [
+    "녹이녹",
+    "mogwaa"
+   ],
+   "rank": null,
+   "also": [
+    "new_gig"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "모우들",
+   "name": "모우들",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "Club FF"
+    }
+   ],
+   "importance": 40,
+   "upcoming": true,
+   "rank": 6,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "벤더씨",
+   "name": "벤더씨",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 제비다방",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-12-26",
+     "venue": "제비다방"
+    }
+   ],
+   "importance": 40,
+   "upcoming": true,
+   "rank": 17,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "비제로",
+   "name": "비제로",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 대구 제임스레코드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "대구 제임스레코드"
+    }
+   ],
+   "importance": 40,
+   "upcoming": true,
+   "rank": 7,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "언더플로우",
+   "name": "언더플로우",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 40,
+   "upcoming": true,
+   "rank": 18,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "최춘목밴드",
+   "name": "최춘목밴드",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 40,
+   "upcoming": true,
+   "rank": 3,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "폴리아모리",
+   "name": "폴리아모리",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
      "venue": "클럽 프리버드"
     }
    ],
    "importance": 40,
    "upcoming": true,
-   "rank": 11,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "우무해",
-   "name": "우무해",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 이태원 뮤지크",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "이태원 뮤지크"
-    }
+   "rank": 19,
+   "also": [
+    "peer_winner"
    ],
-   "importance": 40,
-   "upcoming": true,
-   "rank": 39,
-   "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "페이퍼라이프",
-   "name": "페이퍼라이프",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 언플러그드 라운지",
+   "team_key": "deadboy",
+   "name": "DEAD BOY",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 웨스트브릿지 라이브홀",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "언플러그드 라운지"
-    }
-   ],
-   "importance": 40,
-   "upcoming": true,
-   "rank": 4,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "sorted",
-   "name": "Sorted",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 이태원 뮤지크",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "이태원 뮤지크"
+     "date": "2027-01-02",
+     "venue": "웨스트브릿지 라이브홀"
     }
    ],
    "importance": 30,
    "upcoming": true,
-   "rank": 98,
+   "rank": 174,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "stickylemonsugar",
-   "name": "Sticky Lemon Sugar",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 두더지 라이브 홀",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "두더지 라이브 홀"
-    }
-   ],
-   "importance": 30,
-   "upcoming": true,
-   "rank": 105,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "대소콜링",
-   "name": "대소콜링",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 거거덩 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "거거덩 라운지"
-    }
-   ],
-   "importance": 30,
-   "upcoming": true,
-   "rank": 85,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "로우브라더스",
-   "name": "로우 브라더스",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 클럽샤프",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "클럽샤프"
-    }
-   ],
-   "importance": 30,
-   "upcoming": true,
-   "rank": 182,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "사인오브엘마",
-   "name": "사인오브엘마",
+   "team_key": "knob",
+   "name": "KNOB",
    "date": "2026-12-31",
-   "text": "예정 공연 2026-12-31 Club 빵",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 176,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "노백",
+   "name": "노백",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 78,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "노백",
+   "name": "노백",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club 빵",
    "evidence": [
     {
      "branch": "공연",
      "source": "indiego",
-     "date": "2026-12-31",
+     "date": "2027-01-02",
      "venue": "Club 빵"
     }
    ],
    "importance": 30,
    "upcoming": true,
-   "rank": 287,
+   "rank": 78,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "오륜구동",
-   "name": "오륜구동",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 허밋",
+   "team_key": "동방재활용",
+   "name": "동방재활용",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 문화골목 노가다",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "허밋"
+     "date": "2026-12-31",
+     "venue": "문화골목 노가다"
     }
    ],
    "importance": 30,
    "upcoming": true,
-   "rank": 137,
+   "rank": 124,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "쿠란데",
-   "name": "쿠란데",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 클럽 프리버드",
+   "team_key": "동화",
+   "name": "동화",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "아지토 라이브 홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 73,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "루즌도어즈",
+   "name": "루즌도어즈",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 233,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "스모킹리",
+   "name": "스모킹리",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 에이리언즈",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-30",
+     "date": "2027-01-02",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 214,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "신서울",
+   "name": "신서울",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
      "venue": "클럽 프리버드"
     }
    ],
    "importance": 30,
    "upcoming": true,
-   "rank": 125,
-   "also": [],
+   "rank": 234,
+   "also": [
+    "peer_winner"
+   ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "3호선버터플라이",
-   "name": "3호선 버터플라이",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 모래내 극락",
+   "team_key": "우린이치",
+   "name": "우린이치",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 에이리언즈",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 30,
+   "upcoming": true,
+   "rank": 101,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "회랑",
+   "name": "회랑",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club 빵",
    "evidence": [
     {
      "branch": "공연",
      "source": "indiego",
-     "date": "2026-12-26",
-     "venue": "모래내 극락"
+     "date": "2027-01-02",
+     "venue": "Club 빵"
     }
    ],
-   "importance": 15,
+   "importance": 30,
    "upcoming": true,
-   "rank": null,
+   "rank": 186,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "423rb",
-   "name": "423R&B",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 허밋",
+   "team_key": "17hz",
+   "name": "17Hz",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 아지토 라이브 홀",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "허밋"
+     "date": "2026-12-31",
+     "venue": "아지토 라이브 홀"
     }
    ],
    "importance": 15,
@@ -643,227 +1456,22 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "66번지",
-   "name": "66번지",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 우주정거장",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "우주정거장"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "arkins",
-   "name": "Arkins",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 클럽 벨포스",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "클럽 벨포스"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [
-    "blank_first_mention"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "asic",
-   "name": "A-SIC",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
+   "team_key": "9b2",
+   "name": "9B2",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
    "evidence": [
     {
      "branch": "공연",
      "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "djayasset",
-   "name": "djayasset",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "ganjihyeok",
-   "name": "ganjihyeok",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "haeshesea",
-   "name": "haeshe._.sea",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "hypeboiidizzy",
-   "name": "hypeboiidizzy",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "jointbabyy",
-   "name": "jointbabyy",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "kilbadak",
-   "name": "KILBADAK",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 클럽샤프",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "클럽샤프"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "lort",
-   "name": "Lort",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 오방가르드",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "오방가르드"
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
     }
    ],
    "importance": 15,
@@ -873,44 +1481,46 @@
     "peer_winner"
    ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "lotwoeightfive",
-   "name": "lotwoeightfive",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
+   "team_key": "alexwilcoxx",
+   "name": "alexwilcoxx",
+   "date": "2027-01-16",
+   "text": "예정 공연 2027-01-16 베이비돌",
    "evidence": [
     {
      "branch": "공연",
      "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
+     "program": "@babydoll_seoul",
+     "date": "2027-01-16",
+     "venue": "베이비돌"
     }
    ],
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [],
+   "also": [
+    "peer_winner"
+   ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "meek",
-   "name": "MEEK",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 클럽 벨포스",
+   "team_key": "amok",
+   "name": "AMOK",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 문화골목 노가다",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "클럽 벨포스"
+     "date": "2026-12-31",
+     "venue": "문화골목 노가다"
     }
    ],
    "importance": 15,
@@ -918,13 +1528,2436 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "midnightsyndrome",
-   "name": "Midnight Syndrome",
+   "team_key": "asteria",
+   "name": "asteria",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 옥타바리움 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "옥타바리움 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "awiba",
+   "name": "AWIBA",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 옥타바리움 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "옥타바리움 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "bassagong",
+   "name": "Bassagong",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 예스24 원더로크홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "예스24 원더로크홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "bat",
+   "name": "BAT",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 @hist_dj",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@hist_dj",
+     "date": "2026-12-26",
+     "venue": "@hist_dj"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "beardyoungblood",
+   "name": "Beard&Youngblood",
+   "date": "2027-01-01",
+   "text": "예정 공연 2027-01-01 이들스",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-01",
+     "venue": "이들스"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "cockrasher",
+   "name": "Cockrasher",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "culturethink",
+   "name": "culturethink",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "deceasedsg",
+   "name": "deceasedsg",
+   "date": "2027-01-09",
+   "text": "예정 공연 2027-01-09 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-09",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "djeinox",
+   "name": "DJ EINOX",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "dj사부작",
+   "name": "DJ사부작",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "언드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "freehukkyshibasekithegodsunsymphonygroup",
+   "name": "Free Hukky Shibaseki & the God Sun Symphony Group",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 예스24 원더로크홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "예스24 원더로크홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "gaekoofdynamicduo",
+   "name": "Gaeko of Dynamicduo",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "hikomaleg",
+   "name": "HIKOMALEG",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "hyemi",
+   "name": "Hyemi",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2026-12-26",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "irotawa",
+   "name": "IROTAWA",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 감마홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "jackieboy",
+   "name": "Jackieboy",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club Victim",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "kilbadakhc",
+   "name": "kilbadakhc",
+   "date": "2027-01-09",
+   "text": "예정 공연 2027-01-09 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-09",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "kirin",
+   "name": "KIRIN",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 롤링홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "knightmello",
+   "name": "Knight Mello",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 옥타바리움 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "옥타바리움 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "kurappyong",
+   "name": "KURAPPYONG",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 옥타바리움 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "옥타바리움 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "lov3rboi",
+   "name": "LOV3RBOI",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 롤링홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "mamatsu",
+   "name": "MA!MATSU",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "mogwaa",
+   "name": "Mogwaa",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "monq",
+   "name": "monQ",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "moshpit",
+   "name": "_____moshpit____",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "naiite",
+   "name": "Naiite",
+   "date": "2027-01-09",
+   "text": "예정 공연 2027-01-09 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-09",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "nightoflifetime",
+   "name": "Night of Lifetime",
+   "date": "2027-01-01",
+   "text": "예정 공연 2027-01-01 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-01",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "on",
+   "name": "On",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 우주정거장",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "우주정거장"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "oviduckt",
+   "name": "Oviduckt",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "pandoaku",
+   "name": "PANDOAKU",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 감마홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "ph1",
+   "name": "pH-1",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "pocopoco",
+   "name": "POCOPOCO",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 감마홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "pouchkara",
+   "name": "POUCHKARA",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 감마홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "rakunelama",
+   "name": "RAKUNELAMA",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 무신사개러지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "무신사개러지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "rakunelama",
+   "name": "RAKUNELAMA",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "ratioff",
+   "name": "RATIOFF",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "ringo",
+   "name": "Ringo",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "rumkicks",
+   "name": "rumkicks",
+   "date": "2027-01-16",
+   "text": "예정 공연 2027-01-16 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-16",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "sacredfleramo",
+   "name": "SACRED FLERAMO",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 퍼플홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-12-26",
+     "venue": "퍼플홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "saku",
+   "name": "Saku",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 감마홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "감마홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "blank_first_mention"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "speed98",
+   "name": "SPEED! 98%",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 옥타바리움 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "옥타바리움 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "turnforour",
+   "name": "Turn for Our",
+   "date": "2027-01-09",
+   "text": "예정 공연 2027-01-09 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-09",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "xinso",
+   "name": "Xinso",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "yuka",
+   "name": "YUKA",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "갓오브유니버스",
+   "name": "갓오브유니버스",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club 빵",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club 빵"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "갓진동",
+   "name": "갓진동",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 공연장 미정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-26"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "강허달림",
+   "name": "강허달림",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 옵신 스페이스",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "옵신 스페이스"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "강허달림",
+   "name": "강허달림",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 옵신 스페이스",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "옵신 스페이스"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "개화",
+   "name": "개화",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "고차일드",
+   "name": "고차일드",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "구구",
+   "name": "구구",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "그린",
+   "name": "그린",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "언드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "김미키",
+   "name": "김미키",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "김사월",
+   "name": "김사월",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 KT&G 상상마당 홍대 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "김사월",
+   "name": "김사월",
+   "date": "2027-01-01",
+   "text": "예정 공연 2027-01-01 KT&G 상상마당 홍대 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-01",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "김진섭x최다영",
+   "name": "김진섭 X 최다영",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 에이리언즈",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "나언",
+   "name": "나언",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "나움",
+   "name": "나움",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "언플러그드 라운지"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "내귀에도청장치",
+   "name": "내귀에도청장치",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "Club FF"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "너드커넥션",
+   "name": "너드커넥션",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 예스24 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "예스24 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "너드커넥션",
+   "name": "너드커넥션",
+   "date": "2027-01-01",
+   "text": "예정 공연 2027-01-01 예스24 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-01",
+     "venue": "예스24 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "네켄킴",
+   "name": "네켄킴",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 공연장 미정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-26"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "네켄킴",
+   "name": "네켄킴",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "녹이녹",
+   "name": "녹이녹",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "니지슈",
+   "name": "니지슈",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 프리즘홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "프리즘홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "닐로",
+   "name": "닐로",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 롤링홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "롤링홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "님버스",
+   "name": "님버스",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club Victim",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "다다다",
+   "name": "다다다",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 무신사개러지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "무신사개러지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "다다다",
+   "name": "다다다",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 우무지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "우무지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "단감자",
+   "name": "단감자",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 에이리언즈",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "단감자",
+   "name": "단감자",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "언드"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "언드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "달파란",
+   "name": "달파란",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "동영",
+   "name": "동영",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "두근두근미소녀밴드",
+   "name": "두근두근 !! 미소녀밴드 ♡",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 퍼플홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-12-26",
+     "venue": "퍼플홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "레미디",
+   "name": "레미디",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 공연장 미정",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-26"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "레이라프리즘리버",
+   "name": "레이라 프리즘리버",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 사운드시티 합정 라이브룸",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "사운드시티 합정 라이브룸"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "록시",
+   "name": "록시",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "론울프엘리지클럽",
+   "name": "론울프엘리지클럽",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club Victim",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "롤링쿼츠",
+   "name": "롤링쿼츠",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 KT&G 상상마당 홍대 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "루츠리딤",
+   "name": "루츠리딤",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 대구 제임스레코드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "대구 제임스레코드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "릴보이",
+   "name": "릴보이",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "마이베리엔드",
+   "name": "마이베리엔드",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club 빵",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club 빵"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "매드맨즈에스프릿",
+   "name": "매드맨즈 에스프릿",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 웨스트브릿지 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "웨스트브릿지 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "매드클라운",
+   "name": "매드클라운",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 예스24 원더로크홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "예스24 원더로크홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "모즈다이브",
+   "name": "모즈다이브",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "무단출항",
+   "name": "무단출항",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "물도둑",
+   "name": "물도둑",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club Victim",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "박재범",
+   "name": "박재범",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "방병조group",
+   "name": "방병조 GROUP",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 이들스",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "이들스"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "백충원",
+   "name": "백충원",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 에이리언즈",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "밴드그린",
+   "name": "밴드 그린!",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "언드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "부활",
+   "name": "부활",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 마포아트센터 아트홀맥",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "마포아트센터 아트홀맥"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "불고기디스코",
+   "name": "불고기디스코",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 대구 제임스레코드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "대구 제임스레코드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "블루화",
+   "name": "블루화",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "비공정",
+   "name": "비공정",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "비와이",
+   "name": "비와이",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "사운드웨이브",
+   "name": "사운드웨이브",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "사운드웨이브",
+   "name": "사운드웨이브",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club 빵",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club 빵"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "서현정",
+   "name": "서현정",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "선결",
+   "name": "선결",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "성기완",
+   "name": "성기완",
+   "date": "2026-12-30",
+   "text": "예정 공연 2026-12-30 채널1969",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-30",
+     "venue": "채널1969"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "세로",
+   "name": "세로",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "세컨드데미지",
+   "name": "세컨드 데미지",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "셰이디",
+   "name": "셰이디",
+   "date": "2026-12-26",
+   "text": "예정 공연 2026-12-26 퍼플홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-12-26",
+     "venue": "퍼플홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "소수빈",
+   "name": "소수빈",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 소향씨어터 우리은행홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "소향씨어터 우리은행홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "스킵잭",
+   "name": "스킵잭",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "Club FF"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "시로나",
+   "name": "시로나",
    "date": "2026-12-27",
    "text": "예정 공연 2026-12-27 프리즘홀",
    "evidence": [
@@ -940,200 +3973,20 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "nightoflifetime",
-   "name": "Night of Lifetime",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 스페이스 한강",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "스페이스 한강"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "nowonbouya",
-   "name": "Nowon Bouya",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 거거덩 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "거거덩 라운지"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "okmoneymonkey",
-   "name": "okmoneymonkey",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "oksoohyeon",
-   "name": "oksoohyeon",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "on",
-   "name": "On",
+   "team_key": "시안",
+   "name": "시안",
    "date": "2026-12-31",
-   "text": "예정 공연 2026-12-31 우주정거장",
+   "text": "예정 공연 2026-12-31 문화골목 노가다",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
+     "source": "indistreet",
      "date": "2026-12-31",
-     "venue": "우주정거장"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "plytrio",
-   "name": "PLY TRIO",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 허밋",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "허밋"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "stbsuckalieyeah",
-   "name": "stbsuckalieyeah",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "superwilla",
-   "name": "super__willa",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "thecreepers",
-   "name": "The creepers",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 문화골목 노가다",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
      "venue": "문화골목 노가다"
     }
    ],
@@ -1142,22 +3995,22 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "tizkoi",
-   "name": "tizkoi",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
+   "team_key": "식케이",
+   "name": "식케이",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
    "evidence": [
     {
      "branch": "공연",
      "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
     }
    ],
    "importance": 15,
@@ -1165,21 +4018,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "tulim",
-   "name": "TULIM",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 문화골목 노가다",
+   "team_key": "아디오스오디오",
+   "name": "아디오스오디오",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "문화골목 노가다"
+     "date": "2026-12-31",
+     "venue": "Club FF"
     }
    ],
    "importance": 15,
@@ -1187,510 +4040,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "wave",
-   "name": "WAVE",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 문화골목 노가다",
+   "team_key": "아스라이",
+   "name": "아스라이",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 생기스튜디오",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "문화골목 노가다"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "wisdomcloud",
-   "name": "wisdom cloud",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 @lbtkrew",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "instagram",
-     "program": "@lbtkrew",
-     "date": "2026-12-26",
-     "venue": "@lbtkrew"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "wiv",
-   "name": "WiV",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 클럽 벨포스",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "클럽 벨포스"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [
-    "blank_first_mention"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "강승원",
-   "name": "강승원",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 스트레인지 프룻",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "스트레인지 프룻"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "고명석",
-   "name": "고명석",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "고스턴",
-   "name": "고스턴",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "구스다운",
-   "name": "구스다운",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "그루브루츠",
-   "name": "그루브루츠",
-   "date": "2026-12-25",
-   "text": "예정 공연 2026-12-25 허밋",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-25",
-     "venue": "허밋"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "김대경",
-   "name": "김대경",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "김대욱",
-   "name": "김대욱",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 카페 언플러그드 홍대점",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "김민준",
-   "name": "김민준",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "김영구트리오",
-   "name": "김영구 트리오",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 공상온도",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "공상온도"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "김현철",
-   "name": "김현철",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "낚싯대와곰방대",
-   "name": "낚싯대와 곰방대",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 모래내 극락",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2026-12-27",
-     "venue": "모래내 극락"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "남경운밴드",
-   "name": "남경운밴드",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "노야",
-   "name": "노야",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 두더지 라이브 홀",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "두더지 라이브 홀"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "도토",
-   "name": "도토",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 카페 언플러그드 홍대점",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [
-    "blank_first_mention"
-   ],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "둘째아들",
-   "name": "둘째아들",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 우주정거장",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "우주정거장"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "리프",
-   "name": "리프",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 오방가르드",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "오방가르드"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "모스힐",
-   "name": "모스힐",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오방가르드",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오방가르드"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "물들",
-   "name": "물들",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 에이리언즈",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "에이리언즈"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "민주신",
-   "name": "민주신",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "박장미",
-   "name": "박장미",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 공상온도",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "공상온도"
+     "date": "2026-12-31",
+     "venue": "생기스튜디오"
     }
    ],
    "importance": 15,
@@ -1700,109 +4064,22 @@
     "peer_winner"
    ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "박제신",
-   "name": "박제신",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
+   "team_key": "아스라이",
+   "name": "아스라이",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "박진휘",
-   "name": "박진휘",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 언플러그드 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "언플러그드 라운지"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "버닝햅번",
-   "name": "버닝햅번",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 클럽샤프",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "클럽샤프"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "버스데이신드롬",
-   "name": "버스데이 신드롬",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 클럽 프리버드",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "클럽 프리버드"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "보람재준",
-   "name": "보람&재준",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 공상온도",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "공상온도"
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
     }
    ],
    "importance": 15,
@@ -1812,21 +4089,21 @@
     "peer_winner"
    ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "불과사이",
-   "name": "불과사이",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 허밋",
+   "team_key": "양치기소년단",
+   "name": "양치기소년단",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 무신사개러지",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "허밋"
+     "date": "2027-01-02",
+     "venue": "무신사개러지"
     }
    ],
    "importance": 15,
@@ -1834,21 +4111,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "블루문레코드",
-   "name": "블루문레코드",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 카페 언플러그드 홍대점",
+   "team_key": "양치기소년단",
+   "name": "양치기소년단",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 우무지",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "우무지"
     }
    ],
    "importance": 15,
@@ -1856,87 +4133,44 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "새야새야",
-   "name": "새야새야",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 문화골목 노가다",
+   "team_key": "영몬드",
+   "name": "영몬드",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "문화골목 노가다"
+     "date": "2026-12-31",
+     "venue": "신도시"
     }
    ],
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "서울재즈스탠다드",
-   "name": "서울 재즈 스탠다드",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
-    }
+   "also": [
+    "peer_winner"
    ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "세화",
-   "name": "세화",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 KT&G 상상마당 홍대 라이브홀",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "KT&G 상상마당 홍대 라이브홀"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "소년승",
-   "name": "소년승",
+   "team_key": "오웬오와스톤즈",
+   "name": "오웬오와 스톤즈",
    "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 허밋",
+   "text": "예정 공연 2026-12-26 공연장 미정",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "허밋"
+     "date": "2026-12-26"
     }
    ],
    "importance": 15,
@@ -1944,21 +4178,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "송채인",
-   "name": "송채인",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
+   "team_key": "오이스터즈",
+   "name": "오이스터즈",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 무신사개러지",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
+     "date": "2027-01-02",
+     "venue": "무신사개러지"
     }
    ],
    "importance": 15,
@@ -1966,21 +4200,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "송하철",
-   "name": "송하철",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
+   "team_key": "오이스터즈",
+   "name": "오이스터즈",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 우무지",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "우무지"
     }
    ],
    "importance": 15,
@@ -1988,21 +4222,27 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "스카썩스",
-   "name": "스카썩스",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 클럽샤프",
+   "team_key": "오티스림",
+   "name": "오티스 림",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 생기스튜디오",
    "evidence": [
     {
      "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    },
+    {
+     "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "클럽샤프"
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
     }
    ],
    "importance": 15,
@@ -2010,73 +4250,7 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "써니사이드업",
-   "name": "써니사이드업",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 에이리언즈",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "에이리언즈"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "에디앤더브릭스",
-   "name": "에디앤더브릭스",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 언플러그드 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "언플러그드 라운지"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "오춘",
-   "name": "오춘",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 우주정거장",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "우주정거장"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
@@ -2088,8 +4262,186 @@
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
+     "source": "indistreet",
      "date": "2027-01-01",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "올드잉글리쉬쉽독",
+   "name": "올드잉글리쉬쉽독",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "우드의상실",
+   "name": "우드의 상실",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "월월",
+   "name": "월월",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "유카",
+   "name": "유카",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "이광석",
+   "name": "이광석",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 아지토 라이브 홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "아지토 라이브 홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "이날치",
+   "name": "이날치",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "이디어츠",
+   "name": "이디어츠",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
      "venue": "스페이스 한강"
     }
    ],
@@ -2098,21 +4450,45 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "원이어",
-   "name": "원이어",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 카페 언플러그드 홍대점",
+   "team_key": "이민휘",
+   "name": "이민휘",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "이성현",
+   "name": "이성현",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "스페이스 한강"
     }
    ],
    "importance": 15,
@@ -2120,109 +4496,45 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "원호와타임머신",
-   "name": "원호와 타임머신",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 거거덩 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "거거덩 라운지"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "웨터",
-   "name": "웨터",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 모래내 극락",
+   "team_key": "이아직",
+   "name": "이아직",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
    "evidence": [
     {
      "branch": "공연",
      "source": "indiego",
-     "date": "2026-12-27",
-     "venue": "모래내 극락"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "위나",
-   "name": "위나",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "유랑",
-   "name": "유랑",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 클럽 프리버드",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
+     "date": "2027-01-02",
      "venue": "클럽 프리버드"
     }
    ],
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [],
+   "also": [
+    "peer_winner"
+   ],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "이광조",
-   "name": "이광조",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 엠팟홀",
+   "team_key": "이영현",
+   "name": "이영현",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 소향씨어터 우리은행홀",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "엠팟홀"
+     "date": "2026-12-31",
+     "venue": "소향씨어터 우리은행홀"
     }
    ],
    "importance": 15,
@@ -2230,117 +4542,7 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이미배",
-   "name": "이미배",
-   "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 엠팟홀",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-26",
-     "venue": "엠팟홀"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이삭과줍는이들",
-   "name": "이삭과 줍는이들",
-   "date": "2026-12-25",
-   "text": "예정 공연 2026-12-25 펫사운즈",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-25",
-     "venue": "펫사운즈"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이상민",
-   "name": "이상민",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 오브레멘",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "오브레멘"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이성자",
-   "name": "이성자",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "이주현",
-   "name": "이주현",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 거거덩 라운지",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "거거덩 라운지"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
@@ -2352,7 +4554,7 @@
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
+     "source": "indistreet",
      "date": "2026-12-31",
      "venue": "우주정거장"
     }
@@ -2362,20 +4564,106 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "임지우",
-   "name": "임지우",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 언플러그드 라운지",
+   "team_key": "일곱시막차",
+   "name": "일곱시막차",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 Club Victim",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "Club Victim"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "재규어중사",
+   "name": "재규어 중사",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 롤링홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "롤링홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "정주녕",
+   "name": "정주녕",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 에이리언즈",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-27",
+     "date": "2026-12-31",
+     "venue": "에이리언즈"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "제나",
+   "name": "제나",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "언플러그드 라운지"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
      "venue": "언플러그드 라운지"
     }
    ],
@@ -2384,87 +4672,45 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "조혜운",
-   "name": "조혜운",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 제이케이홀(JK HALL)",
+   "team_key": "조웅",
+   "name": "조웅",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 대구 제임스레코드",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "제이케이홀(JK HALL)"
+     "date": "2026-12-31",
+     "venue": "대구 제임스레코드"
     }
    ],
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "최원빈",
-   "name": "최원빈",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 모래내 극락",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2026-12-27",
-     "venue": "모래내 극락"
-    }
+   "also": [
+    "peer_winner"
    ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "치기",
-   "name": "치기",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
-   "evidence": [
-    {
-     "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
-    }
-   ],
-   "importance": 15,
-   "upcoming": true,
-   "rank": null,
-   "also": [],
-   "stars": null,
-   "found_on": "2026-12-25"
-  },
-  {
-   "type": "new_gig",
-   "type_label": "새 공연",
-   "team_key": "콘트라젤리",
-   "name": "콘트라젤리",
-   "date": "2026-12-29",
-   "text": "예정 공연 2026-12-29 거거덩 라운지",
+   "team_key": "조이풀스",
+   "name": "조이풀스",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 언플러그드 라운지",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-29",
-     "venue": "거거덩 라운지"
+     "date": "2026-12-31",
+     "venue": "언플러그드 라운지"
     }
    ],
    "importance": 15,
@@ -2472,21 +4718,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "투파이브",
-   "name": "투파이브",
-   "date": "2026-12-27",
-   "text": "예정 공연 2026-12-27 두더지 라이브 홀",
+   "team_key": "지나토드",
+   "name": "지나토드",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-27",
-     "venue": "두더지 라이브 홀"
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
     }
    ],
    "importance": 15,
@@ -2494,21 +4740,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "파도프린트",
-   "name": "파도프린트",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
+   "team_key": "차세대",
+   "name": "차세대",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 코스모스루비",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "코스모스루비"
     }
    ],
    "importance": 15,
@@ -2516,21 +4762,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "푸른유랑",
-   "name": "푸른유랑",
-   "date": "2027-01-01",
-   "text": "예정 공연 2027-01-01 Club 빵",
+   "team_key": "채필규",
+   "name": "채필규",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 아지토 라이브 홀",
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
-     "date": "2027-01-01",
-     "venue": "Club 빵"
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "아지토 라이브 홀"
     }
    ],
    "importance": 15,
@@ -2538,7 +4784,483 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "최자",
+   "name": "최자",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "취향상점",
+   "name": "취향상점",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 언플러그드 라운지",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "언플러그드 라운지"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "카크래셔",
+   "name": "카크래셔",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "칵투스",
+   "name": "칵투스",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "컨파인드화이트",
+   "name": "컨파인드화이트",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "코토바",
+   "name": "코토바",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "크랙샷",
+   "name": "크랙샷",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "Club FF"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "크록티칼",
+   "name": "크록티칼",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 KT&G 상상마당 홍대 라이브홀",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "KT&G 상상마당 홍대 라이브홀"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "킬러티",
+   "name": "킬러티",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "타이거디스코",
+   "name": "타이거디스코",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "탐쓴힐오",
+   "name": "탐쓴&힐오",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽헤비",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽헤비"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "태평시간",
+   "name": "태평시간",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "트램폴린",
+   "name": "트램폴린",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "트리케라톱스",
+   "name": "트리케라톱스",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 스페이스 한강",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "스페이스 한강"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "파울로시티",
+   "name": "파울로시티",
+   "date": "2027-01-10",
+   "text": "예정 공연 2027-01-10 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-10",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "파파더캅",
+   "name": "파파더캅",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "편성현",
+   "name": "편성현",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 구름아래소극장",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "구름아래소극장"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "퓨처피어클럽",
+   "name": "퓨처피어클럽",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "프랭클리",
+   "name": "프랭클리",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "프리윌",
+   "name": "프리윌",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 클럽 프리버드",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "클럽 프리버드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
@@ -2550,7 +5272,7 @@
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
+     "source": "indistreet",
      "date": "2027-01-01",
      "venue": "스페이스 한강"
     }
@@ -2560,21 +5282,21 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "하림",
-   "name": "하림",
+   "team_key": "피치은우",
+   "name": "피치은우",
    "date": "2026-12-26",
-   "text": "예정 공연 2026-12-26 성수율 뮤직 3F",
+   "text": "예정 공연 2026-12-26 엠팟홀",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
      "date": "2026-12-26",
-     "venue": "성수율 뮤직 3F"
+     "venue": "엠팟홀"
     }
    ],
    "importance": 15,
@@ -2582,21 +5304,98 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "하세가와요헤이",
+   "name": "하세가와 요헤이",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 생기스튜디오",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    },
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "생기스튜디오"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "하이어뮤직",
+   "name": "하이어뮤직",
+   "date": "2027-04-09",
+   "text": "예정 공연 2027-04-09 @rapbeatfestival",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@rapbeatfestival",
+     "date": "2027-04-09",
+     "venue": "@rapbeatfestival"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
    "team_key": "하퍼스",
    "name": "하퍼스",
-   "date": "2026-12-30",
-   "text": "예정 공연 2026-12-30 에이리언즈",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 대구 제임스레코드",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-30",
-     "venue": "에이리언즈"
+     "date": "2026-12-31",
+     "venue": "대구 제임스레코드"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "한로로",
+   "name": "한로로",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 인스파이어 아레나",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indiego",
+     "date": "2027-01-02",
+     "venue": "인스파이어 아레나"
     }
    ],
    "importance": 15,
@@ -2604,7 +5403,99 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "한상철",
+   "name": "한상철",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 신도시",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "신도시"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "해서웨이",
+   "name": "해서웨이",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 금사락",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "금사락"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "해서웨이와다정한친구들",
+   "name": "해서웨이와 다정한 친구들",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 금사락",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2027-01-02",
+     "venue": "금사락"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [
+    "peer_winner"
+   ],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "해티스",
+   "name": "해티스",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 Club FF",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "Club FF"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
@@ -2616,7 +5507,7 @@
    "evidence": [
     {
      "branch": "공연",
-     "source": "indiego",
+     "source": "indistreet",
      "date": "2026-12-31",
      "venue": "우주정거장"
     }
@@ -2626,31 +5517,93 @@
    "rank": null,
    "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
   },
   {
    "type": "new_gig",
    "type_label": "새 공연",
-   "team_key": "혜울",
-   "name": "혜울",
-   "date": "2026-12-28",
-   "text": "예정 공연 2026-12-28 카페 언플러그드 홍대점",
+   "team_key": "홍성준",
+   "name": "홍성준",
+   "date": "2027-01-02",
+   "text": "예정 공연 2027-01-02 아지토 라이브 홀",
    "evidence": [
     {
      "branch": "공연",
      "source": "indistreet",
-     "date": "2026-12-28",
-     "venue": "카페 언플러그드 홍대점"
+     "date": "2027-01-02",
+     "venue": "아지토 라이브 홀"
     }
    ],
    "importance": 15,
    "upcoming": true,
    "rank": null,
-   "also": [
-    "blank_first_mention"
-   ],
+   "also": [],
    "stars": null,
-   "found_on": "2026-12-25"
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "후로",
+   "name": "후로",
+   "date": "2026-12-31",
+   "text": "예정 공연 2026-12-31 문화골목 노가다",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "indistreet",
+     "date": "2026-12-31",
+     "venue": "문화골목 노가다"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "new_gig",
+   "type_label": "새 공연",
+   "team_key": "힙노시스테라피",
+   "name": "힙노시스테라피",
+   "date": "2027-01-16",
+   "text": "예정 공연 2027-01-16 베이비돌",
+   "evidence": [
+    {
+     "branch": "공연",
+     "source": "instagram",
+     "program": "@babydoll_seoul",
+     "date": "2027-01-16",
+     "venue": "베이비돌"
+    }
+   ],
+   "importance": 15,
+   "upcoming": true,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
+  },
+  {
+   "type": "past_outcome",
+   "type_label": "과거 수상·선정 기록 추가",
+   "team_key": "yungwave",
+   "name": "Yung Wave",
+   "date": "2025-05-12",
+   "text": "뮤즈온 최종 (주요 상)",
+   "evidence": [
+    {
+     "program": "museon_final",
+     "date": "2025-05-12"
+    }
+   ],
+   "importance": 5,
+   "rank": null,
+   "also": [],
+   "stars": null,
+   "found_on": "2026-12-26"
   }
  ]
 }
