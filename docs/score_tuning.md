@@ -2,7 +2,7 @@
 
 _자동 생성: `.venv/bin/python scripts/score_tune.py`_
 
-**데이터 갱신 (2026-11-28 오후)**: 과거 기록 되짚기(신호 32,244 → 62,079: 인디스트릿 2018~·포크라노스 2020~·웹진 2020~·인스타 옛 글)와 정답 정리(부산록페 본무대에 섞인 신인 경연 39행 제외·기획사 아이돌 제외·펜타 TOP10 탈락 한 등급 아래·음악취향Y 2023·2024 추가, outcomes.csv 1,272 → 1,218행) 적재. 전 → 후: 후보 8,091 → 15,131행, 정답 84 → 150행, 고른 가중치 평균 AUC 0.809 → 0.878, v0 0.819 → 0.851, 상위 50 적중 합계 고른 것 30 → 41, v0 24 → 39.
+**데이터 갱신 (2026-11-28 오후)**: 과거 기록 되짚기(신호 32,244 → 62,079: 인디스트릿 2018~·포크라노스 2020~·웹진 2020~·인스타 옛 글)와 정답 정리(부산록페 본무대에 섞인 신인 경연 39행 제외·기획사 아이돌 제외·펜타 TOP10 탈락 한 등급 아래·음악취향Y 2023·2024 추가, outcomes.csv 1,272 → 1,218행) 적재. 전 → 후: 후보 8,091 → 15,128행, 정답 84 → 150행, 고른 가중치 평균 AUC 0.809 → 0.878, v0 0.819 → 0.851, 상위 50 적중 합계 고른 것 30 → 41, v0 24 → 39.
 
 **순위 규칙 변경 (2026-11-27)**: 동점 처리를 앱 후보 목록과 같게 바꿨다(점수 → 마지막 신호 최근 순 → md5). 전에는 AUC에서 동점을 절반으로, 상위 K에서 팀 이름 순으로 쳐서 문서 숫자가 앱 화면 순위와 달랐다. 같은 데이터(랩 데이터 2026-11-27 20:36)로 전 → 후: 고른 가중치 평균 AUC 0.786 → 0.805, v0 0.783 → 0.799, 상위 50 적중 합계 고른 것 23 → 23, v0 22 → 22.
 
@@ -13,12 +13,12 @@ AUC = 정답 팀 하나와 아닌 팀 하나를 골랐을 때 **앱 순위에서
 
 | 뺀 기준일 | 후보 | 정답 | 고른 가중치(나머지로 고름) | AUC 고른 것 | AUC v0 | AUC 공연 수만 | AUC 갈래 수만 | 상위50 고른 것 | 상위50 v0 |
 |---|---|---|---|---|---|---|---|---|---|
-| 2023-01-01 | 2,570 | 25 | branch 1 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 1 · winner 1 · context 1 · collab 0 · release 1 | 0.897 | 0.852 | 0.753 | 0.812 | 8 | 11 |
+| 2023-01-01 | 2,569 | 25 | branch 1 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 1 · winner 1 · context 1 · collab 0 · release 1 | 0.896 | 0.852 | 0.753 | 0.812 | 8 | 11 |
 | 2023-07-01 | 2,667 | 19 | branch 1 · stage 1 · peer 0 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 0 · winner 2 · context 1 · collab 0 · release 1 | 0.808 | 0.767 | 0.696 | 0.746 | 8 | 7 |
-| 2024-01-01 | 2,698 | 17 | branch 1 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 1 · venues 1 · winner 1 · context 1 · collab 0 · release 1 | 0.930 | 0.913 | 0.808 | 0.872 | 5 | 5 |
+| 2024-01-01 | 2,697 | 17 | branch 1 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 1 · venues 1 · winner 1 · context 1 · collab 0 · release 1 | 0.930 | 0.913 | 0.809 | 0.872 | 5 | 5 |
 | 2024-07-01 | 2,551 | 29 | branch 1 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 1 · venues 1 · winner 1 · context 1 · collab 0 · release 1 | 0.870 | 0.853 | 0.768 | 0.803 | 6 | 4 |
 | 2025-01-01 | 2,446 | 33 | branch 2 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 0 · winner 2 · context 1 · collab 0 · release 1 | 0.861 | 0.851 | 0.776 | 0.788 | 8 | 6 |
-| 2025-07-01 | 2,199 | 27 | branch 3 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 0 · winner 2 · context 0.5 · collab 0 · release 1 | 0.901 | 0.868 | 0.835 | 0.839 | 6 | 6 |
+| 2025-07-01 | 2,198 | 27 | branch 3 · stage 1 · peer 1 · dmz 0 · gigs 0 · outlets 2 · recent 2 · venues 0 · winner 2 · context 0.5 · collab 0 · release 1 | 0.901 | 0.868 | 0.835 | 0.839 | 6 | 6 |
 
 **평균 AUC (뺀 기준일 기준)**: 고른 가중치 0.878 · v0 0.851 · 공연 수만 0.773 · 갈래 수만 0.810
 **상위 50 적중 합계**: 고른 가중치 41 · v0 39 · 고른 가중치가 v0보다 AUC가 높았던 기준일 6/6
