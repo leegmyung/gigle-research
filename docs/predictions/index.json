@@ -1,5 +1,5 @@
 {
- "scored_at": "2026-12-28",
+ "scored_at": "2026-12-29",
  "lists": [
   {
    "date": "2026-12-28",
@@ -7,21 +7,23 @@
    "commit": "b79c3fd-dirty",
    "score_version": "v3",
    "pool_size": 2734,
-   "days": 0,
+   "days": 1,
    "answers": {
     "50": {
      "k": 50,
      "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
+     "pool_hits": 4,
+     "expected": 0.07315288953913679,
      "p_value": 1.0
     },
     "100": {
      "k": 100,
-     "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
-     "p_value": 1.0
+     "hits": [
+      "sojucompozer"
+     ],
+     "pool_hits": 4,
+     "expected": 0.14630577907827358,
+     "p_value": 0.13854454449533019
     }
    },
    "festival_first": {
@@ -869,7 +871,7 @@
      "reason": "최근 1년 발매 2건 2.6 · 갈래 수 1.0",
      "gigs_1y": 1,
      "outlets": 1,
-     "hit": ""
+     "hit": "정답 · 음악취향Y 올해의 신인 (2026-12-29)"
     },
     {
      "rank": 84,
@@ -1049,20 +1051,20 @@
    "commit": "464ff24-dirty",
    "score_version": "v2",
    "pool_size": 2685,
-   "days": 28,
+   "days": 29,
    "answers": {
     "50": {
      "k": 50,
      "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
+     "pool_hits": 3,
+     "expected": 0.055865921787709494,
      "p_value": 1.0
     },
     "100": {
      "k": 100,
      "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
+     "pool_hits": 3,
+     "expected": 0.11173184357541899,
      "p_value": 1.0
     }
    },
@@ -2091,20 +2093,20 @@
    "commit": "8d2fcf1-dirty",
    "score_version": "v2",
    "pool_size": 3493,
-   "days": 29,
+   "days": 30,
    "answers": {
     "50": {
      "k": 50,
      "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
+     "pool_hits": 3,
+     "expected": 0.0429430289149728,
      "p_value": 1.0
     },
     "100": {
      "k": 100,
      "hits": [],
-     "pool_hits": 0,
-     "expected": 0.0,
+     "pool_hits": 3,
+     "expected": 0.0858860578299456,
      "p_value": 1.0
     }
    },
