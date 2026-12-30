@@ -1,0 +1,11 @@
+/* Inter 글꼴을 저장소 대신 jsdelivr에서(@evidence-dev/tailwind 3.1.4 안의 같은 파일, 버전 고정).
+   한글은 Inter에 없어서 시스템 글꼴로 나와요. 쓰는 굵기(400·500·600·700)만 둬요.
+   Evidence 기본 '@evidence-dev/tailwind/fonts.css'(Inter·Spectral 34벌, 약 6MB)를 대신해요. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@evidence-dev/tailwind@3.1.4/fonts/Inter-3.19/Inter-Regular.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@evidence-dev/tailwind@3.1.4/fonts/Inter-3.19/Inter-Medium.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@evidence-dev/tailwind@3.1.4/fonts/Inter-3.19/Inter-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('https://cdn.jsdelivr.net/npm/@evidence-dev/tailwind@3.1.4/fonts/Inter-3.19/Inter-Bold.woff2') format('woff2'); }

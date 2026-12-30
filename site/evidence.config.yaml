@@ -1,0 +1,74 @@
+deployment:
+  # GitHub Pages: https://leegmyung.github.io/gigle-research/gigs/ (기존 docs/ 사이트와 공존)
+  basePath: /gigle-research/gigs
+
+appearance:
+  default: light
+  switcher: true
+
+theme:
+  colorPalettes:
+    default:
+      light:
+        - "#236aa4"
+        - "#45a1bf"
+        - "#a5cdee"
+        - "#8dacbf"
+        - "#85c7c6"
+        - "#d2c6ac"
+        - "#f4b548"
+        - "#8f3d56"
+        - "#71b9f4"
+        - "#46a485"
+      dark:
+        - "#236aa4"
+        - "#45a1bf"
+        - "#a5cdee"
+        - "#8dacbf"
+        - "#85c7c6"
+        - "#d2c6ac"
+        - "#f4b548"
+        - "#8f3d56"
+        - "#71b9f4"
+        - "#46a485"
+  colorScales:
+    default:
+      light:
+        - "#ADD8E6"
+        - "#00008B"
+      dark:
+        - "#ADD8E6"
+        - "#00008B"
+  colors:
+    # 강조색 토큰은 여기 한 곳 (화면에서는 text-primary · bg-primary · border-primary 로만 써요)
+    primary:
+      light: "#d9480f"
+      dark: "#ff8a4c"
+    accent:
+      light: "#c2410c"
+      dark: "#fdba74"
+    base:
+      light: "#ffffff"
+      dark: "#09090b"
+    info:
+      light: "#0284c7"
+      dark: "#38bdf8"
+    positive:
+      light: "#16a34a"
+      dark: "#4ade80"
+    warning:
+      light: "#f8c900"
+      dark: "#fbbf24"
+    negative:
+      light: "#dc2626"
+      dark: "#f87171"
+
+plugins:
+  components:
+    # This loads all of evidence's core charts and UI components
+    # You probably don't want to edit this dependency unless you know what you are doing
+    "@evidence-dev/core-components": {}
+
+  datasources:
+    # 이 앱은 DuckDB 하나만 써요 (sources/gigs/initialize.sql).
+    "@evidence-dev/duckdb": { }

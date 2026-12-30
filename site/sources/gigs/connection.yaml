@@ -1,0 +1,5 @@
+# 공연 찾기 앱 데이터 — 메모리 DuckDB. 파일 읽기는 모두 initialize.sql 한 곳에서.
+name: gigs
+type: duckdb
+options:
+  filename: ":memory:"
