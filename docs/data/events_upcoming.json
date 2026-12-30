@@ -4,7 +4,7 @@
  "stats": {
   "all": {
    "before_merge": 20905,
-   "after_merge": 18753,
+   "after_merge": 18754,
    "merged_events": 1826,
    "by_source": {
     "indiego": {
@@ -49,18 +49,18 @@
     },
     "instagram": {
      "candidates": 818,
-     "events": 670,
-     "only_here": 561
+     "events": 671,
+     "only_here": 562
     }
    },
    "kinds": {
     "공연": 18353,
-    "파티": 400
+    "파티": 401
    },
    "start_time_fill": 0.872,
-   "ticket_url_fill": 0.137,
-   "price_fill": 0.0,
-   "venue_known": 0.978
+   "ticket_url_fill": 0.194,
+   "price_fill": 0.089,
+   "venue_known": 0.979
   },
   "upcoming": {
    "before_merge": 415,
@@ -108,14 +108,18 @@
     "파티": 17
    },
    "start_time_fill": 0.661,
-   "ticket_url_fill": 0.153,
-   "price_fill": 0.006,
-   "venue_known": 0.983
+   "ticket_url_fill": 0.822,
+   "price_fill": 0.749,
+   "venue_known": 0.994
   },
   "gig_signal_coverage_last_90d": {
    "signals": 12806,
-   "found": 9766,
-   "share": 0.763
+   "found": 9756,
+   "share": 0.762
+  },
+  "dropped_team_keys": {
+   "keys": 50,
+   "mentions": 79
   }
  },
  "events": [
@@ -132,8 +136,8 @@
    "lineup": [
     "이상은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004866",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -156,7 +160,7 @@
     "김영구트리오"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "12,000원",
    "sources": [
     "indistreet"
    ],
@@ -176,11 +180,10 @@
    "venue_name": "구리아트홀 코스모스대극장",
    "venue_known": true,
    "lineup": [
-    "박창근",
-    "박창근장르"
+    "박창근"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015887",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -203,7 +206,7 @@
     "강승원"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "40,000원",
    "sources": [
     "indistreet"
    ],
@@ -225,8 +228,8 @@
    "lineup": [
     "유채훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1776666",
+   "price": "50,000원 / 40,000원",
    "sources": [
     "kopis"
    ],
@@ -272,8 +275,8 @@
    "lineup": [
     "아모르"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67414",
+   "price": "50,000원",
    "sources": [
     "kopis"
    ],
@@ -295,8 +298,8 @@
    "lineup": [
     "웅산"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016746",
+   "price": "40,000원",
    "sources": [
     "kopis"
    ],
@@ -318,8 +321,8 @@
    "lineup": [
     "허회경"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214244",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -341,8 +344,8 @@
    "lineup": [
     "이기욱"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/63276",
+   "price": "10,000원",
    "sources": [
     "kopis"
    ],
@@ -393,7 +396,7 @@
     "모스힐"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2151-one-last-doomsday-with-%EB%AA%A8%EC%8A%A4%ED%9E%90",
-   "price": null,
+   "price": "10,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -424,7 +427,7 @@
     "송하철",
     "박제신"
    ],
-   "ticket_url": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67664",
    "price": null,
    "sources": [
     "indistreet"
@@ -453,7 +456,7 @@
     "@band_oh_chun"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2322-%EC%A7%91%EC%A7%91-live",
-   "price": null,
+   "price": "20,000원 / 25,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -483,7 +486,7 @@
     "유랑"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2367-club-freebird-live",
-   "price": null,
+   "price": "25,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -509,8 +512,8 @@
     "이상민",
     "이상민서울재즈스탠다드"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67664",
+   "price": "135,000원 / 88,000원 / 55,000원",
    "sources": [
     "kopis"
    ],
@@ -532,8 +535,8 @@
    "lineup": [
     "jeongeunjisolo"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67273",
+   "price": "154,000원",
    "sources": [
     "kopis"
    ],
@@ -558,7 +561,7 @@
     "하퍼스"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "무료",
    "sources": [
     "indistreet"
    ],
@@ -580,8 +583,8 @@
    "lineup": [
     "강허달림"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014998",
+   "price": "55,000원",
    "sources": [
     "indistreet"
    ],
@@ -614,7 +617,7 @@
     "oviduckt"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2356-%ED%97%AC%EB%A1%9C%EC%9A%B0-%EB%91%98%EB%A6%AC-%EB%93%9C%EB%9F%BC%ED%86%B5-%EC%8B%A4%ED%97%98%EC%A0%84%EC%9E%90-%EB%8C%84%EC%8A%A4%ED%8C%8C%EB%A4%BC",
-   "price": null,
+   "price": "20,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -700,8 +703,8 @@
    "lineup": [
     "이솔로몬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67509",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -723,8 +726,8 @@
    "lineup": [
     "성시경"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015783",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -776,8 +779,8 @@
    "lineup": [
     "무명전설"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26011605",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -801,8 +804,8 @@
     "이재경",
     "이정훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015022",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -824,8 +827,8 @@
    "lineup": [
     "엠씨더맥스이수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015028",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -1010,7 +1013,7 @@
     "종이코트"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "20,000원 / 25,000원",
    "sources": [
     "indistreet"
    ],
@@ -1033,8 +1036,8 @@
     "정동하",
     "알리song"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66618",
+   "price": "132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -1057,7 +1060,7 @@
     "편성현"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2349-project-raw-pyunsunghyun-live-session",
-   "price": null,
+   "price": "99,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -1085,8 +1088,8 @@
    "lineup": [
     "원미연"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67193",
+   "price": "132,000원",
    "sources": [
     "kopis"
    ],
@@ -1108,8 +1111,8 @@
    "lineup": [
     "이영현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.ticketlink.co.kr/product/66779",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -1131,8 +1134,8 @@
    "lineup": [
     "이영현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.ticketlink.co.kr/product/66779",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "indistreet"
    ],
@@ -1154,8 +1157,8 @@
    "lineup": [
     "김나영"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1768088",
+   "price": "154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -1181,7 +1184,7 @@
     "씨클"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2440-%EA%B0%80%EB%8A%94-%EB%A7%90-%EC%98%A4%EB%8A%94-%EC%96%91-2027-%EC%B9%B4%EC%9A%B4%ED%8A%B8%EB%8B%A4%EC%9A%B4-%ED%8C%8C%ED%8B%B0",
-   "price": null,
+   "price": "10,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -1239,8 +1242,8 @@
     "pocopoco",
     "pandoaku"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/1208279",
+   "price": "15,000원",
    "sources": [
     "indistreet"
    ],
@@ -1299,8 +1302,8 @@
     "@roots_redeem",
     "@rockabillyhoppers_official"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://forms.gle/wW3r4jQFkTaJJZDH8",
+   "price": "35,000원 / 40,000원",
    "sources": [
     "indistreet",
     "instagram"
@@ -1324,8 +1327,8 @@
    "lineup": [
     "부활"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/64292",
+   "price": "143,000원 / 121,000원 / 108,900원",
    "sources": [
     "indistreet",
     "kopis"
@@ -1345,7 +1348,7 @@
    "start_time": "19:30",
    "venue_key": "베지스",
    "venue_name": "베지스",
-   "venue_known": false,
+   "venue_known": true,
    "lineup": [
     "easybusybreezy",
     "sadnipplesyndrome",
@@ -1381,8 +1384,8 @@
     "박지연",
     "gummy"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/65686",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -1414,7 +1417,7 @@
     "정재훈"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2257-%EC%86%A1%EA%B5%AC%EC%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C-2026-2027",
-   "price": null,
+   "price": "60,000원 / 70,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -1468,8 +1471,8 @@
    "lineup": [
     "허각"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/65954",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -1494,7 +1497,7 @@
     "허재영"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2419-%EC%A7%91%EC%A7%91-live",
-   "price": null,
+   "price": "20,000원 / 25,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -1518,8 +1521,8 @@
    "lineup": [
     "김사월"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214172",
+   "price": "88,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -1544,7 +1547,7 @@
     "닐로"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/1823-our-season-stay",
-   "price": null,
+   "price": "66,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -1622,8 +1625,8 @@
    "lineup": [
     "너드커넥션"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/60860",
+   "price": "121,000원 / 110,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -1647,8 +1650,8 @@
    "lineup": [
     "강허달림"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014998",
+   "price": "55,000원",
    "sources": [
     "indistreet"
    ],
@@ -1728,7 +1731,7 @@
     "블루화"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2283-new-year-s-day",
-   "price": null,
+   "price": "35,000원 / 30,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -1755,7 +1758,7 @@
     "단감자"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "무료",
    "sources": [
     "indistreet"
    ],
@@ -1778,7 +1781,7 @@
     "차세대"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2228-chasedae-year-end-countdown-show",
-   "price": null,
+   "price": "40,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -1856,8 +1859,8 @@
    "lineup": [
     "니지슈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/1720266",
+   "price": "20,000원 / 25,000원",
    "sources": [
     "indistreet"
    ],
@@ -1882,8 +1885,8 @@
     "17hz",
     "monq"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://azito.kr/genba/4750",
+   "price": "22,000원 / 20,000원",
    "sources": [
     "indistreet"
    ],
@@ -1931,8 +1934,8 @@
    "lineup": [
     "jx"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016892",
+   "price": "198,000원 / 165,000원",
    "sources": [
     "kopis"
    ],
@@ -1954,8 +1957,8 @@
    "lineup": [
     "김사월"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214172",
+   "price": "88,000원",
    "sources": [
     "indistreet"
    ],
@@ -1977,7 +1980,7 @@
    "lineup": [
     "너드커넥션"
    ],
-   "ticket_url": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/60860",
    "price": null,
    "sources": [
     "indistreet"
@@ -2133,8 +2136,8 @@
     "한로로5th",
     "한로로"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015537",
+   "price": "143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -2182,8 +2185,8 @@
    "lineup": [
     "김경호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66186",
+   "price": "110,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -2205,8 +2208,8 @@
    "lineup": [
     "라포엠"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004954",
+   "price": "154,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -2228,8 +2231,8 @@
    "lineup": [
     "소수빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017503",
+   "price": "132,000원",
    "sources": [
     "kopis"
    ],
@@ -2251,8 +2254,8 @@
    "lineup": [
     "서은광"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017443",
+   "price": "187,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -2276,8 +2279,8 @@
     "이수현",
     "akmu"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/60840",
+   "price": "176,000원 / 165,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -2303,8 +2306,8 @@
     "asteria",
     "awiba"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/1472775",
+   "price": "25,000원 / 30,000원",
    "sources": [
     "indistreet"
    ],
@@ -2330,7 +2333,7 @@
     "인메이트"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "33,000원",
    "sources": [
     "indistreet",
     "instagram"
@@ -2354,8 +2357,8 @@
    "lineup": [
     "jangbeomjune"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016939",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -2378,8 +2381,8 @@
     "해서웨이",
     "해서웨이와다정한친구들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214487",
+   "price": "44,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -2406,7 +2409,7 @@
     "lov3rboi"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2084-%EC%9E%AC%EA%B7%9C%EC%96%B4-%EC%A4%91%EC%82%AC-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-bad-boy-ballad-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0",
-   "price": null,
+   "price": "55,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -2432,8 +2435,8 @@
    "lineup": [
     "레이라프리즘리버"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://t.co/ZnpAFVNxhN",
+   "price": "3,000원",
    "sources": [
     "indistreet"
    ],
@@ -2514,7 +2517,7 @@
     "조규찬"
    ],
    "ticket_url": "https://www.sangsangmadang.com/show/detail/3212",
-   "price": null,
+   "price": "88,000원",
    "sources": [
     "sangsangmadang",
     "kopis"
@@ -2540,7 +2543,7 @@
     "롤링쿼츠"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2263-one-loud-new-year",
-   "price": null,
+   "price": "88,000원",
    "sources": [
     "indiego",
     "indistreet",
@@ -2567,8 +2570,8 @@
     "조용필",
     "위대한탄생"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1741288",
+   "price": "176,000원 / 165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -2616,8 +2619,8 @@
    "lineup": [
     "소수빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017503",
+   "price": "132,000원",
    "sources": [
     "indistreet"
    ],
@@ -2674,8 +2677,8 @@
     "뱃사공",
     "odyssey1"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61301",
+   "price": "77,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -2725,8 +2728,8 @@
    "lineup": [
     "변진섭"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67020",
+   "price": "143,000원 / 121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -2749,8 +2752,8 @@
     "deadboy",
     "매드맨즈에스프릿"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016415",
+   "price": "50,000원 / 35,000원 / 55,000원",
    "sources": [
     "indistreet"
    ],
@@ -2796,8 +2799,8 @@
     "김윤아",
     "자우림"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015504",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -2880,7 +2883,7 @@
     "타이거디스코"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2294-%EC%A0%95%EB%AF%B8%EB%82%9C%EC%9E%A5-%E4%B8%81%E6%9C%AA%E4%BA%82%E5%A0%B4",
-   "price": null,
+   "price": "35,000원 / 40,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -2905,7 +2908,7 @@
     "동화"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2222-%EB%AF%B8%ED%99%94",
-   "price": null,
+   "price": "30,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -2933,7 +2936,7 @@
     "그린"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2368-%EA%B3%B5%ED%8C%94%EC%A0%88-%E5%85%B1%E5%85%AB%E7%AF%80-party",
-   "price": null,
+   "price": "10,000원 / 15,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -2988,7 +2991,7 @@
     "백충원"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "무료",
    "sources": [
     "indistreet"
    ],
@@ -3035,8 +3038,8 @@
     "진",
     "최윤서"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61688",
+   "price": "50,000원 / 40,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -3084,8 +3087,8 @@
    "lineup": [
     "이상우"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67075",
+   "price": "99,000원 / 77,000원 / 55,000원",
    "sources": [
     "kopis"
    ],
@@ -3131,8 +3134,8 @@
    "lineup": [
     "소수빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017503",
+   "price": "132,000원",
    "sources": [
     "indistreet"
    ],
@@ -3182,8 +3185,8 @@
     "단편선순간들",
     "단편선순간들신년맞이"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214506",
+   "price": "50,000원 / 44,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -3195,15 +3198,15 @@
    "updated": "2026-12-29T22:27:25+09:00"
   },
   {
-   "event_id": "ev_ad449bdf9f56",
+   "event_id": "ev_b87af77e5438",
    "kind": "공연",
    "title": "새해복삼바!",
    "date": "2027-01-03",
    "end_date": null,
    "start_time": "17:00",
-   "venue_key": "서울 은평구 갈현로 33길 4",
+   "venue_key": "아수",
    "venue_name": "서울 은평구 갈현로 33길 4",
-   "venue_known": false,
+   "venue_known": true,
    "lineup": [
     "vaniabarbara",
     "leekihyun",
@@ -3240,8 +3243,8 @@
     "고스트클럽",
     "편힘찬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61405",
+   "price": "109,000원",
    "sources": [
     "indistreet"
    ],
@@ -3263,8 +3266,8 @@
    "lineup": [
     "임지우"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017515",
+   "price": "66,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -3288,8 +3291,8 @@
    "lineup": [
     "포레스텔라"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61128",
+   "price": "154,000원 / 143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -3340,8 +3343,8 @@
    "lineup": [
     "이영현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66809",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -3498,8 +3501,8 @@
    "lineup": [
     "변진섭"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.ticketlink.co.kr/product/67084",
+   "price": "121,000원 / 99,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -3527,7 +3530,7 @@
     "haeroiki"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2093-in-mate-stage",
-   "price": null,
+   "price": "30,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -3555,7 +3558,7 @@
     "물결"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2284-%EB%B6%80%EC%9C%A0",
-   "price": null,
+   "price": "28,000원 / 30,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -3583,7 +3586,7 @@
     "roughwithsmooth"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2361-new-year-noise",
-   "price": null,
+   "price": "27,000원 / 32,000원",
    "sources": [
     "indiego",
     "indistreet"
@@ -3635,8 +3638,8 @@
     "amakize",
     "aris"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://azito.kr/genba/4701",
+   "price": "25,000원 / 20,000원",
    "sources": [
     "indistreet"
    ],
@@ -3686,8 +3689,8 @@
     "wonderattack",
     "wonderattackdebut"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214535",
+   "price": "33,000원",
    "sources": [
     "indistreet",
     "kopis"
@@ -3716,7 +3719,7 @@
     "피아스코"
    ],
    "ticket_url": null,
-   "price": null,
+   "price": "15,000원",
    "sources": [
     "indistreet"
    ],
@@ -3787,8 +3790,8 @@
    "lineup": [
     "시에나스파이로"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26008451",
+   "price": "110,000원",
    "sources": [
     "kopis"
    ],
@@ -4056,8 +4059,8 @@
     "일루반",
     "pnr"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214572",
+   "price": "35,000원 / 30,000원",
    "sources": [
     "kopis"
    ],
@@ -4079,8 +4082,8 @@
    "lineup": [
     "해서웨이"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214488",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -4102,8 +4105,8 @@
    "lineup": [
     "나타샤"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214452",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -4125,8 +4128,8 @@
    "lineup": [
     "손빈아"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1792502",
+   "price": "154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4148,8 +4151,8 @@
    "lineup": [
     "장민호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1793098",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4171,8 +4174,8 @@
    "lineup": [
     "이혁재"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016656",
+   "price": "198,000원 / 168,000원",
    "sources": [
     "kopis"
    ],
@@ -4192,7 +4195,6 @@
    "venue_name": "@jamesrecord",
    "venue_known": true,
    "lineup": [
-    "마창진의자존심잔물결과엉클밥두팀의대구쇼케이스잔물결",
     "@unclebob_band"
    ],
    "ticket_url": null,
@@ -4248,8 +4250,8 @@
     "안성훈",
     "진해성"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1792195",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4271,8 +4273,8 @@
    "lineup": [
     "김종국"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015624",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4294,8 +4296,8 @@
    "lineup": [
     "김용빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1790686",
+   "price": "165,000원 / 143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4317,8 +4319,8 @@
    "lineup": [
     "ikonfan"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017099",
+   "price": "165,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4364,8 +4366,8 @@
    "lineup": [
     "사이먼도미닉"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://kream.co.kr/products/1144983",
+   "price": "199,000원 / 121,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4388,8 +4390,8 @@
     "김수아",
     "coomosolo"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214466",
+   "price": "110,000원 / 88,000원",
    "sources": [
     "kopis"
    ],
@@ -4411,8 +4413,8 @@
    "lineup": [
     "손태진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67228",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -4435,8 +4437,8 @@
     "박지연",
     "gummy"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/65688",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -4484,8 +4486,8 @@
     "홍동균",
     "쏜애플"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016745",
+   "price": "132,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -4507,8 +4509,8 @@
    "lineup": [
     "박서진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66877",
+   "price": "165,000원 / 154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4530,8 +4532,8 @@
    "lineup": [
     "jangbeomjune"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017067",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -4553,8 +4555,8 @@
    "lineup": [
     "허각"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67212",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4576,8 +4578,8 @@
    "lineup": [
     "주현미"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017919",
+   "price": "20,000원 / 10,000원",
    "sources": [
     "kopis"
    ],
@@ -4599,8 +4601,8 @@
    "lineup": [
     "백지영"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66774",
+   "price": "165,000원 / 154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -4622,8 +4624,8 @@
    "lineup": [
     "후지이카제"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=213396",
+   "price": "210,000원 / 198,000원 / 187,000원",
    "sources": [
     "kopis"
    ],
@@ -4645,8 +4647,8 @@
    "lineup": [
     "윤민수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1798141",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -4668,8 +4670,8 @@
    "lineup": [
     "잭킹콩"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.29cm.co.kr/catalog/4395869",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -4691,8 +4693,8 @@
    "lineup": [
     "조규찬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015415",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -4714,8 +4716,8 @@
    "lineup": [
     "그냥"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214495",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -4738,8 +4740,8 @@
     "조용필",
     "위대한탄생"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1741291",
+   "price": "176,000원 / 165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4762,8 +4764,8 @@
     "김윤아",
     "자우림"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015499",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -4785,8 +4787,8 @@
    "lineup": [
     "오예본"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214571",
+   "price": "35,000원 / 40,000원",
    "sources": [
     "kopis"
    ],
@@ -4838,8 +4840,8 @@
    "lineup": [
     "kwangminsolo"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214504",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -4886,8 +4888,8 @@
    "lineup": [
     "annoyingbox"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214435",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -4909,8 +4911,8 @@
    "lineup": [
     "김민준"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214575",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -4966,8 +4968,8 @@
     "장한별",
     "임창정"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67826",
+   "price": "110,000원",
    "sources": [
     "kopis"
    ],
@@ -5013,8 +5015,8 @@
    "lineup": [
     "롤링32주년"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214473",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -5039,8 +5041,8 @@
     "딥플로우",
     "dj바비앙"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017918",
+   "price": "20,000원 / 10,000원",
    "sources": [
     "kopis"
    ],
@@ -5063,8 +5065,8 @@
     "홍성민",
     "홍경민"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017301",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -5087,8 +5089,8 @@
     "에자키아야타케",
     "전진희"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214550",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -5111,8 +5113,8 @@
     "서지영",
     "김윤아"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214567",
+   "price": "35,000원 / 33,000원",
    "sources": [
     "kopis"
    ],
@@ -5134,8 +5136,8 @@
    "lineup": [
     "조항조"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67327",
+   "price": "143,000원 / 121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -5157,8 +5159,8 @@
    "lineup": [
     "박강수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26018067",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -5180,8 +5182,8 @@
    "lineup": [
     "요네즈켄시"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015024",
+   "price": "172,000원 / 165,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -5203,8 +5205,8 @@
    "lineup": [
     "지수연"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017698",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -5227,8 +5229,8 @@
     "장키키",
     "@mondayprojectkr"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214542",
+   "price": "44,000원",
    "sources": [
     "kopis",
     "instagram"
@@ -5252,8 +5254,8 @@
    "lineup": [
     "나이틀리"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014989",
+   "price": "138,000원 / 88,000원",
    "sources": [
     "kopis"
    ],
@@ -5314,8 +5316,8 @@
     "김태연",
     "태연"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214353",
+   "price": "165,000원",
    "sources": [
     "kopis"
    ],
@@ -5337,8 +5339,8 @@
    "lineup": [
     "엔시티위시"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214071",
+   "price": "220,000원 / 165,000원",
    "sources": [
     "kopis"
    ],
@@ -5385,8 +5387,8 @@
    "lineup": [
     "이준호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67259",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -5410,8 +5412,8 @@
     "임종환",
     "김규도"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214379",
+   "price": "110,000원 / 55,000원 / 44,000원",
    "sources": [
     "kopis"
    ],
@@ -5433,8 +5435,8 @@
    "lineup": [
     "우리들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1794949",
+   "price": "143,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -5480,8 +5482,8 @@
    "lineup": [
     "이재성"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67415",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -5503,8 +5505,8 @@
    "lineup": [
     "whiteusedsocks"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214489",
+   "price": "50,000원",
    "sources": [
     "kopis"
    ],
@@ -5526,8 +5528,8 @@
    "lineup": [
     "이지은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017650",
+   "price": "20,000원",
    "sources": [
     "kopis"
    ],
@@ -5578,8 +5580,8 @@
    "lineup": [
     "다다다"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214544",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -5624,8 +5626,8 @@
    "lineup": [
     "솔루션스"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016345",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -5647,8 +5649,8 @@
    "lineup": [
     "무명전설"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015949",
+   "price": "154,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -5748,8 +5750,8 @@
    "lineup": [
     "마이진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1786659",
+   "price": "154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -5771,8 +5773,8 @@
    "lineup": [
     "이무진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67446",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -5795,8 +5797,8 @@
     "이채연",
     "leechaeyeon"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61587",
+   "price": "187,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -5843,8 +5845,8 @@
    "lineup": [
     "김승주"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214554",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -5866,8 +5868,8 @@
    "lineup": [
     "영탁"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214232",
+   "price": "154,000원 / 143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -5892,8 +5894,8 @@
     "최정철",
     "유승범"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017997",
+   "price": "40,000원",
    "sources": [
     "kopis"
    ],
@@ -5912,11 +5914,9 @@
    "venue_key": "롤링홀",
    "venue_name": "롤링홀",
    "venue_known": true,
-   "lineup": [
-    "아샤트리세번째"
-   ],
-   "ticket_url": null,
-   "price": null,
+   "lineup": [],
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017676",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -5936,11 +5936,10 @@
    "venue_name": "명화라이브홀",
    "venue_known": true,
    "lineup": [
-    "악월10주년기념",
     "악월"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26018014",
+   "price": "132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -5962,8 +5961,8 @@
    "lineup": [
     "용환yonghwanhappynewyear"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214577",
+   "price": "38,000원",
    "sources": [
     "kopis"
    ],
@@ -5985,8 +5984,8 @@
    "lineup": [
     "코슈니에"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.29cm.co.kr/catalog/4387663",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -6008,8 +6007,8 @@
    "lineup": [
     "엠씨더맥스이수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015023",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -6032,8 +6031,8 @@
     "김찬영",
     "109winter"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214552",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -6055,8 +6054,8 @@
    "lineup": [
     "유세윤"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67869",
+   "price": "67,000원 / 66,000원 / 65,000원",
    "sources": [
     "kopis"
    ],
@@ -6078,8 +6077,8 @@
    "lineup": [
     "오아"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214555",
+   "price": "44,000원",
    "sources": [
     "kopis"
    ],
@@ -6101,8 +6100,8 @@
    "lineup": [
     "힐링보이스"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67677",
+   "price": "30,000원",
    "sources": [
     "kopis"
    ],
@@ -6124,8 +6123,8 @@
    "lineup": [
     "3호선버터플라이"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61702",
+   "price": "66,000원 / 55,000원",
    "sources": [
     "kopis"
    ],
@@ -6147,8 +6146,8 @@
    "lineup": [
     "백지영"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66781",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -6170,8 +6169,8 @@
    "lineup": [
     "윤민수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1798144",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -6193,8 +6192,8 @@
    "lineup": [
     "웬디완더"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017055",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -6216,8 +6215,8 @@
    "lineup": [
     "전자양"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214498",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -6241,8 +6240,8 @@
     "김조한",
     "박정현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.accf.or.kr/main/product/detailChildren/ko/463",
+   "price": "50,000원 / 30,000원",
    "sources": [
     "kopis"
    ],
@@ -6262,11 +6261,10 @@
    "venue_name": "살롱문보우",
    "venue_known": true,
    "lineup": [
-    "복다진",
-    "현악4중주와함께하는복다진"
+    "복다진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/1359477",
+   "price": "55,000원",
    "sources": [
     "kopis"
    ],
@@ -6288,8 +6286,8 @@
    "lineup": [
     "이기찬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67645",
+   "price": "97,000원",
    "sources": [
     "kopis"
    ],
@@ -6311,8 +6309,8 @@
    "lineup": [
     "성진우"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214543",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -6334,8 +6332,8 @@
    "lineup": [
     "hvob"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61434",
+   "price": "154,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -6383,8 +6381,8 @@
    "lineup": [
     "에픽하이"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=213943",
+   "price": "176,000원 / 165,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -6429,8 +6427,8 @@
    "lineup": [
     "kc"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214529",
+   "price": "140,000원 / 120,000원",
    "sources": [
     "kopis"
    ],
@@ -6476,8 +6474,8 @@
    "lineup": [
     "이하늘"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.taac.or.kr/rsvc/rsv_pm.html?b_id=taean&p_idx=580",
+   "price": "무료",
    "sources": [
     "kopis"
    ],
@@ -6500,8 +6498,8 @@
     "seoulhouseconnection",
     "hypetown"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.2tm.co.kr/ticket/11277",
+   "price": "25,000원 / 20,000원",
    "sources": [
     "kopis"
    ],
@@ -6523,8 +6521,8 @@
    "lineup": [
     "임상진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/726879",
+   "price": "16,000원",
    "sources": [
     "kopis"
    ],
@@ -6546,8 +6544,8 @@
    "lineup": [
     "박주원"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67875",
+   "price": "88,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -6569,8 +6567,8 @@
    "lineup": [
     "김재중"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67584",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -6592,8 +6590,8 @@
    "lineup": [
     "터치드"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016043",
+   "price": "143,000원 / 132,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -6643,8 +6641,8 @@
    "lineup": [
     "무명전설"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015950",
+   "price": "154,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -6666,8 +6664,8 @@
    "lineup": [
     "볼빨간사춘기"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.29cm.co.kr/catalog/4442129",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -6689,8 +6687,8 @@
    "lineup": [
     "우리들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801721",
+   "price": "143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -6736,8 +6734,8 @@
    "lineup": [
     "손태진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67124",
+   "price": "165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -6759,8 +6757,8 @@
    "lineup": [
     "박서진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67270",
+   "price": "165,000원 / 154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -6782,8 +6780,8 @@
    "lineup": [
     "mc몽"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67268",
+   "price": "143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -6830,8 +6828,8 @@
    "lineup": [
     "cusehacker"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://azito.kr/genba/4770",
+   "price": "25,000원 / 30,000원",
    "sources": [
     "kopis"
    ],
@@ -6854,8 +6852,8 @@
     "kimchikura",
     "anisama"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016535",
+   "price": "187,000원",
    "sources": [
     "kopis"
    ],
@@ -6879,8 +6877,8 @@
     "카리스마",
     "재미나"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1550491",
+   "price": "33,000원",
    "sources": [
     "kopis"
    ],
@@ -6902,8 +6900,8 @@
    "lineup": [
     "치에아야도"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017673",
+   "price": "99,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -6925,8 +6923,8 @@
    "lineup": [
     "김건모"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1760741",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -6948,8 +6946,8 @@
    "lineup": [
     "히미츠"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214530",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -6971,8 +6969,8 @@
    "lineup": [
     "용환yonghwanhappynewyear"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214578",
+   "price": "33,000원",
    "sources": [
     "kopis"
    ],
@@ -6997,8 +6995,8 @@
     "강성희",
     "박시환"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67604",
+   "price": "77,000원 / 66,000원 / 55,000원",
    "sources": [
     "kopis"
    ],
@@ -7043,8 +7041,8 @@
    "lineup": [
     "cantbeblue"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017348",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -7066,8 +7064,8 @@
    "lineup": [
     "윤민수"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1798147",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -7091,8 +7089,8 @@
     "강승훈",
     "황대귀트리오"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1585806",
+   "price": "33,000원",
    "sources": [
     "kopis"
    ],
@@ -7114,8 +7112,8 @@
    "lineup": [
     "변진섭"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67638",
+   "price": "143,000원 / 121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -7137,8 +7135,8 @@
    "lineup": [
     "조항조"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67485",
+   "price": "143,000원 / 121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -7160,8 +7158,8 @@
    "lineup": [
     "이기찬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67647",
+   "price": "97,000원",
    "sources": [
     "kopis"
    ],
@@ -7183,8 +7181,8 @@
    "lineup": [
     "롤링32주년"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214539",
+   "price": "55,000원 / 66,000원",
    "sources": [
     "kopis"
    ],
@@ -7206,8 +7204,8 @@
    "lineup": [
     "김장훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67628",
+   "price": "77,000원 / 66,000원",
    "sources": [
     "kopis"
    ],
@@ -7232,8 +7230,8 @@
     "한요한",
     "던밀스"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61657",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -7258,8 +7256,8 @@
     "소향",
     "김기태thegreatest"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.ticketlink.co.kr/product/67487",
+   "price": "143,000원 / 121,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -7281,8 +7279,8 @@
    "lineup": [
     "허진호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61473",
+   "price": "20,000원",
    "sources": [
     "kopis"
    ],
@@ -7304,8 +7302,8 @@
    "lineup": [
     "마룬5"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26011315",
+   "price": "350,000원 / 425,000원 / 167,000원",
    "sources": [
     "kopis"
    ],
@@ -7330,8 +7328,8 @@
     "성기문",
     "허진호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1803704",
+   "price": "20,000원",
    "sources": [
     "kopis"
    ],
@@ -7354,8 +7352,8 @@
     "김대윤",
     "백용훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1620850",
+   "price": "20,000원",
    "sources": [
     "kopis"
    ],
@@ -7401,8 +7399,8 @@
     "스티브갯",
     "블리처헤머갯"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66914",
+   "price": "130,000원 / 110,000원 / 90,000원",
    "sources": [
     "kopis"
    ],
@@ -7424,8 +7422,8 @@
    "lineup": [
     "박소은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214568",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -7448,8 +7446,8 @@
     "이가원",
     "손태하"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/5/bizes/726879",
+   "price": "14,000원 / 16,000원",
    "sources": [
     "kopis"
    ],
@@ -7495,8 +7493,8 @@
    "lineup": [
     "장민호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1799041",
+   "price": "154,000원 / 143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -7518,8 +7516,8 @@
    "lineup": [
     "홍지윤"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017757",
+   "price": "165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -7542,8 +7540,8 @@
     "안성훈",
     "진해성"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1796443",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -7565,8 +7563,8 @@
    "lineup": [
     "김성철"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801769",
+   "price": "132,000원 / 110,000원 / 88,000원",
    "sources": [
     "kopis"
    ],
@@ -7588,8 +7586,8 @@
    "lineup": [
     "짙은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017054",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -7611,8 +7609,8 @@
    "lineup": [
     "오카시"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017498",
+   "price": "132,000원 / 110,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -7635,8 +7633,8 @@
     "jeonghan",
     "joshuajourneyinto"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017337",
+   "price": "143,000원",
    "sources": [
     "kopis"
    ],
@@ -7656,7 +7654,6 @@
    "venue_name": "@book7_library",
    "venue_known": true,
    "lineup": [
-    "2027년상반기라인업대공개1월30일토이강승",
     "@camwus_official",
     "@mariakimjazz",
     "@jazzlegacyseoul",
@@ -7689,8 +7686,8 @@
    "lineup": [
     "우리들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801723",
+   "price": "143,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -7712,8 +7709,8 @@
    "lineup": [
     "무명전설"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015880",
+   "price": "154,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -7735,8 +7732,8 @@
    "lineup": [
     "손빈아"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1793083",
+   "price": "154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -7758,8 +7755,8 @@
    "lineup": [
     "이창섭"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017268",
+   "price": "187,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -7781,8 +7778,8 @@
    "lineup": [
     "김용빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1794829",
+   "price": "165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -7829,8 +7826,8 @@
    "lineup": [
     "최백호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67722",
+   "price": "132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -7852,8 +7849,8 @@
    "lineup": [
     "데카당"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214562",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -7875,8 +7872,8 @@
    "lineup": [
     "김장훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017042",
+   "price": "30,000원",
    "sources": [
     "kopis"
    ],
@@ -7898,8 +7895,8 @@
    "lineup": [
     "안다영"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214534",
+   "price": "66,000원",
    "sources": [
     "kopis"
    ],
@@ -7921,8 +7918,8 @@
    "lineup": [
     "술탄오브더디스코"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016837",
+   "price": "110,000원",
    "sources": [
     "kopis"
    ],
@@ -7944,8 +7941,8 @@
    "lineup": [
     "layonejang"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61693",
+   "price": "140,000원 / 88,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -7967,8 +7964,8 @@
    "lineup": [
     "박남정"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67334",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -7990,8 +7987,8 @@
    "lineup": [
     "이기찬"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67648",
+   "price": "97,000원",
    "sources": [
     "kopis"
    ],
@@ -8013,8 +8010,8 @@
    "lineup": [
     "정민이형"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.ticketlink.co.kr/product/67314",
+   "price": "110,000원",
    "sources": [
     "kopis"
    ],
@@ -8036,8 +8033,8 @@
    "lineup": [
     "이은미"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67243",
+   "price": "143,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -8059,8 +8056,8 @@
    "lineup": [
     "주현미"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1804363",
+   "price": "121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -8083,8 +8080,8 @@
     "이병찬",
     "찬좋은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://www.2tm.co.kr/ticket/11320",
+   "price": "121,000원",
    "sources": [
     "kopis"
    ],
@@ -8107,8 +8104,8 @@
     "권인하",
     "권인하nsonz"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67312",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -8130,8 +8127,8 @@
    "lineup": [
     "katseye"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015604",
+   "price": "165,000원 / 176,000원 / 154,000원",
    "sources": [
     "kopis"
    ],
@@ -8153,8 +8150,8 @@
    "lineup": [
     "wezag한국"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214531",
+   "price": "385,000원 / 176,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -8176,8 +8173,8 @@
    "lineup": [
     "박창근"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67744",
+   "price": "143,000원 / 121,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -8211,15 +8208,15 @@
    "updated": "2026-11-28T14:39:35+09:00"
   },
   {
-   "event_id": "ev_354a53711085",
+   "event_id": "ev_86a98772a668",
    "kind": "공연",
    "title": "VAGABONDS (USA) – LIVE IN SOUTH KOREA",
    "date": "2027-02-12",
    "end_date": null,
    "start_time": "19:00",
-   "venue_key": "INFINITY CLUB – SEOUL",
+   "venue_key": "인피니티클럽",
    "venue_name": "INFINITY CLUB – SEOUL",
-   "venue_known": false,
+   "venue_known": true,
    "lineup": [
     "vagabonds",
     "murdermartyr",
@@ -8250,8 +8247,8 @@
    "lineup": [
     "언더스코어스"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.29cm.co.kr/catalog/4429068",
+   "price": "99,000원",
    "sources": [
     "kopis"
    ],
@@ -8273,8 +8270,8 @@
    "lineup": [
     "도미닉밀러"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/957895",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -8296,8 +8293,8 @@
    "lineup": [
     "짙은"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017057",
+   "price": "77,000원",
    "sources": [
     "kopis"
    ],
@@ -8319,8 +8316,8 @@
    "lineup": [
     "우리들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801729",
+   "price": "143,000원",
    "sources": [
     "kopis"
    ],
@@ -8342,8 +8339,8 @@
    "lineup": [
     "허각"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26018002",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -8366,8 +8363,8 @@
     "안성훈",
     "진해성"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1802729",
+   "price": "154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -8389,8 +8386,8 @@
    "lineup": [
     "이영지"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017887",
+   "price": "143,000원 / 123,000원",
    "sources": [
     "kopis"
    ],
@@ -8437,8 +8434,8 @@
    "lineup": [
     "김용빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801339",
+   "price": "165,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -8460,8 +8457,8 @@
    "lineup": [
     "최백호"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67724",
+   "price": "132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -8483,8 +8480,8 @@
    "lineup": [
     "김건모"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1766267",
+   "price": "165,000원 / 154,000원 / 143,000원",
    "sources": [
     "kopis"
    ],
@@ -8506,8 +8503,8 @@
    "lineup": [
     "도미닉밀러"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/948090",
+   "price": "99,000원 / 77,000원",
    "sources": [
     "kopis"
    ],
@@ -8529,8 +8526,8 @@
    "lineup": [
     "rcool졸업기념"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://dash.gongki.com/reserve?eventId=1796964246",
+   "price": "15,000원 / 10,000원",
    "sources": [
     "kopis"
    ],
@@ -8552,8 +8549,8 @@
    "lineup": [
     "제프버넷"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.yes24.com/Perf/61043",
+   "price": "110,000원",
    "sources": [
     "kopis"
    ],
@@ -8575,8 +8572,8 @@
    "lineup": [
     "무명전설"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017346",
+   "price": "154,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -8598,8 +8595,8 @@
    "lineup": [
     "손태진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67540",
+   "price": "165,000원 / 143,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -8621,8 +8618,8 @@
    "lineup": [
     "태용"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67639",
+   "price": "220,000원 / 165,000원",
    "sources": [
     "kopis"
    ],
@@ -8644,8 +8641,8 @@
    "lineup": [
     "박서진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67694",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -8692,8 +8689,8 @@
    "lineup": [
     "jangbeomjune"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017565",
+   "price": "88,000원",
    "sources": [
     "kopis"
    ],
@@ -8715,8 +8712,8 @@
    "lineup": [
     "이영현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66780",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],
@@ -8739,8 +8736,8 @@
     "윤민수",
     "윤민수x린"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26018081",
+   "price": "99,000원 / 77,000원 / 55,000원",
    "sources": [
     "kopis"
    ],
@@ -8762,8 +8759,8 @@
    "lineup": [
     "김장훈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/66982",
+   "price": "77,000원 / 66,000원",
    "sources": [
     "kopis"
    ],
@@ -8785,8 +8782,8 @@
    "lineup": [
     "프레야스카이"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26013626",
+   "price": "123,000원 / 380,000원 / 270,000원",
    "sources": [
     "kopis"
    ],
@@ -8796,15 +8793,15 @@
    "updated": "2026-12-22T21:01:55+09:00"
   },
   {
-   "event_id": "ev_9efc67cedf53",
+   "event_id": "ev_7a6d444dc927",
    "kind": "공연",
    "title": "Shinsei Kamattechan Extra Live in Seoul 「17세의 처방전」",
    "date": "2027-02-21",
    "end_date": null,
    "start_time": "19:00",
-   "venue_key": "YES24 LIVE HALL",
+   "venue_key": "예스24 라이브홀",
    "venue_name": "YES24 LIVE HALL",
-   "venue_known": false,
+   "venue_known": true,
    "lineup": [],
    "ticket_url": null,
    "price": null,
@@ -8830,8 +8827,8 @@
    "lineup": [
     "데미안라이스"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015096",
+   "price": "176,000원 / 154,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -8853,8 +8850,8 @@
    "lineup": [
     "손태진"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.artgy.or.kr/PF/PF0201V.aspx?showid=0000008568",
+   "price": "165,000원 / 143,000원 / 121,000원",
    "sources": [
     "kopis"
    ],
@@ -8876,8 +8873,8 @@
    "lineup": [
     "김용빈"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1807081",
+   "price": "165,000원 / 143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -8899,8 +8896,8 @@
    "lineup": [
     "이승환"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017873",
+   "price": "209,000원 / 187,000원",
    "sources": [
     "kopis"
    ],
@@ -8922,8 +8919,8 @@
    "lineup": [
     "우리들"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1801734",
+   "price": "143,000원 / 132,000원",
    "sources": [
     "kopis"
    ],
@@ -8946,8 +8943,8 @@
     "김영석",
     "지니"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017962",
+   "price": "121,000원 / 99,000원",
    "sources": [
     "kopis"
    ],
@@ -8969,8 +8966,8 @@
    "lineup": [
     "이영현"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "http://www.ticketlink.co.kr/product/67531",
+   "price": "154,000원 / 132,000원 / 110,000원",
    "sources": [
     "kopis"
    ],

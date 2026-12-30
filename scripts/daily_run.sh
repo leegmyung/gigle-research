@@ -38,6 +38,7 @@ $T --limit 300 --skip-after 22:30 moss "$PY" scripts/collect_moss.py || echo "�
 $T --limit 300 --skip-after 22:30 visla_parties "$PY" scripts/collect_visla_parties.py || echo "⚠️ VISLA 파티 글 수집 실패"   # 공개 검색 API, 날짜·장소 있는 글만, 약 10초
 if command -v aside >/dev/null 2>&1; then
   "$PY" scripts/collect_gigs.py --site all --days 7 || echo "⚠️ 공연 수집 일부 실패 (aside 앱이 꺼져 있으면 실패해요)"
+  $T --limit 600 --skip-after 22:30 ra "$PY" scripts/collect_ra.py || echo "⚠️ RA 서울 파티 수집 실패 (aside 앱이 꺼져 있으면 실패해요)"   # ra.co 서울 목록·이벤트 페이지(일반 요청 403이라 aside, /api·/graphql 안 씀, 페이지 최대 40) → raw_kr_event_*_ra.jsonl
   "$PY" scripts/collect_platforms.py --days 3 || echo "⚠️ 음원 플랫폼 신보 수집 전부 실패 (일부 실패는 위 로그에 ⚠️로 표시)"
   "$PY" scripts/collect_artists.py || echo "⚠️ 아티스트 프로필(멜론) 수집 실패"
   "$PY" scripts/collect_hiphople.py --no-time-guard || echo "⚠️ 힙합엘이 국내 뉴스 수집 실패"
@@ -81,6 +82,7 @@ case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookie
 "$PY" scripts/load_pg.py || echo "⚠️ PostgreSQL 적재 실패 (brew services start postgresql@17 확인)"
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"
 "$PY" scripts/venue_xref.py --load-pg || echo "⚠️ 공연장 연결표 갱신 실패"
+$T --limit 900 ticket_links "$PY" scripts/ticket_links.py || echo "⚠️ 예매 링크 보강 일부 실패"   # 인디스트릿 공연 페이지(robots 허용 /gigs/)·KOPIS 공연상세 relates → data/raw/state/ticket_links.json (하루 각 300건, 약 5분) → build_events 가 채움
 "$PY" scripts/build_events.py || echo "⚠️ 공연·파티 한 줄 표(events.parquet) 실패"   # 공연 원본+인스타 라인업+파티 원본 → 겹침 합치기 (docs/events_schema.md), 약 5초
 $T --limit 300 taste_als "$PY" scripts/taste_als.py || echo "⚠️ 비슷한 팀(ALS) 계산 실패"   # 이벤트 표 뒤: 팀 × (출연·페스티벌·기사·레이블·소속사) → docs/data/similar/ (약 6초)
 "$PY" scripts/build_dashboard_data.py || echo "⚠️ 데이터 대시보드 갱신 일부 실패"

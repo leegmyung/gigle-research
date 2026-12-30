@@ -118,6 +118,20 @@ def _ordered_names(entries) -> list:
     return [e["name"].strip() for e in rows]
 
 
+def _match_venue(entries, matcher) -> tuple:
+    """첫 장소를 짝짓는다. 모스가 공식 이름(venueNameKo·venueNameEn)을 붙여 둔 장소는 그 이름부터 본다."""
+    rows = sorted((e for e in entries or [] if (e.get("name") or "").strip()), key=lambda e: e.get("position") or 0)
+    if not rows:
+        return matcher.match("")
+    first = rows[0]
+    for name in (first.get("venueNameKo"), first.get("venueNameEn")):
+        if name and name.strip():
+            key, known = matcher.match(name.strip())
+            if known:
+                return key, known
+    return matcher.match(first["name"].strip())
+
+
 def to_event(ev: dict, desc: str, matcher, key_of: Callable, at: str) -> Optional[dict]:
     """모스 이벤트 객체 → 공통 형식 한 줄. 날짜 없음·음악 아닌 행사·출연진 없는 긴 기간 행사는 None."""
     title = (ev.get("title") or "").strip()
@@ -127,7 +141,7 @@ def to_event(ev: dict, desc: str, matcher, key_of: Callable, at: str) -> Optiona
     if es.is_non_music(title, desc) or (not names and _range_days(ev) > MAX_RANGE_DAYS):
         return None
     venues = _ordered_names(ev.get("event_venue_entries"))
-    venue_key, known = matcher.match(venues[0] if venues else "")
+    venue_key, known = _match_venue(ev.get("event_venue_entries"), matcher)
     page = f"{BASE}/e/{ev['id']}"
     urls = [page] + ([ev["event_url"]] if ev.get("event_url") else [])
     return {"source": SOURCE, "source_id": ev["id"], "kind": es.classify_kind(title, desc, default=es.KIND_PARTY),

@@ -34,6 +34,7 @@ from typing import Callable, Optional
 
 import event_schema as es
 import insta_caption_dates as icd
+import ticket_links as tl
 import venue_xref as vx
 from artist_xref import load_xref
 
@@ -46,7 +47,7 @@ KST = timezone(timedelta(hours=9))
 UPCOMING_DAYS = 90
 TITLE_MAX = 120
 
-SOURCE_PRIORITY = ["indiego", "indistreet", "sangsangmadang", "moss", "visla", "regional", "festival", "kopis", "instagram"]
+SOURCE_PRIORITY = ["indiego", "indistreet", "sangsangmadang", "moss", "visla", "ra", "regional", "festival", "kopis", "instagram"]
 TICKET_SOURCES = {"indiego", "sangsangmadang"}      # 원본 페이지가 곧 예매 페이지인 출처
 NOT_WORD = re.compile(r"[\W_]+")
 MIN_TITLE_CONTAIN = 6    # 제목 포함으로 이을 때 짧은 쪽 제목 최소 글자 수 (정규화 뒤)
@@ -172,6 +173,8 @@ def party_candidates(raw_events: list, matcher) -> list:
     out = []
     for r in latest.values():
         c = _new_candidate(r["source"], str(r["source_id"]), r.get("title", ""), r["date"], r.get("venue_name", ""), matcher)
+        if not c["venue_known"] and r.get("venue_known") and r.get("venue_key"):   # 수집기가 공식 이름으로 짝지은 곳
+            c.update({"venue_key": r["venue_key"], "venue_known": True})
         c.update({"kind": r.get("kind") or es.KIND_PARTY, "end_date": r.get("end_date"),
                   "start_time": es.norm_time(r.get("start_time")), "lineup": list(r.get("lineup") or []),
                   "ticket_url": r.get("ticket_url"), "price": r.get("price"),
@@ -377,17 +380,59 @@ def _read_signals(path: Path) -> list:
         return []
 
 
+# ---------- 잘못 뽑힌 출연 팀 이름 거르기 ----------
+# 원본(공연 제목·인스타 글)에서 팀 이름을 뽑다가 제목 조각·날짜·소개 글·기관 이름이 팀 키로 들어온 것.
+# teams.csv(연구판)는 그대로 두고, 이벤트 표를 만들 때만 뺀다. 진짜 팀(○○트리오·○○밴드)을 지우지 않게 좁게 잡는다.
+BAD_TEAM_PATTERNS = [
+    re.compile(r"^\d{4}년|^\d{6,8}|\d{1,2}월\d{1,2}일"),                                   # 날짜가 붙은 글
+    re.compile(r"^\d{1,2}(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{3,}"),     # '28november…'
+    re.compile(r"(naver|gmail|hanmail|daum|kakao)(com|net)"),                              # 이메일 주소
+    re.compile(r"문화예술회관|문화회관|예술회관|아트센터|예술의전당|문화재단"),               # 기관·공연장 이름
+    re.compile(r"(장르|송년기획|신년기획|기획공연|공연이벤트|개최소식|단독공연|단독콘서트|연말콘서트|티켓오픈"
+               r"|주년기념|(첫|두|세|네|다섯|여섯|일곱|여덟|아홉|열)번째)$"),                     # 제목 꼬리
+    re.compile(r"출신으로|활동하는|자존심|함께하는|함께밤을|형제가|건넨"),                     # 소개 글
+]
+
+
+def is_bad_team_key(key: str) -> bool:
+    """출연 팀 키가 팀 이름이 아니라 글 조각인지. '@계정'은 그대로 둔다."""
+    if not key or key.startswith("@"):
+        return False
+    return any(p.search(key) for p in BAD_TEAM_PATTERNS)
+
+
+def drop_bad_teams(cands: list) -> tuple:
+    """후보마다 잘못 뽑힌 팀 키를 뺀 새 후보 목록과 {뺀 키: 횟수}를 돌려준다 (원래 후보는 그대로)."""
+    dropped: dict = defaultdict(int)
+    cleaned = []
+    for c in cands:
+        bad = [t for t in c["lineup"] if is_bad_team_key(t)]
+        for t in bad:
+            dropped[t] += 1
+        cleaned.append({**c, "lineup": [t for t in c["lineup"] if t not in bad]} if bad else c)
+    return cleaned, dict(dropped)
+
+
+def with_ticket_links(cands: list, raw_dir: Path) -> list:
+    """ticket_links.py 가 원래 페이지(인디스트릿·KOPIS)에서 찾아 둔 예매 링크·가격으로 빈 칸을 채운다."""
+    links = tl.load_state(Path(raw_dir) / "state" / "ticket_links.json")
+    return tl.apply_links(cands, links) if links else cands
+
+
 def build(raw_dir: Path, today: str, days: int) -> tuple:
     matcher = es.VenueMatcher.load(raw_dir / "state" / "venue_xref.json")
     index = load_xref(raw_dir / "state" / "artist_xref.json")
     cands = (gig_candidates(read_gig_rows(raw_dir), matcher, lambda n: es.team_key(n, index))
              + insta_candidates(read_insta_rows(raw_dir, icd.load_state(raw_dir / "state" / "insta_caption_dates.json")), matcher, index.get("by_handle") or {}, lambda n: es.team_key(n, index))
              + party_candidates(es.read_raw_events(raw_dir), matcher))
+    cands = with_ticket_links(cands, raw_dir)
+    cands, dropped = drop_bad_teams(cands)
     events = merge_candidates(cands)
     start, end = _window(today, days)
     up_cands = [c for c in cands if start <= c["date"] <= end]
     summary = {"all": stats(cands, events), "upcoming": stats(up_cands, upcoming(events, today, days)),
-               "gig_signal_coverage_last_90d": signal_coverage(_read_signals(SIGNALS), events, today, days)}
+               "gig_signal_coverage_last_90d": signal_coverage(_read_signals(SIGNALS), events, today, days),
+               "dropped_team_keys": {"keys": len(dropped), "mentions": sum(dropped.values())}}
     return events, summary
 
 
@@ -399,6 +444,8 @@ def _print_summary(summary: dict) -> None:
               f"티켓 링크 {s['ticket_url_fill']:.1%} · 가격 {s['price_fill']:.1%} · 공연장 짝 {s['venue_known']:.1%}")
         for src, v in s["by_source"].items():
             print(f"   {src:15s} 후보 {v['candidates']:6,} · 들어간 이벤트 {v['events']:6,} · 여기만 {v['only_here']:6,}")
+    bad = summary["dropped_team_keys"]
+    print(f"잘못 뽑힌 출연 팀 이름 {bad['keys']:,}개(출연 {bad['mentions']:,}번) 걸러냄")
     cov = summary["gig_signal_coverage_last_90d"]
     print(f"최근 90일 공연 신호 {cov['signals']:,}건 중 이벤트 출연진에 있음 {cov['found']:,} ({cov['share']:.1%})")
 

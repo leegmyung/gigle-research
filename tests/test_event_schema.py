@@ -32,6 +32,9 @@ class NonMusicTest(unittest.TestCase):
     def test_exhibition_is_not_music(self):
         self.assertTrue(es.is_non_music("박노완 개인전 <패배의 즐거움>"))
         self.assertTrue(es.is_non_music("붕어빵 만들기"))
+        self.assertTrue(es.is_non_music("우리 주변 최악의 디자인", "디자이너의 시선으로 살펴보는 토크 세션입니다."))
+        self.assertTrue(es.is_non_music("브랜드 세미나"))
+        self.assertFalse(es.is_non_music("토크 콘서트"))
         self.assertFalse(es.is_non_music("초차원급 컴팩트디스크 2 발매공연"))
 
     def test_exhibition_with_dj_party_is_music(self):
@@ -65,6 +68,20 @@ class TimeTest(unittest.TestCase):
 
 
 class VenueMatcherTest(unittest.TestCase):
+    def test_master_aliases_and_address(self):
+        master = [{"name": "인피니티클럽", "aliases": ["INFINITY CLUB – SEOUL"], "address": "서울 서대문구 연세로7안길 34-3 지하"},
+                  {"name": "베지스", "aliases": [], "address": "서울 서대문구 홍연길 87 1층"},
+                  {"name": "예스24 라이브홀", "aliases": ["YES24 LIVE HALL"], "address": ""}]
+        m = es.VenueMatcher({"인피니티클럽": "인피니티클럽", "예스24라이브홀": "예스24 라이브홀"}, master=master)
+        self.assertEqual(m.match("INFINITY CLUB – SEOUL"), ("인피니티클럽", True))
+        self.assertEqual(m.match("베지스"), ("베지스", True))
+        self.assertEqual(m.match("서대문구 홍연길 87, 1층 베지스"), ("베지스", True))
+        self.assertEqual(m.match("YES24 LIVE HALL"), ("예스24 라이브홀", True))
+
+    def test_xref_wins_over_master(self):
+        m = es.VenueMatcher({"클럽 빵": "클럽빵"}, master=[{"name": "클럽 빵", "aliases": ["Club Bbang"]}])
+        self.assertEqual(m.match("Club Bbang"), ("클럽빵", True))
+
     def setUp(self):
         self.m = es.VenueMatcher({"클럽FF": "Club FF", "Club FF": "Club FF", "@1nfntclb": "인피니티클럽",
                                   "인피니티클럽": "인피니티클럽", "언플러그드 라운지": "카페 언플러그드 홍대점"})

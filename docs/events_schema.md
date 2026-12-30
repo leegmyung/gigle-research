@@ -10,7 +10,8 @@
 수집기(출처마다 하나)                         원본 (data/raw/, 커밋 안 함)
  collect_gigs·collect_kopis·collect_ssm_shows … → raw_kr_gig_<날짜>_<출처>.csv   (공연 하나 × 출연 팀 하나)
  collect_insta (공연장 계정 라인업 공지)        → raw_press_<날짜>_instagram.csv (pick_label = venue_lineup)
- collect_moss · collect_visla_parties           → raw_kr_event_<날짜>_<출처>.jsonl (이 문서의 공통 형식)
+ collect_moss · collect_visla_parties · collect_ra → raw_kr_event_<날짜>_<출처>.jsonl (이 문서의 공통 형식)
+ ticket_links (인디스트릿 공연 페이지·KOPIS 공연상세) → data/raw/state/ticket_links.json (예매 링크·가격 보강)
                      │
                      ▼  scripts/build_events.py (매일, 공연장 연결표를 새로 만든 뒤)
  docs/data/events.parquet          전체 이벤트 (지난 공연 포함)
@@ -33,9 +34,9 @@
 | `venue_name` | 글자 | 원본에 적힌 공연장 이름 (괄호 주소는 뗌) |
 | `venue_known` | 참/거짓 | `venue_key`가 우리 공연장 표에 있는 이름인지 |
 | `lineup` | 글자 목록 | 출연 팀 키(`artist_xref` 규칙). 연결표에 없는 인스타 계정은 `@계정` |
-| `ticket_url` | 주소 / 없음 | 예매 링크. 인디고·상상마당은 원본 페이지가 곧 예매 페이지이고, 모스·VISLA는 본문 링크 중 SNS가 아닌 첫 링크 |
+| `ticket_url` | 주소 / 없음 | 예매 링크. 인디고·상상마당은 원본 페이지가 곧 예매 페이지이고, 모스·VISLA는 본문 링크 중 SNS가 아닌 첫 링크, RA는 RA 예매가 있는 이벤트만 RA 주소. 인디스트릿·KOPIS는 `ticket_links.py`가 공연 페이지의 예매 칸(bookingLink)·소개글 링크와 KOPIS 예매처(relates)에서 찾아 채운다 |
 | `price` | 글자 / 없음 | `39,000원 / 55,000원`, `무료`. 지금은 모스·VISLA에서만 채워진다 |
-| `sources` | 글자 목록 | 출처 (`indiego`, `indistreet`, `kopis`, `instagram`, `moss`, `visla` …) |
+| `sources` | 글자 목록 | 출처 (`indiego`, `indistreet`, `kopis`, `instagram`, `moss`, `visla`, `ra` …) |
 | `source_urls` | 주소 목록 | 출처별 원본 페이지 |
 | `first_seen` / `updated` | ISO 시각 | 처음 본 수집 시각, 마지막으로 본 수집 시각 |
 | `merge_reasons` | 글자 목록 | 합친 근거 한 줄씩 (아래 3절) |
@@ -93,8 +94,7 @@
 ## 5. 남은 것
 
 - **인스타 공연 날짜 (12-30 보강 시작):** 날짜 없는 라인업 줄은 대부분 11-27·28에 모은 것이다. 그때는 캡션 날짜 뽑기(11-29 추가)가 없어 80자로 잘린 제목으로만 채웠다. `scripts/insta_caption_dates.py`가 그 글들을 aside로 다시 열어 캡션 전체에서 날짜를 뽑는다(하루 60개, 매일 실행의 aside 묶음, 결과는 `data/raw/state/insta_caption_dates.json`). 이벤트 표는 그 날짜로 빈칸을 채운다. 글 1,015개라 다 채우려면 약 17일 걸린다.
-- **티켓 링크:** 인디스트릿·KOPIS에는 예매 링크 칸이 없다. 인디스트릿 상세 페이지의 예매 버튼이나 KOPIS 예매처 정보를 읽으면 채울 수 있다.
-- **모스 새 장소 후보** (`data/raw/state/moss_new_venues.json`): 'YES24 LIVE HALL', '베지스', 'INFINITY CLUB – SEOUL' 등이다. 같은 곳임이 확실한 쌍은 `config/venue_aliases.json`에 넣으면 되는데, 이 파일은 연구판 DB에도 영향을 주므로 사람이 확인한 뒤에 넣는다.
-- **모스 kind:** 출연진만 있고 파티·공연 낱말이 없는 행사(예: '우리 주변 최악의 디자인', 오전 11시)는 기본값인 파티가 된다. 토크·강연을 거르는 낱말을 더 모으거나 시간대를 함께 봐야 한다.
+- **티켓 링크 (12-30 보강):** `scripts/ticket_links.py`가 인디스트릿 공연 페이지(robots 허용 `/gigs/`, 일반 요청)의 예매 칸과 소개글 속 예매처 링크, KOPIS 공연상세 API의 예매처(relates)·가격을 모은다. 다가오는 공연부터 읽고, 지난 공연은 최근 것부터 하루 각 300건씩 거슬러 간다. 첫날 인디스트릿 1,490곳(링크 599, SNS 주소 3곳은 뺌), KOPIS 914곳(링크 894)을 읽었다. 채움률은 전체 13.7% → 19.4%, 앞으로 90일 15.3% → 82.2%이다. 가격도 0.0% → 8.9%, 앞으로 90일은 0.6% → 74.9%로 늘었다. 지난 공연이 인디스트릿 약 9천, KOPIS 약 5천 남아 다 채우려면 한 달쯤 걸린다.
+- **모스 새 장소 (12-30 정리):** 7곳 중 'INFINITY CLUB – SEOUL'(인피니티클럽), 'YES24 LIVE HALL'(예스24 라이브홀), 갈현로 33길 4(아수)는 기존 공연장의 다른 표기라 `config/venues_kr.json` 별칭·주소로 짝짓는다. 'KT&G상상마당 라이브홀'은 모스가 붙여 둔 공식 이름(venueNameKo, 'KT&G 상상마당 홍대 라이브홀')으로 짝짓는다. 베지스(연희동 비건 식당, DJ 파티)는 새 장소(카페·바)로 넣었다. 동교로 233 이트리움 4층 행사는 디자인 토크라 '토크 세션·세미나' 낱말로 거른다. 이벤트 표의 공연장 짝은 이제 `venues_kr.json`의 이름·별칭·주소도 쓴다.
 - **이벤트 번호 안정성:** 새 출처가 붙어 기준 출처가 바뀌면 번호가 바뀐다. 즐겨찾기 같은 사용자 기록을 붙이기 전에 '이전 번호 → 새 번호' 표를 만든다.
 - **자동 커밋:** `daily_run.sh`의 `git add` 목록에 `docs/data/events.parquet`·`docs/data/events_upcoming.json`을 아직 넣지 않았다. 커밋 정책이라 코디네이터가 정한다.

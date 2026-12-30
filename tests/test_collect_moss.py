@@ -79,6 +79,14 @@ class ToEventTest(unittest.TestCase):
         self.assertIsNone(e["price"])
         self.assertIsNone(e["ticket_url"])
 
+    def test_korean_venue_name_from_moss_used_for_matching(self):
+        m = es.VenueMatcher({"KT&G 상상마당 홍대 라이브홀": "KT&G 상상마당 홍대 라이브홀"})
+        entry = {"position": 1, "name": "KT&G상상마당 라이브홀", "venueNameEn": "KT&G Sangsangmadang Hongdae Live Hall",
+                 "venueNameKo": "KT&G 상상마당 홍대 라이브홀"}
+        e = cm.to_event(moss_event(event_venue_entries=[entry]), "", m, str, AT)
+        self.assertEqual((e["venue_key"], e["venue_known"]), ("KT&G 상상마당 홍대 라이브홀", True))
+        self.assertEqual(e["venue_name"], "KT&G상상마당 라이브홀")
+
     def test_exhibition_dropped(self):
         self.assertIsNone(cm.to_event(moss_event(title="박노완 개인전", event_lineup_entries=[]), "", self.m, str, AT))
 

@@ -231,5 +231,61 @@ class ReadRawTest(unittest.TestCase):
             self.assertEqual(len(es.read_raw_events(Path(d))), 1)
 
 
+class PartyCandidatesTest(unittest.TestCase):
+    def test_collector_match_kept_when_rematch_fails(self):
+        raw = [{"source": "moss", "source_id": "m1", "date": "2027-01-09", "title": "AOSAKA", "venue_name": "KT&G상상마당 라이브홀",
+                "venue_key": "KT&G 상상마당 홍대 라이브홀", "venue_known": True, "lineup": []}]
+        c = be.party_candidates(raw, es.VenueMatcher({}))[0]
+        self.assertEqual((c["venue_key"], c["venue_known"]), ("KT&G 상상마당 홍대 라이브홀", True))
+
+    def test_rematch_wins(self):
+        raw = [{"source": "moss", "source_id": "m1", "date": "2027-01-09", "title": "x", "venue_name": "언플러그드 라운지",
+                "venue_key": "옛 이름", "venue_known": True, "lineup": []}]
+        self.assertEqual(be.party_candidates(raw, MATCHER)[0]["venue_key"], "카페 언플러그드 홍대점")
+
+
+class TicketLinksTest(unittest.TestCase):
+    def test_kopis_candidate_gets_ticket_and_price_from_state(self):
+        url = "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF1"
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "state").mkdir()
+            (Path(d) / "state" / "ticket_links.json").write_text(json.dumps(
+                {url: {"ticket_url": "https://ticket.yes24.com/Perf/1", "price": "30,000원", "checked": "2026-12-30"}}))
+            cands = be.gig_candidates([gig(source="kopis", source_id="PF1", gig_url=url)], MATCHER, key_of)
+            got = be.with_ticket_links(cands, Path(d))
+        self.assertEqual((got[0]["ticket_url"], got[0]["price"]), ("https://ticket.yes24.com/Perf/1", "30,000원"))
+        self.assertIsNone(cands[0]["ticket_url"])
+
+    def test_no_state_file_keeps_candidates(self):
+        cands = be.gig_candidates([gig(source="kopis", gig_url="u")], MATCHER, key_of)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(be.with_ticket_links(cands, Path(d)), cands)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class BadTeamKeyTest(unittest.TestCase):
+    """잘못 뽑힌 출연 팀 이름(제목 조각·날짜·소개 글·기관 이름)은 이벤트 표를 만들 때 걸러낸다 (teams.csv 원본은 그대로)."""
+
+    def test_bad_keys(self):
+        for key in ["박창근장르", "같은장르", "공연이벤트", "함안문화예술회관송년기획", "20260220gapintherulelbtkrew",
+                    "12월5일토요일클럽나수브는oenn", "2026년12월20일일요일6시하윤", "28novembersessionat",
+                    "dydgml0208navercom", "튀르키예출신으로현재베를린에서활동하는strawberry", "정새벽연말단독공연",
+                    "이소라일곱번째", "체인리액션10주년기념"]:
+            self.assertTrue(be.is_bad_team_key(key), key)
+
+    def test_real_names_kept(self):
+        for key in ["박창근", "윤석철트리오", "김창완밴드", "나상현씨밴드", "sunsetrollercoaster", "015b", "10cm",
+                    "@some_account", "새소년", "2am", "4men"]:
+            self.assertFalse(be.is_bad_team_key(key), key)
+
+    def test_drop_bad_teams_counts_and_keeps_other_fields(self):
+        cands = [{"title": "박창근 장르 연말 콘서트", "lineup": ["박창근", "박창근장르"]},
+                 {"title": "클럽 밤", "lineup": ["a", "공연이벤트", "b"]}]
+        cleaned, dropped = be.drop_bad_teams(cands)
+        self.assertEqual([c["lineup"] for c in cleaned], [["박창근"], ["a", "b"]])
+        self.assertEqual(cleaned[0]["title"], "박창근 장르 연말 콘서트")
+        self.assertEqual(dropped, {"박창근장르": 1, "공연이벤트": 1})
+        self.assertEqual(cands[0]["lineup"], ["박창근", "박창근장르"])  # 원래 후보는 바꾸지 않음

@@ -54,7 +54,7 @@ GENERIC_AFTER_STRIP = {"상상마당"}   # 지점 없이 체인 이름만 남는
 FLOOR_ONLY = re.compile(r"^\d+층(?:라이브홀|루프탑)?$")
 SKIP = {"", "공연장 미정"}
 MIN_CONTAIN = 2
-ROAD_NO = re.compile(r"([가-힣A-Za-z0-9]+(?:로|길))\s*(\d+(?:-\d+)?)")
+ROAD_NO = re.compile(r"([가-힣A-Za-z0-9]+(?:로|길)(?:\s*\d+(?:번)?[가-하]?길)?)\s*(\d+(?:-\d+)?)")   # '갈현로 33길 4'도
 
 
 def _unescape(text: str) -> str:
@@ -96,7 +96,7 @@ def gig_address(venue_text: str) -> str:
 def address_key(address: str) -> str:
     """주소 → '도로명+건물번호' ('서울 마포구 와우산로29길 12 지하1층' → '와우산로29길12'). 층·괄호 차이는 무시."""
     found = ROAD_NO.findall(_unescape(address or ""))
-    return "".join(found[-1]) if found else ""
+    return "".join(found[-1]).replace(" ", "") if found else ""
 
 
 def _squash(text: str) -> str:

@@ -39,7 +39,7 @@ PARTY_WORDS = re.compile(
     r"(?<![a-z])(?:dj|djs|party|parties|rave|b2b|club\s*night|techno|disco|footwork|dnb)(?![a-z])", re.I)
 MUSIC_WORDS = re.compile(r"공연|라이브|콘서트|밴드|발매|쇼케이스|(?<![a-z])(?:live|gig|concert|band)(?![a-z])", re.I)
 NON_MUSIC_WORDS = re.compile(
-    r"전시|개인전|단체전|워크숍|만들기|클래스|마켓|상영|강연|북토크|요가|"
+    r"전시|개인전|단체전|워크숍|만들기|클래스|마켓|상영|강연|북토크|토크\s*세션|세미나|요가|"
     r"(?<![a-z])(?:exhibition|workshop|market|screening|lecture)(?![a-z])", re.I)
 
 WON = re.compile(r"₩\s*(\d{1,3}(?:,\d{3})+|\d+)|(\d{1,3}(?:,\d{3})+|\d{4,6})\s*원|(\d+(?:\.\d+)?)\s*만\s*원")
@@ -100,37 +100,63 @@ CITY_SUFFIX = re.compile(r"\s*[–—-]\s*(?:seoul|busan|서울|부산)\s*$", re
 TRAILING_CLUB = re.compile(r"(?:클럽|club)$")
 
 
+def _read_json(path) -> Optional[dict]:
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
 class VenueMatcher:
     """공연장 표기 → (대표 이름, 우리 표에 있나). venue_xref.json(표기 → 대표 이름)을 그대로 쓰고, 표에 없으면 차례로
     정규화 키(공백·기호·클럽/카페 접두·라이브홀 접미 무시) → 앞의 동네 이름·뒤의 '– SEOUL' 떼고 다시 →
     주소 키(도로명+건물번호, addresses = {표기: 주소}, 공연 원본 괄호 속 주소)로 찾는다."""
 
-    def __init__(self, xref: dict, addresses: Optional[dict] = None):
+    def __init__(self, xref: dict, addresses: Optional[dict] = None, master: Optional[list] = None):
         self.exact = dict(xref)
         self.by_key: dict = {}
         for variant, rep in xref.items():
-            for name in (rep, variant):
-                k = vx.venue_key(name)
-                if k and not vx.is_generic(name):
-                    self.by_key.setdefault(k, rep)
-                    bare = TRAILING_CLUB.sub("", k)
-                    if len(bare) >= 2:
-                        self.by_key.setdefault(bare, rep)      # '인피니티클럽' ↔ '클럽 인피니티'
+            self._add_key(rep, rep)
+            self._add_key(variant, rep)
         self.by_addr: dict = {}
         for name, addr in (addresses or {}).items():
             k = vx.address_key(addr)
             rep = xref.get(name, name)
             if k and rep in set(xref.values()):
                 self.by_addr.setdefault(k, rep)
+        for v in master or []:
+            self._add_master(v)
+
+    def _add_key(self, name: str, rep: str) -> None:
+        k = vx.venue_key(name)
+        if k and not vx.is_generic(name):
+            self.by_key.setdefault(k, rep)
+            bare = TRAILING_CLUB.sub("", k)
+            if len(bare) >= 2:
+                self.by_key.setdefault(bare, rep)      # '인피니티클럽' ↔ '클럽 인피니티'
+
+    def _add_master(self, venue: dict) -> None:
+        """공연장 마스터(config/venues_kr.json) 한 곳: 대표 이름·별칭·주소. 우리 공연 데이터 대표 이름이 있으면 그 이름으로."""
+        name = (venue.get("name") or "").strip()
+        if not name:
+            return
+        names = [name] + [a.strip() for a in venue.get("aliases") or [] if a and a.strip()]
+        rep = next((hit for hit in map(self._by_name, names) if hit), None) or name
+        for n in names:
+            self.exact.setdefault(n, rep)
+            self._add_key(n, rep)
+        k = vx.address_key(venue.get("address") or "")
+        if k:
+            self.by_addr.setdefault(k, rep)
 
     @classmethod
-    def load(cls, path: Path = XREF_PATH, with_addresses: bool = True) -> "VenueMatcher":
-        try:
-            data = json.loads(Path(path).read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            data = {}
+    def load(cls, path: Path = XREF_PATH, with_addresses: bool = True,
+             master_path: Optional[Path] = vx.VENUES_KR_PATH) -> "VenueMatcher":
+        data = _read_json(path)
         addresses = vx.collect_addresses(Path(path).parent.parent) if with_addresses else {}
-        return cls(data if isinstance(data, dict) else {}, addresses)
+        master = (_read_json(master_path) or {}).get("venues") if master_path else None
+        return cls(data if isinstance(data, dict) else {}, addresses, master if isinstance(master, list) else None)
 
     def _by_name(self, name: str) -> Optional[str]:
         if name in self.exact:

@@ -108,6 +108,22 @@ class DailyRunEventsTest(unittest.TestCase):
             self.assertRegex(self.lines[i], r'\$T --limit \d+ ')            # run_timed 시간 제한
             self.assertRegex(self.lines[i], r'\|\| echo "⚠️ ')
 
+    def test_ra_inside_aside_block_run_timed(self):
+        aside_if, i = self._one("command -v aside"), self._one("scripts/collect_ra.py")
+        else_i = next(j for j in range(aside_if, len(self.lines)) if self.lines[j].strip() == "else")
+        self.assertTrue(aside_if < i < else_i)                             # aside 브라우저가 있어야 읽힘
+        self.assertRegex(self.lines[i], r'\$T --limit \d+ ')
+        self.assertRegex(self.lines[i], r'\|\| echo "⚠️ ')
+        self.assertLess(i, self._one("scripts/build_events.py"))
+
+    def test_ticket_links_after_kopis_and_gigs_before_build_events(self):
+        t = self._one("scripts/ticket_links.py")
+        self.assertLess(self._one("scripts/collect_kopis.py"), t)
+        self.assertLess(self._one("scripts/collect_gigs.py"), t)
+        self.assertLess(t, self._one("scripts/build_events.py"))
+        self.assertRegex(self.lines[t], r'\$T --limit \d+ ')
+        self.assertRegex(self.lines[t], r'\|\| echo "⚠️ ')
+
     def test_build_events_after_gig_collection_and_venue_xref(self):
         b = self._one("scripts/build_events.py")
         self.assertLess(self._one("scripts/collect_gigs.py"), b)           # 그날 공연 원본을 읽음
