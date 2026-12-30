@@ -34,6 +34,8 @@ rm -f "$ROOT/records/daily_run.offline"
 "$PY" scripts/collect_trackzero.py || echo "⚠️ 멜론 트랙제로 수집 실패"   # 새 글만, 공개 페이지(aside 안 씀)
 "$PY" scripts/collect_webzines.py || echo "⚠️ 웹 매거진(음악취향Y·IZM·VISLA 등) 수집 실패"   # 새 글만(마지막 실행 14일 전부터), 공개 API·목록(aside 안 씀)
 "$PY" scripts/collect_ssm_shows.py || echo "⚠️ 상상마당 공연 수집 실패"   # 끝난 공연은 상태 파일로 건너뜀, 공개 JSON(aside 안 씀)
+$T --limit 300 --skip-after 22:30 moss "$PY" scripts/collect_moss.py || echo "⚠️ 모스(moss.events) 파티·공연 수집 실패"   # 첫 화면·이벤트 페이지만(robots: /api 막힘 지킴), 약 10초 → raw_kr_event_*.jsonl
+$T --limit 300 --skip-after 22:30 visla_parties "$PY" scripts/collect_visla_parties.py || echo "⚠️ VISLA 파티 글 수집 실패"   # 공개 검색 API, 날짜·장소 있는 글만, 약 10초
 if command -v aside >/dev/null 2>&1; then
   "$PY" scripts/collect_gigs.py --site all --days 7 || echo "⚠️ 공연 수집 일부 실패 (aside 앱이 꺼져 있으면 실패해요)"
   "$PY" scripts/collect_platforms.py --days 3 || echo "⚠️ 음원 플랫폼 신보 수집 전부 실패 (일부 실패는 위 로그에 ⚠️로 표시)"
@@ -78,6 +80,7 @@ case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookie
 "$PY" scripts/load_pg.py || echo "⚠️ PostgreSQL 적재 실패 (brew services start postgresql@17 확인)"
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"
 "$PY" scripts/venue_xref.py --load-pg || echo "⚠️ 공연장 연결표 갱신 실패"
+"$PY" scripts/build_events.py || echo "⚠️ 공연·파티 한 줄 표(events.parquet) 실패"   # 공연 원본+인스타 라인업+파티 원본 → 겹침 합치기 (docs/events_schema.md), 약 5초
 "$PY" scripts/build_dashboard_data.py || echo "⚠️ 데이터 대시보드 갱신 일부 실패"
 "$PY" scripts/run_pg_queries.py || echo "⚠️ SQL 결과 문서 일부 실패"
 "$PY" scripts/collect_artist_images.py || echo "⚠️ 아티스트 사진 수집 일부 실패"
@@ -106,7 +109,7 @@ if [ "$(TZ=Asia/Seoul date +%u)" = 1 ]; then bash scripts/e2e_check.sh > records
 "$PY" scripts/prediction_log.py $( [ "$(TZ=Asia/Seoul date +%u)" = 1 ] && echo --freeze ) || echo "⚠️ 예측 명단 채점 실패"   # 매일 채점, 월요일만 새 명단 고정 (docs/predictions/)
 "$PY" scripts/build_status_report.py || echo "⚠️ 진행 점검표 실패"   # 일일 기록까지 끝난 뒤 (최근 기록 링크 포함)
 
-git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions docs/outcome_calendar.md docs/data/outcome_calendar.json docs/data/review_inbox.json
+git add docs/data/collect.json "docs/log/$DAY.md" docs/data/dashboard.json docs/sql/README.md docs/lab/data docs/data/source_review.json docs/report docs/status_report.html docs/data/score_review.json docs/score_tuning.md docs/source_roles.md docs/fan_history.md docs/debut_cohort.md docs/missed_analysis.md docs/rule_leakage.md docs/same_house.md docs/genre_bias.md docs/score_model.md docs/candidate_audit.md docs/discovery_stage.md docs/data/alerts.json docs/data_checks.md docs/data/data_checks.json docs/venues_kr.md docs/data/quality_scorecard.json docs/quality_scorecard.md docs/data/festival_validation.json docs/predictions docs/outcome_calendar.md docs/data/outcome_calendar.json docs/data/review_inbox.json docs/data/events.parquet docs/data/events_upcoming.json
 if git diff --cached --quiet; then
   echo "바뀐 내용 없음 → 커밋 안 함"
 else

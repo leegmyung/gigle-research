@@ -89,5 +89,32 @@ class DailyRunYtSearchTest(unittest.TestCase):
         self.assertRegex(line, r'\|\| echo "⚠️ ')
 
 
+class DailyRunEventsTest(unittest.TestCase):
+    """공연·파티 한 줄 표(계획 ②③): 모스·VISLA 파티 수집이 시간 제한 안에서 매일 돌고, 그 뒤 이벤트 표를 만든다."""
+
+    def setUp(self):
+        self.lines = SCRIPT.read_text(encoding="utf-8").splitlines()
+
+    def _one(self, needle):
+        hits = [i for i, line in enumerate(self.lines) if needle in line and not line.lstrip().startswith("#")]
+        self.assertEqual(len(hits), 1, f"{needle} 줄이 정확히 한 번 있어야 함")
+        return hits[0]
+
+    def test_party_collectors_run_timed_outside_aside_and_failures_continue(self):
+        aside_if = self._one("command -v aside")
+        for needle in ("scripts/collect_moss.py", "scripts/collect_visla_parties.py"):
+            i = self._one(needle)
+            self.assertLess(i, aside_if)                                   # 공개 페이지·API라 aside 묶음 밖(앞)
+            self.assertRegex(self.lines[i], r'\$T --limit \d+ ')            # run_timed 시간 제한
+            self.assertRegex(self.lines[i], r'\|\| echo "⚠️ ')
+
+    def test_build_events_after_gig_collection_and_venue_xref(self):
+        b = self._one("scripts/build_events.py")
+        self.assertLess(self._one("scripts/collect_gigs.py"), b)           # 그날 공연 원본을 읽음
+        self.assertLess(self._one("scripts/collect_moss.py"), b)
+        self.assertLess(self._one("scripts/venue_xref.py"), b)             # 공연장 연결표를 새로 만든 뒤
+        self.assertRegex(self.lines[b], r'\|\| echo "⚠️ ')
+
+
 if __name__ == "__main__":
     unittest.main()
