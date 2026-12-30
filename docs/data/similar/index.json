@@ -1,0 +1,20 @@
+{
+ "model": "implicit ALS (bm25)",
+ "as_of": "2026-12-30",
+ "factors": 64,
+ "iterations": 20,
+ "regularization": 0.01,
+ "neighbors": 30,
+ "min_team_contexts": 2,
+ "contexts": {
+  "event": 10767,
+  "festival": 70,
+  "article": 2013,
+  "label": 392,
+  "agency": 444
+ },
+ "matrix_teams": 14510,
+ "teams": 6203,
+ "shards": 256,
+ "shard_rule": "팀 키(UTF-8)의 sha1 16진수 앞 2글자 → <2글자>.json"
+}

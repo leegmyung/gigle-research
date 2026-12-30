@@ -116,5 +116,34 @@ class DailyRunEventsTest(unittest.TestCase):
         self.assertRegex(self.lines[b], r'\|\| echo "⚠️ ')
 
 
+
+class DailyRunTasteTest(unittest.TestCase):
+    """취향 추천 1차(계획 ⑤): 이벤트 표를 만든 뒤 '비슷한 팀'(ALS)을 시간 제한 안에서 다시 계산한다."""
+
+    def setUp(self):
+        self.lines = SCRIPT.read_text(encoding="utf-8").splitlines()
+
+    def _one(self, needle):
+        hits = [i for i, line in enumerate(self.lines) if needle in line and not line.lstrip().startswith("#")]
+        self.assertEqual(len(hits), 1, f"{needle} 줄이 정확히 한 번 있어야 함")
+        return hits[0]
+
+    def test_insta_caption_dates_inside_aside_after_insta_before_build_events(self):
+        i = self._one("scripts/insta_caption_dates.py")
+        aside_if = self._one("command -v aside")
+        aside_else = next(j for j in range(aside_if, len(self.lines)) if self.lines[j].strip() == "else")
+        self.assertTrue(aside_if < i < aside_else)                         # aside 브라우저로 글을 연다
+        self.assertLess(self._one("scripts/collect_insta.py"), i)
+        self.assertLess(i, self._one("scripts/build_events.py"))           # 채운 날짜를 이벤트 표가 읽음
+        self.assertRegex(self.lines[i], r'\$T --limit \d+ ')
+        self.assertRegex(self.lines[i], r'\|\| echo "⚠️ ')
+
+    def test_taste_als_after_build_events_timed_and_failure_continues(self):
+        i = self._one("scripts/taste_als.py")
+        self.assertLess(self._one("scripts/build_events.py"), i)          # events.parquet 를 읽음
+        self.assertRegex(self.lines[i], r'\$T --limit \d+ ')
+        self.assertRegex(self.lines[i], r'\|\| echo "⚠️ ')
+
+
 if __name__ == "__main__":
     unittest.main()

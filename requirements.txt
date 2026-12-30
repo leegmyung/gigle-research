@@ -10,3 +10,7 @@ pytest>=7.0
 duckdb>=1.1
 # 선택: BigQuery 문법 변환 (scripts/sql_to_bigquery.py)
 sqlglot>=25
+# 취향 추천 1차 (scripts/taste_als.py, 매일 실행) — implicit 이 scipy 를 함께 설치
+implicit>=0.7
+# 선택: 추천 평가의 item2vec 비교 (scripts/recommend_eval.py)
+gensim>=4.3

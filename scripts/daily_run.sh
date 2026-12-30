@@ -58,6 +58,7 @@ if command -v aside >/dev/null 2>&1; then
   [ "$(TZ=Asia/Seoul date +%d)" = 01 ] && { "$PY" scripts/collect_moonlight_walk.py --pages 2 || echo "⚠️ 천안 달빛산책 블로그 실패"; }   # 매달 1일 (aside, 약 5초)
   $T --limit 1800 --skip-after 22:30 insta "$PY" scripts/collect_insta.py || echo "⚠️ 인스타 매거진 수집 실패"   # 가장 오래 걸려서 aside 묶음 끝쪽 (길어져도 다른 수집이 안 밀리게, 바로 뒤 새 태그 프로필만)
   "$PY" scripts/collect_ig_artists.py --limit 100 || echo "⚠️ 인스타 아티스트 프로필(새로 태그된 계정) 수집 실패"   # 그날 인스타 글에 새로 태그된 계정, 하루 100개(차단 위험 관리)
+  $T --limit 600 --skip-after 22:40 insta_caption_dates "$PY" scripts/insta_caption_dates.py || echo "⚠️ 인스타 라인업 글 공연 날짜 보강 실패"   # 날짜 없는 공연장 라인업 글을 다시 열어 캡션 전체에서 날짜 (하루 60개, 약 3분) → build_events 가 읽음
 else
   echo "⚠️ aside 명령이 없어 공연·인스타·음원 플랫폼 수집을 건너뜀"
 fi
@@ -81,6 +82,7 @@ case "$(TZ=Asia/Seoul date +%m)" in 12|01) "$PY" scripts/collect_year_end_rookie
 "$PY" scripts/artist_xref.py --load-pg || echo "⚠️ 아티스트 연결표(같은 팀 다른 표기) 갱신 실패"
 "$PY" scripts/venue_xref.py --load-pg || echo "⚠️ 공연장 연결표 갱신 실패"
 "$PY" scripts/build_events.py || echo "⚠️ 공연·파티 한 줄 표(events.parquet) 실패"   # 공연 원본+인스타 라인업+파티 원본 → 겹침 합치기 (docs/events_schema.md), 약 5초
+$T --limit 300 taste_als "$PY" scripts/taste_als.py || echo "⚠️ 비슷한 팀(ALS) 계산 실패"   # 이벤트 표 뒤: 팀 × (출연·페스티벌·기사·레이블·소속사) → docs/data/similar/ (약 6초)
 "$PY" scripts/build_dashboard_data.py || echo "⚠️ 데이터 대시보드 갱신 일부 실패"
 "$PY" scripts/run_pg_queries.py || echo "⚠️ SQL 결과 문서 일부 실패"
 "$PY" scripts/collect_artist_images.py || echo "⚠️ 아티스트 사진 수집 일부 실패"

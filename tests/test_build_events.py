@@ -204,6 +204,20 @@ class WriteOutputsTest(unittest.TestCase):
             self.assertEqual(n, (1, 1))
 
 
+class InstaCaptionDatesTest(unittest.TestCase):
+    def test_read_insta_rows_fills_blank_dates_from_state(self):
+        cols = ["collected_at", "source", "outlet", "published_at", "title", "url", "artist_text", "pick_label",
+                "artist_handle", "event_date", "venue_text"]
+        with tempfile.TemporaryDirectory() as d:
+            with open(Path(d) / "raw_press_2026-11-27_instagram.csv", "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, cols)
+                w.writeheader()
+                w.writerow({"url": "u1", "pick_label": "venue_lineup", "event_date": "", "artist_text": "a"})
+                w.writerow({"url": "u2", "pick_label": "venue_lineup", "event_date": "", "artist_text": "b"})
+            rows = be.read_insta_rows(Path(d), {"u1": {"event_date": "2026-12-05", "checked": "2026-12-30"}})
+            self.assertEqual([r["event_date"] for r in rows], ["2026-12-05", ""])
+
+
 class ReadRawTest(unittest.TestCase):
     def test_reads_gig_csv_and_event_jsonl(self):
         with tempfile.TemporaryDirectory() as d:

@@ -5,7 +5,8 @@
 
 읽는 것 (모두 data/raw/, 커밋 안 함)
 - raw_kr_gig_*.csv: 인디고·인디스트릿·KOPIS·상상마당·지역·페스티벌 공연 원본 (한 줄 = 공연 하나의 출연 팀 하나)
-- raw_press_*.csv 의 pick_label = venue_lineup: 공연장 인스타 라인업 공지 (event_date 가 있는 것)
+- raw_press_*.csv 의 pick_label = venue_lineup: 공연장 인스타 라인업 공지 (event_date 가 있는 것 —
+  빈 날짜는 state/insta_caption_dates.json(insta_caption_dates.py, 글을 다시 열어 캡션 전체에서 뽑은 날짜)으로 채움)
 - raw_kr_event_*.jsonl: 파티 수집기(collect_moss.py · collect_visla_parties.py)가 공통 형식으로 쓴 원본
 - state/venue_xref.json (공연장 표기 → 대표 이름), state/artist_xref.json (팀 표기·인스타 계정 → 팀 키)
 - docs/lab/data/signals.csv: 공연 갈래 신호가 이벤트 표에 얼마나 들어왔는지 맞춰 보는 데만 쓴다
@@ -32,6 +33,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 import event_schema as es
+import insta_caption_dates as icd
 import venue_xref as vx
 from artist_xref import load_xref
 
@@ -76,12 +78,13 @@ def read_gig_rows(raw_dir: Path = RAW_DIR) -> list:
     return rows
 
 
-def read_insta_rows(raw_dir: Path = RAW_DIR) -> list:
+def read_insta_rows(raw_dir: Path = RAW_DIR, caption_dates: Optional[dict] = None) -> list:
+    """공연장 인스타 라인업 행. caption_dates(insta_caption_dates 상태)를 주면 날짜 없는 행을 캡션 전체에서 뽑은 날짜로 채운다."""
     rows: list = []
     for path in sorted(glob.glob(str(Path(raw_dir) / "raw_press_*.csv"))):
         with open(path, encoding="utf-8", newline="") as f:
             rows.extend(r for r in csv.DictReader(f) if r.get("pick_label") == "venue_lineup")
-    return rows
+    return icd.fill_dates(rows, caption_dates) if caption_dates else rows
 
 
 def _new_candidate(source: str, source_id: str, title: str, day: str, venue_text: str, matcher) -> dict:
@@ -378,7 +381,7 @@ def build(raw_dir: Path, today: str, days: int) -> tuple:
     matcher = es.VenueMatcher.load(raw_dir / "state" / "venue_xref.json")
     index = load_xref(raw_dir / "state" / "artist_xref.json")
     cands = (gig_candidates(read_gig_rows(raw_dir), matcher, lambda n: es.team_key(n, index))
-             + insta_candidates(read_insta_rows(raw_dir), matcher, index.get("by_handle") or {}, lambda n: es.team_key(n, index))
+             + insta_candidates(read_insta_rows(raw_dir, icd.load_state(raw_dir / "state" / "insta_caption_dates.json")), matcher, index.get("by_handle") or {}, lambda n: es.team_key(n, index))
              + party_candidates(es.read_raw_events(raw_dir), matcher))
     events = merge_candidates(cands)
     start, end = _window(today, days)
