@@ -1,5 +1,7 @@
 # 문서 색인 (docs/INDEX.md)
 
+> **새 앱 소개(2026-12-30):** [기글 공연 찾기 — 무엇을 하는 앱인지 · 데이터 출처와 공연 수 · 취향 추천 · 쓴 오픈소스 · 아직 약한 곳](gigs_overview_2026-12-30.md) · [앱 바로 보기](https://leegmyung.github.io/gigle-research/gigs/)
+
 > **방향 전환(2026-12-30):** [공연·파티 찾기 계획](pivot_plan_2026-12-30.md)
 
 > 다음 계획: [A&R 관계도 계획 (2026-12-01)](ar_network_plan_2026-12-01.md)

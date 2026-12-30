@@ -19,3 +19,9 @@
 
 /* '대형·공공 공연도 보기' 칸 */
 .gig-major { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+
+/* 사용 안내 3단계 */
+.gig-steps { list-style: decimal; padding-left: 1.4rem; display: grid; gap: 0.9rem; margin: 1rem 0 1.5rem; }
+
+/* 다크 모드에서 체크 칸이 흰 상자로 뜨지 않게 */
+:root.dark .gig-major input { color-scheme: dark; }

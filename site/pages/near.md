@@ -61,6 +61,7 @@ sidebar_position: 2
 		pickArea(name);
 	}
 
+	const NEAR_KM = 10; // 이보다 멀면 '가까운 공연 없음' 안내
 	$: nearby = sortByDistance(upcoming, origin);
 	$: origin = $nearOrigin;
 	// 위치가 바뀌면 지도를 다시 그려 그 위치를 가운데로 둬요
@@ -143,6 +144,9 @@ group by all
 
 {#if origin}
 	<h3 class="markdown">{origin.label}에서 가까운 공연</h3>
+	{#if nearby.length > 0 && nearby[0].km > NEAR_KM}
+		<p class="text-sm text-base-content-muted">{NEAR_KM}km 안에는 30일 동안 잡힌 공연이 없어서, 가장 가까운 곳({Math.round(nearby[0].km)}km)부터 보여 드려요.</p>
+	{/if}
 	<EventList events={nearby} teams={upcoming_teams} limit={40} empty="30일 안에 가까운 공연이 없어요." />
 {:else}
 	<p class="gig-empty text-base-content-muted">위치를 허락하거나 동네를 고르면 가까운 공연을 거리순으로 보여 드려요.</p>

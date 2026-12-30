@@ -46,7 +46,7 @@ from gigs.event_teams t
 where t.event_id in (select event_id from ${week_events})
 ```
 
-국내 인디·마이너 씬 공연과 파티를 모아 보여 드려요. 기본은 인디 공연장 공연만이고, 큰 공연장·공공 공연장 공연도 보려면 '대형·공공 공연도 보기'를 켜 주세요. 공연장이나 팀 이름을 누르면 자세히 볼 수 있어요.
+국내 인디·마이너 씬 공연과 파티를 모아 보여 드려요. 기본은 인디 공연장 공연만이고, 큰 공연장·공공 공연장 공연도 보려면 '대형·공공 공연도 보기'를 켜 주세요. 공연장이나 팀 이름을 누르면 자세히 볼 수 있어요. 처음이면 [이렇게 써요](/guide)를 봐 주세요.
 
 <div class="gig-tools">
 	<div role="group" aria-label="기간" class="flex gap-2">
