@@ -2,6 +2,8 @@
 
 > 공연·선정·발매·매체 소개 데이터를 매일 모아, 나중에 신인상·주요 신인 프로그램(정답)을 받을 팀을 **미리** 골라낼 수 있는지 SQL로 검증하는 프로젝트입니다.
 
+**공연 찾기 → [/gigs/](https://leegmyung.github.io/gigle-research/gigs/)** — 국내 인디 공연·파티를 이번 주·내 근처·내 취향으로 찾는 새 앱 (만드는 법: [site/README.md](site/README.md))
+
 **바로 보기** · [진행판](https://leegmyung.github.io/gigle-research/) · [앱(대시보드)](https://leegmyung.github.io/gigle-research/dashboard.html) · [SQL 결과](docs/sql/README.md) · [방법론](docs/methods.md) · [용어집](docs/glossary.md)
 
 > **현재 규모·성적 (2026-11-29 최종 적재)** · 신호 **<!--score:signals-->118,291<!--/score-->행** · 팀 **<!--score:teams-->31,074<!--/score-->팀** · 공연장 **1,142곳** · 정답 **<!--score:outcomes-->1,380<!--/score-->행**(773팀, 계산 대상 419팀) · 성적(v3 AUC) **수상·선정 <!--score:award_v2-->0.857<!--/score--> / 페스티벌 <!--score:festival_v2-->0.908<!--/score-->** · 확대 검증(기준일 10개) **<!--score:expand_all10-->0.837<!--/score-->**(안 본 기준일 <!--score:expand_unseen4-->0.808<!--/score-->) · **기대 성능 0.80~0.85**

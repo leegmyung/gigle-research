@@ -34,7 +34,7 @@
 
 - 실은 범위: 지난 1년 + 앞으로. 2026-12-30 기준 공연 7,012 · 파티 232 (앞으로 공연 340 · 파티 17, 이번 주 공연 131 · 파티 8) · 공연×팀 19,816줄 · 팀 8,012 · 공연장 968 · 동네 177. 좌표가 붙은 공연 94%.
 - `venue_profiles.json`(2.6MB)을 DuckDB `json_each`로 풀면 메모리가 수 GB까지 올라가서 쓰지 않아요. 좌표는 작은 `venue_index.json`에서 가져와요. `initialize.sql`에 메모리 1GB·스레드 2 상한을 걸어 뒀어요.
-- **인디 기본값** (`src_event_scene.is_indie`): `venue_profiles.json`에서 `scene·tier·map_only·type` 칸만 지도형(`MAP`)으로 읽어요(0.2초, 메모리 약 110MB). 인디 = 공연장 scene이 indie, 지도 전용(`map_only`: kopis_major 등) 아님, 체급 XL 아님, 'KOPIS에만 올라온 홀·극장 공연'(구민회관·예술의전당류) 아님. 공연장 프로필이 없는 곳도 기본 보기에서 빠져요. 2026-12-30 기준 앞으로 공연 357건 중 인디 149건, 이번 주 131 → 87건. '대형·공공 공연도 보기'는 세 화면이 같은 값을 쓰고 이 브라우저에 기억해요(`gigle.showMajor`).
+- **인디 기본값** (`src_event_scene.is_indie`): '공연장이 인디인가'로만 정하고 출처(KOPIS 등)는 보지 않아요. `venue_profiles.json`에서 `scene·tier·map_only·type·display_name` 칸만 지도형(`MAP`)으로 읽어요(0.2초, 메모리 약 110MB). 숨김(대형·공공) = 체급 XL · `map_only` kopis_major · 이름이 공공 회관·대형 시설(문화회관·예술의전당·아트센터·체육관·아레나·컨벤션 등, 라이브클럽·카페 종류는 예외). 그 밖에 프로필이 있으면 scene이 indie이거나 종류가 라이브클럽·카페·창작공간일 때 인디(주류 공연장은 숨김), 프로필이 없으면 포함. 2026-12-30 기준 이번 주 공연 131건 중 92건(롤링홀·구름아래소극장 포함). '대형·공공 공연도 보기'는 세 화면이 같은 값을 쓰고 이 브라우저에 기억해요(`gigle.showMajor`).
 - **비슷한 팀**: `scripts/taste_als.py`가 만든 `docs/data/similar/<팀 키 sha1 앞 2글자>.json`(ALS 이웃 30)을 화면이 필요한 조각만 받아요(`components/similar.js`). 앱 빌드에는 넣지 않고 Pages의 `/gigle-research/data/similar/`에서 읽어요. 받기 실패하면 화면에 안내가 떠요.
 - 빈 날짜는 브라우저 DuckDB에서 1970-01-01로 바뀌어 와요. 날짜가 있는지는 SQL에서 `(칸 is not null) as has_...`로 따로 받아 써요.
 - 라인업 중 아직 팀과 이어지지 않은 인스타 계정(`@...`)은 링크 없이 회색 글씨로 보여요.

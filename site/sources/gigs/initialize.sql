@@ -49,27 +49,33 @@ WHERE coalesce(e.venue_key, '') <> '';
 CREATE OR REPLACE VIEW src_venue_scene AS
 SELECT unnest(map_keys(venues)) AS venue, unnest(map_values(venues)) AS p
 FROM read_json('../docs/lab/data/venue_profiles.json',
-               columns = {venues: 'MAP(VARCHAR, STRUCT(scene VARCHAR, tier VARCHAR, map_only VARCHAR, type VARCHAR))'},
+               columns = {venues: 'MAP(VARCHAR, STRUCT(scene VARCHAR, tier VARCHAR, map_only VARCHAR, type VARCHAR, display_name VARCHAR))'},
                maximum_object_size = 67108864);
 
--- 인디 공연인지 (앱 기본 보기). 기준:
---   공연장 scene = indie 이고, 지도 전용(map_only: kopis_major 등)이 아니고, 체급 XL 이 아니며,
---   'KOPIS에만 올라온 홀·극장 공연'(구민회관·예술의전당류 공공 공연)이 아닐 것.
---   체급 L(롤링홀·무신사개러지 등)도 인디 출처(인디고·인디스트릿·인스타)로 잡힌 공연은 인디로 봐요.
---   공연장 프로필이 없는 곳은 모르니 기본 보기에서 빼요('대형·공공 공연도 보기'에서 보임).
+-- 인디 공연인지 (앱 기본 보기). '공연장이 인디인가'로만 정하고, 출처(KOPIS 등)는 보지 않아요.
+--   숨김(대형·공공): 체급 XL · map_only = kopis_major · 이름이 공공 회관·대형 시설(아래 규칙)
+--   프로필이 있는 곳: scene = indie 이거나 종류가 라이브클럽·카페·창작공간이면 인디, 아니면(주류 공연장) 숨김
+--   프로필이 없는 곳: 이름 규칙에 걸리는 대형·공공만 숨기고 나머지는 포함
 CREATE OR REPLACE VIEW src_event_scene AS
 WITH ev AS (
-    SELECT event_id, any_value(venue) AS venue,
-           bool_and(source = 'kopis') AS kopis_only
+    SELECT event_id, any_value(venue) AS venue, any_value(venue_name) AS venue_name
     FROM src_event_rows GROUP BY event_id
+),
+judged AS (
+    SELECT ev.event_id, s.p AS p,
+           regexp_matches(concat_ws(' ', ev.venue, ev.venue_name, s.p.display_name),
+               '문화회관|예술회관|문화예술회관|예술의전당|문화의전당|아트센터|문화센터|아트피아|국악당|아트홀 .*대극장|대극장|대공연장|체육관|아레나|경기장|컨벤션|돔|DOME|벡스코|킨텍스|엑스코|올림픽공원|올림픽홀|시민회관|구민회관|군민회관',
+               'i') AS public_or_big_name
+    FROM ev LEFT JOIN src_venue_scene s USING (venue)
 )
-SELECT ev.event_id,
-       coalesce(s.p.scene = 'indie'
-                AND s.p.map_only IS NULL
-                AND coalesce(s.p.tier, '?') <> 'XL'
-                AND NOT (ev.kopis_only AND coalesce(s.p.type, '') IN ('hall', 'theater')),
-                false) AS is_indie
-FROM ev LEFT JOIN src_venue_scene s USING (venue);
+SELECT event_id,
+       CASE
+           WHEN coalesce(p.tier, '') = 'XL' OR coalesce(p.map_only, '') = 'kopis_major' THEN false
+           WHEN public_or_big_name AND coalesce(p.type, '') NOT IN ('live_club', 'cafe', 'creation_center') THEN false
+           WHEN p IS NULL THEN true
+           ELSE coalesce(p.scene = 'indie' OR p.type IN ('live_club', 'cafe', 'creation_center'), false)
+       END AS is_indie
+FROM judged;
 
 -- 팀 이름·장르
 CREATE OR REPLACE VIEW src_teams AS

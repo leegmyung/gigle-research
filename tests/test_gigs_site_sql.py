@@ -49,6 +49,11 @@ def _write_events_parquet(path):
         ("e3", "공연", "옛 공연", _d(-800), None, "홀2", "", ["c"], None, ["kopis"]),  # 1년 넘음 → 빠짐
         ("e4", "파티", "파티 밤", _d(4), "23:00", "클럽1", "클럽 하나", [], None, ["moss"]),  # 출연 팀 없음
         ("e5", "공연", "장소 모름", _d(5), None, "", "", ["a"], None, ["indiego"]),  # 공연장 없음 → 빠짐
+        # 인디 판정용: 프로필 없는 공공 회관(이름 규칙으로 숨김) · 프로필 없는 작은 곳(포함) · 주류 공연장 · XL 인디
+        ("e6", "공연", "송년 음악회", _d(3), None, "구리문화예술회관 대공연장", "", [], None, ["kopis"]),
+        ("e7", "공연", "새 클럽 공연", _d(3), None, "새클럽", "", [], None, ["instagram"]),
+        ("e8", "공연", "주류 공연", _d(3), None, "큰홀", "", [], None, ["kopis"]),
+        ("e9", "공연", "큰 인디", _d(3), None, "인디돔", "", [], None, ["kopis"]),
     ]
     con.executemany("INSERT INTO ev VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
     con.execute(f"COPY ev TO '{path}' (FORMAT parquet)")
@@ -72,10 +77,12 @@ def make_fixture(base):
     _write_csv(data / "venue_districts.csv",
                ["venue", "sido", "district_code", "district"],
                [["클럽1", "서울", "11440", "마포구"], ["홀2", "부산", "26290", "남구"]])
-    # 홀2 는 scene=indie 라도 'KOPIS에만 올라온 홀 공연'이라 기본 보기(인디)에서 빠져야 한다
+    # 공연장이 인디인가로만 판정: 홀2 는 KOPIS에만 올라왔어도 인디 공연장이라 포함, 큰홀(주류)·인디돔(XL)은 숨김
     (data / "venue_profiles.json").write_text(json.dumps({
         "venues": {"클럽1": {"scene": "indie", "tier": "S", "map_only": None, "type": "live_club", "extra": [1]},
                    "홀2": {"scene": "indie", "tier": "M", "map_only": None, "type": "hall"},
+                   "큰홀": {"scene": "mainstream", "tier": "L", "map_only": None, "type": "hall"},
+                   "인디돔": {"scene": "indie", "tier": "XL", "map_only": None, "type": "hall"},
                    "아레나": {"scene": "mainstream", "tier": "XL", "map_only": "kopis_major", "type": "arena"}},
     }, ensure_ascii=False), encoding="utf-8")
 
@@ -105,7 +112,7 @@ class GigsSiteSqlTest(unittest.TestCase):
 
     def test_events_one_row_per_event(self):
         rows = {r["event_id"]: r for r in self.run_source("events")}
-        self.assertEqual(set(rows), {"e1", "e2", "e4"})  # 1년 넘은 것·공연장 없는 것 빠짐
+        self.assertEqual(set(rows), {"e1", "e2", "e4", "e6", "e7", "e8", "e9"})  # 1년 넘은 것·공연장 없는 것 빠짐
         club = rows["e1"]
         self.assertEqual(club["team_count"], 2)
         self.assertEqual(club["lineup"], "b · 에이")
@@ -128,7 +135,7 @@ class GigsSiteSqlTest(unittest.TestCase):
     def test_event_teams_match_events(self):
         ev = {r["event_id"] for r in self.run_source("events")}
         et = self.run_source("event_teams")
-        self.assertEqual(ev - {r["event_id"] for r in et}, {"e4"})  # 팀 없는 파티는 팀 줄이 없음
+        self.assertEqual(ev - {r["event_id"] for r in et}, {"e4", "e6", "e7", "e8", "e9"})  # 출연 팀 없는 공연은 팀 줄이 없음
         self.assertEqual(sorted(r["team_key"] for r in et), ["a", "b", "c"])
 
     def test_teams_only_recent_with_next_and_last(self):
@@ -147,13 +154,15 @@ class GigsSiteSqlTest(unittest.TestCase):
         areas = self.run_source("areas")
         self.assertEqual({a["area"] for a in areas}, {"서울 마포구", "부산 남구"})
 
-    def test_indie_flag_drops_public_hall_kopis_only(self):
+    def test_indie_flag_is_about_the_venue_not_the_source(self):
         ev = {r["event_id"]: r["is_indie"] for r in self.run_source("events")}
-        self.assertEqual(ev, {"e1": True, "e4": True, "e2": False})
+        self.assertEqual(ev, {"e1": True, "e4": True, "e2": True,  # KOPIS에만 올라온 인디 공연장 공연도 포함
+                              "e6": False, "e7": True, "e8": False, "e9": False})
         venues = {r["venue_key"]: r["is_indie"] for r in self.run_source("venues")}
-        self.assertEqual(venues, {"클럽1": True, "홀2": False})
+        self.assertEqual(venues["홀2"], True)
+        self.assertEqual(venues["구리문화예술회관 대공연장"], False)
         et = {r["event_id"]: r["is_indie"] for r in self.run_source("event_teams")}
-        self.assertEqual(et, {"e1": True, "e2": False})
+        self.assertEqual(et, {"e1": True, "e2": True})
 
 
 if __name__ == "__main__":
