@@ -12,6 +12,12 @@
 - 사용자 지시(2026-11-28 02시): 안티그래비티는 사용량 한도 — 당분간 Claude 작업자만 쓰기. 앱 일도 Claude 작업자에게. 안티그래비티는 한도가 풀렸는지(worker-read 출력에 'Usage Limit Reached'·리셋 시간) 확인하고 풀리면 다시 일 주기.
 
 
+**2026-12-30 밤 — 공연 찾기 1차판 완료 (재개 시 이것부터)**
+- 새 앱 https://leegmyung.github.io/gigle-research/gigs/ (site/ Evidence → docs/gigs, `cd site && npm run build:pages`). 화면: 이번 주·내 근처·아티스트·공연장·내 취향·이렇게 써요. 소개 docs/gigs_overview_2026-12-30.md.
+- 데이터: events.parquet(build_events, 매일), 모스·비슬라·RA(aside 필요, 첫 실행 미확인)·ticket_links(매일 900건), 취향 추천 taste_als(implicit ALS, docs/data/similar/, 평가 docs/recommend_eval_2026-12-30.md).
+- 연구판(docs/dashboard.html)은 멈춤. 12-01 미완성 작업은 git stash@{0}에 보관.
+- 남은 것: Aside 켜서 RA·인스타 캡션 날짜 첫 실행 확인, @계정 공연장 짝(venue_xref), Evidence 메뉴 영어 글자, 파티 출처 늘리기(TIXX 주소 사용자 확인), 그다음 팔로우·알림·'취향 비슷한 사람'.
+
 **2026-12-30 방향 전환 (재개 시 이것부터)**
 - 사용자: 신인 발굴 점수는 멈추고, 국내 인디·마이너 씬 '공연·파티 찾기'(좋아하는 아티스트 공연·내 근처·내 취향, 이태원·해방촌 파티 포함)로. 오픈소스(별 수 검증) 바탕으로.
 - 계획: docs/pivot_plan_2026-12-30.md — Evidence 대시보드·implicit ALS 추천·city-scrapers식 수집, 약 3주. 사용자 확인 대기 4가지(모스가 맞나·Evidence/Superset·새 앱 따로·내 근처 방식).
