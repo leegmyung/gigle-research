@@ -1,13 +1,13 @@
 {
- "today": "2026-12-30",
- "generated": "2026-12-30T22:15+09:00",
- "summary": "통과 25 · 경고 3 · 실패 1",
+ "today": "2027-01-01",
+ "generated": "2027-01-01T15:48+09:00",
+ "summary": "통과 25 · 경고 2 · 실패 2",
  "checks": [
   {
    "key": "meta_fresh",
    "name": "랩 데이터 갱신 시각",
    "rule": "1일 넘게 안 바뀌면 실패",
-   "value": "2026-12-30 22:13 (0일 전)",
+   "value": "2027-01-01 15:46 (0일 전)",
    "status": "pass",
    "fix": "daily_run.sh의 export_lab_data.py 줄이 실패했는지 records/daily_run.log 확인",
    "details": []
@@ -25,7 +25,7 @@
    "key": "row_change",
    "name": "전날 대비 행 수",
    "rule": "어제 20행 이상인 표가 30% 넘게 줄면 실패, 50% 넘게 늘면 경고",
-   "value": "변화: signals 128,119→128,150, teams 33,267→33,280, videos 12,563→12,602, images 811→809, players 4,271→4,280",
+   "value": "변화: signals 128,150→128,232, teams 33,280→33,297, links 33,408→33,447, videos 12,602→12,609, images 809→1,177, players 4,280→4,305",
    "status": "pass",
    "fix": "줄었으면 그날 수집·적재 로그 확인(수집 실패·연결표 오류), 늘었으면 같은 행이 두 번 들어갔는지 확인",
    "details": []
@@ -34,7 +34,7 @@
    "key": "collect_fresh",
    "name": "출처별 마지막 수집",
    "rule": "성공 수집이 2일 넘으면 경고, 7일 넘으면 실패",
-   "value": "출처 37개 중 오래된 것 9개: superrookie(raw_kr_selection) 33일, weiv(raw_press) 32일, the(raw_press) 31일, pages(raw_outcome) 31일, manual(raw_outcome) 31일, hello(raw_kr_selection) 31일, festival(raw_kr_gig) 31일, contests(raw_kr_selection) 31일 외 1 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
+   "value": "출처 39개 중 오래된 것 15개: superrookie(raw_kr_selection) 35일, weiv(raw_press) 34일, the(raw_press) 33일, pages(raw_outcome) 33일, manual(raw_outcome) 33일, hello(raw_kr_selection) 33일, festival(raw_kr_gig) 33일, contests(raw_kr_selection) 33일 외 7 · 한 번만 받은 출처 2개는 뺌(dmz(raw_kr_selection), sangsangmadang(raw_kr_selection))",
    "status": "fail",
    "fix": "records/daily_run.log에서 그 출처 줄의 ⚠️를 찾아 수집기를 직접 다시 돌려 본다",
    "details": []
@@ -43,8 +43,8 @@
    "key": "signal_recency",
    "name": "출처별 가장 최근 신호",
    "rule": "공연·발매·큐레이션 출처의 오늘 이전 마지막 신호가 14일 넘으면 경고, 45일 넘거나 없으면 실패 (선정·지원은 제외)",
-   "value": "출처 21개 중 오래된 것 3개: 큐레이션:weiv 44일, 큐레이션:hiphople 21일, 공연:regional 18일",
-   "status": "warn",
+   "value": "출처 21개 중 오래된 것 2개: 큐레이션:weiv 46일, 큐레이션:hiphople 23일",
+   "status": "fail",
    "fix": "그 출처 수집기가 새 글을 못 읽는지(사이트 구조 변경) 확인한다 — 원래 드물게 올리는 곳이면 기준에서 뺀다",
    "details": []
   },
@@ -61,7 +61,7 @@
    "key": "orphan_signals",
    "name": "신호의 팀이 팀 표에 있나",
    "rule": "제외 목록 팀 말고 팀 표에 없는 신호가 있으면 실패",
-   "value": "없는 팀 신호 0건 / 128,150건 (제외 목록 팀 신호 606건은 정상)",
+   "value": "없는 팀 신호 0건 / 128,232건 (제외 목록 팀 신호 606건은 정상)",
    "status": "pass",
    "fix": "export_lab_data.py의 signals·teams 쿼리가 같은 sig 조건을 쓰는지 확인 (한쪽만 거르면 생김)",
    "details": []
@@ -70,7 +70,7 @@
    "key": "orphan_side",
    "name": "링크·사진·영상의 팀이 팀 표에 있나",
    "rule": "표마다 팀 표에 없는 팀 비율이 15% 넘으면 경고",
-   "value": "links 567/33,408 (1.7%) · images 39/809 (4.8%) · videos 601/12,602 (4.8%)",
+   "value": "links 568/33,447 (1.7%) · images 57/1,177 (4.8%) · videos 601/12,609 (4.8%)",
    "status": "pass",
    "fix": "신호 없이 프로필만 받은 팀(멜론 보강 명단)인지, 팀 키 표기가 달라 못 이은 것인지 몇 개 열어 본다",
    "details": []
@@ -316,7 +316,7 @@
    "key": "genre",
    "name": "장르 미분류",
    "rule": "프로필 있는 팀 중 장르 빈칸이 20% 넘으면 경고, 60% 넘으면 실패",
-   "value": "프로필 팀 573/9,265 (6.2%) · 전체 팀 54.7%",
+   "value": "프로필 팀 575/9,273 (6.2%) · 전체 팀 54.7%",
    "status": "pass",
    "fix": "build_dashboard_data._infer_genres의 장르 이름표에 새 표기(멜론·스포티파이 장르)를 추가한다",
    "details": []
@@ -325,7 +325,7 @@
    "key": "first_release",
    "name": "첫 발매일 보유율",
    "rule": "프로필 있는 팀 중 첫 발매일이 있는 비율이 90% 밑이면 경고, 70% 밑이면 실패",
-   "value": "프로필 팀 8966/9,265 (96.8%) · 전체 팀 27.1%",
+   "value": "프로필 팀 8973/9,273 (96.8%) · 전체 팀 27.1%",
    "status": "pass",
    "fix": "멜론·스포티파이 프로필 수집기가 발매일을 못 읽는지(페이지 구조 변경) 확인한다",
    "details": []
@@ -334,7 +334,7 @@
    "key": "url_shapes",
    "name": "링크·사진 주소 모양",
    "rule": "https가 아니거나 플랫폼 주소가 아니면 이상 — 하나라도 있으면 경고, 2% 넘으면 실패 (주소를 실제로 열어 보지는 않음)",
-   "value": "이상 0건 / 34,217건 (0.0%)",
+   "value": "이상 0건 / 34,624건 (0.0%)",
    "status": "pass",
    "fix": "export_lab_data._link_url·image_rows의 주소 규칙(URL_TEMPLATES·IMAGE_CACHE_HOSTS)을 확인",
    "details": []
@@ -352,7 +352,7 @@
    "key": "snapshot",
    "name": "점수 스냅샷",
    "rule": "오늘 스냅샷이 있어야 하고, 제외 목록 팀이나 팀 표에 없는 팀이 들어 있으면 경고",
-   "value": "2026-12-30 · 300팀",
+   "value": "2027-01-01 · 300팀",
    "status": "pass",
    "fix": "export_lab_data.py → lab_snapshot.py 순서로 다시 돌린다 (스냅샷이 옛 팀 표로 계산된 것)",
    "details": []
@@ -361,7 +361,7 @@
    "key": "extras",
    "name": "앱 보조 데이터 8개",
    "rule": "meta.json extras 목록에 다 있고, 파일이 있고 비어 있지 않아야 함 — 하나라도 빠지면 실패",
-   "value": "모두 있음 (갱신 2026-12-30 22:15)",
+   "value": "모두 있음 (갱신 2027-01-01 15:48)",
    "status": "pass",
    "fix": "daily_run.sh의 앱 보조 데이터 묶음(build_app_extras.sh)이 실패했는지 records/daily_run.log 확인 후 다시 돌린다",
    "details": []
@@ -370,7 +370,7 @@
    "key": "team_labels",
    "name": "팀 표 신인 확인·장르 확신도 분포",
    "rule": "newcomer_check·genre_confidence 칸에 정해진 값만 — 모르는 값이 있으면 경고 (분포는 참고)",
-   "value": "newcomer_check: first_seen 22,298 · verified 8,956 · kopis_only 1,473 · unverified 553 / genre_confidence: (빈칸) 18,203 · profile 10,127 · inferred 2,928 · inferred_low 1,279 · review 653 · press 90 — 모르는 값: review",
+   "value": "newcomer_check: first_seen 22,309 · verified 8,961 · kopis_only 1,474 · unverified 553 / genre_confidence: (빈칸) 18,208 · profile 10,137 · inferred 2,931 · inferred_low 1,281 · review 651 · press 89 — 모르는 값: review",
    "status": "warn",
    "fix": "export_lab_data.py의 newcomer_check·genre_confidence 값 목록과 data_checks.py NEWCOMER_CHECKS·GENRE_CONFIDENCES를 맞춘다",
    "details": []
@@ -379,7 +379,7 @@
    "key": "alerts",
    "name": "알림 날짜·중복",
    "rule": "공연·선정 기반 알림 말고는 미래 날짜면 경고, 어떤 알림도 365일 넘게 뒤면 경고, 같은 종류·팀·날짜가 두 번이면 경고",
-   "value": "알림 8건 · 이상한 미래 날짜 0건 · 중복 0건",
+   "value": "알림 31건 · 이상한 미래 날짜 0건 · 중복 0건",
    "status": "pass",
    "fix": "미래 날짜는 build_alerts.py의 날짜 고르기, 중복은 공연장 표기 차이('대구 제임스레코드'/'제임스레코드' 등)를 config/venue_aliases.json에 묶는다",
    "details": []
@@ -388,7 +388,7 @@
    "key": "venue_coverage",
    "name": "공연장 좌표·크기 보유율 (공연 밤 기준)",
    "rule": "좌표 85% 밑 경고·60% 밑 실패, 크기 70% 밑 경고·40% 밑 실패 ('공연장 미정' 제외)",
-   "value": "좌표 17,576/18,483 (95.1%) · 크기 14,952/18,483 (80.9%) — 크기 빠진 곳(밤 많은 순): 펫사운즈 341, 카페 아이다호 189, 고인물 125, 달빛산책 76, 벡스코 67, 제이에스아트홀&뮤직바 52, 킨텍스 42, 인피니티클럽 40 외 740",
+   "value": "좌표 17,599/18,506 (95.1%) · 크기 14,968/18,506 (80.9%) — 크기 빠진 곳(밤 많은 순): 펫사운즈 341, 카페 아이다호 189, 고인물 125, 달빛산책 83, 벡스코 67, 제이에스아트홀&뮤직바 52, 킨텍스 42, 인피니티클럽 40 외 740",
    "status": "pass",
    "fix": "공연 많은 공연장부터 config/venue_capacity.json(크기)·좌표 캐시를 채운다 — 아래 값의 '빠진 곳'부터",
    "details": []
@@ -397,7 +397,7 @@
    "key": "venue_master",
    "name": "공연장 목록(venues_kr) 짝 못 찾은 곳",
    "rule": "짝 없는 공연장의 공연 밤이 10% 넘으면 경고 ('공연장 미정'·기획/레이블/행사 인스타 계정·not_venue 이름 제외)",
-   "value": "165곳 · 공연 밤 527/18,226 (2.9%) · 공연장 아님 257밤 뺌 — 스케치홀 23, @djpy0 15, @sacrificing_everything 12, @shelterseoul_ 12, @wav_kr 12, @argaseoul 11, K-POP STAGE 11, @_www.pider.nxt 10 외 157",
+   "value": "165곳 · 공연 밤 527/18,249 (2.9%) · 공연장 아님 257밤 뺌 — 스케치홀 23, @djpy0 15, @sacrificing_everything 12, @shelterseoul_ 12, @wav_kr 12, @argaseoul 11, K-POP STAGE 11, @_www.pider.nxt 10 외 157",
    "status": "pass",
    "fix": "config/venues_kr.json에 공연장(aliases 포함)을 추가하거나, 인스타 계정명(@…)이면 공연장 연결표에 대표 이름으로 묶는다",
    "details": []
@@ -415,7 +415,7 @@
    "key": "pg_sync",
    "name": "DB 신호 수 = 랩 신호 수",
    "rule": "차이가 1% 넘으면 경고",
-   "value": "DB 128,150행 · 랩 128,150행",
+   "value": "DB 128,232행 · 랩 128,232행",
    "status": "pass",
    "fix": "적재(load_pg.py) 뒤 export_lab_data.py가 안 돌았거나 실패한 것 — 다시 돌린다",
    "details": []
@@ -433,7 +433,7 @@
    "key": "pg_no_artist",
    "name": "팀 이름·날짜 없는 신호",
    "rule": "합쳐서 1% 넘으면 경고 (랩에서 빠짐)",
-   "value": "팀 없음 23건 · 날짜 없음 0건 / 128,601건 (0.0%)",
+   "value": "팀 없음 23건 · 날짜 없음 0건 / 128,683건 (0.0%)",
    "status": "pass",
    "fix": "그 출처 수집기의 이름·날짜 읽기를 확인",
    "details": []

@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2027-01-01",
  "window_days": 90,
  "stats": {
   "all": {
-   "before_merge": 20905,
-   "after_merge": 18754,
-   "merged_events": 1826,
+   "before_merge": 20934,
+   "after_merge": 18778,
+   "merged_events": 1830,
    "by_source": {
     "indiego": {
      "candidates": 2029,
@@ -13,9 +13,9 @@
      "only_here": 849
     },
     "indistreet": {
-     "candidates": 10602,
-     "events": 10475,
-     "only_here": 9025
+     "candidates": 10608,
+     "events": 10481,
+     "only_here": 9031
     },
     "sangsangmadang": {
      "candidates": 569,
@@ -25,7 +25,7 @@
     "moss": {
      "candidates": 11,
      "events": 10,
-     "only_here": 9
+     "only_here": 8
     },
     "visla": {
      "candidates": 1,
@@ -33,9 +33,9 @@
      "only_here": 1
     },
     "regional": {
-     "candidates": 264,
-     "events": 264,
-     "only_here": 235
+     "candidates": 276,
+     "events": 276,
+     "only_here": 243
     },
     "festival": {
      "candidates": 127,
@@ -43,39 +43,39 @@
      "only_here": 126
     },
     "kopis": {
-     "candidates": 6484,
-     "events": 6453,
-     "only_here": 5859
+     "candidates": 6495,
+     "events": 6464,
+     "only_here": 5869
     },
     "instagram": {
      "candidates": 818,
      "events": 671,
-     "only_here": 562
+     "only_here": 558
     }
    },
    "kinds": {
-    "공연": 18353,
+    "공연": 18377,
     "파티": 401
    },
    "start_time_fill": 0.872,
-   "ticket_url_fill": 0.194,
-   "price_fill": 0.089,
+   "ticket_url_fill": 0.209,
+   "price_fill": 0.11,
    "venue_known": 0.979
   },
   "upcoming": {
-   "before_merge": 415,
-   "after_merge": 354,
-   "merged_events": 50,
+   "before_merge": 338,
+   "after_merge": 302,
+   "merged_events": 31,
    "by_source": {
     "indiego": {
-     "candidates": 53,
-     "events": 52,
-     "only_here": 19
+     "candidates": 31,
+     "events": 30,
+     "only_here": 13
     },
     "indistreet": {
-     "candidates": 72,
-     "events": 72,
-     "only_here": 29
+     "candidates": 44,
+     "events": 44,
+     "only_here": 20
     },
     "sangsangmadang": {
      "candidates": 2,
@@ -83,1829 +83,58 @@
      "only_here": 1
     },
     "moss": {
-     "candidates": 11,
-     "events": 10,
-     "only_here": 9
+     "candidates": 8,
+     "events": 8,
+     "only_here": 7
     },
-    "festival": {
+    "regional": {
      "candidates": 1,
      "events": 1,
-     "only_here": 1
+     "only_here": 0
     },
     "kopis": {
-     "candidates": 228,
-     "events": 228,
-     "only_here": 212
+     "candidates": 211,
+     "events": 211,
+     "only_here": 200
     },
     "instagram": {
-     "candidates": 48,
-     "events": 43,
-     "only_here": 37
+     "candidates": 41,
+     "events": 36,
+     "only_here": 33
     }
    },
    "kinds": {
-    "공연": 337,
-    "파티": 17
+    "공연": 292,
+    "파티": 10
    },
-   "start_time_fill": 0.661,
-   "ticket_url_fill": 0.822,
-   "price_fill": 0.749,
-   "venue_known": 0.994
+   "start_time_fill": 0.629,
+   "ticket_url_fill": 0.831,
+   "price_fill": 0.772,
+   "venue_known": 0.993
   },
   "gig_signal_coverage_last_90d": {
-   "signals": 12806,
-   "found": 9756,
-   "share": 0.762
+   "signals": 12846,
+   "found": 9819,
+   "share": 0.764
   },
   "dropped_team_keys": {
-   "keys": 50,
-   "mentions": 79
+   "keys": 51,
+   "mentions": 80
   }
  },
  "events": [
   {
-   "event_id": "ev_aee9a5e9f9a4",
-   "kind": "공연",
-   "title": "이상은 단독콘서트: 플레이리스트, 겨울",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "꿈의숲아트센터 퍼포먼스홀",
-   "venue_name": "꿈의숲아트센터 퍼포먼스홀",
-   "venue_known": true,
-   "lineup": [
-    "이상은"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004866",
-   "price": "99,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306721"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_86a84a3cde79",
-   "kind": "공연",
-   "title": "12월 잼세션",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "공상온도",
-   "venue_name": "공상온도",
-   "venue_known": true,
-   "lineup": [
-    "김영구트리오"
-   ],
-   "ticket_url": null,
-   "price": "12,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-30-12%EC%9B%94-%EC%9E%BC%EC%84%B8%EC%85%98-ts2g22c5747p049xb23cbdeg"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_f0242ca4e01c",
-   "kind": "공연",
-   "title": "박창근 장르 연말 콘서트: Good to See You [구리]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "구리아트홀 코스모스대극장",
-   "venue_name": "구리아트홀 코스모스대극장",
-   "venue_known": true,
-   "lineup": [
-    "박창근"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015887",
-   "price": "154,000원 / 132,000원 / 110,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305863"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_617a18f1968e",
-   "kind": "공연",
-   "title": "강승원의 송년 음악회",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "스트레인지 프룻",
-   "venue_name": "스트레인지 프룻",
-   "venue_known": true,
-   "lineup": [
-    "강승원"
-   ],
-   "ticket_url": null,
-   "price": "40,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-30-%EA%B0%95%EC%8A%B9%EC%9B%90%EC%9D%98-%EC%86%A1%EB%85%84-%EC%9D%8C%EC%95%85%ED%9A%8C-g5xgmx6fb1090q5ugnhjxqu5"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_1e39b5125684",
-   "kind": "공연",
-   "title": "SUPER! 수요콘서트, 라포엠: Epilogue [창원]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "315아트센터",
-   "venue_name": "315아트센터",
-   "venue_known": true,
-   "lineup": [
-    "유채훈"
-   ],
-   "ticket_url": "https://booking.naver.com/booking/12/bizes/1776666",
-   "price": "50,000원 / 40,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306209"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_5f4bd375c95d",
-   "kind": "공연",
-   "title": "보내고~ 만나고~ 새로 짓는",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "Club 빵",
-   "venue_name": "클럽 빵",
-   "venue_known": true,
-   "lineup": [
-    "장시우",
-    "오송희"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2406-%EB%B3%B4%EB%82%B4%EA%B3%A0-%EB%A7%8C%EB%82%98%EA%B3%A0-%EC%83%88%EB%A1%9C-%EC%A7%93%EB%8A%94",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2406-%EB%B3%B4%EB%82%B4%EA%B3%A0-%EB%A7%8C%EB%82%98%EA%B3%A0-%EC%83%88%EB%A1%9C-%EC%A7%93%EB%8A%94"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_48878300168d",
-   "kind": "공연",
-   "title": "DSAC 문화나눔 프로젝트, 아모르 콘서트: DK (디셈버)",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "달서아트센터 청룡홀",
-   "venue_name": "달서아트센터 청룡홀",
-   "venue_known": true,
-   "lineup": [
-    "아모르"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67414",
-   "price": "50,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308008"
-   ],
-   "updated": "2026-12-02T21:01:56+09:00"
-  },
-  {
-   "event_id": "ev_df52d9ba1161",
-   "kind": "공연",
-   "title": "웅산 데뷔 30주년 콘서트: Here’s To Life [여주]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "세종국악당",
-   "venue_name": "세종국악당",
-   "venue_known": true,
-   "lineup": [
-    "웅산"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016746",
-   "price": "40,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307270"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_d62d93776839",
-   "kind": "공연",
-   "title": "아름다운 싱어송라이터 시리즈, 허회경 연말 콘서트: Winter, With Love",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "세종문화회관 세종S씨어터",
-   "venue_name": "세종문화회관 세종S씨어터",
-   "venue_known": true,
-   "lineup": [
-    "허회경"
-   ],
-   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214244",
-   "price": "99,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306258"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_46446dafa23f",
-   "kind": "공연",
-   "title": "수성르네상스 프로젝트, 젊은 예술가 리사이틀 Ⅷ. 베이시스트 이기욱 리사이틀 [대구]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "수성아트피아",
-   "venue_name": "수성아트피아",
-   "venue_known": true,
-   "lineup": [
-    "이기욱"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/63276",
-   "price": "10,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF293218"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_61d2f30d999c",
-   "kind": "공연",
-   "title": "아지트 17번지",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "언플러그드 라운지",
-   "venue_name": "언플러그드 라운지",
-   "venue_known": true,
-   "lineup": [
-    "스원",
-    "원니",
-    "@swonism.kr",
-    "@dl__tngus__"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2195-%EC%95%84%EC%A7%80%ED%8A%B8-17%EB%B2%88%EC%A7%80",
-   "price": null,
-   "sources": [
-    "indiego",
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2195-%EC%95%84%EC%A7%80%ED%8A%B8-17%EB%B2%88%EC%A7%80",
-    "https://www.instagram.com/unplugged.lounge/p/DgmbgRCk7_O/"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_3d710e80d137",
-   "kind": "공연",
-   "title": "One Last Doomsday! with 모스힐",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "오방가르드",
-   "venue_name": "오방가르드",
-   "venue_known": true,
-   "lineup": [
-    "모스힐"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2151-one-last-doomsday-with-%EB%AA%A8%EC%8A%A4%ED%9E%90",
-   "price": "10,000원",
-   "sources": [
-    "indiego",
-    "indistreet",
-    "kopis"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2151-one-last-doomsday-with-%EB%AA%A8%EC%8A%A4%ED%9E%90",
-    "https://indistreet.com/gigs/2026-12-30-one-last-doomsday-ieioglaut5xtt339ob3boknp",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308235"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_40624eee21e6",
-   "kind": "공연",
-   "title": "WINTER DRIVE: Old Songs, New Roads",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "오브레멘",
-   "venue_name": "오브레멘",
-   "venue_known": true,
-   "lineup": [
-    "김현철",
-    "이상민",
-    "서울재즈스탠다드",
-    "김민준",
-    "송하철",
-    "박제신"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67664",
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-30-winter-drive-old-songs-new-roads-r03l1hfz1tholuq3dwarnge1"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_e266eba279ca",
-   "kind": "공연",
-   "title": "집집 LIVE",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "우주정거장",
-   "venue_name": "우주정거장",
-   "venue_known": true,
-   "lineup": [
-    "둘째아들",
-    "오춘",
-    "66번지",
-    "3066번지",
-    "@2_jjae_adeul",
-    "@band_oh_chun"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2322-%EC%A7%91%EC%A7%91-live",
-   "price": "20,000원 / 25,000원",
-   "sources": [
-    "indiego",
-    "indistreet",
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2322-%EC%A7%91%EC%A7%91-live",
-    "https://indistreet.com/gigs/2026-12-30-%EC%A7%91%EC%A7%91%EB%9D%BC%EC%9D%B4%EB%B8%8C-f104-ayvx0sdg5zu6ksceih1pcd0d",
-    "https://www.instagram.com/spacestation2017/p/DhAd0N9GIF2/"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_3b9be6e35861",
-   "kind": "공연",
-   "title": "CLUB FREEBIRD LIVE",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "클럽 프리버드",
-   "venue_name": "프리버드",
-   "venue_known": true,
-   "lineup": [
-    "버스데이신드롬",
-    "오렌지섬",
-    "쿠란데",
-    "유랑"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2367-club-freebird-live",
-   "price": "25,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2367-club-freebird-live",
-    "https://indistreet.com/gigs/2026-12-30-club-freebird-live-e09yevgp0vwzp2ck7m5dycs0"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_f1c907a1a6b8",
-   "kind": "공연",
-   "title": "김현철 x 이상민 서울재즈 스탠다드: Winter Drive [포항]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "포항 오브레멘",
-   "venue_name": "포항 오브레멘",
-   "venue_known": true,
-   "lineup": [
-    "김현철",
-    "이상민",
-    "이상민서울재즈스탠다드"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67664",
-   "price": "135,000원 / 88,000원 / 55,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308953"
-   ],
-   "updated": "2026-12-15T21:02:01+09:00"
-  },
-  {
-   "event_id": "ev_fcb1d28c5d5d",
-   "kind": "공연",
-   "title": "JEONG EUNJI SOLO CONCERT: SUMMER, I: 다시, 여름 [서울 (앵콜) ]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "KBS아레나",
-   "venue_name": "KBS아레나",
-   "venue_known": true,
-   "lineup": [
-    "jeongeunjisolo"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67273",
-   "price": "154,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307901"
-   ],
-   "updated": "2026-12-01T21:02:02+09:00"
-  },
-  {
-   "event_id": "ev_68f23171eaf0",
-   "kind": "파티",
-   "title": "에이리언즈 연말 파티 part.1 [사랑 사랑 사랑]",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "에이리언즈",
-   "venue_name": "에이리언즈",
-   "venue_known": true,
-   "lineup": [
-    "물들",
-    "써니사이드업",
-    "하퍼스"
-   ],
-   "ticket_url": null,
-   "price": "무료",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-30-%EC%97%90%EC%9D%B4%EB%A6%AC%EC%96%B8%EC%A6%88-%EC%97%B0%EB%A7%90-%ED%8C%8C%ED%8B%B0-part.1-%EC%82%AC%EB%9E%91-%EC%82%AC%EB%9E%91-%EC%82%AC%EB%9E%91-bf7icvlx7ks4wk0v29wefz3p"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_0b57a6d0daf6",
-   "kind": "공연",
-   "title": "강허달림 소극장 콘서트: 강허달림, 한 달 (12/30)",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "옵신 스페이스",
-   "venue_name": "옵신 스페이스",
-   "venue_known": true,
-   "lineup": [
-    "강허달림"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014998",
-   "price": "55,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-30-%EA%B0%95%ED%97%88%EB%8B%AC%EB%A6%BC-%EC%86%8C%EA%B7%B9%EC%9E%A5-%EC%BD%98%EC%84%9C%ED%8A%B8-%EA%B0%95%ED%97%88%EB%8B%AC%EB%A6%BC-%ED%95%9C-%EB%8B%AC-1230-hf0i8pxtbe18t1utku8r9f1q"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_f87c96495798",
-   "kind": "공연",
-   "title": "헬로우 둘리 드럼통 실험전자 댄스파뤼",
-   "date": "2026-12-30",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "채널1969",
-   "venue_name": "채널1969",
-   "venue_known": true,
-   "lineup": [
-    "도토리쥬크박스",
-    "나언",
-    "서현정",
-    "roxy",
-    "성기완",
-    "einox",
-    "ringo",
-    "록시",
-    "djeinox",
-    "달파란",
-    "oviduckt"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2356-%ED%97%AC%EB%A1%9C%EC%9A%B0-%EB%91%98%EB%A6%AC-%EB%93%9C%EB%9F%BC%ED%86%B5-%EC%8B%A4%ED%97%98%EC%A0%84%EC%9E%90-%EB%8C%84%EC%8A%A4%ED%8C%8C%EB%A4%BC",
-   "price": "20,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2356-%ED%97%AC%EB%A1%9C%EC%9A%B0-%EB%91%98%EB%A6%AC-%EB%93%9C%EB%9F%BC%ED%86%B5-%EC%8B%A4%ED%97%98%EC%A0%84%EC%9E%90-%EB%8C%84%EC%8A%A4%ED%8C%8C%EB%A4%BC",
-    "https://indistreet.com/gigs/2026-12-30-%ED%97%AC%EB%A1%9C%EC%9A%B0-%EB%91%98%EB%A6%AC-ux789ir7mtjxg7yuxp7cjnxm"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_606c8926c304",
-   "kind": "공연",
-   "title": "OPEN UR MIND : NEW YEAR SPECIAL! 2026.12.31 (THU) — 지난 몇 달간 OPEN UR MIND를 함께 만들어",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "@_www.pider.nxt",
-   "venue_name": "@_www.pider.nxt",
-   "venue_known": true,
-   "lineup": [
-    "@jomiji527",
-    "@wakeupformorning",
-    "@ezdeeroadrunn",
-    "@roomm.kr",
-    "@ravesignalmusic",
-    "@yuxital"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.instagram.com/_www.pider.nxt/p/Dgz9XlIu_It/"
-   ],
-   "updated": "2026-12-24T22:24:58+09:00"
-  },
-  {
-   "event_id": "ev_f73b12903218",
-   "kind": "공연",
-   "title": "12월 31일 (목) @blanksite_seoul FICTION x RAW HEARTS: NEW YEAR’S EVE After a stando",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "@rawheartss",
-   "venue_name": "@rawheartss",
-   "venue_known": true,
-   "lineup": [
-    "lindsayryklief",
-    "kingshe",
-    "oliverr",
-    "kisewa",
-    "maze",
-    "micahlee",
-    "august",
-    "mokhzolla",
-    "@sylv.yun",
-    "moonjoey",
-    "@evillqueena",
-    "@fictionseoul"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.instagram.com/rawheartss/p/Dg97YYIT0Xb/"
-   ],
-   "updated": "2026-12-24T22:24:58+09:00"
-  },
-  {
-   "event_id": "ev_70e72b6f8fd1",
-   "kind": "공연",
-   "title": "이솔로몬 연말 팬콘서트: ONE LAST NIGHT",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "ASTRA Live",
-   "venue_name": "ASTRA Live",
-   "venue_known": true,
-   "lineup": [
-    "이솔로몬"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67509",
-   "price": "121,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308667"
-   ],
-   "updated": "2026-12-10T22:01:19+09:00"
-  },
-  {
-   "event_id": "ev_6656d17f8e0c",
-   "kind": "공연",
-   "title": "성시경 연말 콘서트: 성시경",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "KSPO DOME",
-   "venue_name": "KSPO DOME",
-   "venue_known": true,
-   "lineup": [
-    "성시경"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015783",
-   "price": "165,000원 / 154,000원 / 143,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305815"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_f9becf35a94a",
-   "kind": "공연",
-   "title": "타코야끼 뮤직데이 오픈덱 🐙 올해 마지막 오픈덱의 타임테이블을 공개합니다. 여덟 명의 친구들이 들려주는 음악과 함께 새해를 맞이해요. 예약 없이",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "딩깅프렌즈",
-   "venue_name": "@dinggingfriends",
-   "venue_known": true,
-   "lineup": [
-    "@mellow_nite",
-    "wonkyufatduck",
-    "@k1mdhnnn",
-    "@namulnamul_",
-    "@midnightwithgroove",
-    "@honeylee_vinyl",
-    "@vericochan",
-    "@shuichi_shimokawa"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.instagram.com/dinggingfriends/p/DhcmbWuKvkl/"
-   ],
-   "updated": "2026-12-28T21:34:42+09:00"
-  },
-  {
-   "event_id": "ev_6334f258d68f",
-   "kind": "공연",
-   "title": "무명전설 전국투어 콘서트 [부산 (앵콜) ]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "벡스코",
-   "venue_name": "벡스코",
-   "venue_known": true,
-   "lineup": [
-    "무명전설"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26011605",
-   "price": "154,000원 / 143,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF298249"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_c8896692a377",
-   "kind": "공연",
-   "title": "Goodbye, Hello in NELL'S ROOM",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "잠실종합운동장 실내체육관",
-   "venue_name": "잠실종합운동장 실내체육관",
-   "venue_known": true,
-   "lineup": [
-    "김종완",
-    "이재경",
-    "이정훈"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015022",
-   "price": "165,000원 / 143,000원 / 121,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304238"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_c241e8aeee85",
-   "kind": "공연",
-   "title": "엠씨더맥스 이수 콘서트: 겨울나기 [서울]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "코엑스 D홀",
-   "venue_name": "코엑스 D홀",
-   "venue_known": true,
-   "lineup": [
-    "엠씨더맥스이수"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015028",
-   "price": "165,000원 / 154,000원 / 143,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304073"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_9699df7d4baa",
-   "kind": "공연",
-   "title": "2026 카운트다운 판타지 (12/31)",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "킨텍스 7·8홀",
-   "venue_name": "킨텍스 7·8홀",
-   "venue_known": true,
-   "lineup": [
-    "극동아시아타이거즈",
-    "까치산",
-    "dragonpony",
-    "라쿠나",
-    "로우하이로우",
-    "리도어",
-    "솔루션스",
-    "실리카겔",
-    "cnblue",
-    "axmxp",
-    "ft아일랜드",
-    "오이스터즈",
-    "원위",
-    "이디오테잎",
-    "지소쿠리클럽",
-    "카디",
-    "cantbeblue",
-    "터치드",
-    "포져군단",
-    "혁오"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "festival"
-   ],
-   "source_urls": [
-    "https://www.festivallife.kr/festival/?bmode=view&idx=175405499#2026-12-31"
-   ],
-   "updated": "2026-11-29T02:58:13+09:00"
-  },
-  {
-   "event_id": "ev_136d28740bce",
-   "kind": "공연",
-   "title": "COUNTDOWN FANTASY",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "13:00",
-   "venue_key": "킨텍스",
-   "venue_name": "킨텍스",
-   "venue_known": true,
-   "lineup": [
-    "연광모",
-    "강용혁",
-    "김민수",
-    "김건재",
-    "김한주"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303361"
-   ],
-   "updated": "2026-11-29T21:01:55+09:00"
-  },
-  {
-   "event_id": "ev_68e5dd2d172b",
-   "kind": "공연",
-   "title": "GOODBYE 2026 NEW YEAR'S EVE CONCERT",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "18:00",
-   "venue_key": "Club FF",
-   "venue_name": "클럽FF",
-   "venue_known": true,
-   "lineup": [
-    "모우들",
-    "해티스",
-    "아디오스오디오",
-    "크랙샷",
-    "내귀에도청장치",
-    "스킵잭"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2319-goodbye-2026-new-year-s-eve-concert",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2319-goodbye-2026-new-year-s-eve-concert",
-    "https://indistreet.com/gigs/2026-12-31-goodbye2026-new-years-eve-concertff-x16byow5o14zgziwm37aqmpu"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_cb3154918c6f",
-   "kind": "공연",
-   "title": "방병조 GROUP (12/31)",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "18:00",
-   "venue_key": "이들스",
-   "venue_name": "이들스",
-   "venue_known": true,
-   "lineup": [
-    "방병조group"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EB%B0%A9%EB%B3%91%EC%A1%B0-group-1231-e6e2uqebmc3i2bv5caqi8hxy"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_ee01a058b456",
-   "kind": "공연",
-   "title": "GOOD BYE FESTA",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "18:30",
-   "venue_key": "빅팀",
-   "venue_name": "빅팀",
-   "venue_known": true,
-   "lineup": [
-    "팬텀루나틱스",
-    "두억시니",
-    "블랙테일",
-    "고스턴",
-    "simon",
-    "다이섹티스트",
-    "종이코트",
-    "투파이브",
-    "ordinaryjoe"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2443-good-bye-festa",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2443-good-bye-festa"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_9bfa30094cdc",
-   "kind": "공연",
-   "title": "GOOD BYE FESTA",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "Club Victim",
-   "venue_name": "Club Victim",
-   "venue_known": true,
-   "lineup": [
-    "ordinaryjoe",
-    "시몬",
-    "다이섹티스트",
-    "현준",
-    "팬텀루나틱스",
-    "고스턴",
-    "블랙테일",
-    "두억시니",
-    "투파이브",
-    "종이코트"
-   ],
-   "ticket_url": null,
-   "price": "20,000원 / 25,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-good-bye-festa-n014yemgrijird68xvvew0d7"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_35ebe6ac0c8b",
-   "kind": "공연",
-   "title": "정동하 X 알리 SONG: THE BATTLE OF LEGENDS [고양]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "고양어울림누리 어울림극장",
-   "venue_name": "고양어울림누리 어울림극장",
-   "venue_known": true,
-   "lineup": [
-    "정동하",
-    "알리song"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/66618",
-   "price": "132,000원 / 110,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304917"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_90912854d1b5",
-   "kind": "공연",
-   "title": "Project 'RAW' : PYUNSUNGHYUN Live Session",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "구름아래소극장",
-   "venue_name": "구름아래소극장",
-   "venue_known": true,
-   "lineup": [
-    "편성현"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2349-project-raw-pyunsunghyun-live-session",
-   "price": "99,000원",
-   "sources": [
-    "indiego",
-    "indistreet",
-    "kopis",
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2349-project-raw-pyunsunghyun-live-session",
-    "https://indistreet.com/gigs/2026-12-31-project-raw-pyunsunghyun-live-session-gi31bk624xsm29bambw4g9c2",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305922",
-    "https://www.instagram.com/gurumare_theater/p/DhFFaDyAXBX/"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_a10daab928f7",
-   "kind": "공연",
-   "title": "원미연의 송년 콘서트: Happy New Year!",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "세종문화회관 세종S씨어터",
-   "venue_name": "세종문화회관 세종S씨어터",
-   "venue_known": true,
-   "lineup": [
-    "원미연"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/67193",
-   "price": "132,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307588"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_760461945c33",
-   "kind": "공연",
-   "title": "이영현 콘서트: 나의 노래가 필요한 너에게 - 울림 [부산]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "소향씨어터",
-   "venue_name": "소향씨어터",
-   "venue_known": true,
-   "lineup": [
-    "이영현"
-   ],
-   "ticket_url": "https://www.ticketlink.co.kr/product/66779",
-   "price": "154,000원 / 132,000원 / 110,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305975"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_c4bd29cb75d9",
-   "kind": "공연",
-   "title": "이영현 콘서트: 나의 노래가 필요한 너에게 - 울림 [부산]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "소향씨어터 우리은행홀",
-   "venue_name": "소향씨어터 우리은행홀",
-   "venue_known": true,
-   "lineup": [
-    "이영현"
-   ],
-   "ticket_url": "https://www.ticketlink.co.kr/product/66779",
-   "price": "154,000원 / 132,000원 / 110,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EC%9D%B4%EC%98%81%ED%98%84-%EC%BD%98%EC%84%9C%ED%8A%B8-%EB%82%98%EC%9D%98-%EB%85%B8%EB%9E%98%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EB%84%88%EC%97%90%EA%B2%8C-%EC%9A%B8%EB%A6%BC-%EB%B6%80%EC%82%B0-oj8mjznf26179o958tpvujld"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_0c9ad8ee0887",
-   "kind": "공연",
-   "title": "김나영 콘서트: Na On The Voice: 우리 - 마침내 이곳에 [전남광주]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "전남광주통합특별시 예술의전당",
-   "venue_name": "전남광주통합특별시 예술의전당",
-   "venue_known": true,
-   "lineup": [
-    "김나영"
-   ],
-   "ticket_url": "https://booking.naver.com/booking/12/bizes/1768088",
-   "price": "154,000원 / 132,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305117"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_33bb86ad93bd",
-   "kind": "파티",
-   "title": "가는 말 오는 양 2027 카운트다운 파티!",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "채널1969",
-   "venue_name": "채널1969",
-   "venue_known": true,
-   "lineup": [
-    "교정",
-    "원호와타임머신",
-    "1969합창단",
-    "씨클"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2440-%EA%B0%80%EB%8A%94-%EB%A7%90-%EC%98%A4%EB%8A%94-%EC%96%91-2027-%EC%B9%B4%EC%9A%B4%ED%8A%B8%EB%8B%A4%EC%9A%B4-%ED%8C%8C%ED%8B%B0",
-   "price": "10,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2440-%EA%B0%80%EB%8A%94-%EB%A7%90-%EC%98%A4%EB%8A%94-%EC%96%91-2027-%EC%B9%B4%EC%9A%B4%ED%8A%B8%EB%8B%A4%EC%9A%B4-%ED%8C%8C%ED%8B%B0",
-    "https://indistreet.com/gigs/2026-12-31-%EA%B0%80%EB%8A%94-%EB%A7%90-%EC%98%A4%EB%8A%94-%EC%96%91-2027-%EC%B9%B4%EC%9A%B4%ED%8A%B8%EB%8B%A4%EC%9A%B4-%ED%8C%8C%ED%8B%B0-f8xkp51rw8fa1f3pdurvyobz"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_f75df14583c6",
-   "kind": "공연",
-   "title": "HEAVY NEW YEAR 2026",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "클럽헤비",
-   "venue_name": "클럽헤비",
-   "venue_known": true,
-   "lineup": [
-    "동영",
-    "네켄킴",
-    "우드의상실",
-    "knob",
-    "탐쓴힐오",
-    "세컨드데미지",
-    "무단출항",
-    "지나토드"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-heavy-new-year-2026-bn8228uohuhr1wykdinr1uje"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_194a63d43a4a",
-   "kind": "공연",
-   "title": "PROJECT EXP (12.31)",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:10",
-   "venue_key": "감마홀",
-   "venue_name": "감마홀",
-   "venue_known": true,
-   "lineup": [
-    "pouchkara",
-    "irotawa",
-    "saku",
-    "pocopoco",
-    "pandoaku"
-   ],
-   "ticket_url": "https://booking.naver.com/booking/5/bizes/1208279",
-   "price": "15,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-project-exp-12.31-s757tow6yss1gwpknwoybme9"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_0531d93d908b",
-   "kind": "공연",
-   "title": "2026 빵 연말 시상식",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "Club 빵",
-   "venue_name": "클럽 빵",
-   "venue_known": true,
-   "lineup": [
-    "불과사이",
-    "일곱시막차",
-    "클라프",
-    "이만총총",
-    "미스치퍼스",
-    "사인오브엘마",
-    "퍼퓨라",
-    "신잔디"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2386-2026-%EB%B9%B5-%EC%97%B0%EB%A7%90-%EC%8B%9C%EC%83%81%EC%8B%9D",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2386-2026-%EB%B9%B5-%EC%97%B0%EB%A7%90-%EC%8B%9C%EC%83%81%EC%8B%9D"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_1d36a17dd4d0",
-   "kind": "파티",
-   "title": "COUNTDOWN PARTY! NO TOMORROW",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "대구 제임스레코드",
-   "venue_name": "대구 제임스레코드",
-   "venue_known": true,
-   "lineup": [
-    "조웅",
-    "루츠리딤",
-    "비제로",
-    "불고기디스코",
-    "하퍼스",
-    "@johungofficial",
-    "@roots_redeem",
-    "@rockabillyhoppers_official"
-   ],
-   "ticket_url": "https://forms.gle/wW3r4jQFkTaJJZDH8",
-   "price": "35,000원 / 40,000원",
-   "sources": [
-    "indistreet",
-    "instagram"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-countdown-party-no-tomorrow-mpx6wvqkunz6stm45aaiyj3i",
-    "https://www.instagram.com/jamesrecord/p/DgzV204uyEr/"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_d511b4f95e9f",
-   "kind": "공연",
-   "title": "부활 연말 콘서트: Where Is Here",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "마포아트센터 아트홀맥",
-   "venue_name": "마포아트센터 아트홀맥",
-   "venue_known": true,
-   "lineup": [
-    "부활"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/64292",
-   "price": "143,000원 / 121,000원 / 108,900원",
-   "sources": [
-    "indistreet",
-    "kopis"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EB%B6%80%ED%99%9C-%EC%97%B0%EB%A7%90-%EC%BD%98%EC%84%9C%ED%8A%B8-where-is-here-q1kvq2euo8vjhpcpmj8xg3lk",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295829"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_c114f00ced0b",
-   "kind": "파티",
-   "title": "땅따먹기 : 901 Night Dj set",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "베지스",
-   "venue_name": "베지스",
-   "venue_known": true,
-   "lineup": [
-    "easybusybreezy",
-    "sadnipplesyndrome",
-    "humbabei",
-    "아마",
-    "dhdudwo",
-    "hippoontheland"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "moss"
-   ],
-   "source_urls": [
-    "https://moss.events/e/3858fa33-b7a7-42de-ba9c-0a79e459190c",
-    "https://www.instagram.com/p/DhhUzT-swcA/",
-    "https://moss.events/e/69458a06-4f43-4146-a2f1-9a2ceb0b23f6",
-    "https://www.instagram.com/p/DhNeuLqkV75/"
-   ],
-   "updated": "2026-12-30T22:35:49+09:00"
-  },
-  {
-   "event_id": "ev_e6da32e29e40",
-   "kind": "공연",
-   "title": "GUMMY Tour Concert : LOVE [인천]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "송도컨벤시아",
-   "venue_name": "송도컨벤시아",
-   "venue_known": true,
-   "lineup": [
-    "박지연",
-    "gummy"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/65686",
-   "price": "165,000원 / 143,000원 / 121,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301500"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_aef1393b921b",
-   "kind": "파티",
-   "title": "송구영신도시 2026-2027",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "신도시",
-   "venue_name": "신도시",
-   "venue_known": true,
-   "lineup": [
-    "녹이녹",
-    "선결",
-    "월월",
-    "이민휘",
-    "트램폴린",
-    "한상철",
-    "영몬드",
-    "mogwaa",
-    "김미키",
-    "정재훈"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2257-%EC%86%A1%EA%B5%AC%EC%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C-2026-2027",
-   "price": "60,000원 / 70,000원",
-   "sources": [
-    "indiego",
-    "indistreet",
-    "moss"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2257-%EC%86%A1%EA%B5%AC%EC%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C-2026-2027",
-    "https://indistreet.com/gigs/2026-12-31-%EC%86%A1%EA%B5%AC%EC%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C-2026-2027-thkrcujr3ckyv624pivyli2o",
-    "https://moss.events/e/b67867d3-05a5-4d85-b814-58cb1d2428f7",
-    "https://www.instagram.com/p/DgzWV5kx4Bi/"
-   ],
-   "updated": "2026-12-30T22:35:49+09:00"
-  },
-  {
-   "event_id": "ev_835cfccb834c",
-   "kind": "공연",
-   "title": "항해",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "언플러그드 라운지",
-   "venue_name": "언플러그드 라운지",
-   "venue_known": true,
-   "lineup": [
-    "세로",
-    "취향상점",
-    "조이풀스"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2117-%ED%95%AD%ED%95%B4",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2117-%ED%95%AD%ED%95%B4",
-    "https://indistreet.com/gigs/2026-12-31-%ED%95%AD%ED%95%B4-s831kvpyc4o3dnbwl5uurbd4"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_a9f673c59d54",
-   "kind": "공연",
-   "title": "허각 전국투어 콘서트, 공연각: 사이 [대구]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "엑스코(exco) 오디토리움",
-   "venue_name": "엑스코(exco) 오디토리움",
-   "venue_known": true,
-   "lineup": [
-    "허각"
-   ],
-   "ticket_url": "http://www.ticketlink.co.kr/product/65954",
-   "price": "154,000원 / 143,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302242"
-   ],
-   "updated": "2026-11-29T13:52:47+09:00"
-  },
-  {
-   "event_id": "ev_59a7ba31e0d6",
-   "kind": "공연",
-   "title": "집집 LIVE",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "19:30",
-   "venue_key": "우주정거장",
-   "venue_name": "우주정거장",
-   "venue_known": true,
-   "lineup": [
-    "on",
-    "이해류",
-    "허재영"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2419-%EC%A7%91%EC%A7%91-live",
-   "price": "20,000원 / 25,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2419-%EC%A7%91%EC%A7%91-live",
-    "https://indistreet.com/gigs/2026-12-31-%EC%A7%91%EC%A7%91%EB%9D%BC%EC%9D%B4%EB%B8%8C-f105-zf9kvwxa4q1pr87ddiw36xfs"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_e4e844386c82",
-   "kind": "공연",
-   "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "KT&G 상상마당 홍대 라이브홀",
-   "venue_name": "KT&G 상상마당 홍대 라이브홀",
-   "venue_known": true,
-   "lineup": [
-    "김사월"
-   ],
-   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214172",
-   "price": "88,000원",
-   "sources": [
-    "indistreet",
-    "kopis"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EA%B9%80%EC%82%AC%EC%9B%94-%EC%97%B0%EB%A7%90-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EB%B0%96%EC%9D%80-%EB%84%88%EB%AC%B4-%EC%B6%94%EC%9B%8C-%EB%82%98%EB%8A%94-lg3teovwvvijjoj2wc6onltl",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305211"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_178f6f595b93",
-   "kind": "공연",
-   "title": "Our Season : Stay",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "롤링홀",
-   "venue_name": "롤링홀",
-   "venue_known": true,
-   "lineup": [
-    "닐로"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/1823-our-season-stay",
-   "price": "66,000원",
-   "sources": [
-    "indiego",
-    "indistreet",
-    "kopis"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/1823-our-season-stay",
-    "https://indistreet.com/gigs/2026-12-31-%EB%8B%90%EB%A1%9C-%EC%97%B0%EB%A7%90-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-our-season-stay-pgcqtdz23ceeqth1jhj0r17a",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306659"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_5f563ca2ae63",
-   "kind": "공연",
-   "title": "Marshall Live from 월하정인",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "모래내 극락",
-   "venue_name": "모래내 극락",
-   "venue_known": true,
-   "lineup": [
-    "chs",
-    "타이거디스코",
-    "하세가와요헤이"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/1964-marshall-live-from-%EC%9B%94%ED%95%98%EC%A0%95%EC%9D%B8",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/1964-marshall-live-from-%EC%9B%94%ED%95%98%EC%A0%95%EC%9D%B8"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_e9016e282d8e",
-   "kind": "공연",
-   "title": "RE:LEASE",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "스페이스 한강",
-   "venue_name": "스페이스한강",
-   "venue_known": true,
-   "lineup": [
-    "이성현",
-    "사운드웨이브",
-    "xinso"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2281-re-lease",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2281-re-lease",
-    "https://indistreet.com/gigs/2026-12-31-%EA%B3%B5%EB%8F%99-%EC%95%A8%EB%B2%94-%EC%87%BC%EC%BC%80%EC%9D%B4%EC%8A%A4-release-yw04e6lahqsgewqghs2deema"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_2f5a3b93756d",
-   "kind": "공연",
-   "title": "THE NERDCONNECTION 2026 (12/31)",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "예스24 라이브홀",
-   "venue_name": "예스24 라이브홀",
-   "venue_known": true,
-   "lineup": [
-    "너드커넥션"
-   ],
-   "ticket_url": "https://ticket.yes24.com/Perf/60860",
-   "price": "121,000원 / 110,000원",
-   "sources": [
-    "indistreet",
-    "kopis"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-the-nerdconnection-2026-1231-mi8o95m02lel4b0g0mtre8tc",
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307532"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_3774f774bb7b",
-   "kind": "공연",
-   "title": "강허달림 소극장 콘서트: 강허달림, 한 달 (12/31)",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "옵신 스페이스",
-   "venue_name": "옵신 스페이스",
-   "venue_known": true,
-   "lineup": [
-    "강허달림"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014998",
-   "price": "55,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EA%B0%95%ED%97%88%EB%8B%AC%EB%A6%BC-%EC%86%8C%EA%B7%B9%EC%9E%A5-%EC%BD%98%EC%84%9C%ED%8A%B8-%EA%B0%95%ED%97%88%EB%8B%AC%EB%A6%BC-%ED%95%9C-%EB%8B%AC-1231-g96vcnysgl5pzwa2luygz5rm"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_ad6ac742df14",
-   "kind": "공연",
-   "title": "한가 X 치기 X 시대",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "제비다방",
-   "venue_name": "제비다방",
-   "venue_known": true,
-   "lineup": [
-    "한가",
-    "치기",
-    "시대"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2452-%ED%95%9C%EA%B0%80-x-%EC%B9%98%EA%B8%B0-x-%EC%8B%9C%EB%8C%80",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2452-%ED%95%9C%EA%B0%80-x-%EC%B9%98%EA%B8%B0-x-%EC%8B%9C%EB%8C%80"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_927427b07056",
-   "kind": "공연",
-   "title": "2027 COUNTDOWN LIVE",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "퍼플홀",
-   "venue_name": "퍼플홀",
-   "venue_known": true,
-   "lineup": [
-    "도그라스트페이지",
-    "루트",
-    "추락엔터테인먼트",
-    "와비킹",
-    "지옥"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2335-2027-countdown-live",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2335-2027-countdown-live"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_0515ee4edfdf",
-   "kind": "공연",
-   "title": "NEW YEAR'S DAY",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "20:30",
-   "venue_key": "클럽 프리버드",
-   "venue_name": "프리버드",
-   "venue_known": true,
-   "lineup": [
-    "개화",
-    "노백",
-    "프리윌",
-    "구구",
-    "프랭클리",
-    "블루화"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2283-new-year-s-day",
-   "price": "35,000원 / 30,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2283-new-year-s-day",
-    "https://indistreet.com/gigs/2026-12-31-club-freebird-live-new-years-day-qy29wuqpmlhxp44zd05rwmzh"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_6474375a3207",
-   "kind": "파티",
-   "title": "에이리언즈 연말 파티 part.2 [안녕 안녕 안녕]",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "21:00",
-   "venue_key": "에이리언즈",
-   "venue_name": "에이리언즈",
-   "venue_known": true,
-   "lineup": [
-    "정주녕",
-    "우린이치",
-    "단감자"
-   ],
-   "ticket_url": null,
-   "price": "무료",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EC%97%90%EC%9D%B4%EB%A6%AC%EC%96%B8%EC%A6%88-%EC%97%B0%EB%A7%90-%ED%8C%8C%ED%8B%B0-part.2-%EC%95%88%EB%85%95-%EC%95%88%EB%85%95-%EC%95%88%EB%85%95-n052rsce6epvpmjo9wcopm1p"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_818cdfb04b99",
-   "kind": "공연",
-   "title": "CHASEDAE YEAR-END COUNTDOWN SHOW",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "21:00",
-   "venue_key": "코스모스루비",
-   "venue_name": "코스모스루비",
-   "venue_known": true,
-   "lineup": [
-    "차세대"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2228-chasedae-year-end-countdown-show",
-   "price": "40,000원",
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2228-chasedae-year-end-countdown-show",
-    "https://indistreet.com/gigs/2026-12-31-chasedae-m4fthgrpv4y95kdqbgsf5x6u"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_170ba4d45a89",
-   "kind": "파티",
-   "title": "굿바이 2026! 2027 COUNTDOWN PARTY",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "21:30",
-   "venue_key": "문화골목 노가다",
-   "venue_name": "문화골목 노가다",
-   "venue_known": true,
-   "lineup": [
-    "amok",
-    "동방재활용",
-    "시안",
-    "후로"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-%EA%B5%BF%EB%B0%94%EC%9D%B4-2026-2027-countdown-party-tv34cvsu2d11xmcwbcyb6bmn"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_85f465256d32",
-   "kind": "공연",
-   "title": "Hello, World! 2027",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "22:00",
-   "venue_key": "생기스튜디오",
-   "venue_name": "생기스튜디오",
-   "venue_known": true,
-   "lineup": [
-    "파파더캅",
-    "아스라이",
-    "칵투스",
-    "최춘목밴드"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2431-hello-world-2027",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2431-hello-world-2027",
-    "https://indistreet.com/gigs/2026-12-31-hello-world-2027-new-year-countdown-xqjgknl69i8l654fb1t86u3d"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_4d4981c749d4",
-   "kind": "공연",
-   "title": "00: 00 countdown live",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "23:30",
-   "venue_key": "프리즘홀",
-   "venue_name": "프리즘홀",
-   "venue_known": true,
-   "lineup": [
-    "니지슈"
-   ],
-   "ticket_url": "https://booking.naver.com/booking/5/bizes/1720266",
-   "price": "20,000원 / 25,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-00-00-countdown-live-pjl33kp6h9bksl7zkvl67av7"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_17d1b41e1f95",
-   "kind": "공연",
-   "title": "PPI Countdown Live: NEW YEAR OVERDRIVE",
-   "date": "2026-12-31",
-   "end_date": null,
-   "start_time": "23:50",
-   "venue_key": "아지토 라이브 홀",
-   "venue_name": "아지토 라이브 홀",
-   "venue_known": true,
-   "lineup": [
-    "mamatsu",
-    "hikomaleg",
-    "17hz",
-    "monq"
-   ],
-   "ticket_url": "https://azito.kr/genba/4750",
-   "price": "22,000원 / 20,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2026-12-31-ppi-countdown-live-new-year-overdrive-tz51vvbx63yy9g3x24bwwzzj"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
    "event_id": "ev_1a676af50c2a",
    "kind": "공연",
-   "title": "🌙 2027.01.01 (금) The note Quartet – Live at 달빛산책 . 2027년의 첫날, 달빛산책의 새해 첫 라이브 무대를",
+   "title": "🌙 2027.01.01 (금) The note Quartet – Live at 달빛산책",
    "date": "2027-01-01",
    "end_date": null,
    "start_time": null,
    "venue_key": "달빛산책",
-   "venue_name": "@moonlight.walk.bar",
+   "venue_name": "달빛산책",
    "venue_known": true,
    "lineup": [
+    "thenotequartet",
     "@hobinkuk",
     "@dogon_yu",
     "@hyup_g",
@@ -1914,12 +143,14 @@
    "ticket_url": null,
    "price": null,
    "sources": [
+    "regional",
     "instagram"
    ],
    "source_urls": [
+    "https://blog.naver.com/moonlight_walk_bar/224532239660",
     "https://www.instagram.com/moonlight.walk.bar/p/DhbswNNNiF_/"
    ],
-   "updated": "2026-12-28T21:34:42+09:00"
+   "updated": "2027-01-01T08:50:33+09:00"
   },
   {
    "event_id": "ev_bd6745bccddc",
@@ -3646,7 +1877,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-04-meta-fes-vol.65-hycejwsarjwm5wlh7rhhzi1x"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T00:19:45+09:00"
   },
   {
    "event_id": "ev_b101966c1950",
@@ -3673,7 +1904,7 @@
     "https://www.indiego.co.kr/events/2280-monday-pleasure",
     "https://indistreet.com/gigs/2027-01-04-monday-pleasure-zddfoozgy88w3q68asz7lvos"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T00:19:45+09:00"
   },
   {
    "event_id": "ev_ad7f30b5bb42",
@@ -3699,7 +1930,7 @@
     "https://indistreet.com/gigs/2027-01-04-wonder-attack-debut-showcase-dear-tomorrow-xo5wiq3didhstbrl2ixj5l79",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309317"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T00:19:45+09:00"
   },
   {
    "event_id": "ev_0cbaabb0314d",
@@ -3726,7 +1957,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-04-%EC%98%A4%ED%94%88%EB%A7%88%EC%9D%B4%ED%81%AC-%EC%9C%A0%EC%B1%84%EB%B9%88-%EB%B0%95%EC%9D%B4%EC%84%AD-%EA%B0%95%EC%98%A4%EB%AC%98-%ED%98%9C%EC%98%A4-%ED%94%BC%EC%95%84%EC%8A%A4%EC%BD%94-e4asjhujf7851m3lxfnce9zg"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T00:19:45+09:00"
   },
   {
    "event_id": "ev_618de51b0949",
@@ -3753,6 +1984,157 @@
     "https://www.instagram.com/dinggingfriends/p/DheC3EoKt6z/"
    ],
    "updated": "2026-12-28T21:34:42+09:00"
+  },
+  {
+   "event_id": "ev_2647aa281274",
+   "kind": "공연",
+   "title": "염신혜 Trio x 유하라",
+   "date": "2027-01-05",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "염신혜trio",
+    "유하라"
+   ],
+   "ticket_url": null,
+   "price": "무료",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-05-%EC%97%BC%EC%8B%A0%ED%98%9C-trio-x-%EC%9C%A0%ED%95%98%EB%9D%BC-m6opju4s6k2o5r0zudjs7n7r"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
+  },
+  {
+   "event_id": "ev_a75a81523c2a",
+   "kind": "공연",
+   "title": "AZITO PLAY, 새해맞이",
+   "date": "2027-01-06",
+   "end_date": null,
+   "start_time": "19:00",
+   "venue_key": "아지토 라이브 홀",
+   "venue_name": "아지토 라이브 홀",
+   "venue_known": true,
+   "lineup": [
+    "신광교",
+    "세이로",
+    "시로나",
+    "ポチポチぷり"
+   ],
+   "ticket_url": "https://azito.kr/genba/4673",
+   "price": "25,000원 / 20,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-06-azito-play-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-ynmt3r6ye2zj2q9ldi7tbsph"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
+  },
+  {
+   "event_id": "ev_0c5df527edf9",
+   "kind": "공연",
+   "title": "⟪˗ˋˏ아지트🏕️ˎˊ˗⟫ 18번지",
+   "date": "2027-01-06",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "언플러그드 라운지",
+   "venue_name": "언플러그드 라운지",
+   "venue_known": true,
+   "lineup": [
+    "보리",
+    "권한경"
+   ],
+   "ticket_url": "https://forms.gle/gmkStwmW7PVFAoRg6",
+   "price": "24,000원 / 46,000원 / 29,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-06-%EC%95%84%EC%A7%80%ED%8A%B8-18%EB%B2%88%EC%A7%80-ip5hb8lzbeq83rxr3wkhq0m1"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
+  },
+  {
+   "event_id": "ev_61dbe0ee151f",
+   "kind": "공연",
+   "title": "김영적 Quartet",
+   "date": "2027-01-06",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "김영적quartet"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-06-%EA%B9%80%EC%98%81%EC%A0%81-quartet-pxibsl1yz505ea2bwlbfxhfh"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
+  },
+  {
+   "event_id": "ev_97ab69ae97c3",
+   "kind": "공연",
+   "title": "CLUB FREEBIRD LIVE",
+   "date": "2027-01-06",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "클럽 프리버드",
+   "venue_name": "클럽 프리버드",
+   "venue_known": true,
+   "lineup": [
+    "오피아",
+    "에고이데",
+    "디어데몬",
+    "웨이팅포더시즌"
+   ],
+   "ticket_url": null,
+   "price": "25,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-06-club-freebird-live-hk8lzy5ktyuaap1jj8vj317i"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
+  },
+  {
+   "event_id": "ev_f78c96f6340d",
+   "kind": "공연",
+   "title": "오픈마이크 열린회로",
+   "date": "2027-01-06",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "스페이스 한강",
+   "venue_name": "스페이스 한강",
+   "venue_known": true,
+   "lineup": [
+    "배용원",
+    "조이더캣",
+    "paledotvinegar",
+    "jvet",
+    "이진석",
+    "조시영"
+   ],
+   "ticket_url": "https://forms.gle/eg4uN3Ja39D8nfex9",
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-06-%EC%98%A4%ED%94%88%EB%A7%88%EC%9D%B4%ED%81%AC-%EC%97%B4%EB%A6%B0%ED%9A%8C%EB%A1%9C-dbh6ae4e78wy74iezoemnx2b"
+   ],
+   "updated": "2027-01-01T00:19:45+09:00"
   },
   {
    "event_id": "ev_bac527778a3d",
@@ -6343,7 +4725,7 @@
    "updated": "2026-12-03T21:01:44+09:00"
   },
   {
-   "event_id": "ev_8036971bf683",
+   "event_id": "ev_66a2d6760cdd",
    "kind": "파티",
    "title": "먼데이프로젝트 시즌10",
    "date": "2027-01-21",
@@ -6357,16 +4739,18 @@
     "셋체인지",
     "달담"
    ],
-   "ticket_url": null,
-   "price": null,
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214573",
+   "price": "44,000원",
    "sources": [
-    "moss"
+    "moss",
+    "kopis"
    ],
    "source_urls": [
     "https://moss.events/e/fa5ae3a5-699e-4838-962a-bf3fe0fe2dc1",
-    "https://www.instagram.com/reel/DhjvmRHT428/"
+    "https://www.instagram.com/reel/DhjvmRHT428/",
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309855"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2026-12-31T21:47:52+09:00"
   },
   {
    "event_id": "ev_fe306cc359ad",
@@ -7241,6 +5625,29 @@
    "updated": "2026-12-23T21:01:42+09:00"
   },
   {
+   "event_id": "ev_a76d02f642d9",
+   "kind": "공연",
+   "title": "이오욱 밴드 L.O.W 첫 콘서트: 2nd Identity",
+   "date": "2027-01-24",
+   "end_date": null,
+   "start_time": "18:00",
+   "venue_key": "서강대학교 메리홀 대극장",
+   "venue_name": "서강대학교 메리홀 대극장",
+   "venue_known": true,
+   "lineup": [
+    "이오욱"
+   ],
+   "ticket_url": "http://www.ticketlink.co.kr/product/67898",
+   "price": "88,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309875"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
    "event_id": "ev_23f07e666201",
    "kind": "공연",
    "title": "소향 X 김기태 THE GREATEST: 전율 [안양]",
@@ -7361,6 +5768,29 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309417"
    ],
    "updated": "2026-12-22T21:01:55+09:00"
+  },
+  {
+   "event_id": "ev_60c58839a2ea",
+   "kind": "공연",
+   "title": "쿠키런: 킹덤 6주년 기념 콘서트, Rhapsody in Kingdom",
+   "date": "2027-01-29",
+   "end_date": null,
+   "start_time": null,
+   "venue_key": "경희대학교 평화의전당",
+   "venue_name": "경희대학교 평화의전당",
+   "venue_known": true,
+   "lineup": [
+    "킹덤"
+   ],
+   "ticket_url": "http://www.ticketlink.co.kr/product/67837",
+   "price": "110,000원 / 99,000원 / 88,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309900"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
   },
   {
    "event_id": "ev_19465739764f",
@@ -7814,6 +6244,29 @@
    "updated": "2026-11-27T21:15:31+09:00"
   },
   {
+   "event_id": "ev_e21c880340ed",
+   "kind": "공연",
+   "title": "안희수 단독 콘서트: 미움이 이해에 닿기까지 [부산]",
+   "date": "2027-01-30",
+   "end_date": null,
+   "start_time": "17:00",
+   "venue_key": "KT&G 상상마당 부산 3층 라이브홀",
+   "venue_name": "KT&G 상상마당 부산 3층 라이브홀",
+   "venue_known": true,
+   "lineup": [
+    "안희수"
+   ],
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214566",
+   "price": "66,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309845"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
    "event_id": "ev_6e34f1eb7efb",
    "kind": "공연",
    "title": "최백호 콘서트 Epilogue: 박수 [경주]",
@@ -8019,6 +6472,29 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307501"
    ],
    "updated": "2026-12-02T21:01:56+09:00"
+  },
+  {
+   "event_id": "ev_306e7587b3dc",
+   "kind": "공연",
+   "title": "롤링 32주년 기념공연, 아나키 컬쳐 단독 콘서트: ANARKI",
+   "date": "2027-01-31",
+   "end_date": null,
+   "start_time": "18:00",
+   "venue_key": "롤링홀",
+   "venue_name": "롤링홀",
+   "venue_known": true,
+   "lineup": [
+    "아나키컬쳐"
+   ],
+   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214564",
+   "price": "55,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309839"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
   },
   {
    "event_id": "ev_44a847ad959c",
@@ -8374,6 +6850,29 @@
    "updated": "2026-12-17T21:01:42+09:00"
   },
   {
+   "event_id": "ev_c37d2489b43e",
+   "kind": "공연",
+   "title": "진성 단독 토크콘서트: 진성쑈 [안성]",
+   "date": "2027-02-13",
+   "end_date": null,
+   "start_time": null,
+   "venue_key": "안성맞춤아트홀 대공연장",
+   "venue_name": "안성맞춤아트홀 대공연장",
+   "venue_known": true,
+   "lineup": [
+    "오유진"
+   ],
+   "ticket_url": "https://booking.naver.com/booking/12/bizes/1813894",
+   "price": "132,000원 / 110,000원 / 88,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309864"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
    "event_id": "ev_7811fbbfcfdf",
    "kind": "공연",
    "title": "LEE YOUNGJI WORLD TOUR: 2.0 [서울 (앵콜) ]",
@@ -8535,6 +7034,53 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308868"
    ],
    "updated": "2026-12-15T21:02:01+09:00"
+  },
+  {
+   "event_id": "ev_ada1ea0ae992",
+   "kind": "공연",
+   "title": "김정민 전국투어: 정민이형 콘서트 [전주]",
+   "date": "2027-02-14",
+   "end_date": null,
+   "start_time": "13:00",
+   "venue_key": "덕진예술회관",
+   "venue_name": "덕진예술회관",
+   "venue_known": true,
+   "lineup": [
+    "정민이형"
+   ],
+   "ticket_url": "http://www.ticketlink.co.kr/product/67899",
+   "price": "110,000원 / 99,000원 / 77,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309870"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
+   "event_id": "ev_d3cc2eeba4e4",
+   "kind": "공연",
+   "title": "김수희 전국투어 콘서트: 우리 다시, 김수희 [전주]",
+   "date": "2027-02-14",
+   "end_date": null,
+   "start_time": "18:30",
+   "venue_key": "덕진예술회관",
+   "venue_name": "덕진예술회관",
+   "venue_known": true,
+   "lineup": [
+    "김희수",
+    "김수희"
+   ],
+   "ticket_url": "http://www.ticketlink.co.kr/product/67900",
+   "price": "110,000원 / 99,000원 / 77,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309844"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
   },
   {
    "event_id": "ev_57fe5351d8c5",
@@ -8930,6 +7476,29 @@
    "updated": "2026-12-29T22:17:03+09:00"
   },
   {
+   "event_id": "ev_ca132b583417",
+   "kind": "공연",
+   "title": "이승열 콘서트",
+   "date": "2027-02-27",
+   "end_date": null,
+   "start_time": "17:00",
+   "venue_key": "무신사개러지",
+   "venue_name": "무신사개러지",
+   "venue_known": true,
+   "lineup": [
+    "이승열"
+   ],
+   "ticket_url": "https://ticket.29cm.co.kr/catalog/4450820",
+   "price": "77,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309887"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
    "event_id": "ev_d4412835d5ac",
    "kind": "공연",
    "title": "지니 전국투어 콘서트 [대구]",
@@ -8975,6 +7544,29 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308482"
    ],
    "updated": "2026-12-29T22:17:03+09:00"
+  },
+  {
+   "event_id": "ev_d1ce1f2dc7fd",
+   "kind": "공연",
+   "title": "헤일리 윌리엄스 첫 단독 내한공연: The Hayley Williams Show Live in South Korea",
+   "date": "2027-03-01",
+   "end_date": null,
+   "start_time": "18:00",
+   "venue_key": "예스24 라이브홀",
+   "venue_name": "예스24 라이브홀",
+   "venue_known": true,
+   "lineup": [
+    "헤일리윌리엄스"
+   ],
+   "ticket_url": "https://ticket.yes24.com/Perf/61203",
+   "price": "143,000원 / 132,000원",
+   "sources": [
+    "kopis"
+   ],
+   "source_urls": [
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307003"
+   ],
+   "updated": "2026-12-31T21:47:52+09:00"
   }
  ]
 }
