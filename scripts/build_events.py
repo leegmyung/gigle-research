@@ -139,11 +139,33 @@ def insta_candidates(rows: list, matcher, by_handle: dict, key_of: Callable) -> 
             venue = (r.get("venue_text") or r.get("outlet") or "").strip()
             c = groups[(url, day)] = _new_candidate("instagram", f"{url}#{day}", r.get("title", ""), day, venue, matcher)
             c["source_urls"] = [url]
+            if venue.startswith("@") and (not c["venue_known"] or c["venue_key"].startswith("@")):
+                c.update(_venue_from_post(r.get("title", ""), venue, matcher))
         _add_unique(c["lineup"], _insta_team(r, by_handle, key_of))
         _seen(c, r.get("collected_at", ""))
     for c in groups.values():
         c["kind"] = es.classify_kind(c["title"])
     return list(groups.values())
+
+
+HANDLE_IN_TEXT = re.compile(r"@([A-Za-z0-9_](?:[A-Za-z0-9._]*[A-Za-z0-9_])?)")
+
+
+def _venue_from_post(text: str, outlet: str, matcher) -> dict:
+    """공연장 표에 없는 계정(기획사·레이블·페스티벌·파티 크루)의 글: 계정을 공연장으로 삼지 않는다.
+    글에 공연장 계정이 하나만 적혀 있으면 그곳으로, 없거나 여럿이면 공연장 칸을 비운다(앱에는 안 나옴)."""
+    found = set()
+    for h in HANDLE_IN_TEXT.findall(text or ""):
+        handle = f"@{h.lower()}"
+        if handle == outlet.lower():
+            continue
+        rep, known = matcher.match(handle)
+        if known and not rep.startswith("@"):   # 연결표가 계정을 자기 자신으로 적어 둔 것은 공연장이 아님
+            found.add(rep)
+    if len(found) == 1:
+        rep = found.pop()
+        return {"venue_key": rep, "venue_name": rep, "venue_known": True}
+    return {"venue_key": "", "venue_name": "", "venue_known": False}
 
 
 def _insta_team(r: dict, by_handle: dict, key_of: Callable) -> str:

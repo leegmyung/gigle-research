@@ -4,8 +4,8 @@
  "stats": {
   "all": {
    "before_merge": 20934,
-   "after_merge": 18778,
-   "merged_events": 1830,
+   "after_merge": 18773,
+   "merged_events": 1833,
    "by_source": {
     "indiego": {
      "candidates": 2029,
@@ -25,7 +25,7 @@
     "moss": {
      "candidates": 11,
      "events": 10,
-     "only_here": 8
+     "only_here": 7
     },
     "visla": {
      "candidates": 1,
@@ -49,23 +49,23 @@
     },
     "instagram": {
      "candidates": 818,
-     "events": 671,
-     "only_here": 558
+     "events": 667,
+     "only_here": 553
     }
    },
    "kinds": {
-    "공연": 18377,
-    "파티": 401
+    "공연": 18373,
+    "파티": 400
    },
    "start_time_fill": 0.872,
    "ticket_url_fill": 0.209,
    "price_fill": 0.11,
-   "venue_known": 0.979
+   "venue_known": 0.97
   },
   "upcoming": {
    "before_merge": 338,
    "after_merge": 302,
-   "merged_events": 31,
+   "merged_events": 32,
    "by_source": {
     "indiego": {
      "candidates": 31,
@@ -85,7 +85,7 @@
     "moss": {
      "candidates": 8,
      "events": 8,
-     "only_here": 7
+     "only_here": 6
     },
     "regional": {
      "candidates": 1,
@@ -99,7 +99,7 @@
     },
     "instagram": {
      "candidates": 41,
-     "events": 36,
+     "events": 37,
      "only_here": 33
     }
    },
@@ -110,11 +110,11 @@
    "start_time_fill": 0.629,
    "ticket_url_fill": 0.831,
    "price_fill": 0.772,
-   "venue_known": 0.993
+   "venue_known": 0.98
   },
   "gig_signal_coverage_last_90d": {
-   "signals": 12846,
-   "found": 9819,
+   "signals": 12867,
+   "found": 9833,
    "share": 0.764
   },
   "dropped_team_keys": {
@@ -2183,84 +2183,71 @@
    "updated": "2026-11-29T13:52:47+09:00"
   },
   {
-   "event_id": "ev_a225397c2146",
+   "event_id": "ev_492fe67306f8",
    "kind": "공연",
    "title": "📍VENUE Schedule 📅 딜레이 릴레이 2027 공연 장소 및 일정 📅 01.08 (금) - 서울 / 채널1969 01.09 (토) -",
    "date": "2027-01-08",
    "end_date": null,
    "start_time": null,
-   "venue_key": "@delay_relay",
-   "venue_name": "@delay_relay",
-   "venue_known": true,
+   "venue_key": "",
+   "venue_name": "",
+   "venue_known": false,
    "lineup": [
     "스튜디오단순향",
-    "yyoi",
-    "상하",
-    "잔류파",
-    "데이드림",
-    "릴리잇머신",
-    "민주",
-    "박휘노",
-    "mxnxslxxp",
+    "나비춤",
+    "낫마이베이스",
+    "담담구구",
     "랜딩기어",
+    "매듭",
+    "모노디즘",
+    "밴드미닝리스",
+    "박휘노",
+    "백색소음",
+    "비제로",
+    "사막꽃",
+    "상하",
+    "소실",
+    "스키틀즈",
+    "시노페",
+    "시아나",
+    "야자수",
+    "민주",
+    "ewe",
+    "@omimimimimimimi7",
+    "오하이오블루팁",
+    "유랑민",
+    "유수림",
+    "이만총총",
     "이상의날개",
+    "이아직",
+    "잔류파",
     "잠",
-    "코토바",
-    "루즌도어즈",
-    "언더플로우",
-    "9b2",
+    "제인과산호초",
+    "청난",
+    "청요일",
+    "태평시간",
+    "파울로시티",
+    "행간소음",
     "아스라이",
     "컨파인드화이트",
-    "오하이오블루팁",
-    "ddbb",
-    "야자수",
-    "매듭",
-    "유랑민",
-    "나비춤",
-    "담담구구",
-    "ewe",
-    "밴디츠",
-    "@nsmbg_",
-    "향우회",
-    "스키틀즈",
-    "electricdragonz80000v",
-    "오영",
-    "윤숭",
-    "정제",
-    "소실",
-    "로쿠",
-    "비제로",
-    "이만총총",
-    "폴리아모리",
-    "청요일",
-    "시노페",
-    "신타펑크",
+    "코토바",
     "deardemon69",
-    "청난",
+    "electricdragonz80000v",
     "한",
-    "나로틱",
-    "밴드",
-    "@omimimimimimimi7",
-    "iro",
-    "시아나",
-    "낫마이베이스",
-    "밴드미닝리스",
-    "제인과산호초",
-    "유수림",
-    "행간소음",
-    "사막꽃",
-    "백색소음",
-    "ratioff",
-    "웬즈데이",
-    "파울로시티",
-    "태평시간",
-    "모즈다이브",
+    "릴리잇머신",
+    "루즌도어즈",
     "루시발렌타인",
-    "원형",
     "라우너",
-    "이아직",
-    "모노디즘",
-    "rue"
+    "mxnxslxxp",
+    "나로틱",
+    "폴리아모리",
+    "ratioff",
+    "rue",
+    "언더플로우",
+    "웬즈데이",
+    "yyoi",
+    "iro",
+    "9b2"
    ],
    "ticket_url": null,
    "price": null,
@@ -2269,7 +2256,6 @@
    ],
    "source_urls": [
     "https://www.instagram.com/delay_relay/p/DfKBUDJCQpj/",
-    "https://www.instagram.com/delay_relay/p/DgCAYPRiWLd/",
     "https://www.instagram.com/delay_relay/reel/Dfe8FbTCrXW/"
    ],
    "updated": "2026-11-28T12:39:02+09:00"
@@ -2326,7 +2312,7 @@
    "updated": "2026-12-11T21:57:41+09:00"
   },
   {
-   "event_id": "ev_2c1389ebefcc",
+   "event_id": "ev_329c45439b29",
    "kind": "파티",
    "title": "Delay Relay 2027",
    "date": "2027-01-08",
@@ -2389,16 +2375,38 @@
     "웬즈데이",
     "yyoi",
     "iro",
-    "9b2"
+    "9b2",
+    "데이드림",
+    "민주",
+    "오하이오블루팁",
+    "ddbb",
+    "ewe",
+    "밴디츠",
+    "@nsmbg_",
+    "향우회",
+    "오영",
+    "윤숭",
+    "정제",
+    "로쿠",
+    "신타펑크",
+    "deardemon69",
+    "밴드",
+    "스튜디오단순향",
+    "@omimimimimimimi7",
+    "밴드미닝리스",
+    "모즈다이브",
+    "원형"
    ],
    "ticket_url": null,
    "price": null,
    "sources": [
-    "moss"
+    "moss",
+    "instagram"
    ],
    "source_urls": [
     "https://moss.events/e/d90042e9-3c41-4cf0-8928-ee2b65532b94",
-    "https://www.instagram.com/reel/Dfe8FbTCrXW/"
+    "https://www.instagram.com/reel/Dfe8FbTCrXW/",
+    "https://www.instagram.com/delay_relay/p/DgCAYPRiWLd/"
    ],
    "updated": "2026-12-30T22:35:49+09:00"
   },
@@ -3647,15 +3655,15 @@
    "updated": "2026-11-29T13:52:47+09:00"
   },
   {
-   "event_id": "ev_b43605e89d0b",
+   "event_id": "ev_b7e094ff88db",
    "kind": "파티",
    "title": "Elise Girard @elisegirardseoul Born in Strasbourg, France Currently based in Seo",
    "date": "2027-01-15",
    "end_date": null,
    "start_time": null,
-   "venue_key": "@timefortolerance",
-   "venue_name": "@timefortolerance",
-   "venue_known": true,
+   "venue_key": "",
+   "venue_name": "",
+   "venue_known": false,
    "lineup": [
     "elisegirard",
     "pitchthepeach",
@@ -3921,15 +3929,15 @@
    "updated": "2026-12-14T22:54:19+09:00"
   },
   {
-   "event_id": "ev_e3693fd742c5",
+   "event_id": "ev_f123e7b08065",
    "kind": "공연",
    "title": "<2027. 01. 16 Saturday 인더스트리얼 필그림 Industrial Pilgrim Poster> [Live] 와이프 마테리얼 Wif",
    "date": "2027-01-16",
    "end_date": null,
    "start_time": null,
-   "venue_key": "@timefortolerance",
-   "venue_name": "@timefortolerance",
-   "venue_known": true,
+   "venue_key": "",
+   "venue_name": "",
+   "venue_known": false,
    "lineup": [
     "wifematerial",
     "@moonsomoon2020",
@@ -5887,15 +5895,15 @@
    "updated": "2026-12-22T21:01:55+09:00"
   },
   {
-   "event_id": "ev_e5e4e9adcaff",
+   "event_id": "ev_3cec3e0ca895",
    "kind": "공연",
    "title": "OKASHII CONCERT <THE FIRST> -DATE 2027. 01. 30 6PM (KST) 2027. 01. 31 5PM (KST)",
    "date": "2027-01-30",
    "end_date": null,
    "start_time": null,
-   "venue_key": "@povmusic.kr",
-   "venue_name": "@povmusic.kr",
-   "venue_known": true,
+   "venue_key": "",
+   "venue_name": "",
+   "venue_known": false,
    "lineup": [
     "okashii"
    ],

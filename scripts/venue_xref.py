@@ -54,7 +54,8 @@ GENERIC_AFTER_STRIP = {"상상마당"}   # 지점 없이 체인 이름만 남는
 FLOOR_ONLY = re.compile(r"^\d+층(?:라이브홀|루프탑)?$")
 SKIP = {"", "공연장 미정"}
 MIN_CONTAIN = 2
-ROAD_NO = re.compile(r"([가-힣A-Za-z0-9]+(?:로|길)(?:\s*\d+(?:번)?[가-하]?길)?)\s*(\d+(?:-\d+)?)")   # '갈현로 33길 4'도
+# '갈현로 33길 4'도. 번호 바로 뒤 '가'는 법정동('신문로2가'·'종로3가')이라 건물번호로 보지 않는다
+ROAD_NO = re.compile(r"([가-힣A-Za-z0-9]+(?:로|길)(?:\s*\d+(?:번)?[가-하]?길)?)\s*(\d+(?:-\d+)?)(?![\d가])")
 
 
 def _unescape(text: str) -> str:

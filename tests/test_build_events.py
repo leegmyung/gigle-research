@@ -77,6 +77,34 @@ class InstaCandidatesTest(unittest.TestCase):
                "pick_label": "venue_lineup", "event_date": "2026-12-11", "venue_text": ""}
         self.assertEqual(be.insta_candidates([row], MATCHER, {}, key_of)[0]["lineup"], [key_of("주도면밀")])
 
+    def _promo_row(self, title):
+        return {"collected_at": "2026-12-28T21:00:00+09:00", "outlet": "@delay_relay", "title": title,
+                "url": "https://www.instagram.com/p/CCC/", "artist_text": "", "artist_handle": "@dawnonyoo",
+                "pick_label": "venue_lineup", "event_date": "2027-01-08", "venue_text": ""}
+
+    def test_promoter_account_is_not_a_venue(self):
+        """기획사·레이블·페스티벌 계정('@delay_relay')은 공연장으로 묶지 않는다 — 글에서 공연장을 못 찾으면 공연장 칸을 비움."""
+        c = be.insta_candidates([self._promo_row("LINEUP Delay Relay 2027.01.08 (금)")], MATCHER, {}, key_of)[0]
+        self.assertEqual((c["venue_key"], c["venue_name"], c["venue_known"]), ("", "", False))
+
+    def test_promoter_post_uses_single_venue_named_in_text(self):
+        """글에 우리 표의 공연장(계정 또는 이름)이 하나만 나오면 그곳으로."""
+        c = be.insta_candidates([self._promo_row("타임테이블 D1: 2027.01.08금 @unplugged_hd 7:00~7:30")], MATCHER, {}, key_of)[0]
+        self.assertEqual((c["venue_key"], c["venue_known"]), ("카페 언플러그드 홍대점", True))
+
+    def test_account_mapped_to_itself_is_still_not_a_venue(self):
+        """연결표가 모르는 계정을 자기 자신으로 적어 둔 경우('@delay_relay' → '@delay_relay')도 공연장이 아님."""
+        m = es.VenueMatcher({"@delay_relay": "@delay_relay", "@unplugged_hd": "카페 언플러그드 홍대점"})
+        c = be.insta_candidates([self._promo_row("LINEUP 2027.01.08")], m, {}, key_of)[0]
+        self.assertEqual(c["venue_key"], "")
+        c = be.insta_candidates([self._promo_row("D1 @unplugged_hd @delay_relay")], m, {}, key_of)[0]
+        self.assertEqual(c["venue_key"], "카페 언플러그드 홍대점")
+
+    def test_promoter_post_with_two_venues_left_blank(self):
+        c = be.insta_candidates([self._promo_row("01.08 @unplugged_hd / 01.09 @another_hall")],
+                                es.VenueMatcher({"@unplugged_hd": "카페 언플러그드 홍대점", "@another_hall": "다른 홀"}), {}, key_of)[0]
+        self.assertEqual(c["venue_key"], "")
+
 
 def cand(source, sid, lineup, venue="카페 언플러그드 홍대점", date="2027-01-05", title=None, **kw):
     base = {"source": source, "source_id": sid, "kind": "공연", "title": title or f"공연 {source} {sid}", "date": date, "start_time": None,

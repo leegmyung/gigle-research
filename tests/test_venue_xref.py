@@ -110,6 +110,9 @@ class AddressTest(unittest.TestCase):
         self.assertNotEqual(vx.address_key("서울 마포구 와우산로29길 15 2층"), vx.address_key("서울 마포구 와우산로33길 26 1층"))
         self.assertEqual(vx.address_key(""), "")
         self.assertEqual(vx.address_key("서울 은평구 갈현로 33길 4 (3층 아수)"), "갈현로33길4")   # 길 번호 앞 띄어쓰기
+        # 괄호 속 법정동('신문로2가')을 도로명으로 읽지 않는다 — 닫는 괄호가 잘려도
+        self.assertEqual(vx.address_key("서울 종로구 경희궁1가길 7 (신문로2가"), "경희궁1가길7")
+        self.assertEqual(vx.address_key("서울 종로구 경희궁1가길 7 (신문로2가)"), "경희궁1가길7")
         self.assertEqual(vx.address_key("서울 은평구 갈현로33길 4 3층"), "갈현로33길4")
         self.assertEqual(vx.address_key("서울특별시 마포구 동교로 233, 4층"), "동교로233")
 

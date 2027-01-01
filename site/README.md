@@ -69,6 +69,7 @@ cd /tmp/gigs-www && python3 -m http.server 8765
 
 ## 설정 메모
 
+- `scripts/ko_labels.mjs` → Evidence 기본 메뉴·버튼의 영어 글자('Print PDF'·'Appearance'·'Open sidebar' 등)를 빌드 뒤 한국어로 바꿔요(설정이 없어서). 꼭 있어야 할 글자를 못 찾으면 빌드가 멈춰요 — Evidence를 올린 뒤 규칙을 다시 맞춰 주세요.
 - `evidence.config.yaml` → `deployment.basePath: /gigle-research/gigs`, **강조색 토큰은 `theme.colors.primary` 한 곳**(화면에선 `text-primary`·`border-primary` 클래스로만 써요).
 - `svelte.config.js` → `kit.appDir: 'app'`. Pages가 `docs/`를 Jekyll로 처리하면서 `_app` 폴더를 빼 버려서, 기존 docs 사이트를 건드리지 않으려고 `.nojekyll` 대신 폴더 이름을 바꿨어요.
 - `components/stores.js` → Evidence는 SQL 블록을 화면 코드보다 먼저 두기 때문에, SQL 안 `${...}`에 넣을 값은 store로 넘겨요(화면 안 `let` 변수를 쓰면 빌드가 깨져요).

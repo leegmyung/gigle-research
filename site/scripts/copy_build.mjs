@@ -3,6 +3,7 @@
 import { cpSync, existsSync, rmSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { applyCdnWasm } from './cdn_wasm.mjs';
+import { applyKoLabels } from './ko_labels.mjs';
 
 const src = resolve('build');
 const dest = resolve('..', 'docs', 'gigs');
@@ -23,6 +24,10 @@ const duckdbPkg = resolve('node_modules', '@duckdb', 'duckdb-wasm', 'package.jso
 const duckdbVersion = JSON.parse(readFileSync(duckdbPkg, 'utf8')).version;
 const cdn = applyCdnWasm(dest, duckdbVersion);
 console.log(`DuckDB wasm ${duckdbVersion}: CDN으로 바꾼 조각 ${cdn.rewritten.length}개, 지운 파일 ${cdn.removed.length}개`);
+
+// Evidence 기본 메뉴·버튼 영어 글자 → 한국어 (설정이 없어 빌드 결과에서 바꿔요)
+const ko = applyKoLabels(dest);
+console.log(`메뉴 글자 한국어로: 파일 ${ko.files}개 (${Object.entries(ko.hits).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(', ')})`);
 
 const sizeOf = (dir) =>
 	readdirSync(dir).reduce((sum, name) => {
