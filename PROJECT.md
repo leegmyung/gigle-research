@@ -12,6 +12,9 @@
 - 사용자 지시(2026-11-28 02시): 안티그래비티는 사용량 한도 — 당분간 Claude 작업자만 쓰기. 앱 일도 Claude 작업자에게. 안티그래비티는 한도가 풀렸는지(worker-read 출력에 'Usage Limit Reached'·리셋 시간) 확인하고 풀리면 다시 일 주기.
 
 
+**2027-01-01 — 다음 개발: 메타데이터 검수 (재개 시 이것부터)**
+- 계획 docs/metadata_qa_plan_2027-01-01.md (약 7일): 데이터 사전·표준 장르·SQL 검수 규칙 20개+·공급처 점수표·반영/가격 대조·수정 이력·'데이터 검수' 화면·SQL 연습 문제 10개. 사용자가 SQL을 직접 풀어 보는 것 포함. 사용자 승인됨, 시작 지시 대기.
+
 **2026-12-30 밤 — 공연 찾기 1차판 완료 (재개 시 이것부터)**
 - 새 앱 https://leegmyung.github.io/gigle-research/gigs/ (site/ Evidence → docs/gigs, `cd site && npm run build:pages`). 화면: 이번 주·내 근처·아티스트·공연장·내 취향·이렇게 써요. 소개 docs/gigs_overview_2026-12-30.md.
 - 데이터: events.parquet(build_events, 매일), 모스·비슬라·RA(aside 필요, 첫 실행 미확인)·ticket_links(매일 900건), 취향 추천 taste_als(implicit ALS, docs/data/similar/, 평가 docs/recommend_eval_2026-12-30.md).
