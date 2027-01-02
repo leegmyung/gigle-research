@@ -1,21 +1,21 @@
 {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "window_days": 90,
  "stats": {
   "all": {
-   "before_merge": 20934,
-   "after_merge": 18773,
-   "merged_events": 1833,
+   "before_merge": 20989,
+   "after_merge": 18802,
+   "merged_events": 1853,
    "by_source": {
     "indiego": {
-     "candidates": 2029,
-     "events": 2019,
+     "candidates": 2048,
+     "events": 2038,
      "only_here": 849
     },
     "indistreet": {
-     "candidates": 10608,
-     "events": 10481,
-     "only_here": 9031
+     "candidates": 10639,
+     "events": 10512,
+     "only_here": 9042
     },
     "sangsangmadang": {
      "candidates": 569,
@@ -23,9 +23,9 @@
      "only_here": 468
     },
     "moss": {
-     "candidates": 11,
-     "events": 10,
-     "only_here": 7
+     "candidates": 16,
+     "events": 15,
+     "only_here": 12
     },
     "visla": {
      "candidates": 1,
@@ -45,37 +45,37 @@
     "kopis": {
      "candidates": 6495,
      "events": 6464,
-     "only_here": 5869
+     "only_here": 5865
     },
     "instagram": {
      "candidates": 818,
      "events": 667,
-     "only_here": 553
+     "only_here": 550
     }
    },
    "kinds": {
-    "공연": 18373,
-    "파티": 400
+    "공연": 18397,
+    "파티": 405
    },
    "start_time_fill": 0.872,
-   "ticket_url_fill": 0.209,
-   "price_fill": 0.11,
+   "ticket_url_fill": 0.226,
+   "price_fill": 0.131,
    "venue_known": 0.97
   },
   "upcoming": {
-   "before_merge": 338,
-   "after_merge": 302,
-   "merged_events": 32,
+   "before_merge": 377,
+   "after_merge": 319,
+   "merged_events": 48,
    "by_source": {
     "indiego": {
-     "candidates": 31,
-     "events": 30,
-     "only_here": 13
+     "candidates": 46,
+     "events": 45,
+     "only_here": 12
     },
     "indistreet": {
-     "candidates": 44,
-     "events": 44,
-     "only_here": 20
+     "candidates": 67,
+     "events": 67,
+     "only_here": 26
     },
     "sangsangmadang": {
      "candidates": 2,
@@ -83,38 +83,33 @@
      "only_here": 1
     },
     "moss": {
-     "candidates": 8,
-     "events": 8,
-     "only_here": 6
-    },
-    "regional": {
-     "candidates": 1,
-     "events": 1,
-     "only_here": 0
+     "candidates": 12,
+     "events": 12,
+     "only_here": 10
     },
     "kopis": {
-     "candidates": 211,
-     "events": 211,
-     "only_here": 200
+     "candidates": 210,
+     "events": 210,
+     "only_here": 195
     },
     "instagram": {
-     "candidates": 41,
-     "events": 37,
-     "only_here": 33
+     "candidates": 40,
+     "events": 36,
+     "only_here": 30
     }
    },
    "kinds": {
-    "공연": 292,
-    "파티": 10
+    "공연": 305,
+    "파티": 14
    },
-   "start_time_fill": 0.629,
-   "ticket_url_fill": 0.831,
-   "price_fill": 0.772,
-   "venue_known": 0.98
+   "start_time_fill": 0.658,
+   "ticket_url_fill": 0.828,
+   "price_fill": 0.759,
+   "venue_known": 0.975
   },
   "gig_signal_coverage_last_90d": {
-   "signals": 12867,
-   "found": 9833,
+   "signals": 12855,
+   "found": 9824,
    "share": 0.764
   },
   "dropped_team_keys": {
@@ -123,235 +118,6 @@
   }
  },
  "events": [
-  {
-   "event_id": "ev_1a676af50c2a",
-   "kind": "공연",
-   "title": "🌙 2027.01.01 (금) The note Quartet – Live at 달빛산책",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "달빛산책",
-   "venue_name": "달빛산책",
-   "venue_known": true,
-   "lineup": [
-    "thenotequartet",
-    "@hobinkuk",
-    "@dogon_yu",
-    "@hyup_g",
-    "@thenote_312_"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "regional",
-    "instagram"
-   ],
-   "source_urls": [
-    "https://blog.naver.com/moonlight_walk_bar/224532239660",
-    "https://www.instagram.com/moonlight.walk.bar/p/DhbswNNNiF_/"
-   ],
-   "updated": "2027-01-01T08:50:33+09:00"
-  },
-  {
-   "event_id": "ev_bd6745bccddc",
-   "kind": "공연",
-   "title": "JX TOUR CONCERT: CORE [부산 (앵콜) ]",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "벡스코",
-   "venue_name": "벡스코",
-   "venue_known": true,
-   "lineup": [
-    "jx"
-   ],
-   "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016892",
-   "price": "198,000원 / 165,000원",
-   "sources": [
-    "kopis"
-   ],
-   "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307793"
-   ],
-   "updated": "2026-11-30T21:01:49+09:00"
-  },
-  {
-   "event_id": "ev_057d2ffd9966",
-   "kind": "공연",
-   "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "17:00",
-   "venue_key": "KT&G 상상마당 홍대 라이브홀",
-   "venue_name": "KT&G 상상마당 홍대 라이브홀",
-   "venue_known": true,
-   "lineup": [
-    "김사월"
-   ],
-   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214172",
-   "price": "88,000원",
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2027-01-01-%EA%B9%80%EC%82%AC%EC%9B%94-%EC%97%B0%EB%A7%90-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EB%B0%96%EC%9D%80-%EB%84%88%EB%AC%B4-%EC%B6%94%EC%9B%8C-%EB%82%98%EB%8A%94-b3ahpohbvxz5bhc6hcl0fz54"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_3e9c6df2e934",
-   "kind": "공연",
-   "title": "THE NERDCONNECTION 2026 (1/1)",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "17:00",
-   "venue_key": "예스24 라이브홀",
-   "venue_name": "예스24 라이브홀",
-   "venue_known": true,
-   "lineup": [
-    "너드커넥션"
-   ],
-   "ticket_url": "https://ticket.yes24.com/Perf/60860",
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2027-01-01-the-nerdconnection-2026-11-xj09gw4dwjj6dfhc2pq8nmqz"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_5a2a4adf6408",
-   "kind": "공연",
-   "title": "2027 새해맞이 Lucky Rock!!!",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "18:00",
-   "venue_key": "Club 빵",
-   "venue_name": "클럽 빵",
-   "venue_known": true,
-   "lineup": [
-    "파도프린트",
-    "남경운밴드",
-    "푸른유랑",
-    "고스턴",
-    "치기",
-    "구스다운"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2396-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2396-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
-  {
-   "event_id": "ev_a0ff80620d60",
-   "kind": "공연",
-   "title": "새해 첫곡",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "18:00",
-   "venue_key": "스페이스 한강",
-   "venue_name": "스페이스한강",
-   "venue_known": true,
-   "lineup": [
-    "nightoflifetime",
-    "피싱걸스",
-    "올드잉글리쉬쉽독"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2266-%EC%83%88%ED%95%B4-%EC%B2%AB%EA%B3%A1",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2266-%EC%83%88%ED%95%B4-%EC%B2%AB%EA%B3%A1",
-    "https://indistreet.com/gigs/2027-01-01-night-of-lifetime-fishingirls-old-english-sheepdog-%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%95%9C%EA%B0%95-kd4zgjq5t5xzf5pt55kycs82"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_98781b5fea5b",
-   "kind": "공연",
-   "title": "Beard&Youngblood",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "18:00",
-   "venue_key": "이들스",
-   "venue_name": "이들스",
-   "venue_known": true,
-   "lineup": [
-    "beardyoungblood"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://indistreet.com/gigs/2027-01-01-beardyoungblood-l9dws03wkbs44fm6uuwe8cq8"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_d8b8215f70c0",
-   "kind": "공연",
-   "title": "Fresh",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "18:30",
-   "venue_key": "Club FF",
-   "venue_name": "클럽FF",
-   "venue_known": true,
-   "lineup": [
-    "더스미어",
-    "가로인들",
-    "더티슈",
-    "아벨",
-    "시저",
-    "아벨abel"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2438-fresh",
-   "price": null,
-   "sources": [
-    "indiego",
-    "indistreet"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2438-fresh",
-    "https://indistreet.com/gigs/2027-01-01-fresh-ff-g5jf4upbbzoykdyllpe0d36i"
-   ],
-   "updated": "2026-12-29T22:27:25+09:00"
-  },
-  {
-   "event_id": "ev_cb400c0f16cc",
-   "kind": "공연",
-   "title": "고래와정민",
-   "date": "2027-01-01",
-   "end_date": null,
-   "start_time": "20:00",
-   "venue_key": "제비다방",
-   "venue_name": "제비다방",
-   "venue_known": true,
-   "lineup": [
-    "고래와정민"
-   ],
-   "ticket_url": "https://www.indiego.co.kr/events/2451-%EA%B3%A0%EB%9E%98%EC%99%80%EC%A0%95%EB%AF%BC",
-   "price": null,
-   "sources": [
-    "indiego"
-   ],
-   "source_urls": [
-    "https://www.indiego.co.kr/events/2451-%EA%B3%A0%EB%9E%98%EC%99%80%EC%A0%95%EB%AF%BC"
-   ],
-   "updated": "2026-12-29T22:23:20+09:00"
-  },
   {
    "event_id": "ev_f9eac7699413",
    "kind": "공연",
@@ -545,7 +311,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-starlight-orbit-%EC%A7%80%EB%A2%B0%EA%B3%84-omvvevtogxhvfh8wjs9p3pju"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_ca7e83928c0e",
@@ -573,7 +339,7 @@
     "https://indistreet.com/gigs/2027-01-02-in-mate-stage-n67jncloa9tudijhhe2rptab",
     "https://www.instagram.com/in_mate_project/p/DghG9d8JHLe/"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_a130ad235141",
@@ -622,7 +388,7 @@
     "https://indistreet.com/gigs/2027-01-02-%ED%95%B4%EC%84%9C%EC%9B%A8%EC%9D%B4-%EC%83%88%ED%95%B4-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-departure-%EB%B6%80%EC%82%B0-ckpcarwq0k4mji25xmdxk6ef",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308721"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_a748646b8fe8",
@@ -651,7 +417,7 @@
     "https://indistreet.com/gigs/2027-01-02-%EC%9E%AC%EA%B7%9C%EC%96%B4-%EC%A4%91%EC%82%AC-%EC%B2%AB-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-bad-boy-ballad-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0-uwts6stgmzot805lostfdo0p",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308241"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_dc4e4da7dca7",
@@ -674,7 +440,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-%ED%98%84%EC%83%9D-%EB%B0%94%EB%B9%A0%EC%A7%80%EA%B8%B0-%EC%A0%84%EC%97%90-%ED%95%9C%EB%B2%88-%EB%8D%94-one-more-live-show-before-the-busy-season-ppo3xlkheyr963z2w94n9zvc"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_8e432c06583b",
@@ -705,7 +471,7 @@
     "https://www.indiego.co.kr/events/2437-punk-show",
     "https://indistreet.com/gigs/2027-01-02-punk-show-ff-i2u4ohpx8k2s7u77o7mpspmw"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_f318978d2a6c",
@@ -727,12 +493,14 @@
    "ticket_url": "https://www.indiego.co.kr/events/2395-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock",
    "price": null,
    "sources": [
-    "indiego"
+    "indiego",
+    "indistreet"
    ],
    "source_urls": [
-    "https://www.indiego.co.kr/events/2395-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock"
+    "https://www.indiego.co.kr/events/2395-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock",
+    "https://indistreet.com/gigs/2027-01-02-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%9B%A8%EC%9D%B4%EB%B8%8C-%ED%9A%8C%EB%9E%91-%EB%A7%88%EC%9D%B4%EB%B2%A0%EB%A6%AC%EC%97%94%EB%93%9C-%EB%85%B8%EB%B0%B1-%ED%81%B4%EB%9F%BD%EB%B9%B5-aaq3ckvbe1kyk3vw4ad3el3x"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_8edad65143b2",
@@ -785,7 +553,7 @@
     "https://indistreet.com/gigs/2027-01-02-one-loud-new-year-g7lad1rqiz9b34ccaf408vy9",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309129"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_8b1b4b1daddf",
@@ -835,7 +603,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-%EC%96%91%EC%B9%98%EA%B8%B0%EC%86%8C%EB%85%84%EB%8B%A8%EC%9D%98-%EC%9E%A0%EA%B9%90-%EB%8B%A4%EB%85%80%EC%98%A4%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4-qf9vrrudhv3n18v0u4ipaf04"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_54aa6430134b",
@@ -858,7 +626,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-%EC%86%8C%EC%88%98%EB%B9%88-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EB%8A%98-%EA%B7%B8%EB%9E%98%EC%99%94%EB%8D%98-%EA%B2%83%EC%B2%98%EB%9F%BC-%EC%95%9E%EC%9C%BC%EB%A1%9C%EB%8F%84-%EB%B6%80%EC%82%B0-12-z68nzzenqtlr9czuee5xo8u0"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_6a58799f140c",
@@ -887,7 +655,7 @@
     "https://www.indiego.co.kr/events/2265-%EC%83%88%ED%95%B4%EC%9D%98-%ED%8E%91%ED%81%AC",
     "https://indistreet.com/gigs/2027-01-02-%EA%B0%9C%EA%B0%99%EC%9D%B4-%EB%B6%80%ED%99%9C%ED%95%9C-%EC%83%88%ED%95%B4%EC%9D%98-%ED%8E%91%ED%81%AC-tsooxf2asfft7sdfnevhynij"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_3b5ac90b0f96",
@@ -918,7 +686,7 @@
     "https://indistreet.com/gigs/2027-01-02-free-hukky-shibaseki-the-god-sun-symphony-group-odyssey.1-concert-pkr5tcrd3j44ntxvxm4yn5la",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307496"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_25f4a53fd682",
@@ -944,7 +712,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2307-%EC%96%91%EC%B9%98%EA%B8%B0%EC%86%8C%EB%85%84%EB%8B%A8%EC%9D%98-%EC%9E%A0%EA%B9%90-%EB%8B%A4%EB%85%80%EC%98%A4%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_aed012764ebe",
@@ -991,7 +759,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-madmans-esprit-oneman-live-severance-%EC%84%9C%EC%9A%B8-cuq5rggob09wyyv2wdcwi5kp"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_daf255012ef2",
@@ -1014,7 +782,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/1601-hanroro-5th-solo-concert-questionmark"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_a901576f987c",
@@ -1066,7 +834,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2262-club-freebird-live-old-new-shoegazer-and"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_3fa37e3a0a43",
@@ -1095,7 +863,7 @@
     "https://www.indiego.co.kr/events/2413-rock-n-roll-weekend-vol-17",
     "https://indistreet.com/gigs/2027-01-02-rock-n-roll-weekend-vol.17-am5522n1cp34gm64f9izujg8"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_54143785e838",
@@ -1123,7 +891,7 @@
     "https://www.indiego.co.kr/events/2294-%EC%A0%95%EB%AF%B8%EB%82%9C%EC%9E%A5-%E4%B8%81%E6%9C%AA%E4%BA%82%E5%A0%B4",
     "https://indistreet.com/gigs/2027-01-02-%EC%A0%95%EB%AF%B8%EB%82%9C%EC%9E%A5-csyfvlar6jbn32muclkyd0d6"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_d6ed1821e5ac",
@@ -1148,7 +916,7 @@
     "https://www.indiego.co.kr/events/2222-%EB%AF%B8%ED%99%94",
     "https://indistreet.com/gigs/2027-01-02-%EB%8F%99%ED%99%94-%EC%B2%AB-%EB%B2%88%EC%A7%B8-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EB%AF%B8%ED%99%94-lwmagtwu68ef5wizry6eg83i"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_780251957b62",
@@ -1176,7 +944,7 @@
     "https://www.indiego.co.kr/events/2368-%EA%B3%B5%ED%8C%94%EC%A0%88-%E5%85%B1%E5%85%AB%E7%AF%80-party",
     "https://indistreet.com/gigs/2027-01-02-%EA%B3%B5%ED%8C%94%EC%A0%88%E5%85%B1%E5%85%AB%E7%AF%80-party-jkqtpzzg9ojgmygix1nla3od"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_0ae7a0e9b914",
@@ -1204,7 +972,54 @@
     "https://www.indiego.co.kr/events/2279-new-year-letter",
     "https://indistreet.com/gigs/2027-01-02-new-year-letter-rtun929bn4cvtvq2gk7xyqfb"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_734a8ef1f02f",
+   "kind": "공연",
+   "title": "조운과 친구들",
+   "date": "2027-01-02",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "조운과친구들"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-02-%EC%A1%B0%EC%9A%B4%EA%B3%BC-%EC%B9%9C%EA%B5%AC%EB%93%A4-l325g2mfncvoic3wyb8zj9no"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_7990f3f991fd",
+   "kind": "공연",
+   "title": "다이퍼스 × 렘피스트",
+   "date": "2027-01-02",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "뮤지크",
+   "venue_name": "뮤지크",
+   "venue_known": true,
+   "lineup": [
+    "다이퍼스",
+    "렘피스트"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2457-%EB%8B%A4%EC%9D%B4%ED%8D%BC%EC%8A%A4-%EB%A0%98%ED%94%BC%EC%8A%A4%ED%8A%B8",
+   "price": null,
+   "sources": [
+    "indiego"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2457-%EB%8B%A4%EC%9D%B4%ED%8D%BC%EC%8A%A4-%EB%A0%98%ED%94%BC%EC%8A%A4%ED%8A%B8"
+   ],
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_59f60024a7a2",
@@ -1229,7 +1044,31 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-02-%EB%98%91%EB%B0%94%EB%A1%9C-%EC%84%A0-%EA%B0%80%EB%A1%9C%EB%93%B1-%EA%B1%B0%EA%BE%B8%EB%A1%9C-%EC%84%A0-%EC%82%AC%EB%9E%8C%EB%93%A4-%EC%97%90%EC%9D%B4%EB%A6%AC%EC%96%B8%EC%A6%88-%EC%96%B4%EC%BF%A0%EC%8A%A4%ED%8B%B1-%EA%B3%B5%EC%97%B0-bs9qzvzv320ttkuur6ornjgk"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_026ea59e7880",
+   "kind": "공연",
+   "title": "다이퍼스 × 렘피스트 (Dyed Pearls × Rempest)",
+   "date": "2027-01-02",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "이태원 뮤지크",
+   "venue_name": "이태원 뮤지크",
+   "venue_known": true,
+   "lineup": [
+    "다이퍼스",
+    "렘피스트"
+   ],
+   "ticket_url": null,
+   "price": "20,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-02-%EB%8B%A4%EC%9D%B4%ED%8D%BC%EC%8A%A4-%EB%A0%98%ED%94%BC%EC%8A%A4%ED%8A%B8-dyed-pearls-rempest-gmi0l2m5dwbjm31jp3dlkqkm"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_ed4b4a8d8031",
@@ -1252,7 +1091,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2450-%EB%9D%BC%EC%9D%B4%ED%94%84%EB%9D%BC%EB%94%94%EC%98%A4"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_f919a8a24f72",
@@ -1279,7 +1118,7 @@
     "https://indistreet.com/gigs/2027-01-02-baby-selects-westwood-live-in-seoul-pt.2-jbfxjxfzb7iw6ceersip76p3",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309672"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_c9fb33614329",
@@ -1343,14 +1182,16 @@
     "최수웅"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2298-%EC%9E%91%EC%8B%AC%EC%9D%BC%EB%85%84-vol-02",
-   "price": null,
+   "price": "22,000원 / 25,000원",
    "sources": [
-    "indiego"
+    "indiego",
+    "indistreet"
    ],
    "source_urls": [
-    "https://www.indiego.co.kr/events/2298-%EC%9E%91%EC%8B%AC%EC%9D%BC%EB%85%84-vol-02"
+    "https://www.indiego.co.kr/events/2298-%EC%9E%91%EC%8B%AC%EC%9D%BC%EB%85%84-vol-02",
+    "https://indistreet.com/gigs/2027-01-03-%EC%9E%91%EC%8B%AC%EC%9D%BC%EB%85%84-vol.02-gtk0030cxa8h4wahjxzi4gdn"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_caf555696b50",
@@ -1373,7 +1214,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-03-%EC%86%8C%EC%88%98%EB%B9%88-%EB%8B%A8%EB%8F%85%EA%B3%B5%EC%97%B0-%EB%8A%98-%EA%B7%B8%EB%9E%98%EC%99%94%EB%8D%98-%EA%B2%83%EC%B2%98%EB%9F%BC-%EC%95%9E%EC%9C%BC%EB%A1%9C%EB%8F%84-%EB%B6%80%EC%82%B0-13-djlb8nkzj6y5j8fj3vaxo97p"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_588db8e156eb",
@@ -1399,7 +1240,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2331-%EC%97%B0%ED%95%A9%EA%B3%B5%EC%97%B0"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_ebd3ce818dd5",
@@ -1426,7 +1267,7 @@
     "https://indistreet.com/gigs/2027-01-03-%EB%8B%A4%EB%B8%8C%EB%8B%A4-x-%EB%8B%A8%ED%8E%B8%EC%84%A0-%EC%88%9C%EA%B0%84%EB%93%A4-%EC%8B%A0%EB%85%84%EB%A7%9E%EC%9D%B4-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%98%A8-%E7%99%BE-%EB%AA%B8%EC%9D%84-%EB%8D%98%EC%A0%B8-%EC%83%88%ED%95%B4-ukg7sgvu43mz1avk7676l9mh",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308959"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_b87af77e5438",
@@ -1453,7 +1294,7 @@
     "https://moss.events/e/523d78bf-906b-4769-bcdd-84c1823ac3d3",
     "https://www.instagram.com/p/DhFa6fHTMlr/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_d474c4be76ab",
@@ -1482,7 +1323,36 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-03-fuwa-vol.1-ivajlynch2iacrsg2ag1sq9r"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_c76d35b95d23",
+   "kind": "공연",
+   "title": "Dreams",
+   "date": "2027-01-03",
+   "end_date": null,
+   "start_time": "17:15",
+   "venue_key": "Club FF",
+   "venue_name": "클럽FF",
+   "venue_known": true,
+   "lineup": [
+    "대동",
+    "리프",
+    "칵투스",
+    "최춘목밴드",
+    "숨비"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2469-dreams",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2469-dreams",
+    "https://indistreet.com/gigs/2027-01-03-sunday-live-show-dreams-yes4bzcnzmjpsdnyog1ck33f"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_06779f1b1d32",
@@ -1507,7 +1377,7 @@
     "https://indistreet.com/gigs/2027-01-03-%EC%9E%84%EC%A7%80%EC%9A%B0-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-youre-invited-kjph7bjz0x86rnl37ywxdvpx",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308943"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_10eecce9d501",
@@ -1546,7 +1416,7 @@
     "치인",
     "덕호씨밴드",
     "얼스바운드",
-    "jiji",
+    "지지",
     "덕호씨"
    ],
    "ticket_url": "https://www.indiego.co.kr/events/2273-darn-that-dream",
@@ -1559,7 +1429,7 @@
     "https://www.indiego.co.kr/events/2273-darn-that-dream",
     "https://indistreet.com/gigs/2027-01-03-%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%95%9C%EA%B0%95-%EA%B3%B5%EC%97%B0-lc1racpcubs3qqisf1zb5xll"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_09b008f85cee",
@@ -1610,7 +1480,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2329-mr-rock-n-roll"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_0af5833655ab",
@@ -1635,7 +1505,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2287-echo-night-%E7%94%9F%E8%AA%95%E7%A5%AD-2027-%E8%A1%80%E9%AC%BC%E8%A1%93"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_dff582248a27",
@@ -1661,7 +1531,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-03-night-of-victim-vol.117-tajgr5d58nga0vimoerx67pg"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_329f31e6416b",
@@ -1687,7 +1557,30 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2362-night-of-victim-vol-117"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
+  },
+  {
+   "event_id": "ev_6ac5f563158f",
+   "kind": "공연",
+   "title": "이종원 BAND",
+   "date": "2027-01-03",
+   "end_date": null,
+   "start_time": "18:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "이종원band"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-03-%EC%9D%B4%EC%A2%85%EC%9B%90-band-gxm0o5nooil1in02ye6xu4bi"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_9754067862e5",
@@ -1717,7 +1610,7 @@
     "https://www.indiego.co.kr/events/2369-2027-new-year",
     "https://indistreet.com/gigs/2027-01-03-2027-new-year-%E3%82%A8%E3%82%B9%E3%83%86-s23b7a0y9s6uaw840tti801s"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_a402972e8f95",
@@ -1771,7 +1664,7 @@
     "https://www.indiego.co.kr/events/2318-in-mate-stage",
     "https://indistreet.com/gigs/2027-01-03-in-mate-stage-i3xqhm02qv1n2agr0fmkcxry"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_3b6d4876c0f1",
@@ -1798,7 +1691,7 @@
     "https://www.indiego.co.kr/events/2284-%EB%B6%80%EC%9C%A0",
     "https://indistreet.com/gigs/2027-01-03-%EC%9E%84%EC%9C%A4%EA%B2%BD-%EB%A0%88%EA%B3%A0-%EB%AC%BC%EA%B2%B0-faaakb4cbdv6wfcj8qwb4sbw"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_756ed0693442",
@@ -1826,7 +1719,7 @@
     "https://www.indiego.co.kr/events/2361-new-year-noise",
     "https://indistreet.com/gigs/2027-01-03-new-year-noise-u808piei3i6zq8kumrytklyl"
    ],
-   "updated": "2026-12-29T22:27:25+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_20deb38a2d8e",
@@ -1849,7 +1742,7 @@
    "source_urls": [
     "https://www.indiego.co.kr/events/2449-%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%8B%A0%EB%94%94%EC%BC%80%EC%9D%B4%ED%8A%B8"
    ],
-   "updated": "2026-12-29T22:23:20+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
    "event_id": "ev_df1f7b799890",
@@ -1877,7 +1770,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-04-meta-fes-vol.65-hycejwsarjwm5wlh7rhhzi1x"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_b101966c1950",
@@ -1904,7 +1797,7 @@
     "https://www.indiego.co.kr/events/2280-monday-pleasure",
     "https://indistreet.com/gigs/2027-01-04-monday-pleasure-zddfoozgy88w3q68asz7lvos"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_ad7f30b5bb42",
@@ -1930,7 +1823,7 @@
     "https://indistreet.com/gigs/2027-01-04-wonder-attack-debut-showcase-dear-tomorrow-xo5wiq3didhstbrl2ixj5l79",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309317"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_0cbaabb0314d",
@@ -1957,7 +1850,7 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-04-%EC%98%A4%ED%94%88%EB%A7%88%EC%9D%B4%ED%81%AC-%EC%9C%A0%EC%B1%84%EB%B9%88-%EB%B0%95%EC%9D%B4%EC%84%AD-%EA%B0%95%EC%98%A4%EB%AC%98-%ED%98%9C%EC%98%A4-%ED%94%BC%EC%95%84%EC%8A%A4%EC%BD%94-e4asjhujf7851m3lxfnce9zg"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_618de51b0949",
@@ -2007,7 +1900,35 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-05-%EC%97%BC%EC%8B%A0%ED%98%9C-trio-x-%EC%9C%A0%ED%95%98%EB%9D%BC-m6opju4s6k2o5r0zudjs7n7r"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_dad4c75a8256",
+   "kind": "파티",
+   "title": "꼬리뼈",
+   "date": "2027-01-06",
+   "end_date": "2027-01-24",
+   "start_time": null,
+   "venue_key": "SPACE TUM",
+   "venue_name": "SPACE TUM",
+   "venue_known": false,
+   "lineup": [
+    "곽도희",
+    "이십칠",
+    "박선진",
+    "김상아",
+    "이해규"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "moss"
+   ],
+   "source_urls": [
+    "https://moss.events/e/49fafbfd-9c56-4e72-bda6-0600f5ca2d48",
+    "https://www.instagram.com/p/Dhm64n-yT41/"
+   ],
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_a75a81523c2a",
@@ -2033,12 +1954,12 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-06-azito-play-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-ynmt3r6ye2zj2q9ldi7tbsph"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_0c5df527edf9",
+   "event_id": "ev_69f448e9bf7f",
    "kind": "공연",
-   "title": "⟪˗ˋˏ아지트🏕️ˎˊ˗⟫ 18번지",
+   "title": "아지트 18번지",
    "date": "2027-01-06",
    "end_date": null,
    "start_time": "19:30",
@@ -2049,15 +1970,17 @@
     "보리",
     "권한경"
    ],
-   "ticket_url": "https://forms.gle/gmkStwmW7PVFAoRg6",
+   "ticket_url": "https://www.indiego.co.kr/events/2339-%EC%95%84%EC%A7%80%ED%8A%B8-18%EB%B2%88%EC%A7%80",
    "price": "24,000원 / 46,000원 / 29,000원",
    "sources": [
+    "indiego",
     "indistreet"
    ],
    "source_urls": [
+    "https://www.indiego.co.kr/events/2339-%EC%95%84%EC%A7%80%ED%8A%B8-18%EB%B2%88%EC%A7%80",
     "https://indistreet.com/gigs/2027-01-06-%EC%95%84%EC%A7%80%ED%8A%B8-18%EB%B2%88%EC%A7%80-ip5hb8lzbeq83rxr3wkhq0m1"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_61dbe0ee151f",
@@ -2080,33 +2003,35 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-06-%EA%B9%80%EC%98%81%EC%A0%81-quartet-pxibsl1yz505ea2bwlbfxhfh"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_97ab69ae97c3",
+   "event_id": "ev_1900777b73bb",
    "kind": "공연",
    "title": "CLUB FREEBIRD LIVE",
    "date": "2027-01-06",
    "end_date": null,
    "start_time": "19:30",
    "venue_key": "클럽 프리버드",
-   "venue_name": "클럽 프리버드",
+   "venue_name": "프리버드",
    "venue_known": true,
    "lineup": [
-    "오피아",
     "에고이데",
     "디어데몬",
+    "오피아",
     "웨이팅포더시즌"
    ],
-   "ticket_url": null,
+   "ticket_url": "https://www.indiego.co.kr/events/2446-club-freebird-live",
    "price": "25,000원",
    "sources": [
+    "indiego",
     "indistreet"
    ],
    "source_urls": [
+    "https://www.indiego.co.kr/events/2446-club-freebird-live",
     "https://indistreet.com/gigs/2027-01-06-club-freebird-live-hk8lzy5ktyuaap1jj8vj317i"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_f78c96f6340d",
@@ -2134,33 +2059,166 @@
    "source_urls": [
     "https://indistreet.com/gigs/2027-01-06-%EC%98%A4%ED%94%88%EB%A7%88%EC%9D%B4%ED%81%AC-%EC%97%B4%EB%A6%B0%ED%9A%8C%EB%A1%9C-dbh6ae4e78wy74iezoemnx2b"
    ],
-   "updated": "2027-01-01T00:19:45+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_bac527778a3d",
+   "event_id": "ev_1f578d081d53",
    "kind": "공연",
-   "title": "[Frost Children Live in Seoul] 섬세한 감수성과 거침없이 질주하는 에너지 미국의 하이퍼팝, 글리치코어 듀오 프로스트 칠드",
+   "title": "Light ON x Thirsty Thursday",
    "date": "2027-01-07",
    "end_date": null,
-   "start_time": null,
-   "venue_key": "무신사개러지",
-   "venue_name": "@musinsagarage",
+   "start_time": "19:00",
+   "venue_key": "우무지",
+   "venue_name": "우무지",
    "venue_known": true,
    "lineup": [
-    "frostchildren"
+    "백합",
+    "오현호밴드",
+    "혜오",
+    "urova"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2313-light-on-x-thirsty-thursday",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2313-light-on-x-thirsty-thursday",
+    "https://indistreet.com/gigs/2027-01-07-light-on-x-thirsty-thursday-17-gm7zm5lo6kyjzmswkop8e0oc"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_6e9b296b7c26",
+   "kind": "공연",
+   "title": "데모 대방출",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "생기스튜디오",
+   "venue_name": "생기스튜디오",
+   "venue_known": true,
+   "lineup": [
+    "천둥오리"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2299-%EB%8D%B0%EB%AA%A8-%EB%8C%80%EB%B0%A9%EC%B6%9C",
+   "price": "30,000원 / 33,000원",
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2299-%EB%8D%B0%EB%AA%A8-%EB%8C%80%EB%B0%A9%EC%B6%9C",
+    "https://indistreet.com/gigs/2027-01-07-%EC%B2%9C%EB%91%A5%EC%98%A4%EB%A6%AC-%EB%8D%B0%EB%AA%A8-%EB%8C%80%EB%B0%A9%EC%B6%9C-n0yitrxynyl9lw4r08x7d8ee"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_03a48a5e48f1",
+   "kind": "공연",
+   "title": "항해",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "언플러그드 라운지",
+   "venue_name": "언플러그드 라운지",
+   "venue_known": true,
+   "lineup": [
+    "윤형준",
+    "산하",
+    "주우"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2338-%ED%95%AD%ED%95%B4",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2338-%ED%95%AD%ED%95%B4",
+    "https://indistreet.com/gigs/2027-01-07-%ED%95%AD%ED%95%B4-elswg2upji2qoh400v5d85og"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_543a788eb423",
+   "kind": "공연",
+   "title": "로켓라이브 #107",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "우주정거장",
+   "venue_name": "우주정거장",
+   "venue_known": true,
+   "lineup": [
+    "디어데몬",
+    "뮤트",
+    "야우리",
+    "yawoori",
+    "dmute"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2442-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-107",
+   "price": "20,000원 / 25,000원",
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2442-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-107",
+    "https://indistreet.com/gigs/2027-01-07-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-107-akmy975hcumdxigyek18tu4j"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_5cadd15fa620",
+   "kind": "공연",
+   "title": "Young Trio x 장의현",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "youngtrio",
+    "장의현"
    ],
    "ticket_url": null,
    "price": null,
    "sources": [
-    "instagram"
+    "indistreet"
    ],
    "source_urls": [
-    "https://www.instagram.com/musinsagarage/p/DgWUgDLERmK/"
+    "https://indistreet.com/gigs/2027-01-07-young-trio-x-%EC%9E%A5%EC%9D%98%ED%98%84-k3fs49i7lb6i951233dw7s09"
    ],
-   "updated": "2026-12-01T21:44:11+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_c0a9f546c6cf",
+   "event_id": "ev_1727b1d3e0f3",
+   "kind": "공연",
+   "title": "목요.일상.록집 vol.5",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "록집",
+   "venue_name": "록집",
+   "venue_known": true,
+   "lineup": [
+    "연앤필"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2473-%EB%AA%A9%EC%9A%94-%EC%9D%BC%EC%83%81-%EB%A1%9D%EC%A7%91-vol-5",
+   "price": null,
+   "sources": [
+    "indiego"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2473-%EB%AA%A9%EC%9A%94-%EC%9D%BC%EC%83%81-%EB%A1%9D%EC%A7%91-vol-5"
+   ],
+   "updated": "2027-01-01T21:04:47+09:00"
+  },
+  {
+   "event_id": "ev_c5fd0911138b",
    "kind": "공연",
    "title": "시에나 스파이로 첫 내한공연",
    "date": "2027-01-07",
@@ -2175,12 +2233,42 @@
    "ticket_url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26008451",
    "price": "110,000원",
    "sources": [
+    "indistreet",
     "kopis"
    ],
    "source_urls": [
+    "https://indistreet.com/gigs/2027-01-07-%EC%8B%9C%EC%97%90%EB%82%98-%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%A1%9C-%EC%B2%AB-%EB%82%B4%ED%95%9C%EA%B3%B5%EC%97%B0-iojftj0o1rxw23gs877nnn4c",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF294000"
    ],
-   "updated": "2026-11-29T13:52:47+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_c39491dc1853",
+   "kind": "공연",
+   "title": "Frost Children Live in Seoul",
+   "date": "2027-01-07",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "무신사개러지",
+   "venue_name": "무신사 개러지",
+   "venue_known": true,
+   "lineup": [
+    "프로스트칠드런",
+    "frostchildren"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2121-frost-children-live-in-seoul",
+   "price": "88,000원",
+   "sources": [
+    "indiego",
+    "indistreet",
+    "instagram"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2121-frost-children-live-in-seoul",
+    "https://indistreet.com/gigs/2027-01-07-frost-children-live-in-seoul-k7ahx0y8tmtvzht0d6pk0slo",
+    "https://www.instagram.com/musinsagarage/p/DgWUgDLERmK/"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_492fe67306f8",
@@ -2261,34 +2349,6 @@
    "updated": "2026-11-28T12:39:02+09:00"
   },
   {
-   "event_id": "ev_c215e1009c40",
-   "kind": "공연",
-   "title": ". SPECIALZ@FF 2027/01/08 (FRI) 6:30PM Live Bands 6:30pm #벤치위레오 @bwl_official__ 7",
-   "date": "2027-01-08",
-   "end_date": null,
-   "start_time": null,
-   "venue_key": "Club FF",
-   "venue_name": "@hongdaeff",
-   "venue_known": true,
-   "lineup": [
-    "ff",
-    "30pm벤치위레오",
-    "@thessyndrome_official",
-    "행로난",
-    "@shinsoohyun89",
-    "@agami_official_"
-   ],
-   "ticket_url": null,
-   "price": null,
-   "sources": [
-    "instagram"
-   ],
-   "source_urls": [
-    "https://www.instagram.com/hongdaeff/p/DgzkJVVx4es/"
-   ],
-   "updated": "2026-12-13T13:55:55+09:00"
-  },
-  {
    "event_id": "ev_a43578678009",
    "kind": "공연",
    "title": "2027년, 첫 춤은 브라비오와 함께 💙 FRIDAY BACHATA NIGHT 12월 정모는 일정상 쉬어갑니다. 새해 1월, 반가운 얼굴들과 다",
@@ -2312,16 +2372,139 @@
    "updated": "2026-12-11T21:57:41+09:00"
   },
   {
-   "event_id": "ev_329c45439b29",
+   "event_id": "ev_500f7293f974",
+   "kind": "공연",
+   "title": "SPECIALZ@FF",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "18:30",
+   "venue_key": "Club FF",
+   "venue_name": "클럽FF",
+   "venue_known": true,
+   "lineup": [
+    "아가미",
+    "신수현",
+    "행로난",
+    "더씬드롬",
+    "벤치위레오",
+    "ff",
+    "30pm벤치위레오",
+    "@thessyndrome_official",
+    "@shinsoohyun89",
+    "@agami_official_"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2260-specialz-ff",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet",
+    "instagram"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2260-specialz-ff",
+    "https://indistreet.com/gigs/2027-01-08-specialzff-lke80wkkj1uycaaz5utjckt8",
+    "https://www.instagram.com/hongdaeff/p/DgzkJVVx4es/"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_b93f60fd7b13",
+   "kind": "공연",
+   "title": "김오키 트리오 라이브 & 리스닝 세션 – 〈알아서들 잘 하시겠지만〉",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:00",
+   "venue_key": "성수율 뮤직 3F",
+   "venue_name": "성수율 뮤직 3F",
+   "venue_known": true,
+   "lineup": [
+    "김오키",
+    "전제곤",
+    "허아민"
+   ],
+   "ticket_url": "https://m.booking.naver.com/booking/12/bizes/1593143/items/8351661",
+   "price": "50,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-%EA%B9%80%EC%98%A4%ED%82%A4-%ED%8A%B8%EB%A6%AC%EC%98%A4-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%A6%AC%EC%8A%A4%EB%8B%9D-%EC%84%B8%EC%85%98-%EC%95%8C%EC%95%84%EC%84%9C%EB%93%A4-%EC%9E%98-%ED%95%98%EC%8B%9C%EA%B2%A0%EC%A7%80%EB%A7%8C-ohoyavu39wyogrgujsly8lvo"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_a437c64bd78c",
    "kind": "파티",
-   "title": "Delay Relay 2027",
+   "title": "AFT 020: with DnB Seoul",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:00",
+   "venue_key": "심심(XIMXIM)",
+   "venue_name": "심심(XIMXIM)",
+   "venue_known": true,
+   "lineup": [
+    "djfunkincat",
+    "afterthoughts",
+    "paikbeomq",
+    "opencalldj",
+    "최유진",
+    "augments"
+   ],
+   "ticket_url": "https://www.2tm.co.kr/ticket/11120",
+   "price": "44,000원 / 55,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-aft-020-with-dnb-seoul-dayhawdo806k54243i1leqks"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_48523d89975d",
+   "kind": "공연",
+   "title": "경이로운 금요일 : Melody Rush Week",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:00",
+   "venue_key": "우무지",
+   "venue_name": "우무지",
+   "venue_known": true,
+   "lineup": [
+    "토나리",
+    "pnr",
+    "일루반"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2403-%EA%B2%BD%EC%9D%B4%EB%A1%9C%EC%9A%B4-%EA%B8%88%EC%9A%94%EC%9D%BC-melody-rush-week",
+   "price": "30,000원 / 35,000원",
+   "sources": [
+    "indiego",
+    "indistreet",
+    "kopis"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2403-%EA%B2%BD%EC%9D%B4%EB%A1%9C%EC%9A%B4-%EA%B8%88%EC%9A%94%EC%9D%BC-melody-rush-week",
+    "https://indistreet.com/gigs/2027-01-08-%EA%B2%BD%EC%9D%B4%EB%A1%9C%EC%9A%B4-%EA%B8%88%EC%9A%94%EC%9D%BC-melody-rush-week-xlnwxryhjyvtbckjcc6bwei3",
+    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309657"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_26df3ba93b62",
+   "kind": "파티",
+   "title": "딜레이 릴레이 AI DAY 1",
    "date": "2027-01-08",
    "end_date": "2027-02-13",
-   "start_time": null,
+   "start_time": "19:00",
    "venue_key": "채널1969",
    "venue_name": "채널1969",
    "venue_known": true,
    "lineup": [
+    "yyoi",
+    "상하",
+    "잔류파",
+    "릴리잇머신",
+    "어부바",
     "delayrelayai",
     "나비춤",
     "낫마이베이스",
@@ -2334,13 +2517,11 @@
     "백색소음",
     "비제로",
     "사막꽃",
-    "상하",
     "소실",
     "스키틀즈",
     "시노페",
     "시아나",
     "야자수",
-    "어부바",
     "에로틱웜즈익스히비션",
     "오미일곱",
     "유랑민",
@@ -2348,7 +2529,6 @@
     "이만총총",
     "이상의날개",
     "이아직",
-    "잔류파",
     "잠",
     "제인과산호초",
     "청난",
@@ -2362,7 +2542,6 @@
     "디어데몬",
     "electricdragonz80000v",
     "한",
-    "릴리잇머신",
     "루즌도어즈",
     "루시발렌타인",
     "라우너",
@@ -2373,7 +2552,6 @@
     "rue",
     "언더플로우",
     "웬즈데이",
-    "yyoi",
     "iro",
     "9b2",
     "데이드림",
@@ -2397,72 +2575,180 @@
     "모즈다이브",
     "원형"
    ],
-   "ticket_url": null,
+   "ticket_url": "https://www.indiego.co.kr/events/1996-%EB%94%9C%EB%A0%88%EC%9D%B4-%EB%A6%B4%EB%A0%88%EC%9D%B4-ai-day-1",
    "price": null,
    "sources": [
+    "indiego",
     "moss",
     "instagram"
    ],
    "source_urls": [
+    "https://www.indiego.co.kr/events/1996-%EB%94%9C%EB%A0%88%EC%9D%B4-%EB%A6%B4%EB%A0%88%EC%9D%B4-ai-day-1",
     "https://moss.events/e/d90042e9-3c41-4cf0-8928-ee2b65532b94",
     "https://www.instagram.com/reel/Dfe8FbTCrXW/",
     "https://www.instagram.com/delay_relay/p/DgCAYPRiWLd/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
-   "event_id": "ev_e6e016af1b11",
+   "event_id": "ev_85af87665828",
    "kind": "공연",
-   "title": "🪐코스모스X루비♦️ Friday Night Live💫 2027.1.8 (FRI) OPEN 19:30 / START 20:00 만다린쥬스 MAND",
+   "title": "ROCKERS ON FRIDAY vol.115",
    "date": "2027-01-08",
    "end_date": null,
-   "start_time": null,
-   "venue_key": "코스모스루비",
-   "venue_name": "@cosmosruby_",
+   "start_time": "19:30",
+   "venue_key": "Club Victim",
+   "venue_name": "Club Victim",
    "venue_known": true,
    "lineup": [
-    "@band_mandarinjuice",
-    "@dear._band"
+    "불나방들",
+    "클라프",
+    "스내피돌",
+    "청록"
    ],
    "ticket_url": null,
    "price": null,
    "sources": [
-    "instagram"
+    "indistreet"
    ],
    "source_urls": [
-    "https://www.instagram.com/cosmosruby_/p/DgcKCmCEVY8/"
+    "https://indistreet.com/gigs/2027-01-08-rockers-on-friday-vol.115-ov13jprlenapm10mx68wlvts"
    ],
-   "updated": "2026-12-02T21:39:28+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_fce0f0bbc096",
+   "event_id": "ev_74c2a4be9249",
    "kind": "공연",
-   "title": "경이로운 금요일: Melody Rush Week, 토나리 x 일루반 x PNR",
+   "title": "ROCKERS ON FRIDAY vol.115",
    "date": "2027-01-08",
    "end_date": null,
-   "start_time": "19:00",
-   "venue_key": "우무지",
-   "venue_name": "우무지",
+   "start_time": "19:30",
+   "venue_key": "빅팀",
+   "venue_name": "빅팀",
    "venue_known": true,
    "lineup": [
-    "토나리",
-    "일루반",
-    "pnr"
+    "불나방들",
+    "클라프",
+    "스내피돌",
+    "청록"
    ],
-   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214572",
-   "price": "35,000원 / 30,000원",
+   "ticket_url": "https://www.indiego.co.kr/events/2351-rockers-on-friday-vol-115",
+   "price": null,
    "sources": [
-    "kopis"
+    "indiego"
    ],
    "source_urls": [
-    "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309657"
+    "https://www.indiego.co.kr/events/2351-rockers-on-friday-vol-115"
    ],
-   "updated": "2026-12-28T21:01:31+09:00"
+   "updated": "2027-01-01T21:04:47+09:00"
   },
   {
-   "event_id": "ev_7f16ee3513d3",
+   "event_id": "ev_bcf55c904d85",
    "kind": "공연",
-   "title": "해서웨이 새해 단독공연: Departure [서울]",
+   "title": "계절집 #4 - 겨울나기",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "언플러그드 라운지",
+   "venue_name": "언플러그드 라운지",
+   "venue_known": true,
+   "lineup": [
+    "시대",
+    "살포시",
+    "웬즈데이"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2360-%EA%B3%84%EC%A0%88%EC%A7%91-4-%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B8%B0",
+   "price": "25,000원 / 30,000원",
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2360-%EA%B3%84%EC%A0%88%EC%A7%91-4-%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B8%B0",
+    "https://indistreet.com/gigs/2027-01-08-%EA%B3%84%EC%A0%88%EC%A7%91-4-%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B8%B0-dn89ctac7afb55ag3u95ir6d"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_43424d86c82f",
+   "kind": "공연",
+   "title": "집집라이브 F106",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "우주정거장",
+   "venue_name": "우주정거장",
+   "venue_known": true,
+   "lineup": [
+    "정승훈",
+    "찬석",
+    "시로"
+   ],
+   "ticket_url": "https://www.space-culture.co.kr/LIVEMUSIC/?idx=2455",
+   "price": "20,000원 / 25,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-%EC%A7%91%EC%A7%91%EB%9D%BC%EC%9D%B4%EB%B8%8C-f106-yhkxr36j504j3jmt36mguxtc"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_7eee1b4051cf",
+   "kind": "공연",
+   "title": "Real Jazz",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:30",
+   "venue_key": "이들스",
+   "venue_name": "이들스",
+   "venue_known": true,
+   "lineup": [
+    "realjazz"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-real-jazz-m3fo8s9omxoe61vn6plisnbk"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_38c9d1706ff8",
+   "kind": "공연",
+   "title": "All Of Rock - by UNIS",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "A.O.R",
+   "venue_name": "AOR",
+   "venue_known": true,
+   "lineup": [
+    "일곱시막차",
+    "사양",
+    "오륜구동",
+    "sorted"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2444-all-of-rock-by-unis",
+   "price": "25,000원 / 30,000원",
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2444-all-of-rock-by-unis",
+    "https://indistreet.com/gigs/2027-01-08-all-of-rock-by-unis-xup1m92zn71a71qm0fb5e4k6"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_7f51b854f345",
+   "kind": "공연",
+   "title": "<Departure>",
    "date": "2027-01-08",
    "end_date": null,
    "start_time": "20:00",
@@ -2470,22 +2756,25 @@
    "venue_name": "KT&G 상상마당 홍대 라이브홀",
    "venue_known": true,
    "lineup": [
+    "해서웨이와다정한친구들",
     "해서웨이"
    ],
    "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214488",
-   "price": "55,000원",
+   "price": "44,000원 / 55,000원 / 66,000원",
    "sources": [
+    "indistreet",
     "kopis"
    ],
    "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-departure-all3bkmrfsd0fvqwvhn2hkl6",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309168"
    ],
-   "updated": "2026-12-18T23:19:18+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
-   "event_id": "ev_9a7470ba9513",
+   "event_id": "ev_49dae8ef91a0",
    "kind": "공연",
-   "title": "롤링 32주년 기념공연, 나타샤 단독 콘서트: 신년회",
+   "title": "나타샤 단독 콘서트 '신년회' : 롤링 32주년 기념공연",
    "date": "2027-01-08",
    "end_date": null,
    "start_time": "20:00",
@@ -2495,15 +2784,128 @@
    "lineup": [
     "나타샤"
    ],
-   "ticket_url": "https://ticket.melon.com/performance/index.htm?prodId=214452",
+   "ticket_url": "https://www.indiego.co.kr/events/2145-%EB%82%98%ED%83%80%EC%83%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%8B%A0%EB%85%84%ED%9A%8C-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0",
    "price": "55,000원",
    "sources": [
+    "indiego",
+    "indistreet",
     "kopis"
    ],
    "source_urls": [
+    "https://www.indiego.co.kr/events/2145-%EB%82%98%ED%83%80%EC%83%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%8B%A0%EB%85%84%ED%9A%8C-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0",
+    "https://indistreet.com/gigs/2027-01-08-%EB%82%98%ED%83%80%EC%83%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%8B%A0%EB%85%84%ED%9A%8C-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0-ilyp3rl216wz9zj7tkov30ka",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308568"
    ],
-   "updated": "2026-12-09T21:01:54+09:00"
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_c99f678d23b8",
+   "kind": "공연",
+   "title": "Randy Ingram Trio",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "베리어스 재즈클럽",
+   "venue_name": "베리어스 재즈클럽",
+   "venue_known": true,
+   "lineup": [
+    "randyingram",
+    "션펜트랜드"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-randy-ingram-trio-g0phi7zz5qi2inndbel4tyoq"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_ec42bead2784",
+   "kind": "공연",
+   "title": "LONG TALL SALLY",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "스페이스 한강",
+   "venue_name": "스페이스한강",
+   "venue_known": true,
+   "lineup": [
+    "킥드페이스",
+    "갈릭스",
+    "sevenhours",
+    "tokyobutton",
+    "세븐아워즈",
+    "kickedface"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2433-long-tall-sally",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2433-long-tall-sally",
+    "https://indistreet.com/gigs/2027-01-08-long-tall-sally-si3ggxzgfm47hydh2pk2ur0y"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_54b39f6f8369",
+   "kind": "공연",
+   "title": "주목",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "카페 언플러그드 홍대점",
+   "venue_name": "카페 언플러그드 홍대점",
+   "venue_known": true,
+   "lineup": [
+    "박예영",
+    "이은서",
+    "모래"
+   ],
+   "ticket_url": "https://forms.gle/H7WUCkuKq3wbV1gZA",
+   "price": "22,000원 / 25,000원",
+   "sources": [
+    "indistreet"
+   ],
+   "source_urls": [
+    "https://indistreet.com/gigs/2027-01-08-%EC%A3%BC%EB%AA%A9-ijwezl1zktehmjqysp90sqik"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
+  },
+  {
+   "event_id": "ev_e22d1a5c6be7",
+   "kind": "공연",
+   "title": "코스모스X루비 Friday Night Live",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "코스모스루비",
+   "venue_name": "코스모스루비",
+   "venue_known": true,
+   "lineup": [
+    "만다린쥬스",
+    "dear",
+    "@band_mandarinjuice",
+    "@dear._band"
+   ],
+   "ticket_url": "https://www.indiego.co.kr/events/2157-%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8A%A4x%EB%A3%A8%EB%B9%84-friday-night-live",
+   "price": null,
+   "sources": [
+    "indiego",
+    "indistreet",
+    "instagram"
+   ],
+   "source_urls": [
+    "https://www.indiego.co.kr/events/2157-%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8A%A4x%EB%A3%A8%EB%B9%84-friday-night-live",
+    "https://indistreet.com/gigs/2027-01-08-friday-night-live-rc6ukvmlg02iopj69cif5fpt",
+    "https://www.instagram.com/cosmosruby_/p/DgcKCmCEVY8/"
+   ],
+   "updated": "2027-01-01T21:08:23+09:00"
   },
   {
    "event_id": "ev_f79902b62e82",
@@ -3215,7 +3617,7 @@
     "https://moss.events/e/86060b00-d277-4668-968d-61c1ee84d23a",
     "https://www.instagram.com/p/DhIIs1aEitM/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_ff4103c1f990",
@@ -3241,15 +3643,15 @@
    "updated": "2026-12-17T21:01:42+09:00"
   },
   {
-   "event_id": "ev_c056101ae937",
+   "event_id": "ev_8833d5adf8c1",
    "kind": "공연",
    "title": "AOSAKA: kurayamisaka & parannoul",
    "date": "2027-01-09",
    "end_date": null,
    "start_time": "18:30",
-   "venue_key": "KT&G상상마당 라이브홀",
+   "venue_key": "KT&G 상상마당 홍대 라이브홀",
    "venue_name": "KT&G상상마당 라이브홀",
-   "venue_known": false,
+   "venue_known": true,
    "lineup": [
     "kurayamisaka",
     "파란노을"
@@ -3263,7 +3665,7 @@
     "https://moss.events/e/c0462601-a4b6-4e0a-bfb4-a03764d30e24",
     "https://www.instagram.com/p/DdBUNUYkpof/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_122216f76bcf",
@@ -3846,7 +4248,7 @@
    "venue_name": "@cosmosruby_",
    "venue_known": true,
    "lineup": [
-    "@bandakimbo",
+    "bandakimbo",
     "@variantia_official"
    ],
    "ticket_url": null,
@@ -4758,7 +5160,7 @@
     "https://www.instagram.com/reel/DhjvmRHT428/",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309855"
    ],
-   "updated": "2026-12-31T21:47:52+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_fe306cc359ad",
@@ -4782,6 +5184,39 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302528"
    ],
    "updated": "2026-11-29T13:52:47+09:00"
+  },
+  {
+   "event_id": "ev_4fc6f1f53336",
+   "kind": "파티",
+   "title": "일상의클래식 <MU 舞> - 2026년 창작산실 올해의신작 음악",
+   "date": "2027-01-22",
+   "end_date": "2027-01-24",
+   "start_time": null,
+   "venue_key": "아르코예술극장 대극장",
+   "venue_name": "아르코예술극장 대극장",
+   "venue_known": false,
+   "lineup": [
+    "김기환",
+    "육나겸",
+    "조혜민",
+    "정예나",
+    "신지윤",
+    "노겸세",
+    "배주휘",
+    "양희윤",
+    "이승연",
+    "김시원"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "moss"
+   ],
+   "source_urls": [
+    "https://moss.events/e/ca80b0b3-55af-4485-a508-2f3cb57ae2ea",
+    "https://www.instagram.com/reel/DhO7izwB4e-/"
+   ],
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_3aaaffda0350",
@@ -5871,6 +6306,28 @@
    "updated": "2026-12-29T22:17:03+09:00"
   },
   {
+   "event_id": "ev_d20cc86e36c7",
+   "kind": "공연",
+   "title": "공연 공지",
+   "date": "2027-01-29",
+   "end_date": null,
+   "start_time": "20:00",
+   "venue_key": "생기스튜디오",
+   "venue_name": "생기스튜디오",
+   "venue_known": true,
+   "lineup": [],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "moss"
+   ],
+   "source_urls": [
+    "https://moss.events/e/3e36b93c-ce69-46de-92c1-bc94db8ec53b",
+    "https://www.instagram.com/p/DhjFS6OsKbZ/"
+   ],
+   "updated": "2027-01-01T21:04:32+09:00"
+  },
+  {
    "event_id": "ev_12b4e891c277",
    "kind": "공연",
    "title": "수상한스테이지 (01.29)",
@@ -6716,7 +7173,7 @@
     "https://moss.events/e/7f3bfa93-b7fe-423f-9219-a796e4f2ade1",
     "https://www.instagram.com/p/Dhjl2fwnxRY/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_2cf40089d279",
@@ -7366,7 +7823,7 @@
     "https://moss.events/e/fe532199-9e35-48ae-ae52-72590e4b6875",
     "https://www.instagram.com/p/DgehmH9PveQ/"
    ],
-   "updated": "2026-12-30T22:35:49+09:00"
+   "updated": "2027-01-01T21:04:32+09:00"
   },
   {
    "event_id": "ev_5949f0e0a5cc",
@@ -7575,6 +8032,28 @@
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307003"
    ],
    "updated": "2026-12-31T21:47:52+09:00"
+  },
+  {
+   "event_id": "ev_4a41314ccaa3",
+   "kind": "파티",
+   "title": "THE GLOW 2027",
+   "date": "2027-03-27",
+   "end_date": "2027-03-28",
+   "start_time": null,
+   "venue_key": "킨텍스 2전시장 HALL 7",
+   "venue_name": "킨텍스 2전시장 HALL 7",
+   "venue_known": false,
+   "lineup": [],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "moss"
+   ],
+   "source_urls": [
+    "https://moss.events/e/04c16f42-2507-43f3-b0d9-0d8116d72c27",
+    "https://www.instagram.com/reel/DhpBMyBASv7/"
+   ],
+   "updated": "2027-01-01T21:04:32+09:00"
   }
  ]
 }

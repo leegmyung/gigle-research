@@ -1,6 +1,58 @@
 {
- "generated": "2027-01-01T15:29:57+09:00",
+ "generated": "2027-01-02T15:07:10+09:00",
  "runs": [
+  {
+   "date": "2027-01-02",
+   "source": "spotify",
+   "table": "raw_artist_profile",
+   "rows": 2,
+   "file_ok": true,
+   "prev_rows": 40
+  },
+  {
+   "date": "2027-01-02",
+   "source": "instagram",
+   "table": "raw_artist_profile",
+   "rows": 31,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "yjh",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "visla_parties",
+   "table": "raw_kr_event",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "visla",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "trackzero",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
   {
    "date": "2027-01-01",
    "source": "spotify",
@@ -11,10 +63,109 @@
   },
   {
    "date": "2027-01-01",
+   "source": "sejong",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "sangsangmadang",
+   "table": "raw_kr_gig",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "rhythmer",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
    "source": "regional",
    "table": "raw_kr_gig",
    "rows": 13,
    "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "poclanos",
+   "table": "raw_kr_release",
+   "rows": 2,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "overtone",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "muzeplatform",
+   "table": "raw_kr_release",
+   "rows": 10,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "musicy",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "moss",
+   "table": "raw_kr_event",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "melon",
+   "table": "raw_artist_profile",
+   "rows": 39,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "kopis",
+   "table": "raw_kr_gig",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2027-01-01",
+   "source": "izm",
+   "table": "raw_press",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
    "prev_rows": null
   },
   {
@@ -29,9 +180,26 @@
    "date": "2027-01-01",
    "source": "indistreet",
    "table": "raw_kr_gig",
-   "rows": 34,
+   "rows": 260,
    "file_ok": true,
    "prev_rows": 387
+  },
+  {
+   "date": "2027-01-01",
+   "source": "indiego",
+   "table": "raw_kr_gig",
+   "rows": 163,
+   "file_ok": true,
+   "prev_rows": 283
+  },
+  {
+   "date": "2027-01-01",
+   "source": "gb",
+   "table": "raw_kr_selection",
+   "rows": 0,
+   "file_ok": true,
+   "ran": true,
+   "prev_rows": null
   },
   {
    "date": "2027-01-01",
@@ -43,97 +211,7 @@
    "prev_rows": null
   },
   {
-   "date": "2026-12-31",
-   "source": "visla",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "trackzero",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "sangsangmadang",
-   "table": "raw_kr_gig",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "rhythmer",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "poclanos",
-   "table": "raw_kr_release",
-   "rows": 3,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "overtone",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "muzeplatform",
-   "table": "raw_kr_release",
-   "rows": 6,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "musicy",
-   "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "kopis",
-   "table": "raw_kr_gig",
-   "rows": 14,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
-   "source": "izm",
-   "table": "raw_press",
-   "rows": 3,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "source": "busan",
    "table": "raw_kr_selection",
    "rows": 0,
@@ -142,21 +220,43 @@
    "prev_rows": null
   },
   {
-   "date": "2026-12-30",
-   "source": "yjh",
-   "table": "raw_kr_selection",
-   "rows": 0,
+   "date": "2027-01-01",
+   "source": "bugs",
+   "table": "raw_kr_release",
+   "rows": 1,
    "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
-   "date": "2026-12-30",
-   "source": "visla_parties",
-   "table": "raw_kr_event",
-   "rows": 0,
+   "date": "2026-12-31",
+   "source": "poclanos",
+   "table": "raw_kr_release",
+   "rows": 3,
    "file_ok": true,
-   "ran": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-31",
+   "source": "muzeplatform",
+   "table": "raw_kr_release",
+   "rows": 6,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-31",
+   "source": "kopis",
+   "table": "raw_kr_gig",
+   "rows": 14,
+   "file_ok": true,
+   "prev_rows": null
+  },
+  {
+   "date": "2026-12-31",
+   "source": "izm",
+   "table": "raw_press",
+   "rows": 3,
+   "file_ok": true,
    "prev_rows": null
   },
   {
@@ -169,28 +269,10 @@
   },
   {
    "date": "2026-12-30",
-   "source": "sejong",
-   "table": "raw_kr_selection",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-30",
    "source": "sangsangmadang",
    "table": "raw_kr_gig",
    "rows": 1,
    "file_ok": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-30",
-   "source": "regional",
-   "table": "raw_kr_gig",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -207,15 +289,6 @@
    "table": "raw_kr_release",
    "rows": 13,
    "file_ok": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-30",
-   "source": "moss",
-   "table": "raw_kr_event",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
    "prev_rows": null
   },
   {
@@ -247,15 +320,6 @@
    "date": "2026-12-30",
    "source": "instagram",
    "table": "raw_press",
-   "rows": 0,
-   "file_ok": true,
-   "ran": true,
-   "prev_rows": null
-  },
-  {
-   "date": "2026-12-30",
-   "source": "gb",
-   "table": "raw_kr_selection",
    "rows": 0,
    "file_ok": true,
    "ran": true,
@@ -3451,6 +3515,102 @@
  ],
  "recent_releases": [
   {
+   "released_at": "2027-01-01",
+   "artist": "밤의 잔향",
+   "title": "아직 1번은 너야",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800432811012"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "니오리",
+   "title": "いまがいい",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800432816864"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "제이플로라 (J.Flora)",
+   "title": "1월의 선물",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800438294543"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "Dark Gaze",
+   "title": "心韻",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800438294789"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "잔광",
+   "title": "불 켜둔 창가",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800432811630"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "BLACKMIN",
+   "title": "Snail on the Blade",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800438290514"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "Softense",
+   "title": "우리, 여정",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800432817502"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "SILVERLANE",
+   "title": "첫눈처럼",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800438294826"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "루미라",
+   "title": "겨울을 건너는 온기",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800432819438"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "토니",
+   "title": "닿지 못한 말",
+   "type": "",
+   "source": "muzeplatform",
+   "url": "https://www.muzeplatform.com/links/8800438293454"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "PERCENT",
+   "title": "Weekend (10th Anniversary Ver.)",
+   "type": "single",
+   "source": "poclanos",
+   "url": "https://poclanos.com/album/weekend-10th-anniversary-ver/"
+  },
+  {
+   "released_at": "2027-01-01",
+   "artist": "파란노을 (Parannoul)",
+   "title": "하늘하늘 (Haneul Haneul)",
+   "type": "single",
+   "source": "poclanos",
+   "url": "https://poclanos.com/album/%ed%95%98%eb%8a%98%ed%95%98%eb%8a%98-haneul-haneul/"
+  },
+  {
    "released_at": "2026-12-31",
    "artist": "YOONCHAN",
    "title": "Glitch",
@@ -3833,243 +3993,9 @@
    "type": "EP",
    "source": "bugs",
    "url": "https://music.bugs.co.kr/album/20867856"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "창배",
-   "title": "현해",
-   "type": "EP",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20866222"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "유자비(yuzab)",
-   "title": "두 조각",
-   "type": "EP",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20864513"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "성지환",
-   "title": "사랑을 다시 되돌려 주세요",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20869586"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "스프링타이드",
-   "title": "햇살 속으로",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20869466"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "Morin",
-   "title": "My Favorite Part",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20869246"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "김호진",
-   "title": "Joy!",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868852"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "피아니카",
-   "title": "너를 기억해",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868807"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "Stupinuts",
-   "title": "more days like this",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868791"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "김희상",
-   "title": "바보같아",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868762"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "정수진",
-   "title": "모래, 바다",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868732"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "김석준",
-   "title": "사실상 우리",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868729"
-  },
-  {
-   "released_at": "2026-12-29",
-   "artist": "sdy",
-   "title": "voicemail_010",
-   "type": "single",
-   "source": "bugs",
-   "url": "https://music.bugs.co.kr/album/20868723"
   }
  ],
  "upcoming_gigs": [
-  {
-   "date": "2027-01-01",
-   "time": "",
-   "venue": "달빛산책",
-   "title": "🌙 2027.01.01 (금) The note Quartet – Live at 달빛산책",
-   "artists": [
-    "The note Quartet"
-   ],
-   "source": "regional",
-   "url": "https://blog.naver.com/moonlight_walk_bar/224532239660"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "",
-   "venue": "벡스코",
-   "title": "JX TOUR CONCERT: CORE [부산 (앵콜) ]",
-   "artists": [
-    "JX"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307793"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "17:00",
-   "venue": "KT&G 상상마당 홍대 라이브홀",
-   "title": "김사월 연말 단독 공연: 밖은 너무 추워 나는",
-   "artists": [
-    "김사월"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2027-01-01-%EA%B9%80%EC%82%AC%EC%9B%94-%EC%97%B0%EB%A7%90-%EB%8B%A8%EB%8F%85-%EA%B3%B5%EC%97%B0-%EB%B0%96%EC%9D%80-%EB%84%88%EB%AC%B4-%EC%B6%94%EC%9B%8C-%EB%82%98%EB%8A%94-b3ahpohbvxz5bhc6hcl0fz54"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "17:00",
-   "venue": "예스24 라이브홀",
-   "title": "THE NERDCONNECTION 2026 (1/1)",
-   "artists": [
-    "너드커넥션"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2027-01-01-the-nerdconnection-2026-11-xj09gw4dwjj6dfhc2pq8nmqz"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:00",
-   "venue": "스페이스 한강",
-   "title": "Night of Lifetime, FISHINGIRLS, OLD ENGLISH SHEEPDOG @ 스페이스한강",
-   "artists": [
-    "나이트 오브 라이프타임",
-    "피싱걸스",
-    "올드잉글리쉬쉽독"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2027-01-01-night-of-lifetime-fishingirls-old-english-sheepdog-%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4%ED%95%9C%EA%B0%95-kd4zgjq5t5xzf5pt55kycs82"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:00",
-   "venue": "스페이스한강",
-   "title": "새해 첫곡",
-   "artists": [
-    "나이트오브라이프타임",
-    "피싱걸스",
-    "올드 잉글리쉬 쉽독"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2266-%EC%83%88%ED%95%B4-%EC%B2%AB%EA%B3%A1"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:00",
-   "venue": "이들스",
-   "title": "Beard&Youngblood",
-   "artists": [
-    "Beard&Youngblood"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2027-01-01-beardyoungblood-l9dws03wkbs44fm6uuwe8cq8"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:00",
-   "venue": "클럽 빵",
-   "title": "2027 새해맞이 Lucky Rock!!!",
-   "artists": [
-    "파도프린트",
-    "남경운밴드",
-    "푸른유랑",
-    "고스턴",
-    "치기",
-    "구스다운"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2396-2027-%EC%83%88%ED%95%B4%EB%A7%9E%EC%9D%B4-lucky-rock"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:30",
-   "venue": "Club FF",
-   "title": "FRESH @FF",
-   "artists": [
-    "시저",
-    "아벨 ABEL",
-    "가로인들",
-    "더 스미어",
-    "더티슈"
-   ],
-   "source": "indistreet",
-   "url": "https://indistreet.com/gigs/2027-01-01-fresh-ff-g5jf4upbbzoykdyllpe0d36i"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "18:30",
-   "venue": "클럽FF",
-   "title": "Fresh",
-   "artists": [
-    "더 스미어",
-    "가로인들",
-    "더티슈",
-    "아벨",
-    "시저"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2438-fresh"
-  },
-  {
-   "date": "2027-01-01",
-   "time": "20:00",
-   "venue": "제비다방",
-   "title": "고래와정민",
-   "artists": [
-    "고래와정민"
-   ],
-   "source": "indiego",
-   "url": "https://www.indiego.co.kr/events/2451-%EA%B3%A0%EB%9E%98%EC%99%80%EC%A0%95%EB%AF%BC"
-  },
   {
    "date": "2027-01-02",
    "time": "",
@@ -4265,6 +4191,20 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2027-01-02-punk-show-ff-i2u4ohpx8k2s7u77o7mpspmw"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "18:00",
+   "venue": "Club 빵",
+   "title": "사운드웨이브 · 회랑 · 마이베리엔드 · 노백 @ 클럽빵",
+   "artists": [
+    "사운드웨이브",
+    "회랑",
+    "마이베리엔드",
+    "노백"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-02-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%9B%A8%EC%9D%B4%EB%B8%8C-%ED%9A%8C%EB%9E%91-%EB%A7%88%EC%9D%B4%EB%B2%A0%EB%A6%AC%EC%97%94%EB%93%9C-%EB%85%B8%EB%B0%B1-%ED%81%B4%EB%9F%BD%EB%B9%B5-aaq3ckvbe1kyk3vw4ad3el3x"
   },
   {
    "date": "2027-01-02",
@@ -4657,6 +4597,29 @@
   },
   {
    "date": "2027-01-02",
+   "time": "19:30",
+   "venue": "이들스",
+   "title": "조운과 친구들",
+   "artists": [
+    "조운과 친구들"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-02-%EC%A1%B0%EC%9A%B4%EA%B3%BC-%EC%B9%9C%EA%B5%AC%EB%93%A4-l325g2mfncvoic3wyb8zj9no"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "venue": "뮤지크",
+   "title": "다이퍼스 × 렘피스트",
+   "artists": [
+    "다이퍼스",
+    "렘피스트"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2457-%EB%8B%A4%EC%9D%B4%ED%8D%BC%EC%8A%A4-%EB%A0%98%ED%94%BC%EC%8A%A4%ED%8A%B8"
+  },
+  {
+   "date": "2027-01-02",
    "time": "20:00",
    "venue": "에이리언즈",
    "title": "똑바로 선 가로등, 거꾸로 선 사람들 (에이리언즈 어쿠스틱 공연)",
@@ -4667,6 +4630,18 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2027-01-02-%EB%98%91%EB%B0%94%EB%A1%9C-%EC%84%A0-%EA%B0%80%EB%A1%9C%EB%93%B1-%EA%B1%B0%EA%BE%B8%EB%A1%9C-%EC%84%A0-%EC%82%AC%EB%9E%8C%EB%93%A4-%EC%97%90%EC%9D%B4%EB%A6%AC%EC%96%B8%EC%A6%88-%EC%96%B4%EC%BF%A0%EC%8A%A4%ED%8B%B1-%EA%B3%B5%EC%97%B0-bs9qzvzv320ttkuur6ornjgk"
+  },
+  {
+   "date": "2027-01-02",
+   "time": "20:00",
+   "venue": "이태원 뮤지크",
+   "title": "다이퍼스 × 렘피스트 (Dyed Pearls × Rempest)",
+   "artists": [
+    "다이퍼스",
+    "렘피스트"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-02-%EB%8B%A4%EC%9D%B4%ED%8D%BC%EC%8A%A4-%EB%A0%98%ED%94%BC%EC%8A%A4%ED%8A%B8-dyed-pearls-rempest-gmi0l2m5dwbjm31jp3dlkqkm"
   },
   {
    "date": "2027-01-02",
@@ -4740,6 +4715,18 @@
   },
   {
    "date": "2027-01-03",
+   "time": "15:00",
+   "venue": "고요의 방",
+   "title": "작심일년 vol.02",
+   "artists": [
+    "이하소",
+    "최수웅"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-03-%EC%9E%91%EC%8B%AC%EC%9D%BC%EB%85%84-vol.02-gtk0030cxa8h4wahjxzi4gdn"
+  },
+  {
+   "date": "2027-01-03",
    "time": "16:00",
    "venue": "소향씨어터 우리은행홀",
    "title": "소수빈 단독공연: 늘 그래왔던 것처럼 앞으로도 [부산] (1/3)",
@@ -4804,6 +4791,36 @@
    ],
    "source": "indistreet",
    "url": "https://indistreet.com/gigs/2027-01-03-fuwa-vol.1-ivajlynch2iacrsg2ag1sq9r"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:15",
+   "venue": "Club FF",
+   "title": "Sunday Live Show - dreams",
+   "artists": [
+    "대동",
+    "리프",
+    "칵투스",
+    "최춘목밴드",
+    "숨비"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-03-sunday-live-show-dreams-yes4bzcnzmjpsdnyog1ck33f"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "17:15",
+   "venue": "클럽FF",
+   "title": "Dreams",
+   "artists": [
+    "대동",
+    "리프",
+    "칵투스",
+    "최춘목밴드",
+    "숨비"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2469-dreams"
   },
   {
    "date": "2027-01-03",
@@ -4934,6 +4951,17 @@
    ],
    "source": "indiego",
    "url": "https://www.indiego.co.kr/events/2362-night-of-victim-vol-117"
+  },
+  {
+   "date": "2027-01-03",
+   "time": "18:30",
+   "venue": "이들스",
+   "title": "이종원 BAND",
+   "artists": [
+    "이종원 BAND"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-03-%EC%9D%B4%EC%A2%85%EC%9B%90-band-gxm0o5nooil1in02ye6xu4bi"
   },
   {
    "date": "2027-01-03",
@@ -5177,6 +5205,18 @@
    "date": "2027-01-06",
    "time": "19:30",
    "venue": "언플러그드 라운지",
+   "title": "아지트 18번지",
+   "artists": [
+    "보리",
+    "권한경"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2339-%EC%95%84%EC%A7%80%ED%8A%B8-18%EB%B2%88%EC%A7%80"
+  },
+  {
+   "date": "2027-01-06",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
    "title": "⟪˗ˋˏ아지트🏕️ˎˊ˗⟫ 18번지",
    "artists": [
     "보리",
@@ -5212,6 +5252,20 @@
   },
   {
    "date": "2027-01-06",
+   "time": "19:30",
+   "venue": "프리버드",
+   "title": "CLUB FREEBIRD LIVE",
+   "artists": [
+    "에고이데",
+    "디어데몬",
+    "오피아",
+    "웨이팅포더시즌"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2446-club-freebird-live"
+  },
+  {
+   "date": "2027-01-06",
    "time": "20:00",
    "venue": "스페이스 한강",
    "title": "오픈마이크 열린회로",
@@ -5228,6 +5282,131 @@
   },
   {
    "date": "2027-01-07",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "Light ON x Thirsty Thursday",
+   "artists": [
+    "백합",
+    "오현호밴드",
+    "혜오",
+    "UROVA"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2313-light-on-x-thirsty-thursday"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "Light ON x Thirsty Thursday (1/7)",
+   "artists": [
+    "백합 (BaekHab)",
+    "혜오",
+    "오현호 밴드",
+    "UROVA"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-light-on-x-thirsty-thursday-17-gm7zm5lo6kyjzmswkop8e0oc"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "생기스튜디오",
+   "title": "데모 대방출",
+   "artists": [
+    "천둥오리"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2299-%EB%8D%B0%EB%AA%A8-%EB%8C%80%EB%B0%A9%EC%B6%9C"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "생기스튜디오",
+   "title": "천둥오리 데모 대방출",
+   "artists": [
+    "천둥오리"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-%EC%B2%9C%EB%91%A5%EC%98%A4%EB%A6%AC-%EB%8D%B0%EB%AA%A8-%EB%8C%80%EB%B0%A9%EC%B6%9C-n0yitrxynyl9lw4r08x7d8ee"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "항해",
+   "artists": [
+    "윤형준",
+    "산하",
+    "주우"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2338-%ED%95%AD%ED%95%B4"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "항해",
+   "artists": [
+    "윤형준",
+    "주우",
+    "산하"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-%ED%95%AD%ED%95%B4-elswg2upji2qoh400v5d85og"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "우주정거장",
+   "title": "로켓라이브 #107",
+   "artists": [
+    "디어데몬",
+    "뮤트",
+    "야우리"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2442-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-107"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "우주정거장",
+   "title": "로켓라이브 #107",
+   "artists": [
+    "디어데몬",
+    "YAWOORI",
+    "d:Mute"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-%EB%A1%9C%EC%BC%93%EB%9D%BC%EC%9D%B4%EB%B8%8C-107-akmy975hcumdxigyek18tu4j"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "19:30",
+   "venue": "이들스",
+   "title": "Young Trio x 장의현",
+   "artists": [
+    "Young Trio",
+    "장의현"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-young-trio-x-%EC%9E%A5%EC%9D%98%ED%98%84-k3fs49i7lb6i951233dw7s09"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "venue": "록집",
+   "title": "목요.일상.록집 vol.5",
+   "artists": [
+    "연앤필"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2473-%EB%AA%A9%EC%9A%94-%EC%9D%BC%EC%83%81-%EB%A1%9D%EC%A7%91-vol-5"
+  },
+  {
+   "date": "2027-01-07",
    "time": "20:00",
    "venue": "명화라이브홀",
    "title": "시에나 스파이로 첫 내한공연",
@@ -5236,6 +5415,98 @@
    ],
    "source": "kopis",
    "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF294000"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "venue": "명화라이브홀",
+   "title": "시에나 스파이로 첫 내한공연",
+   "artists": [
+    "시에나 스파이로"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-%EC%8B%9C%EC%97%90%EB%82%98-%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%A1%9C-%EC%B2%AB-%EB%82%B4%ED%95%9C%EA%B3%B5%EC%97%B0-iojftj0o1rxw23gs877nnn4c"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "venue": "무신사 개러지",
+   "title": "Frost Children Live in Seoul",
+   "artists": [
+    "프로스트 칠드런"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2121-frost-children-live-in-seoul"
+  },
+  {
+   "date": "2027-01-07",
+   "time": "20:00",
+   "venue": "무신사개러지",
+   "title": "[Frost Children Live in Seoul]",
+   "artists": [
+    "Frost Children"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-07-frost-children-live-in-seoul-k7ahx0y8tmtvzht0d6pk0slo"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "18:30",
+   "venue": "Club FF",
+   "title": "SPECIALZ@FF",
+   "artists": [
+    "벤치위레오",
+    "더씬드롬",
+    "행로난",
+    "신수현",
+    "아가미"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-specialzff-lke80wkkj1uycaaz5utjckt8"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "18:30",
+   "venue": "클럽FF",
+   "title": "SPECIALZ@FF",
+   "artists": [
+    "아가미",
+    "신수현",
+    "행로난",
+    "더씬드롬",
+    "벤치위레오"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2260-specialz-ff"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:00",
+   "venue": "성수율 뮤직 3F",
+   "title": "김오키 트리오 라이브 & 리스닝 세션 – 〈알아서들 잘 하시겠지만〉",
+   "artists": [
+    "김오키",
+    "전제곤",
+    "허아민"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EA%B9%80%EC%98%A4%ED%82%A4-%ED%8A%B8%EB%A6%AC%EC%98%A4-%EB%9D%BC%EC%9D%B4%EB%B8%8C-%EB%A6%AC%EC%8A%A4%EB%8B%9D-%EC%84%B8%EC%85%98-%EC%95%8C%EC%95%84%EC%84%9C%EB%93%A4-%EC%9E%98-%ED%95%98%EC%8B%9C%EA%B2%A0%EC%A7%80%EB%A7%8C-ohoyavu39wyogrgujsly8lvo"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:00",
+   "venue": "심심(XIMXIM)",
+   "title": "AFT 020: with DnB Seoul",
+   "artists": [
+    "DJ Funkin Cat",
+    "After Thoughts",
+    "Paik-Beom-Q",
+    "Opencall DJ",
+    "Bokchoii",
+    "AUGMENTS"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-aft-020-with-dnb-seoul-dayhawdo806k54243i1leqks"
   },
   {
    "date": "2027-01-08",
@@ -5252,6 +5523,153 @@
   },
   {
    "date": "2027-01-08",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "경이로운 금요일 : Melody Rush Week",
+   "artists": [
+    "토나리",
+    "피스 앤 로맨스",
+    "일루반"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2403-%EA%B2%BD%EC%9D%B4%EB%A1%9C%EC%9A%B4-%EA%B8%88%EC%9A%94%EC%9D%BC-melody-rush-week"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:00",
+   "venue": "우무지",
+   "title": "경이로운 금요일 : Melody Rush Week",
+   "artists": [
+    "TONARI",
+    "일루반",
+    "PNR"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EA%B2%BD%EC%9D%B4%EB%A1%9C%EC%9A%B4-%EA%B8%88%EC%9A%94%EC%9D%BC-melody-rush-week-xlnwxryhjyvtbckjcc6bwei3"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:00",
+   "venue": "채널1969",
+   "title": "딜레이 릴레이 AI DAY 1",
+   "artists": [
+    "요이",
+    "상하",
+    "잔류파",
+    "릴리 잇 머신",
+    "어부바"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/1996-%EB%94%9C%EB%A0%88%EC%9D%B4-%EB%A6%B4%EB%A0%88%EC%9D%B4-ai-day-1"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "Club Victim",
+   "title": "ROCKERS ON FRIDAY vol.115",
+   "artists": [
+    "불나방들",
+    "클라프",
+    "스내피돌",
+    "청록"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-rockers-on-friday-vol.115-ov13jprlenapm10mx68wlvts"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "빅팀",
+   "title": "ROCKERS ON FRIDAY vol.115",
+   "artists": [
+    "불나방들",
+    "클라프",
+    "스내피돌",
+    "청록"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2351-rockers-on-friday-vol-115"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "계절집 #4 - 겨울나기",
+   "artists": [
+    "시대",
+    "살포시",
+    "웬즈데이"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2360-%EA%B3%84%EC%A0%88%EC%A7%91-4-%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B8%B0"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "언플러그드 라운지",
+   "title": "계절집 # 4 - 겨울나기",
+   "artists": [
+    "시대",
+    "살포시",
+    "웬즈데이"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EA%B3%84%EC%A0%88%EC%A7%91-4-%EA%B2%A8%EC%9A%B8%EB%82%98%EA%B8%B0-dn89ctac7afb55ag3u95ir6d"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "우주정거장",
+   "title": "집집라이브 F106",
+   "artists": [
+    "정승훈",
+    "찬석",
+    "SIRO"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EC%A7%91%EC%A7%91%EB%9D%BC%EC%9D%B4%EB%B8%8C-f106-yhkxr36j504j3jmt36mguxtc"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "19:30",
+   "venue": "이들스",
+   "title": "Real Jazz",
+   "artists": [
+    "Real Jazz"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-real-jazz-m3fo8s9omxoe61vn6plisnbk"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "A.O.R",
+   "title": "All Of Rock - by UNIS",
+   "artists": [
+    "일곱시막차",
+    "사양",
+    "오륜구동",
+    "Sorted(솔티드)"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-all-of-rock-by-unis-xup1m92zn71a71qm0fb5e4k6"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "AOR",
+   "title": "All Of Rock - by UNIS",
+   "artists": [
+    "일곱시막차",
+    "사양",
+    "오륜구동",
+    "솔티드"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2444-all-of-rock-by-unis"
+  },
+  {
+   "date": "2027-01-08",
    "time": "20:00",
    "venue": "KT&G 상상마당 홍대 라이브홀",
    "title": "해서웨이 새해 단독공연: Departure [서울]",
@@ -5264,6 +5682,18 @@
   {
    "date": "2027-01-08",
    "time": "20:00",
+   "venue": "KT&G 상상마당 홍대 라이브홀",
+   "title": "<Departure>",
+   "artists": [
+    "해서웨이와 다정한 친구들",
+    "해서웨이"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-departure-all3bkmrfsd0fvqwvhn2hkl6"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
    "venue": "롤링홀",
    "title": "롤링 32주년 기념공연, 나타샤 단독 콘서트: 신년회",
    "artists": [
@@ -5271,6 +5701,105 @@
    ],
    "source": "kopis",
    "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308568"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "롤링홀",
+   "title": "나타샤 단독 콘서트 '신년회' : 롤링 32주년 기념공연",
+   "artists": [
+    "나타샤"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2145-%EB%82%98%ED%83%80%EC%83%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%8B%A0%EB%85%84%ED%9A%8C-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "롤링홀",
+   "title": "나타샤 단독 콘서트 '신년회' : 롤링 32주년 기념공연",
+   "artists": [
+    "나타샤"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EB%82%98%ED%83%80%EC%83%A4-%EB%8B%A8%EB%8F%85-%EC%BD%98%EC%84%9C%ED%8A%B8-%EC%8B%A0%EB%85%84%ED%9A%8C-%EB%A1%A4%EB%A7%81-32%EC%A3%BC%EB%85%84-%EA%B8%B0%EB%85%90%EA%B3%B5%EC%97%B0-ilyp3rl216wz9zj7tkov30ka"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "베리어스 재즈클럽",
+   "title": "Randy Ingram Trio",
+   "artists": [
+    "Randy Ingram",
+    "션 펜트랜드"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-randy-ingram-trio-g0phi7zz5qi2inndbel4tyoq"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "스페이스 한강",
+   "title": "LONG TALL SALLY",
+   "artists": [
+    "세븐아워즈",
+    "tokyobutton",
+    "KickeD Face",
+    "갈릭스"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-long-tall-sally-si3ggxzgfm47hydh2pk2ur0y"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "스페이스한강",
+   "title": "LONG TALL SALLY",
+   "artists": [
+    "킥드페이스",
+    "갈릭스",
+    "SEVENHOURS",
+    "도쿄버튼"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2433-long-tall-sally"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "카페 언플러그드 홍대점",
+   "title": "주목",
+   "artists": [
+    "박예영",
+    "이은서",
+    "모래"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-%EC%A3%BC%EB%AA%A9-ijwezl1zktehmjqysp90sqik"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "코스모스루비",
+   "title": "코스모스X루비 Friday Night Live",
+   "artists": [
+    "만다린쥬스",
+    "디어도트"
+   ],
+   "source": "indiego",
+   "url": "https://www.indiego.co.kr/events/2157-%EC%BD%94%EC%8A%A4%EB%AA%A8%EC%8A%A4x%EB%A3%A8%EB%B9%84-friday-night-live"
+  },
+  {
+   "date": "2027-01-08",
+   "time": "20:00",
+   "venue": "코스모스루비",
+   "title": "Friday Night Live",
+   "artists": [
+    "만다린 쥬스",
+    "Dear"
+   ],
+   "source": "indistreet",
+   "url": "https://indistreet.com/gigs/2027-01-08-friday-night-live-rc6ukvmlg02iopj69cif5fpt"
   },
   {
    "date": "2027-01-09",
@@ -7072,284 +7601,6 @@
    ],
    "source": "kopis",
    "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309070"
-  },
-  {
-   "date": "2027-02-13",
-   "time": "17:00",
-   "venue": "당진문예의전당 대공연장",
-   "title": "최백호 콘서트 Epilogue: 박수 [당진]",
-   "artists": [
-    "최백호"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309384"
-  },
-  {
-   "date": "2027-02-13",
-   "time": "17:00",
-   "venue": "벡스코",
-   "title": "김건모. 35TH ANNIVERSARY LIVE TOUR [부산]",
-   "artists": [
-    "김건모"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304941"
-  },
-  {
-   "date": "2027-02-13",
-   "time": "17:30",
-   "venue": "성수아트홀(성수문화복지회관)",
-   "title": "도미닉 밀러 내한공연: Diana [서울]",
-   "artists": [
-    "도미닉 밀러"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307817"
-  },
-  {
-   "date": "2027-02-13",
-   "time": "18:00",
-   "venue": "파랑새극장(구. 샘터파랑새극장) 2관",
-   "title": "R.CooL 졸업기념 단독콘서트: 졸업했는데 이제 뭐하지?",
-   "artists": [
-    "R.CooL 졸업기념"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308868"
-  },
-  {
-   "date": "2027-02-14",
-   "time": "13:00",
-   "venue": "덕진예술회관",
-   "title": "김정민 전국투어: 정민이형 콘서트 [전주]",
-   "artists": [
-    "정민이형"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309870"
-  },
-  {
-   "date": "2027-02-14",
-   "time": "18:30",
-   "venue": "덕진예술회관",
-   "title": "김수희 전국투어 콘서트: 우리 다시, 김수희 [전주]",
-   "artists": [
-    "김희수",
-    "김수희"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309844"
-  },
-  {
-   "date": "2027-02-18",
-   "time": "20:00",
-   "venue": "예스24 원더로크홀",
-   "title": "제프 버넷 내한 공연 Jeff Bernat Live: Luv Language Tour [서울]",
-   "artists": [
-    "제프 버넷"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306030"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "",
-   "venue": "고려대학교 화정체육관",
-   "title": "무명전설 전국투어 콘서트 [서울 (앵콜) ]",
-   "artists": [
-    "무명전설"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308278"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "",
-   "venue": "성남아트센터 오페라하우스",
-   "title": "손태진 전국투어 콘서트: Bon Voyage [성남]",
-   "artists": [
-    "손태진"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308654"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "",
-   "venue": "올림픽공원 티켓링크 라이브 아레나",
-   "title": "TAEYONG CONCERT, TY TRACK II – PA: JANG",
-   "artists": [
-    "TAEYONG"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309425"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "",
-   "venue": "충남대학교 정심화국제문화회관 정심화홀",
-   "title": "박서진 전국투어 콘서트, MY NAME IS SEOJIN: 갓 [대전]",
-   "artists": [
-    "박서진"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309222"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "15:00",
-   "venue": "세종문화예술회관 대공연장",
-   "title": "장범준 겨울 공연: 나의 정원 [세종]",
-   "artists": [
-    "장범준"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308787"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "17:00",
-   "venue": "아양아트센터",
-   "title": "이영현 콘서트: 나의 노래가 필요한 너에게 - 울림 [대구]",
-   "artists": [
-    "이영현"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306012"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "17:00",
-   "venue": "이천아트홀 대공연장",
-   "title": "겨울愛이천 스테이지, 윤민수x린 콘서트 [이천]",
-   "artists": [
-    "윤민수",
-    "윤민수x린"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309765"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "18:00",
-   "venue": "청주예술의전당 대공연장",
-   "title": "김장훈 전국투어 콘서트: 원맨쇼 [청주]",
-   "artists": [
-    "김장훈"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306705"
-  },
-  {
-   "date": "2027-02-20",
-   "time": "19:00",
-   "venue": "명화라이브홀",
-   "title": "프레야 스카이 첫 내한공연 Freya Skye: Stars Align Tour [서울]",
-   "artists": [
-    "프레야 스카이"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302153"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "",
-   "venue": "LG아트센터",
-   "title": "데미안 라이스 내한공연 Damien Rice O 25th Anniversary Tour",
-   "artists": [
-    "데미안 라이스"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304157"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "",
-   "venue": "고양아람누리 아람극장",
-   "title": "손태진 전국투어 콘서트: Bon Voyage [고양]",
-   "artists": [
-    "손태진"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309240"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "",
-   "venue": "벡스코",
-   "title": "김용빈 전국투어 콘서트: 동행 [부산]",
-   "artists": [
-    "김용빈"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309457"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "",
-   "venue": "블루스퀘어 우리WON뱅킹홀(구. SOL트래블홀)",
-   "title": "이승환 콘서트: 눈물의 역사 [서울]",
-   "artists": [
-    "이승환"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309733"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "",
-   "venue": "성남아트센터 오페라하우스",
-   "title": "우리들의 발라드2 전국투어 콘서트 [성남]",
-   "artists": [
-    "우리들"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308835"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "17:00",
-   "venue": "무신사개러지",
-   "title": "이승열 콘서트",
-   "artists": [
-    "이승열"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309887"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "17:00",
-   "venue": "아양아트센터",
-   "title": "지니 전국투어 콘서트 [대구]",
-   "artists": [
-    "김영석",
-    "지니"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309738"
-  },
-  {
-   "date": "2027-02-27",
-   "time": "17:00",
-   "venue": "청주예술의전당 대공연장",
-   "title": "이영현 콘서트: 나의 노래가 필요한 너에게 - 울림 [청주]",
-   "artists": [
-    "이영현"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308482"
-  },
-  {
-   "date": "2027-03-01",
-   "time": "18:00",
-   "venue": "예스24 라이브홀",
-   "title": "헤일리 윌리엄스 첫 단독 내한공연: The Hayley Williams Show Live in South Korea",
-   "artists": [
-    "헤일리 윌리엄스"
-   ],
-   "source": "kopis",
-   "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307003"
   }
  ],
  "selections": [
