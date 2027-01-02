@@ -3,8 +3,8 @@
  "window_days": 90,
  "stats": {
   "all": {
-   "before_merge": 20989,
-   "after_merge": 18802,
+   "before_merge": 20990,
+   "after_merge": 18803,
    "merged_events": 1853,
    "by_source": {
     "indiego": {
@@ -23,9 +23,9 @@
      "only_here": 468
     },
     "moss": {
-     "candidates": 16,
-     "events": 15,
-     "only_here": 12
+     "candidates": 17,
+     "events": 16,
+     "only_here": 13
     },
     "visla": {
      "candidates": 1,
@@ -55,16 +55,16 @@
    },
    "kinds": {
     "공연": 18397,
-    "파티": 405
+    "파티": 406
    },
    "start_time_fill": 0.872,
-   "ticket_url_fill": 0.226,
-   "price_fill": 0.131,
+   "ticket_url_fill": 0.24,
+   "price_fill": 0.146,
    "venue_known": 0.97
   },
   "upcoming": {
-   "before_merge": 377,
-   "after_merge": 319,
+   "before_merge": 378,
+   "after_merge": 320,
    "merged_events": 48,
    "by_source": {
     "indiego": {
@@ -83,9 +83,9 @@
      "only_here": 1
     },
     "moss": {
-     "candidates": 12,
-     "events": 12,
-     "only_here": 10
+     "candidates": 13,
+     "events": 13,
+     "only_here": 11
     },
     "kopis": {
      "candidates": 210,
@@ -100,16 +100,16 @@
    },
    "kinds": {
     "공연": 305,
-    "파티": 14
+    "파티": 15
    },
-   "start_time_fill": 0.658,
-   "ticket_url_fill": 0.828,
-   "price_fill": 0.759,
-   "venue_known": 0.975
+   "start_time_fill": 0.659,
+   "ticket_url_fill": 0.825,
+   "price_fill": 0.756,
+   "venue_known": 0.972
   },
   "gig_signal_coverage_last_90d": {
-   "signals": 12855,
-   "found": 9824,
+   "signals": 12882,
+   "found": 9847,
    "share": 0.764
   },
   "dropped_team_keys": {
@@ -1294,7 +1294,7 @@
     "https://moss.events/e/523d78bf-906b-4769-bcdd-84c1823ac3d3",
     "https://www.instagram.com/p/DhFa6fHTMlr/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_d474c4be76ab",
@@ -1928,7 +1928,7 @@
     "https://moss.events/e/49fafbfd-9c56-4e72-bda6-0600f5ca2d48",
     "https://www.instagram.com/p/Dhm64n-yT41/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_a75a81523c2a",
@@ -2408,6 +2408,35 @@
    "updated": "2027-01-01T21:08:23+09:00"
   },
   {
+   "event_id": "ev_2bdc64ce358a",
+   "kind": "파티",
+   "title": "AFT 020 : with DnB Seoul",
+   "date": "2027-01-08",
+   "end_date": null,
+   "start_time": "19:00",
+   "venue_key": "XIMXIM",
+   "venue_name": "XIMXIM",
+   "venue_known": false,
+   "lineup": [
+    "nagumo",
+    "최유진",
+    "afterthoughts",
+    "paikbeomq",
+    "funkincat",
+    "augments"
+   ],
+   "ticket_url": null,
+   "price": null,
+   "sources": [
+    "moss"
+   ],
+   "source_urls": [
+    "https://moss.events/e/ea079785-966a-4762-b950-6aef1de3851c",
+    "https://www.instagram.com/p/DhXh1FVHXwP/"
+   ],
+   "updated": "2027-01-02T22:27:12+09:00"
+  },
+  {
    "event_id": "ev_b93f60fd7b13",
    "kind": "공연",
    "title": "김오키 트리오 라이브 & 리스닝 세션 – 〈알아서들 잘 하시겠지만〉",
@@ -2588,7 +2617,7 @@
     "https://www.instagram.com/reel/Dfe8FbTCrXW/",
     "https://www.instagram.com/delay_relay/p/DgCAYPRiWLd/"
    ],
-   "updated": "2027-01-01T21:04:47+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_85af87665828",
@@ -3617,7 +3646,7 @@
     "https://moss.events/e/86060b00-d277-4668-968d-61c1ee84d23a",
     "https://www.instagram.com/p/DhIIs1aEitM/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_ff4103c1f990",
@@ -3665,7 +3694,7 @@
     "https://moss.events/e/c0462601-a4b6-4e0a-bfb4-a03764d30e24",
     "https://www.instagram.com/p/DdBUNUYkpof/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_122216f76bcf",
@@ -5160,7 +5189,7 @@
     "https://www.instagram.com/reel/DhjvmRHT428/",
     "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309855"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_fe306cc359ad",
@@ -5216,7 +5245,7 @@
     "https://moss.events/e/ca80b0b3-55af-4485-a508-2f3cb57ae2ea",
     "https://www.instagram.com/reel/DhO7izwB4e-/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_3aaaffda0350",
@@ -6325,7 +6354,7 @@
     "https://moss.events/e/3e36b93c-ce69-46de-92c1-bc94db8ec53b",
     "https://www.instagram.com/p/DhjFS6OsKbZ/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_12b4e891c277",
@@ -7173,7 +7202,7 @@
     "https://moss.events/e/7f3bfa93-b7fe-423f-9219-a796e4f2ade1",
     "https://www.instagram.com/p/Dhjl2fwnxRY/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_2cf40089d279",
@@ -7823,7 +7852,7 @@
     "https://moss.events/e/fe532199-9e35-48ae-ae52-72590e4b6875",
     "https://www.instagram.com/p/DgehmH9PveQ/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   },
   {
    "event_id": "ev_5949f0e0a5cc",
@@ -8053,7 +8082,7 @@
     "https://moss.events/e/04c16f42-2507-43f3-b0d9-0d8116d72c27",
     "https://www.instagram.com/reel/DhpBMyBASv7/"
    ],
-   "updated": "2027-01-01T21:04:32+09:00"
+   "updated": "2027-01-02T22:27:12+09:00"
   }
  ]
 }

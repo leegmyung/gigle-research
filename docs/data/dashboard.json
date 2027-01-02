@@ -1,13 +1,13 @@
 {
-  "generated": "2027-01-02T15:15:26+09:00",
+  "generated": "2027-01-02T22:51:32+09:00",
   "window_from": "2025-01-01",
   "lookback_from": "2020-01-01",
   "xref_active": true,
   "deltas": {
-    "prev_generated": "2027-01-01T15:38:57+09:00",
+    "prev_generated": "2027-01-02T15:15:26+09:00",
     "candidates": 0,
-    "total_rows": 164,
-    "profiles": 22
+    "total_rows": 5,
+    "profiles": 13
   },
   "errors": [],
   "sections": {
@@ -71,18 +71,18 @@
       {
         "branch": "발매",
         "source": "poclanos",
-        "rows": 6759,
+        "rows": 6760,
         "teams": 1989,
         "first_date": "2006-12-31",
-        "last_date": "2027-01-01"
+        "last_date": "2027-01-02"
       },
       {
         "branch": "발매",
         "source": "muzeplatform",
-        "rows": 1888,
-        "teams": 1275,
+        "rows": 1892,
+        "teams": 1278,
         "first_date": "1996-01-01",
-        "last_date": "2027-01-01"
+        "last_date": "2027-01-02"
       },
       {
         "branch": "발매",
@@ -9629,130 +9629,6 @@
         "why": "갈래 3개 +4 · 선정팀 합동무대 +1 · 최근 1년 공연 1회 +0.35 · 큐레이션 1매체 +1"
       },
       {
-        "artist_key": "남궁만",
-        "artist": "남궁만",
-        "n_branch": 3,
-        "n_signals": 5,
-        "branches": "공연 · 발매 · 큐레이션",
-        "first_seen": "2026-10-24",
-        "last_seen": "2026-12-29",
-        "first_seen_all": "2025-07-28",
-        "status": "신인",
-        "first_release": "2024-06-04",
-        "fan_count": 40,
-        "already_outcome": null,
-        "best_stage": 0,
-        "dmz": 0,
-        "gigs_1y": 1,
-        "outlets": 2,
-        "peer_selected": 0,
-        "score_v0": 6.35,
-        "genres": [
-          "힙합"
-        ],
-        "primary_genre": "힙합",
-        "already_outcome_label": "",
-        "years_in_data": 1.4,
-        "first_seen_text": "1.4년 전 첫 등장",
-        "rookie_label": "신인 확인",
-        "rookie_code": "confirmed",
-        "is_rookie_pool": true,
-        "score_parts": [
-          {
-            "label": "갈래 3개",
-            "pts": 4.0
-          },
-          {
-            "label": "최근 1년 공연 1회",
-            "pts": 0.35
-          },
-          {
-            "label": "큐레이션 2매체",
-            "pts": 2.0
-          }
-        ],
-        "signals": [
-          {
-            "date": "2026-12-29",
-            "date_label": "2026-12-29",
-            "sort_date": "2026-12-29",
-            "branch": "큐레이션",
-            "source": "overtone",
-            "source_label": "오버톤",
-            "title": "남궁만 남궁맨션 Comments",
-            "detail": "overtone",
-            "url": "https://overtone.kr/comment/%EB%82%A8%EA%B6%81%EB%A7%8C-%EB%82%A8%EA%B6%81%EB%A7%A8%EC%85%98"
-          },
-          {
-            "date": "2026-12-29",
-            "date_label": "2026-12-29",
-            "sort_date": "2026-12-29",
-            "branch": "큐레이션",
-            "source": "overtone",
-            "source_label": "오버톤",
-            "title": "권기백, 남궁만 Young 임마 Park Boys MIXTAPE H0ZTED DJ KB Comments",
-            "detail": "overtone",
-            "url": "https://overtone.kr/comment/%EA%B6%8C%EA%B8%B0%EB%B0%B1-%EB%82%A8%EA%B6%81%EB%A7%8C-young-%EC%9E%84%EB%A7%88-park-boys-mixtape-h0zted-dj-kb"
-          },
-          {
-            "date": "2026-11-29",
-            "date_label": "2026-11-29",
-            "sort_date": "2026-11-29",
-            "branch": "큐레이션",
-            "source": "hiphople",
-            "source_label": "hiphople",
-            "title": "권기백 & 남궁만, 합작 앨범 [Young 임마 Park Boys MIXTAPE] 공개",
-            "detail": "HIPHOPLE",
-            "url": "https://hiphople.com/news_kr/33820012"
-          },
-          {
-            "date": "2026-11-24",
-            "date_label": "2026-11-24",
-            "sort_date": "2026-11-24",
-            "branch": "발매",
-            "source": "melon",
-            "source_label": "멜론",
-            "title": "Young 임마 Park Boys MIXTAPE H0ZTED DJ KB",
-            "detail": "LP",
-            "url": "https://www.melon.com/album/detail.htm?albumId=15198553"
-          },
-          {
-            "date": "2026-11-13",
-            "date_label": "2026-11-13",
-            "sort_date": "2026-11-13",
-            "branch": "발매",
-            "source": "bugs",
-            "source_label": "벅스",
-            "title": "남궁맨션",
-            "detail": "EP",
-            "url": "https://music.bugs.co.kr/album/4158011"
-          },
-          {
-            "date": "2026-10-18",
-            "date_label": "2026-10-18",
-            "sort_date": "2026-10-18",
-            "branch": "공연",
-            "source": "instagram",
-            "source_label": "인스타그램",
-            "title": "[코리아할렘 & 새로운파도음반사 고기잔치] @koreaharlem × @newwaveseoul 선선한 가을바람과 맛있는 고기, 흥겨운 음악을 홍",
-            "detail": "@stoneship_",
-            "url": "https://www.instagram.com/stoneship_/p/DeoLVuPGmbV/"
-          },
-          {
-            "date": "2025-07-28",
-            "date_label": "2025-07-28",
-            "sort_date": "2025-07-28",
-            "branch": "발매",
-            "source": "bugs",
-            "source_label": "벅스",
-            "title": "God Save All of Us",
-            "detail": "single",
-            "url": "https://music.bugs.co.kr/album/20742415"
-          }
-        ],
-        "why": "갈래 3개 +4 · 최근 1년 공연 1회 +0.35 · 큐레이션 2매체 +2"
-      },
-      {
         "artist_key": "재림",
         "artist": "재림",
         "n_branch": 2,
@@ -15911,6 +15787,223 @@
           }
         ],
         "why": "갈래 2개 +2 · 선정(본선·선정) +3 · 선정팀 합동무대 +1 · 최근 1년 공연 14회 +1.35 · 큐레이션 1매체 +1"
+      },
+      {
+        "artist_key": "취향상점",
+        "artist": "취향상점",
+        "n_branch": 3,
+        "n_signals": 25,
+        "branches": "공연 · 발매 · 큐레이션",
+        "first_seen": "2026-07-31",
+        "last_seen": "2026-12-31",
+        "first_seen_all": "2022-02-09",
+        "status": "기성",
+        "first_release": "2018-12-10",
+        "fan_count": 371,
+        "already_outcome": null,
+        "best_stage": 0,
+        "dmz": 0,
+        "gigs_1y": 13,
+        "outlets": 2,
+        "peer_selected": 1,
+        "score_v0": 8.32,
+        "genres": [
+          "포크·싱어송라이터",
+          "록·밴드"
+        ],
+        "primary_genre": "포크·싱어송라이터",
+        "already_outcome_label": "",
+        "years_in_data": 4.9,
+        "first_seen_text": "4.9년 전 첫 등장",
+        "rookie_label": "기성",
+        "rookie_code": "established",
+        "is_rookie_pool": false,
+        "score_parts": [
+          {
+            "label": "갈래 3개",
+            "pts": 4.0
+          },
+          {
+            "label": "선정팀 합동무대",
+            "pts": 1.0
+          },
+          {
+            "label": "최근 1년 공연 13회",
+            "pts": 1.32
+          },
+          {
+            "label": "큐레이션 2매체",
+            "pts": 2.0
+          }
+        ],
+        "signals": [
+          {
+            "date": "2026-12-31",
+            "date_label": "2026-12-31",
+            "sort_date": "2026-12-31",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "항해",
+            "detail": "언플러그드 라운지",
+            "url": "https://www.indiego.co.kr/events/2117-%ED%95%AD%ED%95%B4"
+          },
+          {
+            "date": "2026-12-31",
+            "date_label": "2026-12-31",
+            "sort_date": "2026-12-31",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "항해",
+            "detail": "언플러그드 라운지",
+            "url": "https://indistreet.com/gigs/2026-12-31-%ED%95%AD%ED%95%B4-s831kvpyc4o3dnbwl5uurbd4"
+          },
+          {
+            "date": "2026-12-27",
+            "date_label": "2026-12-27",
+            "sort_date": "2026-12-27",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "Even though. 그 모든 일이 있었음에도 여전히 당신이다",
+            "detail": "언플러그드",
+            "url": "https://www.indiego.co.kr/events/2215-even-though-%EA%B7%B8-%EB%AA%A8%EB%93%A0-%EC%9D%BC%EC%9D%B4-%EC%9E%88%EC%97%88%EC%9D%8C%EC%97%90%EB%8F%84-%EC%97%AC%EC%A0%84%ED%9E%88-%EB%8B%B9%EC%8B%A0%EC%9D%B4%EB%8B%A4"
+          },
+          {
+            "date": "2026-12-27",
+            "date_label": "2026-12-27",
+            "sort_date": "2026-12-27",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "Even though.",
+            "detail": "카페 언플러그드 홍대점",
+            "url": "https://indistreet.com/gigs/2026-12-27-even-though-gy8r5h2vca5058ik3jt455mp"
+          },
+          {
+            "date": "2026-12-20",
+            "date_label": "2026-12-20",
+            "sort_date": "2026-12-20",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "PATCHWORK LIVE CONCERT VOL.4",
+            "detail": "우무지",
+            "url": "https://www.indiego.co.kr/events/2246-patchwork-live-concert-vol-4"
+          },
+          {
+            "date": "2026-12-20",
+            "date_label": "2026-12-20",
+            "sort_date": "2026-12-20",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "PATCHWORK Vol.4 - 뷰렛 × 취향상점 × AIRY",
+            "detail": "우무지",
+            "url": "https://indistreet.com/gigs/2026-12-20-patchwork-vol.4-%EB%B7%B0%EB%A0%9B-%EC%B7%A8%ED%96%A5%EC%83%81%EC%A0%90-airy-qivfe84p2p6penpyc5j0l0ww"
+          },
+          {
+            "date": "2026-12-20",
+            "date_label": "2026-12-20",
+            "sort_date": "2026-12-20",
+            "branch": "공연",
+            "source": "kopis",
+            "source_label": "kopis",
+            "title": "PATCHWORK Vol.4 뷰렛 x 취향상점 x AIRY",
+            "detail": "우무지",
+            "url": "https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308865"
+          },
+          {
+            "date": "2026-11-19",
+            "date_label": "2026-11-19",
+            "sort_date": "2026-11-19",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "IN MATE STAGE",
+            "detail": "아지토",
+            "url": "https://www.indiego.co.kr/events/1745-in-mate-stage"
+          },
+          {
+            "date": "2026-11-19",
+            "date_label": "2026-11-19",
+            "sort_date": "2026-11-19",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "<IN MATE STAGE>",
+            "detail": "아지토 라이브 홀",
+            "url": "https://indistreet.com/gigs/2026-11-19-in-mate-stage-usmg0afskgfg14vrtl112h8x"
+          },
+          {
+            "date": "2026-11-15",
+            "date_label": "2026-11-15",
+            "sort_date": "2026-11-15",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "행운상점",
+            "detail": "언플러그드 라운지",
+            "url": "https://www.indiego.co.kr/events/1549-행운상점"
+          },
+          {
+            "date": "2026-11-15",
+            "date_label": "2026-11-15",
+            "sort_date": "2026-11-15",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "행운상점",
+            "detail": "언플러그드 라운지",
+            "url": "https://indistreet.com/gigs/2026-11-15-%ED%96%89%EC%9A%B4%EC%83%81%EC%A0%90-nhbvt07bj2edju5defql8y3a"
+          },
+          {
+            "date": "2026-10-30",
+            "date_label": "2026-10-30",
+            "sort_date": "2026-10-30",
+            "branch": "공연",
+            "source": "indiego",
+            "source_label": "인디고",
+            "title": "CRAZY FRIDAY",
+            "detail": "AOR",
+            "url": "https://www.indiego.co.kr/events/1397-crazy-friday"
+          },
+          {
+            "date": "2026-10-30",
+            "date_label": "2026-10-30",
+            "sort_date": "2026-10-30",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "A.O.R CRAZY FRIDAY",
+            "detail": "A.O.R",
+            "url": "https://indistreet.com/gigs/2026-10-30-a.o.r-crazy-friday-rmxgcfmeh3ntr5fn36gpogr1"
+          },
+          {
+            "date": "2026-10-22",
+            "date_label": "2026-10-22",
+            "sort_date": "2026-10-22",
+            "branch": "큐레이션",
+            "source": "trackzero",
+            "source_label": "trackzero",
+            "title": "10월, 이 곡만큼은 꼭 듣고 가",
+            "detail": "멜론 트랙제로",
+            "url": "https://m.live.melon.com/musicstory/detail.htm?mstorySeq=17303"
+          },
+          {
+            "date": "2026-10-19",
+            "date_label": "2026-10-19",
+            "sort_date": "2026-10-19",
+            "branch": "공연",
+            "source": "indistreet",
+            "source_label": "인디스트릿",
+            "title": "Dizzy Monday",
+            "detail": "언플러그드 라운지",
+            "url": "https://indistreet.com/gigs/2026-10-19-dizzy-monday-zn3b2ra4wk4rzcj2d5w2xym5"
+          }
+        ],
+        "why": "갈래 3개 +4 · 선정팀 합동무대 +1 · 최근 1년 공연 13회 +1.32 · 큐레이션 2매체 +2"
       }
     ],
     "candidate_signals": [],
@@ -20922,7 +21015,7 @@
       {
         "artist": "Otis Lim",
         "fan_count": 22000,
-        "years_since_first": null,
+        "years_since_first": 6.4,
         "reason": "팬 수 (1만+)"
       },
       {
@@ -20935,6 +21028,12 @@
         "artist": "OurR",
         "fan_count": 2822,
         "years_since_first": 8.4,
+        "reason": "활동 연차 (5년+ & 팬 1천+)"
+      },
+      {
+        "artist": "OXYNOVA",
+        "fan_count": 1169,
+        "years_since_first": 5.9,
         "reason": "활동 연차 (5년+ & 팬 1천+)"
       },
       {
@@ -21769,9 +21868,9 @@
         "pick_label": "Comment",
         "title": "권기백, 남궁만 Young 임마 Park Boys MIXTAPE H0ZTED DJ KB Comments",
         "url": "https://overtone.kr/comment/%EA%B6%8C%EA%B8%B0%EB%B0%B1-%EB%82%A8%EA%B6%81%EB%A7%8C-young-%EC%9E%84%EB%A7%88-park-boys-mixtape-h0zted-dj-kb",
-        "status": "신인",
+        "status": "기성",
         "source_label": "오버톤",
-        "is_candidate": true
+        "is_candidate": false
       },
       {
         "artist_key": "남궁만",
@@ -21783,9 +21882,9 @@
         "pick_label": "Comment",
         "title": "남궁만 남궁맨션 Comments",
         "url": "https://overtone.kr/comment/%EB%82%A8%EA%B6%81%EB%A7%8C-%EB%82%A8%EA%B6%81%EB%A7%A8%EC%85%98",
-        "status": "신인",
+        "status": "기성",
         "source_label": "오버톤",
-        "is_candidate": true
+        "is_candidate": false
       },
       {
         "artist_key": "포네",
@@ -22584,9 +22683,9 @@
       },
       {
         "program": "mucon",
-        "teams": 13,
+        "teams": 14,
         "later_final": 1,
-        "rate": 0.077,
+        "rate": 0.071,
         "program_label": "뮤콘(MU:CON)"
       },
       {
@@ -22600,26 +22699,26 @@
     "career_at_outcome": [
       {
         "bucket": "1년 차 이내",
-        "teams": 164
+        "teams": 166
       },
       {
         "bucket": "1~3년 차",
-        "teams": 157
+        "teams": 159
       },
       {
         "bucket": "3~5년 차",
-        "teams": 106
+        "teams": 107
       },
       {
         "bucket": "5년 초과",
-        "teams": 39
+        "teams": 40
       }
     ],
     "career_summary": [
       {
-        "teams": 466,
+        "teams": 472,
         "median_years": 1.8,
-        "within_3y": 321
+        "within_3y": 325
       }
     ],
     "lead_time": [
@@ -22656,8 +22755,8 @@
     ],
     "lead_time_summary": [
       {
-        "outcome_teams": 502,
-        "raw_outcome_teams": 502,
+        "outcome_teams": 504,
+        "raw_outcome_teams": 504,
         "with_prior_signal": 384,
         "median_months": 15.1,
         "over_12m": 216
@@ -23347,14 +23446,14 @@
       {
         "month": "2027-01",
         "branch": "발매",
-        "rows": 12
+        "rows": 17
       }
     ],
     "kpi_trends": [
       {
-        "signals_30d": 6999,
+        "signals_30d": 7004,
         "signals_prev_30d": 7848,
-        "teams_30d": 4175,
+        "teams_30d": 4178,
         "teams_prev_30d": 4870
       }
     ],
@@ -23453,13 +23552,13 @@
     "quality": [
       {
         "item": "같은 팀인데 표기가 여러 개인 이름 키",
-        "value": 3910,
+        "value": 3911,
         "level": "warn",
         "note": "연결표(artist_xref)로 자동 묶음 처리 중 · 동명 팀은 추후 검수"
       },
       {
         "item": "유통사가 빈 발매 행",
-        "value": 46003,
+        "value": 46004,
         "level": "warn",
         "note": "일부 음원 플랫폼 미기재 행"
       },
@@ -23471,15 +23570,15 @@
       },
       {
         "item": "멜론 프로필이 있는 팀",
-        "value": 11861,
+        "value": 11874,
         "level": "info",
         "note": "신인·유명 팀 판별 기준 데이터 · 프로필 없으면 첫 등장 3년 이내로 추정"
       },
       {
         "item": "센 정답 팀 (표기 통일 후)",
-        "value": 502,
+        "value": 504,
         "level": "ok",
-        "note": "표기 통일 기준 정답 풀 (원본 키 502개 중 한·영 중복 묶음 · backtrace.md 88팀과 묶기 방식 차이)"
+        "note": "표기 통일 기준 정답 풀 (원본 키 504개 중 한·영 중복 묶음 · backtrace.md 88팀과 묶기 방식 차이)"
       }
     ],
     "score_v0_backtest": [
